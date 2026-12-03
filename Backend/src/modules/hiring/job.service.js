@@ -2,6 +2,7 @@ const Job = require("../../../models/Job");
 const JobApplication = require("../../../models/JobApplication");
 const Assessment = require("../../../models/Assessment");
 const Interview = require("../../../models/Interview");
+const InterviewPreset = require("../../../models/InterviewPreset");
 const aiService = require("../../services/ai.service");
 const { NotFoundError, BadRequestError, ForbiddenError } = require("../../common/exceptions/customErrors");
 const matchingService = require("./matching.service");
@@ -477,15 +478,66 @@ const sendAIInterview = async (recruiterId, jobId, applicationId, body = {}, req
   if (!app) throw new NotFoundError("Application not found");
 
   let questions = body.questions || [];
+  let presetId = body.presetId || null;
+  let presetTitle = body.presetTitle || "";
+  let difficulty = body.difficulty || job.interviewConfig?.difficulty || "medium";
+  let interviewType = body.interviewType || job.interviewConfig?.interviewType || "technical";
+
+  // If presetId is supplied, fetch preset and retrieve questions
+  if (presetId) {
+    const preset = await InterviewPreset.findOne({ _id: presetId, recruiterId });
+    if (preset) {
+      presetTitle = preset.title;
+      difficulty = body.difficulty || preset.difficulty || difficulty;
+      interviewType = body.interviewType || preset.interviewType || interviewType;
+      if (!questions.length && preset.questions?.length) {
+        questions = preset.questions.map((q) => q.question);
+      }
+      await InterviewPreset.updateOne({ _id: preset._id }, { $inc: { usageCount: 1 } });
+    }
+  }
+
+  // If recruiter requested saving the newly generated/composed set as a preset
+  if (body.saveAsPreset && body.newPresetTitle && questions.length > 0) {
+    try {
+      const newPreset = await InterviewPreset.create({
+        recruiterId,
+        companyId: job.companyId || null,
+        title: body.newPresetTitle.trim(),
+        role: body.newPresetRole?.trim() || job.role || job.title,
+        description: body.newPresetDescription || `Saved during AI Interview configuration for ${job.title}`,
+        interviewType,
+        difficulty,
+        questionCount: questions.length,
+        questions: questions.map((q) => ({
+          question: typeof q === "string" ? q : q.question,
+          expectedPoints: q.expectedPoints || "",
+          difficulty: q.difficulty || difficulty,
+        })),
+        usageCount: 1,
+      });
+      presetId = newPreset._id;
+      presetTitle = newPreset.title;
+      logRecruiterAction(req, "INTERVIEW_PRESET_CREATED", "SUCCESS", { presetId: newPreset._id, title: newPreset.title });
+    } catch (saveErr) {
+      console.warn("Failed to auto-save new preset:", saveErr);
+    }
+  }
+
+  // Normalize questions array
+  if (questions.length) {
+    questions = questions.map((q) => (typeof q === "string" ? q : q.question)).filter(Boolean);
+  }
+
+  // Fallback only if no questions specified and job has customQuestions
   if (!questions.length) {
     if (job.interviewConfig?.customQuestions?.length) {
       questions = job.interviewConfig.customQuestions.map((q) => q.question);
     } else {
+      // Emergency fallback generation if client sent blank payload
       const generated = await generateInterviewQuestions(recruiterId, jobId, { count: 10 }, req);
       questions = generated.map((q) => q.question);
     }
-  } else {
-    questions = questions.map((q) => (typeof q === "string" ? q : q.question)).filter(Boolean);
   }
 
   let interview = null;
@@ -501,13 +553,19 @@ const sendAIInterview = async (recruiterId, jobId, applicationId, body = {}, req
       jobTitle: job.title,
       jobTopic: job.role,
       questions,
-      difficulty: body.difficulty || job.interviewConfig?.difficulty || "medium",
-      interviewType: body.interviewType || job.interviewConfig?.interviewType || "technical",
+      difficulty,
+      interviewType,
+      presetId,
+      presetTitle,
       status: "pending",
     });
     app.aiInterviewId = interview._id;
   } else {
     interview.questions = questions;
+    interview.difficulty = difficulty;
+    interview.interviewType = interviewType;
+    if (presetId) interview.presetId = presetId;
+    if (presetTitle) interview.presetTitle = presetTitle;
     interview.status = "pending";
     await interview.save();
   }
@@ -629,6 +687,58 @@ const updateJobAssessmentConfig = async (recruiterId, jobId, assessmentConfig, r
   return job;
 };
 
+const updateJobInterviewConfig = async (recruiterId, jobId, interviewConfig, req) => {
+  const job = await Job.findOne({ _id: jobId, recruiterId });
+  if (!job) throw new NotFoundError("Job not found");
+
+  const existingConfig = job.interviewConfig?.toObject ? job.interviewConfig.toObject() : (job.interviewConfig || {});
+  job.interviewConfig = {
+    ...existingConfig,
+    ...interviewConfig,
+  };
+  await job.save();
+
+  // If customQuestions provided, also sync/upsert InterviewPreset for this role
+  if (Array.isArray(interviewConfig.customQuestions) && interviewConfig.customQuestions.length > 0) {
+    const questions = interviewConfig.customQuestions
+      .map((q) => ({
+        question: typeof q === "string" ? q.trim() : (q.question || "").trim(),
+        expectedPoints: q.expectedPoints || "",
+        difficulty: q.difficulty || interviewConfig.difficulty || "medium",
+      }))
+      .filter((q) => q.question.length > 0);
+
+    const cleanRole = (job.role || job.title).replace(/\(.*?\)/g, "").trim();
+    let preset = await InterviewPreset.findOne({
+      recruiterId,
+      role: { $regex: new RegExp(`^${cleanRole.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i") },
+    });
+
+    if (preset) {
+      preset.questions = questions;
+      preset.questionCount = questions.length;
+      preset.difficulty = interviewConfig.difficulty || preset.difficulty;
+      preset.interviewType = interviewConfig.interviewType || preset.interviewType;
+      await preset.save();
+    } else {
+      preset = await InterviewPreset.create({
+        recruiterId,
+        companyId: job.companyId || null,
+        title: `${job.title} — AI Interview Preset`,
+        role: cleanRole,
+        description: `Questions configured for ${job.title}`,
+        interviewType: interviewConfig.interviewType || "technical",
+        difficulty: interviewConfig.difficulty || "medium",
+        questionCount: questions.length,
+        questions,
+      });
+    }
+  }
+
+  logRecruiterAction(req, "INTERVIEW_CONFIG_UPDATED", "SUCCESS", { jobId });
+  return job;
+};
+
 const getAnalytics = async (recruiterId) => {
   const [jobs, apps, assessments, interviews] = await Promise.all([
     Job.find({ recruiterId }).lean(),
@@ -732,6 +842,7 @@ module.exports = {
   getAIInterviewReport,
   handleBulkAction,
   updateJobAssessmentConfig,
+  updateJobInterviewConfig,
   getShortlisted,
   getAnalytics,
 };

@@ -601,7 +601,7 @@ export default function ChatBot() {
             </div>
 
             {/* Form */}
-            <form onSubmit={handleSendQuery}>
+            <form onSubmit={handleSendQuery} className="chatbot-modal-form">
               <div className="chatbot-modal-body">
                 {/* Support Team Info Badge */}
                 <div className="chatbot-modal-info-pill">

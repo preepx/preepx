@@ -4,6 +4,7 @@ const companyService = require("./company.service");
 const discoveryService = require("./discovery.service");
 const interviewService = require("./interview.service");
 const billingService = require("./billing.service");
+const presetService = require("./preset.service");
 const aiService = require("../../services/ai.service");
 const catchAsync = require("../../common/middleware/catchAsync");
 const {
@@ -234,6 +235,11 @@ exports.updateAssessmentConfig = catchAsync(async (req, res) => {
   res.json({ success: true, data: job, message: "Assessment configuration updated" });
 });
 
+exports.updateInterviewConfig = catchAsync(async (req, res) => {
+  const job = await jobService.updateJobInterviewConfig(req.user, req.params.jobId, req.body.interviewConfig || req.body, req);
+  res.json({ success: true, data: job, message: "AI Interview configuration updated and preset saved" });
+});
+
 exports.getBilling = catchAsync(async (req, res) => {
   const data = await billingService.getBilling(req.user);
   res.json({ success: true, data });
@@ -261,5 +267,40 @@ exports.verifyBillingPayment = catchAsync(async (req, res) => {
 exports.contactSales = catchAsync(async (req, res) => {
   const data = await billingService.contactSales(req.user, req.body);
   res.json({ success: true, data, message: data.message });
+});
+
+exports.getInterviewPresets = catchAsync(async (req, res) => {
+  const presets = await presetService.getPresets(req.user, req.query);
+  res.json({ success: true, data: presets });
+});
+
+exports.getInterviewPresetRoles = catchAsync(async (req, res) => {
+  const roles = await presetService.getDistinctRoles(req.user);
+  res.json({ success: true, data: roles });
+});
+
+exports.getInterviewPresetById = catchAsync(async (req, res) => {
+  const preset = await presetService.getPresetById(req.user, req.params.presetId);
+  res.json({ success: true, data: preset });
+});
+
+exports.createInterviewPreset = catchAsync(async (req, res) => {
+  const preset = await presetService.createPreset(req.user, req.body, req);
+  res.status(201).json({ success: true, data: preset, message: "Interview question preset saved successfully" });
+});
+
+exports.updateInterviewPreset = catchAsync(async (req, res) => {
+  const preset = await presetService.updatePreset(req.user, req.params.presetId, req.body, req);
+  res.json({ success: true, data: preset, message: "Interview question preset updated successfully" });
+});
+
+exports.deleteInterviewPreset = catchAsync(async (req, res) => {
+  const result = await presetService.deletePreset(req.user, req.params.presetId, req);
+  res.json({ success: true, data: result, message: "Interview question preset deleted" });
+});
+
+exports.generatePresetQuestions = catchAsync(async (req, res) => {
+  const questions = await presetService.generateQuestionsOnDemand(req.user, req.body, req);
+  res.json({ success: true, data: questions, message: `Generated ${questions.length} questions` });
 });
 

@@ -33,8 +33,18 @@ export const generateQuestions = (jobId, options = {}) => API.post(`${BASE}/jobs
 export const generateInterviewQuestions = (jobId, body = {}) => API.post(`${BASE}/jobs/${jobId}/generate-interview-questions`, body).then((r) => r.data.data);
 export const sendAIInterview = (jobId, applicationId, body = {}) => API.post(`${BASE}/jobs/${jobId}/applications/${applicationId}/send-ai-interview`, body).then((r) => r.data);
 export const getAIInterviewReport = (applicationId) => API.get(`${BASE}/applications/${applicationId}/ai-interview-report`).then((r) => r.data.data);
+
+// Interview Question Presets
+export const getInterviewPresets = (params) => API.get(`${BASE}/interview-presets`, { params }).then((r) => r.data.data);
+export const getInterviewPresetRoles = () => API.get(`${BASE}/interview-presets/roles`).then((r) => r.data.data);
+export const getInterviewPresetById = (presetId) => API.get(`${BASE}/interview-presets/${presetId}`).then((r) => r.data.data);
+export const createInterviewPreset = (data) => API.post(`${BASE}/interview-presets`, data).then((r) => r.data);
+export const updateInterviewPreset = (presetId, data) => API.put(`${BASE}/interview-presets/${presetId}`, data).then((r) => r.data);
+export const deleteInterviewPreset = (presetId) => API.delete(`${BASE}/interview-presets/${presetId}`).then((r) => r.data);
+export const generatePresetQuestions = (data) => API.post(`${BASE}/interview-presets/generate-questions`, data).then((r) => r.data.data);
 export const bulkCandidateAction = (body) => API.post(`${BASE}/applications/bulk-action`, body).then((r) => r.data.data);
 export const updateAssessmentConfig = (jobId, assessmentConfig) => API.put(`${BASE}/jobs/${jobId}/assessment-config`, { assessmentConfig }).then((r) => r.data.data);
+export const updateInterviewConfig = (jobId, interviewConfig) => API.put(`${BASE}/jobs/${jobId}/interview-config`, { interviewConfig }).then((r) => r.data.data);
 
 export const shortlistCandidate = (applicationId, feedback = "") =>
   API.post(`${BASE}/applications/${applicationId}/shortlist`, { feedback }).then((r) => r.data);

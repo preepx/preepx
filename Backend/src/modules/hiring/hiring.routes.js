@@ -37,6 +37,16 @@ router.post("/jobs/:jobId/generate-interview-questions", hiringController.genera
 router.post("/jobs/:jobId/applications/:applicationId/send-assessment", hiringController.sendAssessment);
 router.post("/jobs/:jobId/applications/:applicationId/send-ai-interview", hiringController.sendAIInterview);
 router.put("/jobs/:jobId/assessment-config", hiringController.updateAssessmentConfig);
+router.put("/jobs/:jobId/interview-config", hiringController.updateInterviewConfig);
+
+// Interview Question Presets
+router.get("/interview-presets", hiringController.getInterviewPresets);
+router.get("/interview-presets/roles", hiringController.getInterviewPresetRoles);
+router.get("/interview-presets/:presetId", hiringController.getInterviewPresetById);
+router.post("/interview-presets", hiringController.createInterviewPreset);
+router.put("/interview-presets/:presetId", hiringController.updateInterviewPreset);
+router.delete("/interview-presets/:presetId", hiringController.deleteInterviewPreset);
+router.post("/interview-presets/generate-questions", hiringController.generatePresetQuestions);
 
 router.get("/candidates", hiringController.discoverCandidates);
 router.get("/candidates/:applicationId", hiringController.getCandidateProfile);

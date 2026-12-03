@@ -20,14 +20,21 @@ import {
   Settings,
   List,
   Loader2,
-  Edit
+  Edit,
+  Bot,
+  CheckCircle2,
+  AlertCircle
 } from "lucide-react";
 import RecruiterLayout from "@/layouts/RecruiterLayout";
 import {
   getJobs,
   getApplications,
   generateQuestions,
-  updateAssessmentConfig
+  updateAssessmentConfig,
+  updateInterviewConfig,
+  getInterviewPresets,
+  generatePresetQuestions,
+  createInterviewPreset
 } from "@/services/recruiterAPI";
 import DashboardSkeleton from "@/components/recruiter/DashboardSkeleton";
 import notify from "@/utils/notify";
@@ -83,6 +90,19 @@ export default function RecruiterAssessments() {
   const [showMcqManagerModal, setShowMcqManagerModal] = useState(false);
   const [showCodingManagerModal, setShowCodingManagerModal] = useState(false);
 
+  // AI Interview Questions State
+  const [aiInterviewQuestions, setAiInterviewQuestions] = useState([]);
+  const [aiInterviewCountInput, setAiInterviewCountInput] = useState(10);
+  const [generatingAIInterview, setGeneratingAIInterview] = useState(false);
+  const [savingInterviewPreset, setSavingInterviewPreset] = useState(false);
+  const [showAIInterviewManagerModal, setShowAIInterviewManagerModal] = useState(false);
+  const [aiInterviewPresetStatus, setAiInterviewPresetStatus] = useState("");
+  const [aiInterviewHasUnsavedChanges, setAiInterviewHasUnsavedChanges] = useState(false);
+  const [editingAIQuestionIdx, setEditingAIQuestionIdx] = useState(null);
+  const [editAIQuestionForm, setEditAIQuestionForm] = useState({ question: "", expectedPoints: "", difficulty: "medium" });
+  const [showAddAIQuestionForm, setShowAddAIQuestionForm] = useState(false);
+  const [newAIQuestionForm, setNewAIQuestionForm] = useState({ question: "", expectedPoints: "", difficulty: "medium" });
+
   const loadData = async () => {
     setLoading(true);
     try {
@@ -94,6 +114,7 @@ export default function RecruiterAssessments() {
         const targetJob = fetchedJobs.find((j) => j._id === currentTargetId) || fetchedJobs[0];
         setSelectedJobId(targetJob._id);
         populateJobConfig(targetJob);
+        loadAIInterviewQuestionsForJob(targetJob);
       }
 
       const jobsToFetch = (fetchedJobs || []).slice(0, 20);
@@ -134,10 +155,175 @@ export default function RecruiterAssessments() {
     setPassingScore(cfg.passingScore || 60);
   };
 
+  const loadAIInterviewQuestionsForJob = async (job) => {
+    if (!job) return;
+    const cleanRole = (job.role || job.title || "").replace(/\(.*?\)/g, "").trim();
+
+    // 1. If the job already has customQuestions configured in interviewConfig
+    if (job.interviewConfig?.customQuestions && job.interviewConfig.customQuestions.length > 0) {
+      setAiInterviewQuestions(job.interviewConfig.customQuestions);
+      setAiInterviewPresetStatus("Custom Job Preset");
+      setAiInterviewHasUnsavedChanges(false);
+      return;
+    }
+
+    // 2. Fetch existing preset matching this job role (ZERO AI calls!)
+    try {
+      const presets = await getInterviewPresets({ role: cleanRole });
+      if (presets && presets.length > 0) {
+        const matched = presets.find((p) => {
+          const pRole = (p.role || "").replace(/\(.*?\)/g, "").trim().toLowerCase();
+          return pRole === cleanRole.toLowerCase() || pRole.includes(cleanRole.toLowerCase()) || cleanRole.toLowerCase().includes(pRole);
+        }) || presets[0];
+
+        setAiInterviewQuestions(matched.questions || []);
+        setAiInterviewPresetStatus(matched.isDefault ? "Default Preset ✓" : "Saved Preset ✓");
+        setAiInterviewHasUnsavedChanges(false);
+        return;
+      }
+    } catch (err) {
+      console.warn("Failed to load interview presets for role:", err);
+    }
+
+    // 3. Fallback empty state
+    setAiInterviewQuestions([]);
+    setAiInterviewPresetStatus("No Preset");
+    setAiInterviewHasUnsavedChanges(false);
+  };
+
   const handleJobSelectChange = (jid) => {
     setSelectedJobId(jid);
     const selected = jobs.find((j) => j._id === jid);
     populateJobConfig(selected);
+    loadAIInterviewQuestionsForJob(selected);
+  };
+
+  // AI Interview Questions Handlers
+  const handleGenerateAIInterviewQuestions = async () => {
+    if (!selectedJobId) {
+      notify.warn("Please select a job role first");
+      return;
+    }
+    const currentJob = jobs.find((j) => j._id === selectedJobId);
+    const role = (currentJob?.role || currentJob?.title || "Software Developer").replace(/\(.*?\)/g, "").trim();
+
+    setGeneratingAIInterview(true);
+    try {
+      const count = Number(aiInterviewCountInput) || 10;
+      const questions = await generatePresetQuestions({
+        jobId: selectedJobId,
+        role,
+        count,
+        difficulty: "medium",
+        interviewType: "technical",
+        customPrompt: aiPrompt || "",
+      });
+
+      if (questions && questions.length > 0) {
+        setAiInterviewQuestions(questions);
+        setAiInterviewHasUnsavedChanges(true);
+        setAiInterviewPresetStatus("Unsaved Review Draft");
+        setShowAIInterviewManagerModal(true);
+        notify.success(`Generated ${questions.length} questions for ${role}. Review & click "Save Preset" to save.`);
+      }
+    } catch (err) {
+      notify.error(err.response?.data?.message || "Failed to generate interview questions");
+    } finally {
+      setGeneratingAIInterview(false);
+    }
+  };
+
+  const handleSaveAIInterviewPreset = async () => {
+    if (!selectedJobId) return;
+    if (aiInterviewQuestions.length === 0) {
+      notify.warn("Please add or generate questions before saving preset");
+      return;
+    }
+    const currentJob = jobs.find((j) => j._id === selectedJobId);
+    const role = (currentJob?.role || currentJob?.title || "").replace(/\(.*?\)/g, "").trim();
+
+    setSavingInterviewPreset(true);
+    try {
+      // 1. Update Job's interviewConfig
+      await updateInterviewConfig(selectedJobId, {
+        interviewType: "technical",
+        difficulty: "medium",
+        questionCount: aiInterviewQuestions.length,
+        customQuestions: aiInterviewQuestions,
+      });
+
+      // 2. Also ensure InterviewPreset collection is updated for this role
+      await createInterviewPreset({
+        title: `${currentJob.title} — AI Interview Preset`,
+        role,
+        description: `Questions configured for ${currentJob.title}`,
+        interviewType: "technical",
+        difficulty: "medium",
+        questions: aiInterviewQuestions,
+      });
+
+      setAiInterviewHasUnsavedChanges(false);
+      setAiInterviewPresetStatus("Saved Preset ✓");
+      notify.success(`AI Interview preset saved for ${role}!`);
+
+      // Update local job state
+      setJobs((prevJobs) =>
+        prevJobs.map((j) =>
+          j._id === selectedJobId
+            ? { ...j, interviewConfig: { ...(j.interviewConfig || {}), customQuestions: aiInterviewQuestions } }
+            : j
+        )
+      );
+    } catch (err) {
+      notify.error(err.response?.data?.message || "Failed to save interview preset");
+    } finally {
+      setSavingInterviewPreset(false);
+    }
+  };
+
+  const handleSaveEditAIQuestion = () => {
+    if (!editAIQuestionForm.question.trim()) {
+      notify.warn("Question text cannot be empty");
+      return;
+    }
+    const copy = [...aiInterviewQuestions];
+    copy[editingAIQuestionIdx] = {
+      ...copy[editingAIQuestionIdx],
+      ...editAIQuestionForm,
+    };
+    setAiInterviewQuestions(copy);
+    setAiInterviewHasUnsavedChanges(true);
+    setEditingAIQuestionIdx(null);
+    notify.success("Question updated (click 'Save Preset' to confirm changes)");
+  };
+
+  const handleAddAIQuestion = () => {
+    if (!newAIQuestionForm.question.trim()) {
+      notify.warn("Question text is required");
+      return;
+    }
+    setAiInterviewQuestions([...aiInterviewQuestions, { ...newAIQuestionForm }]);
+    setAiInterviewHasUnsavedChanges(true);
+    setNewAIQuestionForm({ question: "", expectedPoints: "", difficulty: "medium" });
+    setShowAddAIQuestionForm(false);
+    notify.success("Question added (click 'Save Preset' to confirm changes)");
+  };
+
+  const handleDeleteAIQuestion = (idx) => {
+    const copy = aiInterviewQuestions.filter((_, i) => i !== idx);
+    setAiInterviewQuestions(copy);
+    setAiInterviewHasUnsavedChanges(true);
+  };
+
+  const handleMoveAIQuestion = (idx, dir) => {
+    const targetIdx = idx + dir;
+    if (targetIdx < 0 || targetIdx >= aiInterviewQuestions.length) return;
+    const copy = [...aiInterviewQuestions];
+    const temp = copy[idx];
+    copy[idx] = copy[targetIdx];
+    copy[targetIdx] = temp;
+    setAiInterviewQuestions(copy);
+    setAiInterviewHasUnsavedChanges(true);
   };
 
   // AI Question Generation Handler
@@ -327,6 +513,16 @@ export default function RecruiterAssessments() {
         codingDurationMinutes: assessmentType !== "mcq_only" ? (Number(codingDurationMinutes) || 45) : 0,
         passingScore: Number(passingScore) || 60,
       });
+
+      if (aiInterviewQuestions.length > 0) {
+        await updateInterviewConfig(selectedJobId, {
+          interviewType: "technical",
+          difficulty: "medium",
+          questionCount: aiInterviewQuestions.length,
+          customQuestions: aiInterviewQuestions,
+        });
+      }
+
       notify.success("Assessment configuration saved for this job!");
       loadData();
     } catch (e) {
@@ -726,6 +922,80 @@ export default function RecruiterAssessments() {
                 </div>
               </div>
 
+              {/* AI Interview Questions Section Row */}
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 20px", border: "1px solid var(--border)", borderRadius: 8, background: "#fff" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+                  <div style={{ width: 48, height: 48, borderRadius: 8, background: "#f5f3ff", color: "#7c3aed", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                    <Bot size={24} />
+                  </div>
+                  <div>
+                    <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: 4 }}>
+                      <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700, color: "var(--text)", maxWidth: 220, lineHeight: 1.4 }}>
+                        AI Interview Questions
+                      </h3>
+                      {aiInterviewPresetStatus && (
+                        <span style={{
+                          background: aiInterviewPresetStatus.includes("Saved") || aiInterviewPresetStatus.includes("Default") ? "#ede9fe" : (aiInterviewPresetStatus.includes("Unsaved") ? "#fef3c7" : "#f1f5f9"),
+                          color: aiInterviewPresetStatus.includes("Saved") || aiInterviewPresetStatus.includes("Default") ? "#6d28d9" : (aiInterviewPresetStatus.includes("Unsaved") ? "#b45309" : "#475569"),
+                          fontSize: 10,
+                          fontWeight: 700,
+                          padding: "4px 8px",
+                          borderRadius: 999,
+                          marginTop: 2
+                        }}>
+                          {aiInterviewPresetStatus}
+                        </span>
+                      )}
+                    </div>
+                    <p style={{ margin: 0, fontSize: 13, color: "var(--text-muted)", maxWidth: 340, lineHeight: 1.4 }}>
+                      Generate, review, and save reusable AI interview question sets for the selected job role.
+                    </p>
+                  </div>
+                </div>
+
+                <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+                  <div style={{ textAlign: "center", minWidth: 50 }}>
+                    <div style={{ fontSize: 20, fontWeight: 800, color: "var(--text)", lineHeight: 1 }}>{aiInterviewQuestions.length}</div>
+                    <div style={{ fontSize: 11, color: "var(--text-muted)", fontWeight: 500, marginTop: 4 }}>Questions</div>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                    <input
+                      type="number"
+                      value={aiInterviewCountInput}
+                      onChange={(e) => setAiInterviewCountInput(e.target.value)}
+                      min={1}
+                      max={20}
+                      style={{ width: 44, padding: "8px 4px", border: "1px solid #e2e8f0", borderRadius: 6, fontSize: 13, fontWeight: 600, textAlign: "center", color: "var(--text)", outline: "none" }}
+                      title="Number of AI Interview Questions to generate"
+                    />
+                    <button
+                      type="button"
+                      style={{ background: "#f3f0ff", color: "var(--primary)", border: "1px solid #ddd6fe", display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "8px 12px", borderRadius: 8, fontWeight: 600, fontSize: 13, cursor: "pointer", transition: "all 0.2s", minWidth: 140, textAlign: "center", lineHeight: 1.3 }}
+                      disabled={generatingAIInterview}
+                      onClick={handleGenerateAIInterviewQuestions}
+                    >
+                      {generatingAIInterview ? (
+                        <Loader2 size={18} className="rx-spin" />
+                      ) : (
+                        <>
+                          <Sparkles size={14} style={{ flexShrink: 0 }} />
+                          <span>{aiInterviewQuestions.length > 0 ? "Regenerate All" : <>AI Generate<br />Questions</>}</span>
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      style={{ background: "#f8fafc", color: "var(--primary)", border: "1px solid #e2e8f0", display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "8px 12px", borderRadius: 8, fontWeight: 600, fontSize: 13, cursor: "pointer", minWidth: 100, textAlign: "center", lineHeight: 1.3 }}
+                      onClick={() => setShowAIInterviewManagerModal(true)}
+                    >
+                      <Eye size={14} style={{ flexShrink: 0 }} />
+                      <span>View &<br />Manage</span>
+                    </button>
+                    <span style={{ color: "var(--text-muted)", marginLeft: 4 }}>&gt;</span>
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
         </div>
@@ -936,6 +1206,281 @@ export default function RecruiterAssessments() {
                   ))}
                 </div>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* AI Interview Questions Manager Modal */}
+      {showAIInterviewManagerModal && (
+        <div className="rx-modal-overlay" onClick={() => setShowAIInterviewManagerModal(false)}>
+          <div className="rx-modal" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 840, maxHeight: "90vh", display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid var(--border)", paddingBottom: 16, marginBottom: 16 }}>
+              <div>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <h3 style={{ margin: 0 }}>Manage AI Interview Questions ({aiInterviewQuestions.length})</h3>
+                  {aiInterviewHasUnsavedChanges && (
+                    <span style={{ background: "#fef3c7", color: "#b45309", fontSize: 11, fontWeight: 700, padding: "2px 8px", borderRadius: 999 }}>
+                      Unsaved Changes
+                    </span>
+                  )}
+                </div>
+                <p style={{ margin: "4px 0 0 0", fontSize: 13, color: "var(--text-muted)" }}>
+                  Role: <strong style={{ color: "var(--text)" }}>{jobs.find(j => j._id === selectedJobId)?.role || jobs.find(j => j._id === selectedJobId)?.title || "Selected Role"}</strong> • Reusable question preset used for candidate AI interviews
+                </p>
+              </div>
+              <div style={{ display: "flex", gap: 10 }}>
+                <button
+                  type="button"
+                  className="rx-btn rx-btn-secondary"
+                  onClick={() => setShowAddAIQuestionForm(!showAddAIQuestionForm)}
+                  style={{ display: "flex", alignItems: "center", gap: 6 }}
+                >
+                  <Plus size={16} /> Add Question
+                </button>
+                <button
+                  type="button"
+                  className="rx-btn rx-btn-primary"
+                  onClick={handleSaveAIInterviewPreset}
+                  disabled={savingInterviewPreset || aiInterviewQuestions.length === 0}
+                  style={{ display: "flex", alignItems: "center", gap: 6, fontWeight: 700 }}
+                >
+                  <Save size={16} /> {savingInterviewPreset ? "Saving..." : "Save Preset"}
+                </button>
+                <button type="button" className="rx-btn rx-btn-secondary" onClick={() => setShowAIInterviewManagerModal(false)}>
+                  Close
+                </button>
+              </div>
+            </div>
+
+            {/* Inline Add Question Form */}
+            {showAddAIQuestionForm && (
+              <div style={{ background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: 8, padding: 14, marginBottom: 16 }}>
+                <h4 style={{ margin: "0 0 10px 0", fontSize: 14, fontWeight: 700, color: "var(--text)" }}>Add New Interview Question</h4>
+                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                  <textarea
+                    rows={2}
+                    placeholder="Enter question text..."
+                    value={newAIQuestionForm.question}
+                    onChange={(e) => setNewAIQuestionForm({ ...newAIQuestionForm, question: e.target.value })}
+                    className="rx-premium-input"
+                    style={{ background: "#fff", width: "100%", fontSize: 13 }}
+                  />
+                  <div style={{ display: "flex", gap: 10 }}>
+                    <input
+                      type="text"
+                      placeholder="Expected concepts / key points candidate should discuss (optional)..."
+                      value={newAIQuestionForm.expectedPoints}
+                      onChange={(e) => setNewAIQuestionForm({ ...newAIQuestionForm, expectedPoints: e.target.value })}
+                      className="rx-premium-input"
+                      style={{ background: "#fff", flex: 1, fontSize: 13 }}
+                    />
+                    <select
+                      value={newAIQuestionForm.difficulty}
+                      onChange={(e) => setNewAIQuestionForm({ ...newAIQuestionForm, difficulty: e.target.value })}
+                      className="rx-premium-input"
+                      style={{ background: "#fff", width: 120, fontSize: 13 }}
+                    >
+                      <option value="easy">Easy</option>
+                      <option value="medium">Medium</option>
+                      <option value="hard">Hard</option>
+                    </select>
+                    <button type="button" className="rx-btn rx-btn-primary" onClick={handleAddAIQuestion}>
+                      Add
+                    </button>
+                    <button type="button" className="rx-btn rx-btn-secondary" onClick={() => setShowAddAIQuestionForm(false)}>
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Inline Edit Question Form */}
+            {editingAIQuestionIdx !== null && (
+              <div style={{ background: "#fdf4ff", border: "1px solid #e879f9", borderRadius: 8, padding: 14, marginBottom: 16 }}>
+                <h4 style={{ margin: "0 0 10px 0", fontSize: 14, fontWeight: 700, color: "#86198f" }}>Edit Question #{editingAIQuestionIdx + 1}</h4>
+                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                  <textarea
+                    rows={2}
+                    value={editAIQuestionForm.question}
+                    onChange={(e) => setEditAIQuestionForm({ ...editAIQuestionForm, question: e.target.value })}
+                    className="rx-premium-input"
+                    style={{ background: "#fff", width: "100%", fontSize: 13 }}
+                  />
+                  <div style={{ display: "flex", gap: 10 }}>
+                    <input
+                      type="text"
+                      placeholder="Expected concepts..."
+                      value={editAIQuestionForm.expectedPoints}
+                      onChange={(e) => setEditAIQuestionForm({ ...editAIQuestionForm, expectedPoints: e.target.value })}
+                      className="rx-premium-input"
+                      style={{ background: "#fff", flex: 1, fontSize: 13 }}
+                    />
+                    <select
+                      value={editAIQuestionForm.difficulty}
+                      onChange={(e) => setEditAIQuestionForm({ ...editAIQuestionForm, difficulty: e.target.value })}
+                      className="rx-premium-input"
+                      style={{ background: "#fff", width: 120, fontSize: 13 }}
+                    >
+                      <option value="easy">Easy</option>
+                      <option value="medium">Medium</option>
+                      <option value="hard">Hard</option>
+                    </select>
+                    <button type="button" className="rx-btn rx-btn-primary" onClick={handleSaveEditAIQuestion}>
+                      Update
+                    </button>
+                    <button type="button" className="rx-btn rx-btn-secondary" onClick={() => setEditingAIQuestionIdx(null)}>
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Questions List */}
+            <div style={{ flex: 1, overflowY: "auto", paddingRight: 8 }}>
+              {aiInterviewQuestions.length === 0 ? (
+                <div style={{ padding: 40, textAlign: "center", border: "1px dashed var(--border)", borderRadius: 8, color: "var(--text-muted)" }}>
+                  <Bot size={36} color="var(--primary)" style={{ margin: "0 auto 12px auto", opacity: 0.6 }} />
+                  <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 6 }}>
+                    No saved AI interview questions for this job role.
+                  </div>
+                  <p style={{ fontSize: 13, color: "var(--text-muted)", maxWidth: 400, margin: "0 auto 16px auto" }}>
+                    Generate a tailored 10-question interview preset or add questions manually.
+                  </p>
+                  <button
+                    type="button"
+                    className="rx-btn rx-btn-primary"
+                    disabled={generatingAIInterview}
+                    onClick={handleGenerateAIInterviewQuestions}
+                    style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
+                  >
+                    <Sparkles size={16} />
+                    {generatingAIInterview ? "Generating..." : "Generate 10 Questions with AI"}
+                  </button>
+                </div>
+              ) : (
+                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                  {aiInterviewQuestions.map((q, idx) => {
+                    const qText = typeof q === "string" ? q : q.question;
+                    const expected = typeof q === "string" ? "" : (q.expectedPoints || "");
+                    const diff = typeof q === "string" ? "medium" : (q.difficulty || "medium");
+
+                    return (
+                      <div
+                        key={idx}
+                        style={{
+                          background: "var(--background)",
+                          border: "1px solid var(--border)",
+                          borderRadius: 8,
+                          padding: 14,
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "flex-start",
+                          gap: 14,
+                        }}
+                      >
+                        <div style={{ flex: 1 }}>
+                          <div style={{ display: "flex", alignItems: "flex-start", gap: 8, marginBottom: 6 }}>
+                            <span style={{ fontWeight: 800, fontSize: 14, color: "#7c3aed", minWidth: 22 }}>
+                              {idx + 1}.
+                            </span>
+                            <div style={{ flex: 1 }}>
+                              <div style={{ fontWeight: 600, fontSize: 14, color: "var(--text)", lineHeight: 1.4, marginBottom: 6 }}>
+                                {qText}
+                              </div>
+                              {expected && (
+                                <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 6, padding: "6px 10px", fontSize: 12, color: "var(--text-muted)" }}>
+                                  <strong style={{ color: "#475569" }}>Evaluation Focus:</strong> {expected}
+                                </div>
+                              )}
+                            </div>
+                            <span className={`rx-badge ${diff === "hard" ? "rx-badge-red" : diff === "easy" ? "rx-badge-green" : "rx-badge-blue"}`} style={{ textTransform: "capitalize", fontSize: 11 }}>
+                              {diff}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
+                          <button
+                            type="button"
+                            className="rx-btn rx-btn-secondary"
+                            style={{ padding: "4px 8px" }}
+                            disabled={idx === 0}
+                            onClick={() => handleMoveAIQuestion(idx, -1)}
+                            title="Move Up"
+                          >
+                            <MoveUp size={14} />
+                          </button>
+                          <button
+                            type="button"
+                            className="rx-btn rx-btn-secondary"
+                            style={{ padding: "4px 8px" }}
+                            disabled={idx === aiInterviewQuestions.length - 1}
+                            onClick={() => handleMoveAIQuestion(idx, 1)}
+                            title="Move Down"
+                          >
+                            <MoveDown size={14} />
+                          </button>
+                          <button
+                            type="button"
+                            className="rx-btn rx-btn-secondary"
+                            style={{ padding: "4px 8px" }}
+                            onClick={() => {
+                              setEditingAIQuestionIdx(idx);
+                              setEditAIQuestionForm({ question: qText, expectedPoints: expected, difficulty: diff });
+                            }}
+                            title="Edit Question"
+                          >
+                            <Edit size={14} />
+                          </button>
+                          <button
+                            type="button"
+                            className="rx-btn rx-btn-danger"
+                            style={{ padding: "4px 8px" }}
+                            onClick={() => handleDeleteAIQuestion(idx)}
+                            title="Delete Question"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Modal Footer */}
+            <div style={{ borderTop: "1px solid var(--border)", paddingTop: 14, marginTop: 14, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div style={{ fontSize: 12, color: aiInterviewHasUnsavedChanges ? "#b45309" : "var(--text-muted)", display: "flex", alignItems: "center", gap: 6 }}>
+                {aiInterviewHasUnsavedChanges ? (
+                  <>
+                    <AlertCircle size={15} color="#b45309" />
+                    <span>You have unsaved changes. Click "Save Preset" to apply.</span>
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 size={15} color="#16a34a" />
+                    <span>Preset is saved and ready for candidate interviews.</span>
+                  </>
+                )}
+              </div>
+              <div style={{ display: "flex", gap: 10 }}>
+                <button type="button" className="rx-btn rx-btn-secondary" onClick={() => setShowAIInterviewManagerModal(false)}>
+                  Close
+                </button>
+                <button
+                  type="button"
+                  className="rx-btn rx-btn-primary"
+                  onClick={handleSaveAIInterviewPreset}
+                  disabled={savingInterviewPreset || aiInterviewQuestions.length === 0}
+                  style={{ display: "flex", alignItems: "center", gap: 6, fontWeight: 700 }}
+                >
+                  <Save size={16} /> {savingInterviewPreset ? "Saving..." : "Save Preset"}
+                </button>
+              </div>
             </div>
           </div>
         </div>

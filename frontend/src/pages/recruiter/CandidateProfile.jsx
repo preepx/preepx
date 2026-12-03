@@ -10,7 +10,8 @@ import RecruiterLayout from "@/layouts/RecruiterLayout";
 import {
   getCandidateProfile, getJobs, sendAssessment, shortlistCandidate,
   rejectCandidate, scheduleInterview, generateQuestions,
-  generateInterviewQuestions, sendAIInterview, getAIInterviewReport, movePipeline
+  generateInterviewQuestions, sendAIInterview, getAIInterviewReport, movePipeline,
+  getInterviewPresets, generatePresetQuestions
 } from "@/services/recruiterAPI";
 import { getAssetUrl } from "@/utils/assetUrl";
 import DashboardSkeleton from "@/components/recruiter/DashboardSkeleton";
@@ -78,6 +79,15 @@ export default function CandidateProfile() {
   const [newManualQ, setNewManualQ] = useState("");
   const [showResumeModal, setShowResumeModal] = useState(false);
 
+  // Preset & AI Interview Redesign States
+  const [presets, setPresets] = useState([]);
+  const [loadingPresets, setLoadingPresets] = useState(false);
+  const [selectedPresetId, setSelectedPresetId] = useState("");
+  const [activeAIMode, setActiveAIMode] = useState("preset"); // "preset" | "custom"
+  const [saveAsPreset, setSaveAsPreset] = useState(false);
+  const [newPresetTitle, setNewPresetTitle] = useState("");
+  const [aiCustomPrompt, setAiCustomPrompt] = useState("");
+
   const load = async () => {
     try {
       const [res, jList] = await Promise.all([
@@ -120,40 +130,122 @@ export default function CandidateProfile() {
 
   const handleOpenAIModal = async () => {
     setShowAIModal(true);
-    if (interviewQuestions.length === 0) handleGenerateAIQuestions();
+    setLoadingPresets(true);
+    try {
+      const candidateRole = data?.application?.jobId?.role || data?.candidate?.preferredRole || "";
+      const presetList = await getInterviewPresets();
+      setPresets(presetList || []);
+
+      // Prioritize presets matching candidate's role
+      const matching = (presetList || []).filter((p) => {
+        if (!candidateRole || !p.role) return false;
+        const cr = candidateRole.toLowerCase();
+        const pr = p.role.toLowerCase();
+        return cr.includes(pr) || pr.includes(cr);
+      });
+
+      if (matching.length > 0) {
+        setSelectedPresetId(matching[0]._id);
+        setInterviewQuestions(matching[0].questions || []);
+        setActiveAIMode("preset");
+      } else if (presetList && presetList.length > 0) {
+        setSelectedPresetId(presetList[0]._id);
+        setInterviewQuestions(presetList[0].questions || []);
+        setActiveAIMode("preset");
+      } else {
+        setSelectedPresetId("");
+        setInterviewQuestions([]);
+        setActiveAIMode("custom");
+      }
+    } catch (e) {
+      notify.error("Failed to load interview presets");
+    } finally {
+      setLoadingPresets(false);
+    }
+  };
+
+  const handleSelectPreset = (presetId) => {
+    setSelectedPresetId(presetId);
+    const chosen = presets.find((p) => p._id === presetId);
+    if (chosen) {
+      setInterviewQuestions(chosen.questions || []);
+      setAiConfig((prev) => ({
+        ...prev,
+        difficulty: chosen.difficulty || prev.difficulty,
+        interviewType: chosen.interviewType || prev.interviewType,
+      }));
+    }
   };
 
   const handleGenerateAIQuestions = async () => {
     setGeneratingQuestions(true);
     try {
-      const jobId = data.application.jobId._id || data.application.jobId;
-      const qs = await generateInterviewQuestions(jobId, aiConfig);
+      const jobId = data?.application?.jobId?._id || data?.application?.jobId;
+      const role = data?.application?.jobId?.role || data?.candidate?.preferredRole || "Software Developer";
+      const qs = await generatePresetQuestions({
+        jobId,
+        role,
+        count: aiConfig.count,
+        difficulty: aiConfig.difficulty,
+        interviewType: aiConfig.interviewType,
+        customPrompt: aiCustomPrompt,
+      });
       setInterviewQuestions(qs || []);
-      notify.success(`Generated ${qs?.length || 0} questions`);
+      notify.success(`Generated ${qs?.length || 0} questions for review`);
+      if (qs && qs.length > 0 && !newPresetTitle) {
+        setNewPresetTitle(`${role} — ${aiConfig.interviewType === "technical" ? "Technical" : "Standard"} Preset`);
+      }
     } catch (e) {
       notify.error(e.response?.data?.message || "Failed to generate questions");
-    } finally { setGeneratingQuestions(false); }
+    } finally {
+      setGeneratingQuestions(false);
+    }
   };
 
   const handleAddManualQuestion = () => {
     if (!newManualQ.trim()) return;
-    setInterviewQuestions([...interviewQuestions, { question: newManualQ.trim(), expectedPoints: "", difficulty: aiConfig.difficulty }]);
+    setInterviewQuestions([
+      ...interviewQuestions,
+      { question: newManualQ.trim(), expectedPoints: "", difficulty: aiConfig.difficulty },
+    ]);
     setNewManualQ("");
   };
 
-  const handleDeleteQuestion = idx => setInterviewQuestions(interviewQuestions.filter((_, i) => i !== idx));
+  const handleDeleteQuestion = (idx) => setInterviewQuestions(interviewQuestions.filter((_, i) => i !== idx));
 
   const handleSendAIInterviewSubmit = async () => {
-    if (interviewQuestions.length === 0) { notify.warn("Add at least one question"); return; }
+    if (interviewQuestions.length === 0) {
+      notify.warn("Please select a preset or generate questions first");
+      return;
+    }
     setSendingAI(true);
     try {
       const jobId = data.application.jobId._id || data.application.jobId;
-      await sendAIInterview(jobId, applicationId, { questions: interviewQuestions.map(q => q.question), difficulty: aiConfig.difficulty, interviewType: aiConfig.interviewType });
-      notify.success("AI Interview invitation sent!");
-      setShowAIModal(false); load();
+      const payload = {
+        questions: interviewQuestions.map((q) => (typeof q === "string" ? q : q.question)),
+        difficulty: aiConfig.difficulty,
+        interviewType: aiConfig.interviewType,
+      };
+
+      if (activeAIMode === "preset" && selectedPresetId) {
+        payload.presetId = selectedPresetId;
+        const chosen = presets.find((p) => p._id === selectedPresetId);
+        if (chosen) payload.presetTitle = chosen.title;
+      } else if (activeAIMode === "custom" && saveAsPreset && newPresetTitle.trim()) {
+        payload.saveAsPreset = true;
+        payload.newPresetTitle = newPresetTitle.trim();
+        payload.newPresetRole = data.application.jobId?.role || data.candidate?.preferredRole || "Software Developer";
+      }
+
+      await sendAIInterview(jobId, applicationId, payload);
+      notify.success("AI Interview invitation sent successfully!");
+      setShowAIModal(false);
+      load();
     } catch (e) {
       notify.error(e.response?.data?.message || "Failed to send AI interview");
-    } finally { setSendingAI(false); }
+    } finally {
+      setSendingAI(false);
+    }
   };
 
   const handleSchedule = async () => {
@@ -945,55 +1037,281 @@ export default function CandidateProfile() {
 
       {/* AI Interview Modal */}
       {showAIModal && (
-        <div className="cp-modal-overlay" onClick={() => setShowAIModal(false)}>
-          <div className="cp-modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 700, maxHeight: "92vh", overflowY: "auto" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20 }}>
+        <div className="cp-modal-overlay" onClick={() => !sendingAI && !generatingQuestions && setShowAIModal(false)}>
+          <div className="cp-modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 740, maxHeight: "92vh", display: "flex", flexDirection: "column" }}>
+            {/* Header */}
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
               <div>
-                <h3 style={{ margin: "0 0 4px", fontSize: 18, fontWeight: 800, color: "var(--text)", display: "flex", alignItems: "center", gap: 8 }}><Bot size={20} color="#7c3aed" /> Configure AI Interview</h3>
-                <p style={{ margin: 0, fontSize: 13, color: "var(--text-muted)" }}>PreepX AI conducts this interview live with the candidate.</p>
-              </div>
-              <button type="button" className="cp-btn cp-btn-ghost" style={{ padding: "7px 14px", flexShrink: 0 }} onClick={() => setShowAIModal(false)}><XCircle size={14} /> Close</button>
-            </div>
-            <div style={{ background: "var(--bg)", borderRadius: 8, padding: 16, marginBottom: 16, border: "1px solid var(--border)" }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}>AI Question Generator Settings</div>
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-end" }}>
-                <div style={{ flex: 1, minWidth: 120 }}>
-                  <label className="cp-label">Difficulty</label>
-                  <select value={aiConfig.difficulty} onChange={e => setAiConfig({ ...aiConfig, difficulty: e.target.value })} className="cp-input cp-select">
-                    <option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option>
-                  </select>
-                </div>
-                <div style={{ flex: 1, minWidth: 120 }}>
-                  <label className="cp-label">Question Count</label>
-                  <select value={aiConfig.count} onChange={e => setAiConfig({ ...aiConfig, count: Number(e.target.value) })} className="cp-input cp-select">
-                    <option value={5}>5 Questions</option><option value={10}>10 Questions</option><option value={15}>15 Questions</option>
-                  </select>
-                </div>
-                <div style={{ flexShrink: 0 }}>
-                  <button type="button" className="cp-btn cp-btn-ghost" disabled={generatingQuestions} onClick={handleGenerateAIQuestions}>
-                    <Sparkles size={14} /> {generatingQuestions ? "Generating…" : "Regenerate"}
-                  </button>
+                <h3 style={{ margin: "0 0 4px", fontSize: 18, fontWeight: 800, color: "var(--text)", display: "flex", alignItems: "center", gap: 8 }}>
+                  <Bot size={20} color="#7c3aed" /> Configure AI Interview
+                </h3>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginTop: 4 }}>
+                  <span style={{ fontSize: 13, color: "var(--text-muted)" }}>
+                    Candidate: <strong style={{ color: "var(--text)" }}>{data?.candidate?.fullName || "Candidate"}</strong>
+                  </span>
+                  <span style={{ color: "var(--border)" }}>•</span>
+                  <span style={{ fontSize: 12, fontWeight: 700, background: "#eff6ff", color: "#2563eb", padding: "2px 8px", borderRadius: 6 }}>
+                    Role: {data?.application?.jobId?.role || data?.candidate?.preferredRole || "Software Developer"}
+                  </span>
                 </div>
               </div>
-            </div>
-            <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
-              <input value={newManualQ} onChange={e => setNewManualQ(e.target.value)} placeholder="Or type a custom interview question…" className="cp-input" style={{ flex: 1 }} onKeyDown={e => e.key === "Enter" && handleAddManualQuestion()} />
-              <button type="button" className="cp-btn cp-btn-primary" onClick={handleAddManualQuestion}><Plus size={15} /> Add</button>
-            </div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", marginBottom: 10 }}>Review Questions ({interviewQuestions.length})</div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 8, maxHeight: 280, overflowY: "auto", paddingRight: 4 }}>
-              {interviewQuestions.map((q, idx) => (
-                <div key={idx} style={{ background: "var(--bg)", border: "1px solid var(--border)", borderRadius: 8, padding: "10px 14px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
-                  <span style={{ fontSize: 13, color: "var(--text)" }}><strong>{idx + 1}.</strong> {q.question}</span>
-                  <button type="button" className="cp-btn cp-btn-danger" style={{ padding: "4px 8px", flexShrink: 0 }} onClick={() => handleDeleteQuestion(idx)}><Trash2 size={13} /></button>
-                </div>
-              ))}
-            </div>
-            <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 20, borderTop: "1px solid var(--border)", paddingTop: 16 }}>
-              <button type="button" className="cp-btn cp-btn-ghost" onClick={() => setShowAIModal(false)}>Cancel</button>
-              <button type="button" className="cp-btn cp-btn-purple" disabled={sendingAI || interviewQuestions.length === 0} onClick={handleSendAIInterviewSubmit}>
-                <Bot size={15} /> {sendingAI ? "Sending…" : "Send AI Interview"}
+              <button type="button" className="cp-btn cp-btn-ghost" style={{ padding: "6px 12px", flexShrink: 0 }} onClick={() => setShowAIModal(false)} disabled={sendingAI || generatingQuestions}>
+                <XCircle size={15} /> Close
               </button>
+            </div>
+
+            {/* Workflow Mode Tabs */}
+            <div style={{ display: "flex", gap: 8, marginBottom: 16, borderBottom: "1px solid var(--border)", paddingBottom: 10 }}>
+              <button
+                type="button"
+                className={`rx-btn ${activeAIMode === "preset" ? "rx-btn-primary" : "rx-btn-secondary"}`}
+                onClick={() => setActiveAIMode("preset")}
+                style={{ fontSize: 12, padding: "7px 14px", display: "flex", alignItems: "center", gap: 6 }}
+              >
+                <Sparkles size={14} /> Use Saved Preset ({presets.length})
+              </button>
+              <button
+                type="button"
+                className={`rx-btn ${activeAIMode === "custom" ? "rx-btn-primary" : "rx-btn-secondary"}`}
+                onClick={() => setActiveAIMode("custom")}
+                style={{ fontSize: 12, padding: "7px 14px", display: "flex", alignItems: "center", gap: 6 }}
+              >
+                <Bot size={14} /> Generate New Questions
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div style={{ flex: 1, overflowY: "auto", paddingRight: 4 }}>
+              {activeAIMode === "preset" ? (
+                /* ── TAB 1: PRESET SELECTION ── */
+                <div>
+                  {loadingPresets ? (
+                    <div style={{ padding: 30, textAlign: "center", color: "var(--text-muted)" }}>
+                      <Sparkles className="spin" size={20} style={{ marginBottom: 8 }} />
+                      <div>Loading saved presets…</div>
+                    </div>
+                  ) : presets.length === 0 ? (
+                    /* Empty state */
+                    <div style={{ padding: 24, textAlign: "center", background: "var(--bg)", border: "1px dashed var(--border)", borderRadius: 8, marginBottom: 16 }}>
+                      <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", marginBottom: 4 }}>
+                        No interview question presets available for this role yet
+                      </div>
+                      <p style={{ fontSize: 12, color: "var(--text-muted)", margin: "0 0 14px" }}>
+                        Generate a new question set right now or configure presets in Assessments.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setActiveAIMode("custom")}
+                        className="cp-btn cp-btn-purple"
+                        style={{ fontSize: 12, padding: "6px 14px", borderRadius: 6 }}
+                      >
+                        <Sparkles size={13} /> Generate New Questions Now
+                      </button>
+                    </div>
+                  ) : (
+                    <div>
+                      {/* Preset Selector */}
+                      <div style={{ marginBottom: 14 }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+                          <label className="cp-label" style={{ margin: 0 }}>Select Interview Question Preset *</label>
+                          <Link to="/recruiter/assessments" target="_blank" style={{ fontSize: 11, color: "#7c3aed", fontWeight: 600, textDecoration: "none" }}>
+                            Manage in Assessments →
+                          </Link>
+                        </div>
+                        <select
+                          value={selectedPresetId}
+                          onChange={(e) => handleSelectPreset(e.target.value)}
+                          className="cp-input cp-select"
+                          style={{ width: "100%", fontWeight: 600, padding: "9px 12px" }}
+                        >
+                          {presets.map((p) => {
+                            const candidateRole = data?.application?.jobId?.role || data?.candidate?.preferredRole || "";
+                            const isMatch = candidateRole && p.role.toLowerCase().includes(candidateRole.toLowerCase());
+                            return (
+                              <option key={p._id} value={p._id}>
+                                {isMatch ? "⭐ [RECOMMENDED] " : ""}{p.title} ({p.questions?.length || 0} Questions • {p.difficulty})
+                              </option>
+                            );
+                          })}
+                        </select>
+                      </div>
+
+                      {/* Selected Preset Details Bar */}
+                      {selectedPresetId && (
+                        <div style={{ background: "var(--bg)", border: "1px solid var(--border)", borderRadius: 8, padding: "10px 14px", marginBottom: 14, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
+                          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                            <span style={{ fontSize: 12, fontWeight: 700, color: "var(--text)" }}>
+                              {presets.find(p => p._id === selectedPresetId)?.title}
+                            </span>
+                            <span style={{ fontSize: 11, background: "#ecfdf5", color: "#059669", padding: "2px 6px", borderRadius: 4, fontWeight: 600 }}>
+                              {interviewQuestions.length} Questions
+                            </span>
+                            <span style={{ fontSize: 11, background: "#eff6ff", color: "#2563eb", padding: "2px 6px", borderRadius: 4, fontWeight: 600, textTransform: "capitalize" }}>
+                              {aiConfig.difficulty}
+                            </span>
+                          </div>
+                          <div style={{ fontSize: 11, color: "#059669", fontWeight: 700, display: "flex", alignItems: "center", gap: 4 }}>
+                            ✓ Zero AI API cost (using saved preset)
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                /* ── TAB 2: ON-DEMAND AI QUESTION GENERATOR ── */
+                <div>
+                  <div style={{ background: "var(--bg)", borderRadius: 8, padding: 14, marginBottom: 14, border: "1px solid var(--border)" }}>
+                    <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text)", marginBottom: 10, display: "flex", alignItems: "center", gap: 6 }}>
+                      <Sparkles size={14} color="#7c3aed" /> On-Demand AI Question Generator
+                    </div>
+                    <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "flex-end" }}>
+                      <div style={{ width: 120 }}>
+                        <label className="cp-label">Difficulty</label>
+                        <select value={aiConfig.difficulty} onChange={e => setAiConfig({ ...aiConfig, difficulty: e.target.value })} className="cp-input cp-select" style={{ fontSize: 12 }}>
+                          <option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option>
+                        </select>
+                      </div>
+                      <div style={{ width: 130 }}>
+                        <label className="cp-label">Question Count</label>
+                        <select value={aiConfig.count} onChange={e => setAiConfig({ ...aiConfig, count: Number(e.target.value) })} className="cp-input cp-select" style={{ fontSize: 12 }}>
+                          <option value={5}>5 Questions</option><option value={10}>10 Questions</option><option value={15}>15 Questions</option>
+                        </select>
+                      </div>
+                      <div style={{ flex: 1, minWidth: 180 }}>
+                        <label className="cp-label">Custom Focus (Optional)</label>
+                        <input
+                          type="text"
+                          placeholder="e.g., Focus on React Hooks and SQL"
+                          value={aiCustomPrompt}
+                          onChange={e => setAiCustomPrompt(e.target.value)}
+                          className="cp-input"
+                          style={{ fontSize: 12 }}
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        className="cp-btn cp-btn-purple"
+                        disabled={generatingQuestions}
+                        onClick={handleGenerateAIQuestions}
+                        style={{ padding: "8px 16px", fontSize: 12, fontWeight: 700, whiteSpace: "nowrap" }}
+                      >
+                        <Sparkles size={14} className={generatingQuestions ? "spin" : ""} />
+                        {generatingQuestions ? "Generating…" : "Generate Questions"}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Manual Question Input */}
+                  <div style={{ display: "flex", gap: 8, marginBottom: 14 }}>
+                    <input
+                      value={newManualQ}
+                      onChange={e => setNewManualQ(e.target.value)}
+                      placeholder="Or type a custom interview question…"
+                      className="cp-input"
+                      style={{ flex: 1, fontSize: 12 }}
+                      onKeyDown={e => e.key === "Enter" && handleAddManualQuestion()}
+                    />
+                    <button type="button" className="cp-btn cp-btn-primary" onClick={handleAddManualQuestion} style={{ fontSize: 12, padding: "0 14px" }}>
+                      <Plus size={14} /> Add
+                    </button>
+                  </div>
+
+                  {/* Save as Preset Checkbox */}
+                  {interviewQuestions.length > 0 && (
+                    <div style={{ background: "#f5f3ff", border: "1px solid #ddd6fe", borderRadius: 8, padding: "10px 14px", marginBottom: 14 }}>
+                      <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", fontSize: 13, fontWeight: 700, color: "#6d28d9" }}>
+                        <input
+                          type="checkbox"
+                          checked={saveAsPreset}
+                          onChange={e => setSaveAsPreset(e.target.checked)}
+                          style={{ accentColor: "#7c3aed" }}
+                        />
+                        Save this newly generated set as a reusable preset for future candidates
+                      </label>
+                      {saveAsPreset && (
+                        <div style={{ marginTop: 8 }}>
+                          <input
+                            type="text"
+                            placeholder="Preset Title, e.g. Software Developer – Frontend Focus"
+                            value={newPresetTitle}
+                            onChange={e => setNewPresetTitle(e.target.value)}
+                            className="cp-input"
+                            style={{ width: "100%", fontSize: 12, background: "#fff" }}
+                          />
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* QUESTIONS PREVIEW LIST (Visible for both Preset & Custom) */}
+              <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", marginBottom: 8, display: "flex", justifyContent: "space-between" }}>
+                <span>Questions to Ask ({interviewQuestions.length})</span>
+                <span style={{ fontSize: 11, color: "var(--text-muted)", fontWeight: 500 }}>
+                  PreepX AI asks these questions live and records candidate voice answers
+                </span>
+              </div>
+
+              {interviewQuestions.length === 0 ? (
+                <div style={{ padding: 24, textAlign: "center", color: "var(--text-muted)", fontSize: 13, border: "1px dashed var(--border)", borderRadius: 8 }}>
+                  No questions selected yet. Please choose a preset or click "Generate Questions".
+                </div>
+              ) : (
+                <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 240, overflowY: "auto", paddingRight: 4 }}>
+                  {interviewQuestions.map((q, idx) => (
+                    <div
+                      key={idx}
+                      style={{
+                        background: "var(--bg)",
+                        border: "1px solid var(--border)",
+                        borderRadius: 8,
+                        padding: "8px 12px",
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        gap: 10,
+                      }}
+                    >
+                      <span style={{ fontSize: 12, color: "var(--text)", lineHeight: 1.4 }}>
+                        <strong style={{ color: "#7c3aed" }}>{idx + 1}.</strong> {typeof q === "string" ? q : q.question}
+                      </span>
+                      {activeAIMode === "custom" && (
+                        <button
+                          type="button"
+                          className="cp-btn cp-btn-danger"
+                          style={{ padding: "3px 6px", flexShrink: 0 }}
+                          onClick={() => handleDeleteQuestion(idx)}
+                        >
+                          <Trash2 size={12} />
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Modal Footer */}
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 16, borderTop: "1px solid var(--border)", paddingTop: 14 }}>
+              <div style={{ fontSize: 12, color: "var(--text-muted)" }}>
+                Ready to send: <strong style={{ color: "var(--text)" }}>{interviewQuestions.length}</strong> questions
+              </div>
+              <div style={{ display: "flex", gap: 10 }}>
+                <button type="button" className="cp-btn cp-btn-ghost" onClick={() => setShowAIModal(false)}>
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  className="cp-btn cp-btn-purple"
+                  disabled={sendingAI || interviewQuestions.length === 0}
+                  onClick={handleSendAIInterviewSubmit}
+                  style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 20px", fontWeight: 700 }}
+                >
+                  <Bot size={15} /> {sendingAI ? "Sending Invitation…" : "Send AI Interview"}
+                </button>
+              </div>
             </div>
           </div>
         </div>

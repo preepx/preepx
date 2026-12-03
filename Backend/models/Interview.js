@@ -25,6 +25,8 @@ const interviewSchema = new mongoose.Schema(
     jobId: { type: mongoose.Schema.Types.ObjectId, ref: "Job" },
     applicationId: { type: mongoose.Schema.Types.ObjectId, ref: "JobApplication" },
     recruiterId: { type: mongoose.Schema.Types.ObjectId, ref: "Recruiter" },
+    presetId: { type: mongoose.Schema.Types.ObjectId, ref: "InterviewPreset" },
+    presetTitle: { type: String, default: "" },
     aiReport: {
       technicalScore: { type: Number, default: 0 },
       problemSolvingScore: { type: Number, default: 0 },
