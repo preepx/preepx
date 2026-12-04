@@ -30,6 +30,18 @@ const verifyCaptcha = async (captchaToken) => {
   }
 };
 
+const isValidHttpsWebsite = (value) => {
+  const trimmed = (value || "").trim();
+  if (!/^https:\/\//i.test(trimmed)) return false;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "https:") return false;
+    return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(parsed.hostname) && /\.[a-z]{2,}$/i.test(parsed.hostname);
+  } catch {
+    return false;
+  }
+};
+
 const generateToken = (id) => {
   return jwt.sign({ id, role: 'recruiter' }, envConfig.jwt.secret, { expiresIn: '7d' });
 };
@@ -38,6 +50,11 @@ exports.sendOtp = catchAsync(async (req, res) => {
   const { fullName, email, companyName, companyWebsite, password, captchaToken } = req.body;
   await verifyCaptcha(captchaToken);
   const normalizedEmail = email.trim().toLowerCase();
+  const trimmedWebsite = (companyWebsite || "").trim();
+
+  if (trimmedWebsite && !isValidHttpsWebsite(trimmedWebsite)) {
+    throw new BadRequestError("Company website must be a valid https:// URL (e.g. https://company.com).");
+  }
 
   const existingRecruiter = await Recruiter.findOne({ email: normalizedEmail });
   if (existingRecruiter) {
@@ -54,7 +71,7 @@ exports.sendOtp = catchAsync(async (req, res) => {
     email: normalizedEmail,
     otp,
     expiresAt,
-    userData: { fullName, password: hashedPassword, companyName, companyWebsite, role: 'recruiter' },
+    userData: { fullName, password: hashedPassword, companyName, companyWebsite: trimmedWebsite, role: 'recruiter' },
   });
 
   await sendOtpEmail(normalizedEmail, otp);

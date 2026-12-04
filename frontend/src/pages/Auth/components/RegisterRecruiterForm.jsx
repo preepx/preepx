@@ -2,6 +2,18 @@ import React from "react";
 import { User, Mail, Building, Globe, Lock, Eye, EyeOff } from "lucide-react";
 import ReCAPTCHA from "react-google-recaptcha";
 
+export function isValidHttpsWebsite(value) {
+  const trimmed = (value || "").trim();
+  if (!/^https:\/\//i.test(trimmed)) return false;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "https:") return false;
+    return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(parsed.hostname) && /\.[a-z]{2,}$/i.test(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
+
 export default function RegisterRecruiterForm({
   recruiterReg,
   setRecruiterReg,
@@ -70,16 +82,38 @@ export default function RegisterRecruiterForm({
 
         <div className="auth-input-group">
           <label>Company Website</label>
-          <div className="auth-input-box">
+          <div
+            className="auth-input-box"
+            style={
+              recruiterReg.companyWebsite.trim() && !isValidHttpsWebsite(recruiterReg.companyWebsite)
+                ? { borderColor: "#ef4444" }
+                : undefined
+            }
+          >
             <Globe size={16} className="input-icon" />
             <input
               type="url"
               placeholder="https://company.com"
+              pattern="https://([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(/.*)?"
+              title="Enter a valid https:// website URL (e.g. https://company.com)"
               value={recruiterReg.companyWebsite}
-              onChange={(e) => setRecruiterReg({ ...recruiterReg, companyWebsite: e.target.value })}
+              onChange={(e) => {
+                const val = e.target.value;
+                if (val.trim() && !isValidHttpsWebsite(val)) {
+                  e.target.setCustomValidity("Please enter a valid https:// website URL (e.g. https://company.com)");
+                } else {
+                  e.target.setCustomValidity("");
+                }
+                setRecruiterReg({ ...recruiterReg, companyWebsite: val });
+              }}
               className="auth-input"
             />
           </div>
+          {recruiterReg.companyWebsite.trim() && !isValidHttpsWebsite(recruiterReg.companyWebsite) && (
+            <span style={{ fontSize: 11, color: "#ef4444", marginTop: 3, display: "block" }}>
+              Only valid https:// URLs are accepted (e.g. https://company.com)
+            </span>
+          )}
         </div>
       </div>
 

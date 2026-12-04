@@ -32,6 +32,7 @@ const JobsAiInterviews = lazy(() => import("@/features/apply-jobs/pages/JobsAiIn
 const SavedJobs = lazy(() => import("@/features/apply-jobs/pages/SavedJobs"));
 const MyAssessments = lazy(() => import("@/pages/MyAssessments"));
 const TakeAssessment = lazy(() => import("@/pages/TakeAssessment"));
+const AssessmentResult = lazy(() => import("@/pages/AssessmentResult"));
 const PreInterviewSetup = lazy(() => import("@/pages/Interview/PreInterviewSetup"));
 const InterviewLobby = lazy(() => import("@/pages/Interview/InterviewLobby"));
 const StartInterview = lazy(() => import("@/pages/Interview/StartInterview"));
@@ -306,6 +307,14 @@ export const candidateRoutes = [
     element: (
       <ProtectedRoute allowedRoles={candidateRoles}>
         <TakeAssessment />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: "/assessment/:id/result",
+    element: (
+      <ProtectedRoute allowedRoles={candidateRoles}>
+        <AssessmentResult />
       </ProtectedRoute>
     ),
   },

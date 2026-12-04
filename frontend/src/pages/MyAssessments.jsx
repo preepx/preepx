@@ -58,7 +58,9 @@ export default function MyAssessments() {
                       <PlayCircle size={16} /> {a.status === "pending" ? "Start" : "Continue"}
                     </Link>
                   ) : (
-                    <span className="ma-done"><CheckCircle size={16} /> Done</span>
+                    <Link to={`/assessment/${a._id}/result`} className="ma-done" style={{ textDecoration: "none" }}>
+                      <CheckCircle size={16} /> View Result
+                    </Link>
                   )}
                 </div>
               </div>

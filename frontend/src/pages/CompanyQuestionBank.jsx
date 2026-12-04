@@ -82,6 +82,11 @@ export default function CompanyQuestionBank() {
   if (loading) {
     return (
       <div className="cp-page cp-new-design">
+        <div className="cp-top-bar">
+          <button type="button" className="cp-back-btn-light" onClick={() => navigate("/company-prep")}>
+            <ArrowLeft size={16} /> Back
+          </button>
+        </div>
         <p className="cp-empty">Loading {company.name} questions...</p>
       </div>
     );
@@ -89,6 +94,11 @@ export default function CompanyQuestionBank() {
 
   return (
     <div className="cp-page cp-new-design">
+      <div className="cp-top-bar">
+        <button type="button" className="cp-back-btn-light" onClick={() => navigate("/company-prep")}>
+          <ArrowLeft size={16} /> Back
+        </button>
+      </div>
       <div className="cp-main-layout cp-3-col">
         {/* LEFT SIDEBAR */}
         <aside className="cp-sidebar">

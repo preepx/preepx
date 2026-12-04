@@ -15,6 +15,7 @@ import {
   ForgotPasswordEmailForm,
   ForgotPasswordNewPassForm
 } from "./components";
+import { isValidHttpsWebsite } from "./components/RegisterRecruiterForm";
 import "@/styles/ModernAuth.css";
 
 const EMPTY_CANDIDATE_REG = {
@@ -318,6 +319,11 @@ function Auth({ defaultRole }) {
 
   const handleRecruiterRegister = async (e) => {
     e.preventDefault();
+    const trimmedWebsite = (recruiterReg.companyWebsite || "").trim();
+    if (trimmedWebsite && !isValidHttpsWebsite(trimmedWebsite)) {
+      showAppError("Company website must be a valid https:// URL (e.g., https://company.com).", "Invalid Website URL");
+      return;
+    }
     if (recruiterReg.password.length < 6) {
       showAppError("Password must be at least 6 characters.", "Password too short");
       return;
@@ -334,6 +340,7 @@ function Auth({ defaultRole }) {
     try {
       await API.post("/recruiter/send-otp", {
         ...recruiterReg,
+        companyWebsite: trimmedWebsite,
         email: recruiterReg.email.trim().toLowerCase(),
         captchaToken,
       });

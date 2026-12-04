@@ -990,7 +990,8 @@
   align-items: center;
   justify-content: center;
   z-index: 99999;
-  padding: 16px;
+  padding: clamp(10px, 2.5vh, 20px) clamp(10px, 3vw, 20px);
+  box-sizing: border-box;
   animation: ifpFadeIn 0.2s ease-out;
 }
 
@@ -1006,15 +1007,25 @@
 .ifp-modal-card {
   background: #ffffff;
   width: 100%;
-  max-width: 520px;
+  max-width: min(500px, 100%);
   border-radius: 16px;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
   border: 1px solid #e2e8f0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  max-height: 90vh;
+  max-height: 92vh;
+  max-height: calc(100dvh - 24px);
   animation: ifpScaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ifp-modal-card > form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
 }
 
 @keyframes ifpScaleIn {
@@ -1032,20 +1043,23 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  padding: 18px 24px 16px;
+  gap: 10px;
+  padding: clamp(12px, 2vh, 18px) clamp(16px, 3vw, 24px);
   border-bottom: 1px solid #f1f5f9;
   background: #fafafa;
+  flex-shrink: 0;
 }
 
 .ifp-modal-header-content {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
 }
 
 .ifp-modal-header-icon {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
   background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
   color: #2563eb;
@@ -1057,7 +1071,7 @@
 }
 
 .ifp-modal-title {
-  font-size: 18px;
+  font-size: clamp(15.5px, 1.8vw, 18px);
   font-weight: 700;
   color: #0f172a;
   margin: 0;
@@ -1065,9 +1079,10 @@
 }
 
 .ifp-modal-subtitle {
-  font-size: 12.5px;
+  font-size: clamp(11.5px, 1.3vw, 12.5px);
   color: #64748b;
   margin: 2px 0 0;
+  line-height: 1.35;
 }
 
 .ifp-modal-close {
@@ -1080,6 +1095,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   transition: all 0.15s ease;
 }
 
@@ -1089,34 +1105,39 @@
 }
 
 .ifp-modal-body {
-  padding: 20px 24px;
+  padding: clamp(14px, 2vh, 20px) clamp(16px, 3vw, 24px);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: clamp(10px, 1.5vh, 14px);
 }
 
 .ifp-modal-meta-pill {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
   background: #f0fdf4;
   border: 1px solid #bbf7d0;
   color: #166534;
-  padding: 8px 14px;
+  padding: 7px 12px;
   border-radius: 8px;
-  font-size: 12.5px;
+  font-size: clamp(11.5px, 1.3vw, 12.5px);
   font-weight: 500;
 }
 
 .ifp-modal-form-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .ifp-modal-label {
-  font-size: 13px;
+  font-size: clamp(12px, 1.3vw, 13px);
   font-weight: 600;
   color: #334155;
   display: flex;
@@ -1132,8 +1153,8 @@
 .ifp-modal-textarea {
   width: 100%;
   box-sizing: border-box;
-  padding: 9px 13px;
-  font-size: 13.5px;
+  padding: clamp(7px, 1.1vh, 9px) 12px;
+  font-size: clamp(13px, 1.3vw, 13.5px);
   color: #0f172a;
   background: #ffffff;
   border: 1px solid #cbd5e1;
@@ -1151,8 +1172,8 @@
 
 .ifp-modal-textarea {
   resize: vertical;
-  min-height: 95px;
-  line-height: 1.5;
+  min-height: 78px;
+  line-height: 1.45;
 }
 
 .ifp-modal-input::placeholder,
@@ -1164,9 +1185,9 @@
   background: #fef2f2;
   border: 1px solid #fecaca;
   color: #b91c1c;
-  padding: 10px 14px;
+  padding: 9px 12px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: clamp(12px, 1.3vw, 13px);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1177,18 +1198,19 @@
   align-items: center;
   justify-content: flex-end;
   gap: 10px;
-  padding: 16px 24px 18px;
+  padding: clamp(12px, 1.8vh, 16px) clamp(16px, 3vw, 24px);
   border-top: 1px solid #f1f5f9;
   background: #fafafa;
+  flex-shrink: 0;
 }
 
 .ifp-modal-btn-cancel {
-  padding: 9px 16px;
+  padding: 8px 16px;
   border: 1px solid #e2e8f0;
   background: #ffffff;
   color: #475569;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: clamp(12.5px, 1.3vw, 13px);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -1207,13 +1229,14 @@
 .ifp-modal-btn-submit {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
-  padding: 9px 20px;
+  padding: 8px 18px;
   background: #2563eb;
   color: #ffffff;
   border: 1px solid #2563eb;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: clamp(12.5px, 1.3vw, 13px);
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
@@ -1228,6 +1251,100 @@
 .ifp-modal-btn-submit:disabled {
   opacity: 0.65;
   cursor: not-allowed;
+}
+
+@media (max-height: 760px) {
+  .ifp-modal-card {
+    max-width: min(480px, 100%);
+  }
+  .ifp-modal-header {
+    padding: 12px 20px;
+  }
+  .ifp-modal-body {
+    padding: 12px 20px;
+    gap: 10px;
+  }
+  .ifp-modal-input,
+  .ifp-modal-textarea {
+    padding: 7px 11px;
+    font-size: 13px;
+  }
+  .ifp-modal-textarea {
+    min-height: 68px;
+  }
+  .ifp-modal-footer {
+    padding: 10px 20px 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ifp-modal-card {
+    max-width: min(500px, 94vw);
+  }
+}
+
+@media (max-width: 480px) {
+  .ifp-modal-overlay {
+    padding: 8px;
+  }
+  .ifp-modal-card {
+    max-width: 100%;
+    border-radius: 14px;
+    max-height: calc(100dvh - 16px);
+  }
+  .ifp-modal-header {
+    padding: 11px 14px;
+  }
+  .ifp-modal-header-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .ifp-modal-title {
+    font-size: 14.5px;
+  }
+  .ifp-modal-subtitle {
+    font-size: 11px;
+  }
+  .ifp-modal-body {
+    padding: 11px 14px;
+    gap: 9px;
+  }
+  .ifp-modal-meta-pill {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+  .ifp-modal-label {
+    font-size: 11.5px;
+  }
+  .ifp-modal-input,
+  .ifp-modal-textarea {
+    font-size: 12.5px;
+    padding: 7px 10px;
+  }
+  .ifp-modal-textarea {
+    min-height: 64px;
+  }
+  .ifp-modal-footer {
+    padding: 10px 14px 12px;
+    gap: 8px;
+  }
+  .ifp-modal-btn-cancel,
+  .ifp-modal-btn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 8px 12px;
+    min-height: 36px;
+  }
+  .ifp-modal-btn-cancel {
+    flex: 0.85;
+  }
+  .ifp-modal-btn-submit {
+    flex: 1.35;
+    gap: 6px;
+  }
 }
 
 /* Print Stylesheet for Download Report */
