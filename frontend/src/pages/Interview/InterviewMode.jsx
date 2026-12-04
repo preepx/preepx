@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Webcam from "react-webcam";
-import { Mic, MicOff, SkipForward, Volume2, Timer, ArrowLeft, ShieldCheck, Signal, PhoneOff, Subtitles } from "lucide-react";
+import { Mic, MicOff, SkipForward, Volume2, Timer, ArrowLeft, ShieldCheck, Signal, PhoneOff, Subtitles, Sparkles, CheckCircle2 } from "lucide-react";
 import { evaluateAnswer, saveInterviewResult } from "@/services/interviewAPI";
 import { showAppError } from "@/utils/appAlert";
 import notify from "@/utils/notify";
@@ -533,16 +533,52 @@ const InterviewMode = () => {
   if (!questions?.length) {
     return (
       <div className="interview-room empty">
-        <h2>No questions found</h2>
-        <button onClick={() => navigate("/interview")}>Back to Dashboard</button>
+        <div className="im-empty-card">
+          <h2>No questions found</h2>
+          <p>Please select an interview topic or role from the dashboard to begin.</p>
+          <button type="button" className="im-empty-btn" onClick={() => navigate("/interview")}>
+            <ArrowLeft size={16} /> Back to Dashboard
+          </button>
+        </div>
       </div>
     );
   }
   if (saving) {
     return (
-      <div className="interview-room empty">
-        <div className="saving-spinner" />
-        <h2>Saving your results...</h2>
+      <div className="im-saving-screen">
+        <div className="im-saving-card" role="status" aria-live="polite">
+          <div className="im-saving-loader-wrap">
+            <div className="im-saving-ring" />
+            <div className="im-saving-icon-badge">
+              <Sparkles size={24} />
+            </div>
+          </div>
+
+          {jobTitle && (
+            <div className="im-saving-role-pill">
+              <span>{jobTitle}</span>
+              {jobTopic && <span>· {jobTopic}</span>}
+            </div>
+          )}
+
+          <h2 className="im-saving-title">Saving your results...</h2>
+          <p className="im-saving-subtitle">
+            Compiling AI evaluations, calculating your score, and preparing your detailed feedback report.
+          </p>
+
+          <div className="im-saving-progress-track">
+            <div className="im-saving-progress-bar" />
+          </div>
+
+          <div className="im-saving-steps">
+            <span className="im-saving-step done">
+              <CheckCircle2 size={13} /> Responses captured
+            </span>
+            <span className="im-saving-step active">
+              <span className="im-saving-dot" /> Generating AI report
+            </span>
+          </div>
+        </div>
       </div>
     );
   }
