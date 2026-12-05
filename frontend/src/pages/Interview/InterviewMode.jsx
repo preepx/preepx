@@ -47,6 +47,9 @@ const InterviewMode = () => {
   const webcamRef = useRef(null);
   const recRef = useRef(null);
   const audioRef = useRef(null);
+  const audioUrlRef = useRef(null);
+  const ttsCacheRef = useRef(new Map());
+  const pendingEvalsRef = useRef([]);
 
   // Initialize face detection hook
   const { faceWarning } = useFaceDetection(webcamRef, isFullscreen && permissionsGranted === true);
@@ -122,8 +125,20 @@ const InterviewMode = () => {
   const stopAll = () => {
     speakRequestIdRef.current += 1;
     if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
+      try {
+        audioRef.current.onplay = null;
+        audioRef.current.onended = null;
+        audioRef.current.onerror = null;
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+      } catch (_) { }
+      audioRef.current = null;
+    }
+    if (audioUrlRef.current) {
+      try {
+        URL.revokeObjectURL(audioUrlRef.current);
+      } catch (_) { }
+      audioUrlRef.current = null;
     }
     setAiSpeaking(false);
     setIsAudioLoading(false);
@@ -144,73 +159,133 @@ const InterviewMode = () => {
     setInterimAnswer("");
   };
 
+  // ── Prefetch & Cache TTS Audio ──────────────────────
+  const getTtsBlob = (text) => {
+    if (!text) return Promise.resolve(null);
+    if (ttsCacheRef.current.has(text)) {
+      return ttsCacheRef.current.get(text);
+    }
+
+    const baseUrl = import.meta.env.VITE_API_URL || '';
+    const ttsUrl = baseUrl.endsWith('/api') ? baseUrl.replace(/\/api$/, '') + '/api/tts' : baseUrl + '/api/tts';
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+    const fetchPromise = fetch(ttsUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${localStorage.getItem('token')}`
+      },
+      body: JSON.stringify({ text }),
+      signal: controller.signal,
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error('TTS generation failed');
+        return response.blob();
+      })
+      .catch((err) => {
+        ttsCacheRef.current.delete(text);
+        throw err;
+      })
+      .finally(() => clearTimeout(timeoutId));
+
+    ttsCacheRef.current.set(text, fetchPromise);
+    return fetchPromise;
+  };
+
+  const prefetchQuestionsFrom = (startIndex, count = 2) => {
+    if (!Array.isArray(questions) || !questions.length) return;
+    for (let i = startIndex; i < Math.min(questions.length, startIndex + count); i++) {
+      const qText = questions[i];
+      if (qText && !ttsCacheRef.current.has(qText)) {
+        getTtsBlob(qText).catch(() => { });
+      }
+    }
+  };
+
   // ── TTS ─────────────────────────────────────────────
-  const speakQuestion = (text, questionIndexAtStart) => {
+  const speakQuestion = (text) => {
     return new Promise(async (resolve) => {
-      if (exitedRef.current) {
+      if (exitedRef.current || !text) {
         resolve();
         return;
       }
       stopAll();
       const currentRequestId = speakRequestIdRef.current;
-      setIsAudioLoading(true);
+      let resolved = false;
+      const done = () => {
+        if (!resolved) {
+          resolved = true;
+          resolve();
+        }
+      };
+
       setAiSpeaking(false);
-      setAiText(text); // Keep text ready
+      setAiText(text);
+
+      // Avoid UI flicker when prefetched audio resolves immediately
+      const loadingTimer = setTimeout(() => {
+        if (speakRequestIdRef.current === currentRequestId && !exitedRef.current) {
+          setIsAudioLoading(true);
+        }
+      }, 90);
 
       try {
-        const baseUrl = import.meta.env.VITE_API_URL || '';
-        const ttsUrl = baseUrl.endsWith('/api') ? baseUrl.replace(/\/api$/, '') + '/api/tts' : baseUrl + '/api/tts';
-        const response = await fetch(ttsUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${localStorage.getItem('token')}`
-          },
-          body: JSON.stringify({ text })
-        });
+        const blob = await getTtsBlob(text);
+        clearTimeout(loadingTimer);
 
-        if (!response.ok) {
-          throw new Error('TTS generation failed');
-        }
-
-        const blob = await response.blob();
-
-        if (speakRequestIdRef.current !== currentRequestId || exitedRef.current) {
-          resolve();
+        if (!blob || speakRequestIdRef.current !== currentRequestId || exitedRef.current) {
+          setIsAudioLoading(false);
+          done();
           return;
         }
 
         const url = URL.createObjectURL(blob);
+        audioUrlRef.current = url;
 
         const audio = new Audio(url);
+        audio.preload = "auto";
         audioRef.current = audio;
 
         audio.onplay = () => {
+          if (speakRequestIdRef.current !== currentRequestId || exitedRef.current) return;
           setIsAudioLoading(false);
           setAiSpeaking(true);
         };
 
         audio.onended = () => {
+          if (speakRequestIdRef.current !== currentRequestId) return;
           setAiSpeaking(false);
-          setAiText(""); // Clear text
-          URL.revokeObjectURL(url);
-          resolve();
+          setIsAudioLoading(false);
+          setAiText("");
+          if (audioUrlRef.current === url) {
+            URL.revokeObjectURL(url);
+            audioUrlRef.current = null;
+          }
+          done();
         };
 
         audio.onerror = () => {
+          if (speakRequestIdRef.current !== currentRequestId) return;
           console.error("Audio playback error");
           setAiSpeaking(false);
           setAiText("");
           setIsAudioLoading(false);
-          resolve(); // Always resolve so interview can proceed
+          if (audioUrlRef.current === url) {
+            URL.revokeObjectURL(url);
+            audioUrlRef.current = null;
+          }
+          done();
         };
 
         await audio.play();
       } catch (error) {
+        clearTimeout(loadingTimer);
         console.error("TTS fetch error:", error);
         setIsAudioLoading(false);
         setAiSpeaking(false);
-        resolve();
+        done();
       }
     });
   };
@@ -296,8 +371,8 @@ const InterviewMode = () => {
     try { rec.start(); } catch (_) { }
   };
 
-  // ── Advance to next question ─────────────────────────
-  const doNext = async () => {
+  // ── Advance to next question (non-blocking) ──────────
+  const doNext = () => {
     if (busyRef.current || exitedRef.current) return;
     busyRef.current = true;
 
@@ -307,40 +382,43 @@ const InterviewMode = () => {
     const question = (questions || [])[idx];
     const answer = (answerRef.current + " " + interimRef.current).trim();
     interimRef.current = "";
+    answerRef.current = "";
 
-    let result = { correct: false, score: 0, feedback: "No answer provided." };
-
-    if (answer) {
-      setEvaluating(true);
-      try {
-        result = await evaluateAnswer(question, answer);
-        setFeedback(result.feedback);
-        setFeedbackScore(result.score);
-      } catch {
-        result.feedback = "Could not evaluate.";
-      } finally {
-        setEvaluating(false);
-      }
-    }
-
+    const recordIndex = allAnswersRef.current.length;
     const record = {
       question,
       userAnswer: answer || "(skipped)",
-      correct: result.correct,
-      feedback: result.feedback,
-      score: result.score,
+      correct: false,
+      feedback: answer ? "Evaluating..." : "No answer provided.",
+      score: 0,
     };
 
-    const updated = [...allAnswersRef.current, record];
-    allAnswersRef.current = updated;
+    allAnswersRef.current = [...allAnswersRef.current, record];
 
-    setTimeout(() => {
-      if (idx < (questions?.length || 0) - 1) {
-        setCurrentIndex(idx + 1);
-      } else {
-        finishInterview(updated);
-      }
-    }, answer ? 1800 : 300);
+    if (answer) {
+      const evalPromise = evaluateAnswer(question, answer)
+        .then((res) => {
+          allAnswersRef.current[recordIndex] = {
+            ...allAnswersRef.current[recordIndex],
+            correct: Boolean(res?.correct),
+            feedback: res?.feedback || "No feedback provided.",
+            score: res?.score ?? 0,
+          };
+        })
+        .catch(() => {
+          allAnswersRef.current[recordIndex] = {
+            ...allAnswersRef.current[recordIndex],
+            feedback: "Could not evaluate.",
+          };
+        });
+      pendingEvalsRef.current.push(evalPromise);
+    }
+
+    if (idx < (questions?.length || 0) - 1) {
+      setCurrentIndex(idx + 1);
+    } else {
+      finishInterview();
+    }
   };
 
   // ── Exit interview — save partial answers ────────────
@@ -360,24 +438,42 @@ const InterviewMode = () => {
     // Current question ka answer bhi collect karo
     const currentAnswer = (answerRef.current + " " + interimRef.current).trim();
     interimRef.current = "";
-    const partialAnswers = [...allAnswersRef.current];
-    if (currentAnswer) {
-      partialAnswers.push({
-        question: (questions || [])[indexRef.current],
-        userAnswer: currentAnswer,
-        correct: false,
-        feedback: "Interview exited before completion.",
-        score: 0,
-      });
-    }
 
-    if (partialAnswers.length > 0) {
+    if (pendingEvalsRef.current.length > 0 || currentAnswer) {
+      setSaving(true);
+      if (pendingEvalsRef.current.length > 0) {
+        await Promise.allSettled(pendingEvalsRef.current);
+      }
+      const partialAnswers = [...allAnswersRef.current];
+      if (currentAnswer) {
+        partialAnswers.push({
+          question: (questions || [])[indexRef.current],
+          userAnswer: currentAnswer,
+          correct: false,
+          feedback: "Interview exited before completion.",
+          score: 0,
+        });
+      }
+      if (partialAnswers.length > 0) {
+        try {
+          await saveInterviewResult({
+            interviewId, jobTitle, jobTopic,
+            questions: questions || [],
+            answers: partialAnswers,
+            fromResume,
+            status: "pending",
+            duration: Math.floor((Date.now() - startTimeRef.current) / 1000),
+          });
+        } catch (_) { }
+      }
+      setSaving(false);
+    } else if (allAnswersRef.current.length > 0) {
       setSaving(true);
       try {
         await saveInterviewResult({
           interviewId, jobTitle, jobTopic,
           questions: questions || [],
-          answers: partialAnswers,
+          answers: [...allAnswersRef.current],
           fromResume,
           status: "pending",
           duration: Math.floor((Date.now() - startTimeRef.current) / 1000),
@@ -393,6 +489,9 @@ const InterviewMode = () => {
   useEffect(() => {
     if (permissionsGranted === true && !introPlayed) {
       const playIntro = async () => {
+        // Prefetch first two questions immediately while intro plays
+        prefetchQuestionsFrom(0, 2);
+
         const aiNames = ["Alex", "Jordan", "Taylor", "Morgan", "Sam", "Jamie"];
         const aiName = aiNames[Math.floor(Math.random() * aiNames.length)];
 
@@ -433,6 +532,9 @@ const InterviewMode = () => {
     setQuestionTimer(40);
     setEvaluating(false);
 
+    // Prefetch upcoming questions in the background so transitions/skips are instant
+    prefetchQuestionsFrom(currentIndex + 1, 2);
+
     const runQuestion = async () => {
       await speakQuestion(questions[currentIndex]);
 
@@ -465,7 +567,7 @@ const InterviewMode = () => {
   }, [currentIndex, permissionsGranted, introPlayed]);
 
   // ── Finish interview ─────────────────────────────────
-  const finishInterview = async (answers) => {
+  const finishInterview = async () => {
     exitedRef.current = true;
     stopAll();
     if (document.exitFullscreen && document.fullscreenElement) {
@@ -476,6 +578,10 @@ const InterviewMode = () => {
     }
     setSaving(true);
     try {
+      if (pendingEvalsRef.current.length > 0) {
+        await Promise.allSettled(pendingEvalsRef.current);
+      }
+      const answers = [...allAnswersRef.current];
       const result = await saveInterviewResult({
         interviewId, jobTitle, jobTopic, questions, answers, fromResume,
         status: "completed",
@@ -523,7 +629,7 @@ const InterviewMode = () => {
         },
       });
     } catch {
-      navigate("/feedback", { state: { answers, jobTitle, jobTopic } });
+      navigate("/feedback", { state: { answers: [...allAnswersRef.current], jobTitle, jobTopic } });
     } finally {
       setSaving(false);
     }
@@ -745,9 +851,9 @@ const InterviewMode = () => {
             <button
               className="im-next-btn"
               onClick={doNext}
-              disabled={evaluating || busyRef.current}
+              disabled={saving}
             >
-              {evaluating ? "Evaluating..." : "Skip"}
+              Skip
               <SkipForward size={18} />
             </button>
           </div>
