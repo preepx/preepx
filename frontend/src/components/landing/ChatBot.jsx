@@ -1,9 +1,10 @@
 import React, { useState, useRef, useEffect } from "react";
 import ReactDOM from "react-dom";
+import { useNavigate } from "react-router-dom";
 import {
   X, Send, Bot, RefreshCw, Sparkles,
   Mic, Code2, FileText, Target, BookOpen, Building2, Trophy, IndianRupee,
-  ClipboardList, BarChart2, Zap, Phone, Briefcase, Mail, AlertTriangle, Loader2
+  ClipboardList, BarChart2, Users, Phone, Briefcase, Mail, AlertTriangle, Loader2
 } from "lucide-react";
 import API from "@/utils/api";
 import notify from "@/utils/notify";
@@ -30,192 +31,214 @@ const CANDIDATE_CHIPS = [
 
 const RECRUITER_CHIPS = [
   { label: "Post a Job", icon: <Briefcase size={14} /> },
-  { label: "AI Resume Screening", icon: <FileText size={14} /> },
-  { label: "Hiring Platform", icon: <Building2 size={14} /> },
-  { label: "Custom Assessments", icon: <ClipboardList size={14} /> },
-  { label: "AI Candidate Scoring", icon: <Bot size={14} /> },
-  { label: "Schedule Interviews", icon: <Mic size={14} /> },
+  { label: "Assessments & Presets", icon: <ClipboardList size={14} /> },
+  { label: "Find Candidates", icon: <Users size={14} /> },
+  { label: "Send AI Interview", icon: <Mic size={14} /> },
   { label: "Hiring Pipeline", icon: <BarChart2 size={14} /> },
+  { label: "Company Profile", icon: <Building2 size={14} /> },
+  { label: "Recruiter Analytics", icon: <Target size={14} /> },
   { label: "Recruiter Pricing", icon: <IndianRupee size={14} /> },
-  { label: "Fast-Track Hiring", icon: <Zap size={14} /> },
-  { label: "Contact Us", icon: <Mail size={14} /> },
   { label: "Contact Sales", icon: <Phone size={14} /> },
 ];
 
 // ── COMPLETE KNOWLEDGE BASE ──
 const KB = {
-  greeting: `Welcome to **PreepX AI Concierge**! 🤖✨\n\nI'm here to help you with everything about PreepX — India's smartest interview prep platform.\n\nYou can ask me about:\n💼 Apply for Jobs • 📋 Assessments\n🎤 Mock Interviews • 💻 Coding Hub • 📄 ATS Score\n🏆 Leaderboard • 📚 BTech Notes • 🏢 Company Prep\n🎯 Objective Exams • 💰 Pricing • 🎁 Rewards & XP\n\nWhat would you like to know?`,
+  greeting: `🤖 Welcome to **PreepX AI Concierge**!\n\nI can guide you step-by-step across every PreepX workflow:\n\n💼 Apply for Jobs • 📋 Assessments & Exams\n🎤 Mock Interviews • 💻 Coding Hub\n📄 ATS Score • 🎯 Objective Exams\n📚 BTech Notes • 🏢 Company Prep\n🏆 Leaderboard • 💰 Pricing & Wallet\n\nClick a topic below or ask *"How do I..."*!`,
 
-  jobs: `💼 **Apply for Jobs**\n\nFind your dream role directly on PreepX!\n\n**Features:**\n• Browse open positions from top startups and MNCs\n• 1-click apply using your PreepX profile\n• Track your application status in real-time\n• Get direct invites from recruiters based on your Leaderboard rank\n\n**Tip:** Keep your ATS Resume Score high to get shortlisted faster!\n\n➡️ **View Jobs:** /jobs`,
+  jobs: `💼 **Apply for Jobs & Start Your Exam**\n\n**Step-by-Step Hiring Flow:**\n1. **Update Profile:** Open [Apply Jobs](/apply-jobs), keep profile visibility **ON**, & update your resume/skills in [Profile](/apply-jobs/profile)\n2. **Apply to Roles:** Go to [Browse Jobs](/apply-jobs/browse), filter by skills/location, & click **Apply** *(calculates your AI match score)*\n3. **Track Status:** View progress in [My Applications](/apply-jobs/my-applications)\n4. **Start Exam / Assessment:** When a recruiter sends your test, open [Assessments](/apply-jobs/assessments) & click **Start Assessment**\n5. **AI Interview:** Shortlisted candidates unlock [AI Interviews](/apply-jobs/ai-interviews)\n\n💡 **Note:** Clicking *Apply* submits your application first — your exam appears in **Assessments** once assigned!`,
 
-  assessments: `📋 **Candidate Assessments**\n\nProve your skills to recruiters through customized tests!\n\n**How it works:**\n• Recruiters send you Assessment links when you apply\n• Tests can include Coding, MCQ, or Video answers\n• AI evaluates and scores your performance\n• Pass the assessment to move directly to the interview round\n\n**Why it's great:**\n• Skip the resume queue\n• Stand out based entirely on your actual skills\n\n➡️ **View Pending Assessments:** /dashboard`,
+  assessments: `📋 **How to Take Assessments**\n\nRecruiter-sent assessments combine timed **MCQs** & **Coding** rounds.\n\n**Step-by-Step Flow:**\n1. Open [Assessments](/apply-jobs/assessments) *(or [My Assessments](/my-assessments))* & filter **Pending**\n2. Click **Start Assessment** *(or **Continue** if already started)*\n3. Allow **Webcam access** & enter **Fullscreen**, then click **Begin Assessment**\n4. Complete the timed **MCQ Round** followed by the **Coding Round** *(if enabled)*\n5. Submit to view your score & breakdown in **View Result**\n\n⚠️ **Important:** Do not switch tabs or exit fullscreen — tab switching auto-submits your test!`,
 
-  mock: `🎤 **AI Mock Interview**\n\nPreepX's flagship feature — practice just like real interviews!\n\n**How it works:**\n• Groq-powered AI evaluates your voice in real-time\n• Technical accuracy, completeness, and clarity are checked\n• Receive a **detailed performance report** after every session\n• Question-by-question scoring + model sample answers\n• Personalized **strengths & weaknesses report**\n\n**You can practice:**\n• Frontend, Backend, Full Stack, Data Science\n• DevOps, Mobile, Product Management\n• React, Node.js, Python, Java, AWS and more\n\n**Features:**\n• Camera-based proctoring (data is not stored)\n• Role & company-specific questions\n• Verified certificates upon completion\n• Streaks & XP rewards\n\n➡️ **Get started:** /interview`,
+  mock: `🎤 **AI Mock Interview Flow**\n\nPractice live voice + camera technical interviews with real-time AI feedback.\n\n**How to Start:**\n1. Open [Mock Interview](/interview) & click **Create Session** *(₹5/session via Wallet or free with Pro)*\n2. Select a **Job Role** (or custom title), skills, difficulty & question count\n3. Complete the quick **Camera & Mic check** in setup & lobby\n4. Speak your answers live while the AI evaluates clarity & technical depth\n5. View question-by-question scores, model answers & feedback after finishing\n\n→ **Start Practicing:** [Mock Interview](/interview)`,
 
-  coding: `💻 **Coding Hub — 100 Days Challenge**\n\nBuild structured DSA practice and coding consistency!\n\n**Features:**\n• **Daily coding problems** — Easy, Medium, Hard\n• **Company-wise question banks** — Google, Amazon, Microsoft, etc.\n• **100 Days Challenge** — Streak tracking for consistency\n• **Leaderboard** — Compete with thousands of students\n• Earn **XP Coins** for every problem solved\n• **Verified certificates** after challenge completion\n\n**Topics covered:**\n• Arrays, Strings, Linked Lists\n• Trees, Graphs, Dynamic Programming\n• Binary Search, Sorting, Hashing\n• System Design basics\n\n**Bonus:** Company-wise interview questions (Top 50 companies)\n\n➡️ **Start coding:** /100-days-challenge`,
+  coding: `💻 **Coding Hub — 100 Days Challenge**\n\nBuild daily DSA consistency with guided challenges and a live IDE!\n\n**What to Do in Coding Hub:**\n1. Open [Coding Hub](/100-days-challenge) — track 4 phases: **Foundation** (Days 1–25), **Core DSA** (26–50), **Advanced** (51–75), & **Mastery** (76–100)\n2. Click **Start** on your active unlocked day *(days unlock sequentially as you finish)*\n3. Confirm setup → code inside the **Monaco Editor** (C++, Python, JS, Java, etc.) with a **30-min proctored timer**\n4. Click **Run** for custom test inputs, then **Submit & Evaluate** for AI grading\n5. Earn **XP Coins** (+5 to +15 XP + bonus), build streaks & unlock **Phase Certificates** every 25 days!`,
 
-  ats: `📄 **ATS Resume Score Checker**\n\nATS = Applicant Tracking System — used by recruiters to filter resumes!\n\n**PreepX ATS Features:**\n• Upload your resume and get an **instant ATS score**\n• AI highlights missing keywords\n• **Tailored suggestions** to improve your score\n• Match your resume against Job Descriptions\n• Format and structure improvement tips\n\n**Why it matters:**\n• 75% of resumes are rejected by ATS filters\n• The right keywords increase shortlisting by 3x\n• Top companies (TCS, Infosys, Google, etc.) all use ATS\n\n**Included in:** 7-Day (₹79) and 1-Month (₹299) plans\n\n➡️ **Check your resume:** /ats-score`,
+  ats: `📄 **ATS Resume Score Checker**\n\nCheck how well your resume passes recruiter ATS filters before applying.\n\n**How to Use:**\n1. Open [ATS Score](/ats-score) & upload your **PDF/DOCX resume**\n2. Optionally paste a **Target Job Description** for role-specific matching\n3. Review your **ATS Score**, missing keywords & structure suggestions\n\n💡 **Tip:** Optimize your resume here before applying on [Browse Jobs](/apply-jobs/browse) to boost shortlisting!`,
 
-  pricing: `💰 **PreepX Pricing Plans**\n\n━━━ **FOR CANDIDATES** ━━━\n\n📅 **7 Days — ₹79** ~~₹99~~\n• Unlimited AI Mock Interviews\n• Unlimited Objective Exams\n• Unlimited ATS Resume Scans\n• Top Companies Preparation\n\n🔥 **1 Month — ₹299** ~~₹349~~ *(Most Popular)*\n• Everything in 7 Days\n• Full Coding Hub access\n• Performance Analytics\n• Verified Certificates\n\n━━━ **FOR RECRUITERS** ━━━\n\n🏢 **Starter — ₹1,999/mo**\n• 5 Job Posts/month\n• AI Candidate Scoring\n• Basic Hiring Pipeline\n\n⭐ **Growth — ₹3,999/mo** *(Best Value)*\n• 20 Job Posts/month\n• Advanced AI Insights\n• Automated Screening\n\n🏗️ **Enterprise — Custom Pricing**\n• Unlimited posts, SSO, API access\n• Dedicated Account Manager\n\n**Available for FREE:**\n• BTech Notes (100% free)\n• Basic Dashboard\n• Earn XP Coins\n\n➡️ **Subscribe:** /wallet`,
+  pricing: `💰 **PreepX Pricing Plans**\n\n━━━ **FOR CANDIDATES** ━━━\n📅 **7 Days — ₹79** ~~₹99~~\n• Unlimited AI Mock Interviews, Objective Exams, ATS Scans & Top Companies Prep\n\n🔥 **1 Month — ₹299** ~~₹349~~ *(Most Popular)*\n• Everything in 7 Days + Full Coding Hub, Analytics & Certificates\n\n━━━ **FOR RECRUITERS** ━━━\n🏢 **Starter — ₹999/month** • 5 Job Posts/mo, AI Scoring & Pipeline\n⭐ **Growth — ₹3,999/month** • 20 Job Posts/mo, AI Insights & Screening\n🏗️ **Enterprise — Custom** • Unlimited posts, SSO & API access\n\n**Pay-per-session** (₹5 Mock / Objective Exam) is also available via [Wallet](/wallet) • [BTech Notes](/btech-notes) are **100% Free**!`,
 
-  leaderboard: `🏆 **Leaderboard & Rewards**\n\nCompete on PreepX and reach the top!\n\n**How to earn XP:**\n• 🎤 Complete Mock Interviews → Earn XP\n• 💻 Solve coding problems → Earn XP\n• 📅 Maintain daily streak → Bonus XP\n• 🎯 Take Objective exams → Earn XP\n• 🔥 100 Days Challenge → Massive XP reward\n\n**Leaderboard Types:**\n• Weekly Rankings\n• All-Time Rankings\n• College/Region wise rankings\n\n**Rewards & Benefits:**\n• Top performers are **directly contacted by recruiters**\n• Redeem XP coins for **premium features**\n• Exclusive badges and verified achievements\n• Convert XP to **Wallet balance**\n\n**Achievement System:**\n• Streak badges (7, 30, 100 days)\n• Interview completion milestones\n• Coding challenge rewards\n\n➡️ **View Leaderboard:** /leaderboard`,
+  leaderboard: `🏆 **Leaderboard & Rewards**\n\nCompete with peers, maintain streaks & stand out to recruiters!\n\n**How to Climb & Earn:**\n• Earn **XP** from [Coding Hub](/100-days-challenge), [Mock Interviews](/interview), & [Objective Exams](/objective-exam)\n• Keep your daily streak active for bonus XP\n• Track your global rank on [Leaderboard](/leaderboard)\n• Unlock milestones & perks under [Achievements](/achievements) & [Rewards](/rewards)`,
 
-  notes: `📚 **BTech Notes — 100% FREE!**\n\nOur most popular free feature!\n\n**What you get:**\n• Complete CS subject notes — organized semester-wise\n• Exam-ready quick revision material\n• PDF download support\n• Offline access\n\n**Subjects covered:**\n• Data Structures & Algorithms\n• Operating Systems\n• Database Management Systems (DBMS)\n• Computer Networks\n• Software Engineering\n• Theory of Computation\n• Computer Organization & Architecture\n• Compiler Design\n• And many more!\n\n**Best part:** Register and get **instant access** — no payment required!\n\n➡️ **Access Notes:** /btech-notes`,
+  notes: `📚 **BTech Notes — 100% FREE**\n\nExam-ready & placement-ready CS study material at zero cost.\n\n**How to Access:**\n1. Open [BTech Notes](/btech-notes) *(no subscription needed)*\n2. Pick your semester or subject (**DSA, OS, DBMS, CN, COA, TOC, Compiler Design** & more)\n3. Read directly in the built-in PDF viewer or download for offline revision`,
 
-  company: `🏢 **Company-Wise Preparation**\n\nTargeted preparation for top companies!\n\n**Available Companies:**\n• Google, Amazon, Microsoft\n• TCS, Infosys, Wipro\n• Flipkart, Swiggy, Zomato\n• Paytm, PhonePe, Razorpay\n• And 40+ more top companies!\n\n**What you get per company:**\n• Company-specific interview questions bank\n• Commonly asked DSA problems\n• HR & behavioral question sets\n• Interview experience roundups\n• Difficulty-wise segregated questions\n\n**Features:**\n• Questions tagged by rounds (Technical, HR, System Design)\n• Real interview experiences from placed candidates\n• Company-wise coding challenges\n\n➡️ **Start Company Prep:** /company-prep`,
+  company: `🏢 **Top Companies Preparation**\n\nPractice real company-tagged questions for Google, Amazon, Microsoft, TCS & 40+ companies.\n\n**What You Can Do:**\n1. Open [Top Companies](/company-prep) & select a target company\n2. Filter by **Coding**, **Objective (MCQ)**, or **Theory** and interview round\n3. Solve problems in the built-in coding editor, take MCQs, or revise Theory notes\n4. Track solved counts (*Coding / MCQ / Theory*) right on the bank`,
 
-  mcq: `🎯 **Objective Exam (MCQ)**\n\nTest your knowledge and earn certificates!\n\n**Features:**\n• Subject-wise MCQ tests\n• Timed examinations with proctoring\n• Auto-evaluated results\n• **Detailed answer explanations** after submission\n• Attempt history & score tracking\n\n**Available Subjects:**\n• Computer Science fundamentals\n• DSA & Algorithms\n• Web Technologies\n• Database & SQL\n• Aptitude & Reasoning\n• Core CS subjects\n\n**On Completion:**\n• Instant score card\n• Percentage & grade display\n• **Downloadable certificate** (verified with unique ID)\n• XP coins reward\n• Performance analytics\n\n➡️ **Take an Exam:** /objective-exam`,
+  mcq: `🎯 **Objective Exam (MCQ) Flow**\n\nTest core CS subjects with timed MCQs and earn verified certificates.\n\n**How It Works:**\n1. Open [Objective Exam](/objective-exam) & pick a **Subject / Topic**\n2. Start the timed MCQ exam *(₹5/session via Wallet or free with Pro)*\n3. Submit to view instant **score, accuracy % & answer explanations**\n4. Download your **Verified Certificate** and review history anytime\n\n💡 Looking for a recruiter-assigned job test instead? Go to [Assessments](/apply-jobs/assessments)!`,
 
-  wallet: `💳 **Wallet & XP Coins System**\n\nPreepX's unique reward economy!\n\n**How to earn XP Coins:**\n• Complete mock interviews\n• Solve coding problems\n• Maintain daily login streak\n• Bonus coins from referrals\n• Achievement milestones\n\n**How to use XP Coins:**\n• Unlock premium features\n• Redeem for subscription plans\n• Special rewards and badges\n• Exclusive content access\n\n**Wallet Features:**\n• Real-time balance tracking\n• Transaction history\n• Purchase coin packages\n• Referral bonus tracking\n\n➡️ **View Wallet:** /wallet`,
+  wallet: `💳 **Wallet & Pay-Per-Session**\n\nFlexible pay-as-you-go balance or unlimited Pro plans.\n\n**How It Works:**\n• Open [Wallet](/wallet) to view your ₹ balance & transactions\n• Top up any custom amount (starting at **₹1 minimum**)\n• Pay per session: **₹5** per Mock Interview or Objective Exam\n• Or activate **7 Days (₹79)** / **1 Month (₹299)** for unlimited practice`,
 
-  certificate: `🏅 **Verified Certificates**\n\nIndustry-recognized proof of your skills!\n\n**Certificate Types:**\n• Mock Interview Completion Certificate\n• 100 Days Coding Challenge Certificate\n• Objective Exam Score Certificate\n• Subject Mastery Certificate\n\n**Features:**\n• **Unique verifiable credential ID** — Add it to your LinkedIn\n• QR code-based verification\n• **Recruiter-verified** on PreepX platform\n• PDF download available\n• Mention it directly on your resume\n\n**Who accepts it:**\n• 500+ partner recruiters on PreepX\n• LinkedIn profile enhancement\n• Portfolio showcase\n\nCertificates are available for the 100 Days Challenge and Objective Exams! 🎉`,
+  certificate: `🏅 **Verified Certificates**\n\nEarn shareable credentials with unique verification IDs!\n\n**Where You Earn Certificates:**\n• **Coding Hub** ([100 Days Challenge](/100-days-challenge)) — unlock phase certificates every 25 days\n• **Objective Exams** ([Objective Exam](/objective-exam)) — downloadable score certificate after completion\n\nAdd your certificate ID directly to your LinkedIn profile and resume!`,
 
-  recruiter: `🏢 **PreepX Hiring Platform — For Recruiters**\n\nAI-powered end-to-end recruitment ecosystem!\n\n**Core Features:**\n• Create custom skill-based assessments\n• AI candidate scoring and automated ranking\n• Automated resume screening pipeline\n• Side-by-side candidate comparison tools\n• Proctored video interview integration\n• Real-time hiring analytics dashboard\n\n**How it works (4 Steps):**\n1️⃣ Upload your job description\n2️⃣ AI automatically generates a tailored assessment\n3️⃣ Candidates apply and take the AI-proctored test\n4️⃣ Shortlist top talent from the ranked leaderboard\n\n**Why PreepX for Hiring:**\n• ⚡ 3x faster time-to-hire\n• 🤖 Bias-free AI evaluation\n• ✅ Verified skill certificates\n• 🔒 Enterprise-grade data privacy\n• 📊 Deep hiring analytics\n\n➡️ **Start Hiring:** /auth?role=recruiter`,
+  recruiter: `🏢 **PreepX Hiring Platform — For Recruiters**\n\nHire faster with AI matching, custom tests & structured AI interviews!\n\n**End-to-End Flow:**\n1. **Company Setup:** Complete your [Company Profile](/recruiter/company) *(verified \`https://\` website)*\n2. **Post Jobs:** Publish roles via [Post a Job](/recruiter/jobs/new)\n3. **Setup Assessments:** Configure MCQ, Coding & AI Interview Question Presets in [Assessments](/recruiter/assessments)\n4. **Screen & Invite:** Review ranked applicants in [Candidates](/recruiter/candidates) & send Assessments or AI Interviews\n5. **Track & Hire:** Manage stages in [Pipeline](/recruiter/pipeline) & [Shortlisted](/recruiter/shortlisted)\n\n→ **Open Dashboard:** [Recruiter Dashboard](/recruiter-dashboard)`,
 
-  recruiterAssessments: `📋 **Custom Assessments for Recruiters**\n\nDesign assessments tailored to your needs!\n\n**Customization Options:**\n• Auto-generate questions from job descriptions\n• Manual question bank creation\n• Set difficulty levels (Easy/Medium/Hard)\n• Configure time limits\n• Proctoring settings (camera, screen, AI detection)\n\n**Assessment Types:**\n• 💻 Coding challenges (50+ languages)\n• 📝 MCQ / Theory tests\n• 🎤 Video/Voice interview rounds\n• 📊 Case study assignments\n• 🧠 Aptitude & logical reasoning\n\n**AI Grading:**\n• Auto-evaluated code submissions\n• Plagiarism detection\n• Time-taken analysis\n• Percentile ranking\n\n➡️ **Create Assessment:** /auth?role=recruiter`,
+  recruiterAssessments: `📋 **Assessments & AI Interview Presets**\n\nConfigure tests & reusable AI interview questions per job role.\n\n**How to Set Up:**\n1. Open [Assessments](/recruiter/assessments) & pick a **Job Role**\n2. Set duration, passing %, & type (*MCQ Only*, *Coding Only*, or *Combined*)\n3. Generate, edit & save **MCQ** & **Coding Challenges**\n4. Scroll to **AI Interview Questions** to generate (10), edit & save reusable role presets\n5. Reuse saved presets anytime when inviting candidates!`,
 
-  recruiterScoring: `🤖 **AI Candidate Scoring**\n\nBias-free intelligent candidate evaluation!\n\n**AI Scores candidates on:**\n• Technical knowledge accuracy\n• Code quality & efficiency\n• Communication clarity (voice interviews)\n• Problem-solving approach\n• Time management\n\n**Smart Features:**\n• **Auto-ranking** — Automatically sorts the best candidates\n• **Skill heat maps** — Visual display of strong/weak areas\n• **Percentile scores** — Compare with the global pool\n• **Red flag detection** — Malpractice alerts\n• **Structured feedback** — Detailed evaluation reports\n\n**Output:**\n• Ranked candidate leaderboard\n• Individual score breakdowns\n• Downloadable evaluation PDFs\n• One-click shortlisting\n\nFully automated — no manual evaluation required! 🎯`,
+  recruiterCandidates: `👥 **Find Candidates & AI Match Scoring**\n\nDiscover top talent & review AI-evaluated profiles in one place.\n\n**What You Can Do:**\n1. Open [Candidates](/recruiter/candidates) to view matched & applied candidates\n2. Check **AI Match Score**, skills, resume & past assessment/interview scores\n3. Click a candidate profile to **Send Assessment** or **Send AI Interview** directly\n\n→ **Browse Talent:** [Candidates](/recruiter/candidates)`,
 
-  recruiterJobs: `💼 **Post a Job**\n\nReach thousands of skilled candidates instantly!\n\n**Features:**\n• AI-assisted Job Description generation\n• One-click multi-platform posting\n• Set custom knockout questions\n• Automated initial screening\n• Direct access to PreepX's ranked talent pool\n\n➡️ **Post your first job:** /auth?role=recruiter`,
+  recruiterCompany: `🏢 **Company Profile Setup**\n\nComplete your company details before publishing open jobs.\n\n**What's Required:**\n1. Open [Company Profile](/recruiter/company)\n2. Fill your company name, description, industry & valid **\`https://\`** website URL\n3. Save profile — this unlocks [Post a Job](/recruiter/jobs/new) immediately!`,
 
-  recruiterScreening: `📄 **AI Resume Screening**\n\nFilter thousands of resumes in seconds!\n\n**How it works:**\n• Upload a batch of candidate resumes\n• AI parses and matches them against your Job Description\n• Get an instant Match Percentage for every candidate\n• Highlights missing skills and exact matches\n• Completely eliminates manual screening fatigue\n\n➡️ **Try Resume Parsing:** /auth?role=recruiter`,
+  recruiterAnalytics: `📈 **Recruiter Analytics**\n\nTrack hiring efficiency & candidate performance metrics.\n\n**What You Can Monitor:**\n• Active jobs, total applicants & stage conversion rates\n• Assessment pass rates & AI interview completion stats\n• Shortlist-to-hire funnel trends\n\n→ **View Analytics:** [Analytics](/recruiter/analytics)`,
 
-  recruiterScheduling: `📅 **Schedule Interviews**\n\nBuilt-in seamless interview scheduling!\n\n**Features:**\n• Sync with Google Calendar / Outlook\n• Automated email invites to shortlisted candidates\n• Automated reminders and follow-ups\n• Built-in video conferencing tool\n• Shared interviewer notes and scorecards\n\n➡️ **Start Scheduling:** /auth?role=recruiter`,
+  recruiterScoring: `🤖 **AI Candidate Scoring**\n\nAutomated candidate evaluation across applications, tests & interviews.\n\n**What AI Evaluates:**\n• **Job Match Score:** Resume & skill fit computed on application\n• **Assessment Score:** Auto-graded MCQ + Coding evaluation\n• **AI Interview Score:** Question-by-question answer scoring & feedback\n• **Proctoring Alerts:** Tab-switch & camera monitoring flags\n\n→ **View Candidates:** [Candidates](/recruiter/candidates)`,
 
-  recruiterPipeline: `📊 **Hiring Pipeline Management**\n\nAll candidates in one place — organized and trackable!\n\n**Pipeline Stages:**\n• 📥 Applied → 🔍 Screening → 💻 Assessment → 🎤 Interview → ✅ Shortlisted → 🤝 Hired\n\n**Features:**\n• Drag-and-drop candidate management\n• Stage-wise candidate counts\n• Bulk actions (move/reject/shortlist)\n• Automated email notifications to candidates\n• Interview scheduling integration\n• Notes & feedback per candidate\n\n**Collaboration:**\n• Team member access & roles\n• Shared evaluation notes\n• Approval workflows\n• Activity logs & audit trail\n\n**Analytics:**\n• Funnel conversion rates\n• Average time-per-stage\n• Source tracking\n• Offer acceptance rates\n\n➡️ **Setup Pipeline:** /auth?role=recruiter`,
+  recruiterJobs: `💼 **Post a Job (Recruiter)**\n\nPublish openings and reach matched PreepX candidates quickly.\n\n**How to Post:**\n1. Ensure your [Company Profile](/recruiter/company) is complete\n2. Open [Jobs](/recruiter/jobs) → click **Post New Job** ([Create Job](/recruiter/jobs/new))\n3. Add role title, skills, experience, location & salary/stipend\n4. Publish — PreepX automatically computes candidate match scores!`,
 
-  recruiterPricing: `💰 **Recruiter Pricing Plans**\n\n━━━ **RECRUITER PLANS** ━━━\n\n🏢 **Starter — ₹999/month**\n*For Small Teams*\n• Up to **5 Job Posts/month**\n• AI Candidate Scoring\n• Basic Hiring Pipeline\n• Email Support\n\n⭐ **Growth — ₹3,999/month** *(Best Value)*\n*For Growing Teams*\n• Up to **20 Job Posts/month**\n• Advanced AI Insights\n• Automated Screening\n• Priority Support\n• Team collaboration tools\n\n🏗️ **Enterprise — Custom Pricing**\n*For Large Organizations*\n• Unlimited Job Posts\n• Custom API Integrations\n• Dedicated Account Manager\n• SSO & Team Access Control\n• 24/7 Priority Support\n• White-label options\n\n**All plans include:**\n• AI Candidate Scoring\n• Custom Assessments\n• Hiring Pipeline\n• Candidate Comparison\n\n📞 **Contact us:** contact@preepx.in\n➡️ **Start Free Trial:** /auth?role=recruiter`,
+  recruiterScreening: `📄 **AI Resume & Candidate Screening**\n\nSkip manual shortlisting with automatic skill & profile scoring.\n\n**How It Works:**\n• Applicants are auto-scored by our matching engine when they apply\n• View ranked applicants, match %, skills & resumes in [Candidates](/recruiter/candidates)\n• Send **Assessments** or **AI Interviews** directly from any candidate profile`,
 
-  recruiterFastTrack: `⚡ **Fast-Track Hiring with PreepX**\n\nTraditional hiring takes weeks — with PreepX, it takes days!\n\n**Traditional Hiring:**\n❌ Manual resume screening — days\n❌ Phone screening rounds — 1 week\n❌ Assignment evaluation — days\n❌ Final interviews — 1 week\n⏱️ **Total: 3-6 weeks**\n\n**PreepX Fast-Track:**\n✅ AI auto-screening — **minutes**\n✅ Proctored assessment — **1-2 days**\n✅ AI evaluation & ranking — **instant**\n✅ Shortlist top candidates — **same day**\n⚡ **Total: 2-5 days**\n\n**Result:**\n• 3x faster time-to-hire\n• 60% reduction in screening costs\n• Higher quality candidates\n• Zero manual evaluation bias\n\n➡️ **Start Hiring:** /auth?role=recruiter`,
+  recruiterScheduling: `🎤 **Send & Review AI Interviews**\n\nAssign structured AI voice interviews without manual scheduling overhead.\n\n**How It Works:**\n1. Save role-based question presets in [Assessments](/recruiter/assessments)\n2. Open any candidate in [Candidates](/recruiter/candidates) & click **Send AI Interview**\n3. Use the saved role preset *(or optionally click Generate New Questions)* & send\n4. Review completed sessions & AI scores in [Interviews](/recruiter/interviews)`,
 
-  recruiterAPI: `🔗 **API & Integrations**\n\nIntegrate PreepX seamlessly with your existing HR stack!\n\n**Available Integrations:**\n• 📧 **Email**: Gmail, Outlook\n• 📅 **Calendar**: Google Calendar, Calendly\n• 💼 **ATS**: Greenhouse, Lever, Workday\n• 💬 **Communication**: Slack, Teams\n• 📊 **Analytics**: Custom dashboards\n\n**PreepX REST API:**\n• Candidate data export\n• Assessment results webhook\n• Job posting automation\n• Custom scoring endpoints\n• Bulk candidate management\n\n**Enterprise Features:**\n• SSO (Single Sign-On) support\n• Custom branding / white-label\n• Dedicated API rate limits\n• SLA guarantee\n• On-premise deployment option\n\n**Available in:** Enterprise Plan only\n📞 **Contact:** enterprise@preepx.com`,
+  recruiterPipeline: `📊 **Hiring Pipeline Management**\n\nTrack every applicant from first application to final hire.\n\n**Pipeline Stages:**\n📥 Applied → 📋 Assessment Sent → 🎤 AI Interview → ⭐ Shortlisted → 🤝 Hired\n\n• Manage stages in [Pipeline](/recruiter/pipeline)\n• Review top picks in [Shortlisted](/recruiter/shortlisted) & view metrics in [Analytics](/recruiter/analytics)`,
 
-  contactSales: `📞 **Contact PreepX Sales Team**\n\nHave specific requirements? Let's talk!\n\n**For Recruiters:**\n📧 Email: contact@preepx.in\n💼 LinkedIn: PreepX Technologies\n\n**Enterprise Enquiries:**\n📧 enterprise@preepx.com\n\n**What we can help with:**\n• Custom pricing for large teams\n• Enterprise plan demo\n• API integration support\n• Bulk candidate hiring setup\n• Partnership opportunities\n• White-label solutions\n\n**Response Time:**\n• Email: Within 24 hours\n• Enterprise: Within 4 hours\n\n➡️ **Or start directly:** /auth?role=recruiter\n\nWe will help you find the best solution! 🤝`,
+  recruiterPricing: `💰 **Recruiter Pricing Plans**\n\n━━━ **RECRUITER PLANS** ━━━\n🏢 **Starter — ₹999/month** • Up to 5 Job Posts/mo, AI Scoring & Pipeline\n⭐ **Growth — ₹3,999/month** • Up to 20 Job Posts/mo, AI Insights & Screening *(Best Value)*\n🏗️ **Enterprise — Custom Pricing** • Unlimited posts, API integrations, SSO & priority support\n\n📞 **Sales:** [contact@preepx.in](mailto:contact@preepx.in) • → **Manage Plan:** [Billing](/recruiter/billing)`,
 
-  security: `🔒 **Privacy & Security**\n\nPreepX Data Privacy Policies:\n\n• **Camera data:** Local processing for interview proctoring — **never stored or sold**\n• **Audio transcription:** Complies with Enterprise-grade data privacy standards\n• **Resume data:** Securely stored, strictly for ATS analysis\n• **HTTPS** encrypted data transmission\n• No third-party data sharing\n\nYour data is 100% safe! ✅`,
+  recruiterFastTrack: `⚡ **Fast-Track Hiring with PreepX**\n\nCut screening time from weeks to days with automated workflows.\n\n**How PreepX Speeds Up Hiring:**\n• Instant AI match scoring when candidates apply\n• Reusable **MCQ, Coding & AI Interview** role presets\n• Auto-graded proctored tests & structured interview reports\n\n→ **Open Dashboard:** [Recruiter Dashboard](/recruiter-dashboard)`,
 
-  howToStart: `🚀 **How to Get Started with PreepX?**\n\n**Step 1:** Register\n• Go to /auth\n• Sign up using Email or Google\n• Free account is activated instantly\n\n**Step 2:** Explore Free Features\n• BTech Notes — available immediately\n• Dashboard — progress tracking\n• Basic features — no payment needed\n\n**Step 3:** Start Practicing\n• Mock Interview → /interview\n• Coding Hub → /100-days-challenge\n• Objective Exam → /objective-exam\n\n**Step 4:** Upgrade for Unlimited Access\n• 7 Days = ₹79\n• 1 Month = ₹299 (recommended!)\n\n**Step 5:** Get Hired!\n• Rank up on the Leaderboard\n• Earn certificates\n• Get discovered by recruiters 🎯`,
+  recruiterAPI: `🔗 **Enterprise API & Integrations**\n\nConnect PreepX to your HR stack on our **Enterprise Plan**.\n\n• Custom REST API & assessment webhooks\n• SSO & multi-team access control\n• Dedicated account support\n\n📞 **Contact Enterprise Sales:** [contact@preepx.in](mailto:contact@preepx.in)`,
 
-  analytics: `📊 **Performance Analytics**\n\nTrack your progress intelligently!\n\n**Available on the Dashboard:**\n• Interview performance trends\n• Subject-wise strength analysis\n• Coding problem solving stats\n• Daily/Weekly/Monthly progress\n• XP earning history\n• Streak tracking\n\n**Interview Analytics:**\n• Technical score breakdown\n• Communication score\n• Confidence metrics\n• Improvement areas highlighted\n• Comparison with top performers\n\n**Coding Analytics:**\n• Problems solved count\n• Topic-wise mastery\n• Time complexity awareness\n• Contest rankings\n\n➡️ **View Analytics:** /analytics`,
+  contactSales: `📞 **Contact PreepX Sales Team**\n\nLooking for custom hiring volume or an Enterprise demo?\n\n📧 **Email:** [contact@preepx.in](mailto:contact@preepx.in)\n⏱️ **Response Time:** Within 24 hours *(Priority for Enterprise)*\n\n→ **Or start directly:** [Recruiter Portal](/auth?role=recruiter)`,
 
-  contactUs: `📞 **Contact PreepX Support Team**\n\nNeed help, have feedback, or want to report an issue? We're here for you!\n\n📧 **Official Support Email:**\n[contact@preepx.in](mailto:contact@preepx.in)\n\n**We assist with:**\n• 🎓 **Candidates:** Mock interviews, assessments, resume ATS score, notes, certificates & billing\n• 🏢 **Recruiters:** Job postings, candidate management, pipeline, custom assessments & enterprise plans\n• 🛠️ **Technical Support:** Bug reports, login/account issues, payment queries\n\n⏱️ **Response Time:** Typically within 24 hours\n\nFeel free to write to us directly at **contact@preepx.in**! 🤝`,
+  security: `🔒 **Privacy & Security**\n\nYour assessment and interview data is handled with strict privacy:\n\n• **Camera Proctoring:** Used only for live exam/interview verification — never sold to third parties\n• **Resumes & Profiles:** Used strictly for ATS scoring and jobs you apply to\n• **HTTPS Encryption:** All platform traffic is encrypted end-to-end`,
 
-  default: `🤔 I didn't quite catch that, but here is how I can help you:\n\n🎤 **Mock Interview** — AI-powered practice\n💻 **Coding Hub** — 100 Days DSA challenge\n📄 **ATS Score** — Resume optimization\n📚 **BTech Notes** — Free study material\n💰 **Pricing** — ₹79 / ₹299 plans\n🏢 **Company Prep** — Google, Amazon, etc.\n🎯 **Objective Exam** — MCQ with certificates\n🏆 **Leaderboard** — XP & rewards\n💳 **Wallet** — Coins & subscriptions\n🔒 **Security** — Privacy policy\n🚀 **How to Start** — Getting started guide\n\nAsk me about any specific topic, and I'll provide full details!`,
+  howToStart: `🚀 **How to Get Started on PreepX**\n\n1. **Create Account:** Sign up free at [Auth](/auth)\n2. **Check Resume:** Run a scan on [ATS Score](/ats-score) & complete [Apply Jobs Profile](/apply-jobs/profile)\n3. **Practice Daily:** Try [Mock Interview](/interview), [Coding Hub](/100-days-challenge), or [Objective Exam](/objective-exam)\n4. **Apply & Start Exams:** Apply via [Browse Jobs](/apply-jobs/browse) → take assigned tests in [Assessments](/apply-jobs/assessments)`,
+
+  analytics: `📊 **Performance Analytics**\n\nMonitor all your preparation metrics in one view.\n\n**What's Tracked:**\n• Mock Interview score trends & strengths\n• Coding Hub solved problems, XP & streak progress\n• Objective Exam accuracy & history\n\n→ **Open Analytics:** [Analytics](/analytics)`,
+
+  contactUs: `📞 **Contact PreepX Support**\n\nNeed help with interviews, assessments, billing, or recruiter tools?\n\n📧 **Email:** [contact@preepx.in](mailto:contact@preepx.in)\n💬 Or click **Contact Us** below to send a message directly!\n⏱️ **Response Time:** Typically within 24 hours`,
+
+  default: `🤖 I didn't quite catch that! Try asking about:\n\n💼 **Apply for Jobs** — Apply & start job exams\n📋 **Take Assessments** — Fullscreen MCQ + Coding flow\n💻 **Coding Hub** — 100 Days Challenge guide\n🎤 **Mock Interview** — Live AI voice practice\n🎯 **Objective Exam** — Subject MCQs & certificates\n📄 **ATS Score** • 📚 **BTech Notes** • 💰 **Pricing**`,
 };
 
 // ── INTENT MATCHING ──
 function getResponse(input, mode) {
-  const q = input.toLowerCase();
+  const q = input.toLowerCase().trim();
 
   // Greetings
-  if (/^(hi|hello|hey|namaste|hii|helo|sup|yo)/.test(q)) {
+  if (/^(hi|hello|hey|namaste|hii|helo|sup|yo)\b/.test(q)) {
     if (mode === "recruiter") {
-      return `🏢 **Hello, Recruiter!** 👋\n\nI am the PreepX AI Concierge. I can assist you with:\n\n📋 **Custom Assessments**\n🤖 **AI Candidate Scoring**\n📊 **Hiring Pipeline**\n⚡ **Fast-Track Hiring**\n🔗 **API & Integrations**\n💰 **Recruiter Pricing**\n📞 **Contact Sales**\n\nHow can I help you streamline your hiring today?`;
+      return `🏢 **Hello, Recruiter!**\n\nAsk me step-by-step about:\n\n💼 **Post a Job** • 📋 **Assessments & Presets**\n👥 **Find Candidates** • 🎤 **Send AI Interview**\n📊 **Hiring Pipeline** • 🏢 **Company Profile**\n📈 **Recruiter Analytics** • 💰 **Recruiter Pricing**`;
     }
     return KB.greeting;
   }
 
-  // Candidate Jobs & Assessments
-  if (q.includes("job") || q.includes("apply") || q.includes("career") || q.includes("vacancy") || q.includes("placement")) return KB.jobs;
-  if ((mode === "candidate" || mode === null) && (q.includes("assess") || q.includes("assignment") || q.includes("take test"))) return KB.assessments;
-
-  // Mock Interview
-  if (q.includes("mock") || q.includes("interview") || q.includes("voice") || q.includes("speak") || q.includes("practice interview") || q.includes("ai interview")) return KB.mock;
-
-  // Coding Hub
-  if (q.includes("cod") || q.includes("dsa") || q.includes("100 day") || q.includes("challenge") || q.includes("hub") || q.includes("leetcode") || q.includes("algorithm") || q.includes("data struct")) return KB.coding;
-
-  // ATS
-  if (q.includes("ats") || q.includes("resume") || q.includes("cv") || q.includes("applicant") || q.includes("tracking")) return KB.ats;
-
-  // Pricing
-  if (q.includes("pric") || q.includes("plan") || q.includes("cost") || q.includes("fee") || q.includes("pay") || q.includes("₹") || q.includes("rupee") || q.includes("subscribe") || q.includes("79") || q.includes("299")) return KB.pricing;
-
-  // Leaderboard
-  if (q.includes("leaderboard") || q.includes("rank") || q.includes("top") || q.includes("compete") || q.includes("xp") || q.includes("point") || q.includes("reward")) return KB.leaderboard;
-
-  // BTech Notes
-  if (q.includes("note") || q.includes("btech") || q.includes("study") || q.includes("subject") || q.includes("free note") || q.includes("pdf")) return KB.notes;
-
-  // Company Prep
-  if (q.includes("compan") || q.includes("google") || q.includes("amazon") || q.includes("microsoft") || q.includes("tcs") || q.includes("infosys") || q.includes("prep for")) return KB.company;
-
-  // MCQ / Objective Exam
-  if (q.includes("mcq") || q.includes("objective") || q.includes("exam") || q.includes("quiz") || q.includes("test") || q.includes("multiple choice")) return KB.mcq;
-
-  // Wallet / XP
-  if (q.includes("wallet") || q.includes("coin") || q.includes("earn") || q.includes("redeem") || q.includes("balance")) return KB.wallet;
-
-  // Certificate
-  if (q.includes("certif") || q.includes("badge") || q.includes("verif") || q.includes("credential") || q.includes("linkedin")) return KB.certificate;
-
-  // Recruiter general
-  if (q.includes("recruit") || q.includes("hire") || q.includes("hiring") || q.includes("employer") || q.includes("hiring platform")) return KB.recruiter;
-
-  // Recruiter Assessments
-  if (q.includes("custom assess") || q.includes("create test") || q.includes("assessment") || q.includes("question bank")) return KB.recruiterAssessments;
-
-  // Recruiter AI Scoring
-  if ((q.includes("ai") && q.includes("scor")) || q.includes("candidate scor") || q.includes("ranking") || q.includes("evaluat") || q.includes("grading")) return KB.recruiterScoring;
-
-  // Recruiter Jobs & Screening
-  if (mode === "recruiter" && (q.includes("job post") || q.includes("post a job") || q.includes("vacancy") || q.includes("create job"))) return KB.recruiterJobs;
-  if (mode === "recruiter" && (q.includes("screen") || q.includes("parse") || q.includes("filter resume"))) return KB.recruiterScreening;
-  if (mode === "recruiter" && (q.includes("schedul") || q.includes("calendar") || q.includes("invite"))) return KB.recruiterScheduling;
-
-  // Recruiter Pipeline
-  if (q.includes("pipeline") || q.includes("shortlist") || q.includes("applicant") || q.includes("funnel") || q.includes("stages")) return KB.recruiterPipeline;
-
-  // Recruiter Pricing
-  if ((q.includes("pric") || q.includes("plan") || q.includes("cost") || q.includes("₹") || q.includes("999") || q.includes("1999") || q.includes("3999")) && (q.includes("recruit") || q.includes("hire") || q.includes("team"))) return KB.recruiterPricing;
-
-  // General Pricing
-  if (q.includes("pric") || q.includes("plan") || q.includes("cost") || q.includes("fee") || q.includes("pay") || q.includes("₹") || q.includes("rupee") || q.includes("subscribe") || q.includes("79") || q.includes("299")) return KB.pricing;
-
-  // Fast-track hiring
-  if (q.includes("fast") || q.includes("quick hire") || q.includes("speed") || q.includes("fast-track") || q.includes("faster")) return KB.recruiterFastTrack;
-
-  // API/Integrations
-  if (q.includes("api") || q.includes("integrat") || q.includes("sso") || q.includes("webhook") || q.includes("connect") || q.includes("enterprise")) return KB.recruiterAPI;
-
-  // Contact Us / Support
-  if (q.includes("contact") || q.includes("support") || q.includes("help") || q.includes("reach") || q.includes("mail")) {
-    if (mode === "recruiter" && (q.includes("sales") || q.includes("demo") || q.includes("enterprise"))) {
-      return KB.contactSales;
-    }
-    return KB.contactUs;
+  // Recruiter Mode First (prevents candidate job/interview rules hijacking recruiter queries)
+  if (mode === "recruiter") {
+    if (q.includes("pric") || q.includes("plan") || q.includes("cost") || q.includes("billing") || q.includes("999") || q.includes("3999") || q.includes("₹") || q.includes("subscrib")) return KB.recruiterPricing;
+    if (q.includes("assess") || q.includes("preset") || q.includes("question bank") || q.includes("mcq") || q.includes("coding")) return KB.recruiterAssessments;
+    if (q.includes("company")) return KB.recruiterCompany;
+    if (q.includes("analytic") || q.includes("stat") || q.includes("metric") || q.includes("dashboard")) return KB.recruiterAnalytics;
+    if (q.includes("find candidate") || q.includes("discover")) return KB.recruiterCandidates;
+    if (q.includes("job") || q.includes("post") || q.includes("vacanc") || q.includes("opening")) return KB.recruiterJobs;
+    if (q.includes("screen") || q.includes("resume") || q.includes("parse") || q.includes("filter")) return KB.recruiterScreening;
+    if (q.includes("schedul") || q.includes("interview") || q.includes("invite") || q.includes("calendar")) return KB.recruiterScheduling;
+    if (q.includes("scor") || q.includes("rank") || q.includes("evaluat") || q.includes("grad")) return KB.recruiterScoring;
+    if (q.includes("pipeline") || q.includes("shortlist") || q.includes("funnel") || q.includes("stage") || q.includes("applicant") || q.includes("candidate")) return KB.recruiterPipeline;
+    if (q.includes("fast") || q.includes("quick") || q.includes("speed")) return KB.recruiterFastTrack;
+    if (q.includes("api") || q.includes("integrat") || q.includes("sso") || q.includes("webhook") || q.includes("enterprise")) return KB.recruiterAPI;
+    if (q.includes("sales") || q.includes("demo")) return KB.contactSales;
+    if (q.includes("contact") || q.includes("support") || q.includes("help") || q.includes("mail")) return KB.contactUs;
+    if (q.includes("secur") || q.includes("privac") || q.includes("safe") || q.includes("data") || q.includes("camera")) return KB.security;
+    if (q.includes("recruit") || q.includes("hire") || q.includes("hiring") || q.includes("platform") || q.includes("start") || q.includes("how")) return KB.recruiter;
+    return `🤖 I didn't quite catch that. Try asking about:\n\n💼 **Post a Job** • 📋 **Assessments & Presets**\n👥 **Find Candidates** • 🎤 **Send AI Interview**\n📊 **Hiring Pipeline** • 🏢 **Company Profile**\n📈 **Recruiter Analytics** • 💰 **Recruiter Pricing**\n📞 **Contact Sales**`;
   }
-  if (q.includes("sales") || q.includes("demo") || q.includes("talk")) return KB.contactSales;
 
-  // Security/Privacy
+  // Explicit Recruiter queries even before role selection
+  if (q.includes("recruiter pricing") || q.includes("999") || q.includes("3999")) return KB.recruiterPricing;
+  if (q.includes("post a job") || q.includes("job post") || q.includes("create job")) return KB.recruiterJobs;
+  if (q.includes("custom assess") || q.includes("create test") || q.includes("question bank")) return KB.recruiterAssessments;
+  if (q.includes("recruit") || q.includes("hire") || q.includes("hiring") || q.includes("employer") || q.includes("pipeline") || q.includes("candidate scor")) return KB.recruiter;
+  if (q.includes("fast-track") || q.includes("quick hire")) return KB.recruiterFastTrack;
+  if (q.includes("api") || q.includes("integrat") || q.includes("sso") || q.includes("webhook") || q.includes("enterprise")) return KB.recruiterAPI;
+
+  // Candidate Workflows (Specific multi-intent flows first)
+  if ((q.includes("apply") && (q.includes("exam") || q.includes("assess") || q.includes("test"))) || q.includes("job") || q.includes("apply") || q.includes("career") || q.includes("vacanc") || q.includes("placement")) return KB.jobs;
+  if (q.includes("assess") || q.includes("assignment") || q.includes("take test") || q.includes("start test")) return KB.assessments;
+  if (q.includes("cod") || q.includes("dsa") || q.includes("100 day") || q.includes("challenge") || q.includes("hub") || q.includes("leetcode") || q.includes("algorithm") || q.includes("data struct")) return KB.coding;
+  if (q.includes("mock") || q.includes("interview") || q.includes("voice") || q.includes("speak")) return KB.mock;
+  if (q.includes("ats") || q.includes("resume") || q.includes("cv")) return KB.ats;
+  if (q.includes("pric") || q.includes("plan") || q.includes("cost") || q.includes("fee") || q.includes("pay") || q.includes("₹") || q.includes("rupee") || q.includes("subscrib") || q.includes("79") || q.includes("299")) return KB.pricing;
+  if (q.includes("wallet") || q.includes("coin") || q.includes("redeem") || q.includes("balance")) return KB.wallet;
+  if (q.includes("leaderboard") || q.includes("rank") || q.includes("xp") || q.includes("point") || q.includes("reward") || q.includes("streak")) return KB.leaderboard;
+  if (q.includes("note") || q.includes("btech") || q.includes("study") || q.includes("subject") || q.includes("pdf")) return KB.notes;
+  if (q.includes("compan") || q.includes("google") || q.includes("amazon") || q.includes("microsoft") || q.includes("tcs") || q.includes("infosys") || q.includes("prep for")) return KB.company;
+  if (q.includes("mcq") || q.includes("objective") || q.includes("exam") || q.includes("quiz") || q.includes("test") || q.includes("multiple choice")) return KB.mcq;
+  if (q.includes("certif") || q.includes("badge") || q.includes("verif") || q.includes("credential") || q.includes("linkedin")) return KB.certificate;
+  if (q.includes("analytic") || q.includes("progress") || q.includes("performance") || q.includes("stat") || q.includes("dashboard")) return KB.analytics;
   if (q.includes("secur") || q.includes("privac") || q.includes("safe") || q.includes("data") || q.includes("camera") || q.includes("audio")) return KB.security;
-
-  // How to start
+  if (q.includes("sales") || q.includes("demo")) return KB.contactSales;
+  if (q.includes("contact") || q.includes("support") || q.includes("help") || q.includes("reach") || q.includes("mail")) return KB.contactUs;
   if (q.includes("start") || q.includes("begin") || q.includes("kaise") || q.includes("how to") || q.includes("signup") || q.includes("register") || q.includes("new user")) return KB.howToStart;
 
-  // Analytics
-  if (q.includes("analytic") || q.includes("progress") || q.includes("performance") || q.includes("track") || q.includes("stat") || q.includes("dashboard")) return KB.analytics;
-
-  if (mode === "recruiter") {
-    return `🤔 I didn't quite catch that. Here is how I can help you with hiring:\n\n💼 **Post a Job** — Publish open roles\n📄 **AI Resume Screening** — Filter thousands of resumes\n📋 **Custom Assessments** — Tailored tests\n🤖 **AI Candidate Scoring** — Bias-free evaluation\n📅 **Schedule Interviews** — Automated invites\n📊 **Hiring Pipeline** — End-to-end tracking\n⚡ **Fast-Track Hiring** — Hire in days\n🔗 **API & Integrations** — Connect your tools\n💰 **Recruiter Pricing** — Subscription plans\n📞 **Contact Sales** — Get enterprise support\n\nAsk me about any of these topics!`;
-  }
-  return `🤔 I didn't quite catch that, but here is how I can help you:\n\n💼 **Jobs & Assessments** — Apply and prove your skills\n🎤 **Mock Interview** — AI-powered practice\n💻 **Coding Hub** — 100 Days DSA challenge\n📄 **ATS Score** — Resume optimization\n📚 **BTech Notes** — Free study material\n💰 **Pricing** — ₹79 / ₹299 plans\n🏢 **Company Prep** — Google, Amazon, etc.\n🎯 **Objective Exam** — MCQ with certificates\n🏆 **Leaderboard** — XP & rewards\n💳 **Wallet** — Coins & subscriptions\n\nAsk me about any specific topic, and I'll provide full details!`;
+  return KB.default;
 }
 
-function parseMarkdown(text) {
-  return text
-    .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+const PREEPX_EMOJI_ICONS = {
+  "⏱️": "/PreepX/akar-icons_calendar.png",
+  "⚠️": "/PreepX/ic_sharp-gpp-good.png",
+  "🏗️": "/PreepX/griddy-icons_building.png",
+  "💼": "/PreepX/ep_suitcase-line.png",
+  "📋": "/PreepX/flowbite_file-lines-outline.png",
+  "🎤": "/PreepX/bi_mic-fill.png",
+  "💻": "/PreepX/hugeicons_message-programming.png",
+  "📄": "/PreepX/boxicons_scan.png",
+  "🎯": "/PreepX/fluent_notepad-edit-20-filled.png",
+  "📚": "/PreepX/ci_notebook.png",
+  "🏢": "/PreepX/griddy-icons_building.png",
+  "🏆": "/PreepX/bi_trophy.png",
+  "💰": "/PreepX/fa7-solid_indian-rupee.png",
+  "💳": "/PreepX/famicons_wallet-outline.png",
+  "🏅": "/PreepX/fluent_certificate-24-filled.png",
+  "⭐": "/PreepX/Group-3.png",
+  "🤖": "/PreepX/fluent_bot-sparkle-28-regular.png",
+  "👥": "/PreepX/Vector-1.png",
+  "📊": "/PreepX/icon-park-outline_chart-histogram.png",
+  "📈": "/PreepX/bi_graph-up.png",
+  "⚡": "/PreepX/mdi_thunder-outline.png",
+  "🔗": "/PreepX/carbon_settings.png",
+  "📞": "/PreepX/famicons_call.png",
+  "📧": "/PreepX/Vector-2.png",
+  "🔒": "/PreepX/ic_sharp-gpp-good.png",
+  "🚀": "/PreepX/bi_rocket-takeoff.png",
+  "🎓": "/PreepX/Vector-1.png",
+  "🔥": "/PreepX/mdi_thunder-outline.png",
+  "📅": "/PreepX/akar-icons_calendar.png",
+  "💡": "/PreepX/fluent_bot-sparkle-28-regular.png",
+  "🤝": "/PreepX/tabler_heart-handshake.png",
+  "📥": "/PreepX/flowbite_file-lines-outline.png",
+  "💬": "/PreepX/Vector-2.png",
+};
+
+const EMOJI_ICON_REGEX = new RegExp(
+  Object.keys(PREEPX_EMOJI_ICONS).join("|"),
+  "g"
+);
+
+function parseMarkdown(text, isBot = true) {
+  let html = text
+    .replace(/\[(.*?)\]\((.*?)\)/g, (_, label, url) => {
+      if (url.startsWith("/")) {
+        return `<a href="${url}" data-internal-route="${url}" class="chatbot-inline-link">${label}</a>`;
+      }
+      return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+    })
     .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
     .replace(/\*(.*?)\*/g, "<em>$1</em>")
     .replace(/~~(.*?)~~/g, "<s>$1</s>")
     .replace(/━━━(.*?)━━━/g, '<div class="chat-divider">$1</div>')
-    .replace(/➡️/g, "➡️")
     .replace(/\n/g, "<br/>");
+
+  if (isBot) {
+    html = html.replace(EMOJI_ICON_REGEX, (match) => {
+      const src = PREEPX_EMOJI_ICONS[match];
+      return src ? `<img src="${src}" class="chatbot-inline-icon" alt="" />` : match;
+    });
+  }
+  return html;
 }
 
-const ROLE_GREETING = `Hello! 👋 I am the **PreepX AI Concierge**.\n\nI can help you with everything you need to know about PreepX.\n\nFirst, please tell me — **who are you?**`;
+const ROLE_GREETING = `🤖 Hello! I am the **PreepX AI Concierge**.\n\nI can help you with everything you need to know about PreepX.\n\nFirst, please tell me — **who are you?**`;
 
 export default function ChatBot() {
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState(null); // null | "candidate" | "recruiter"
   const [showAllChips, setShowAllChips] = useState(false);
@@ -231,6 +254,18 @@ export default function ChatBot() {
   const bottomRef = useRef(null);
   const inputRef = useRef(null);
 
+  const handleBubbleClick = (e) => {
+    const link = e.target.closest("a[data-internal-route]");
+    if (link) {
+      e.preventDefault();
+      const route = link.getAttribute("data-internal-route");
+      if (route) {
+        navigate(route);
+        setOpen(false);
+      }
+    }
+  };
+
   const selectRole = (selectedMode) => {
     setMode(selectedMode);
     setShowAllChips(false); // Reset chips expansion
@@ -239,8 +274,8 @@ export default function ChatBot() {
       ? `<span style="display:inline-flex;align-items:center;gap:6px;"><img src="/landing/Vector.svg" alt="Candidate" style="width:14px;height:14px;margin-bottom:1px;" /> I'm a Candidate</span>`
       : `<span style="display:inline-flex;align-items:center;gap:6px;"><img src="/landing/fluent-mdl2_add-work.svg" alt="Recruiter" style="width:14px;height:14px;margin-bottom:1px;" /> I'm a Recruiter</span>`;
     const botReply = selectedMode === "candidate"
-      ? `🎓 **Welcome, Candidate!**\n\nGreat choice! PreepX is India's smartest interview prep platform.\n\nYou can ask about these topics:\n\n💼 Apply for Jobs • 📋 Assessments\n🎤 Mock Interviews • 💻 Coding Hub\n📄 ATS Score • 🎯 Objective Exams\n📚 BTech Notes • 🏢 Company Prep\n🏆 Leaderboard • 💰 Pricing Plans\n\nClick the quick options below or simply type your question! 👇`
-      : `🏢 **Welcome, Recruiter!**\n\nWelcome to PreepX — an AI-powered hiring platform!\n\nYou can ask about these topics:\n\n💼 Post a Job • 📄 AI Resume Screening\n📋 Custom Assessments • 🤖 AI Candidate Scoring\n📅 Schedule Interviews • 📊 Hiring Pipeline\n⚡ Fast-Track Hiring • 🔗 API & Integrations\n💰 Recruiter Pricing • 📞 Contact Sales\n\nClick the quick options below or simply type your question! 👇`;
+      ? `🎓 **Welcome, Candidate!**\n\nGreat choice! PreepX is India's smartest interview prep platform.\n\nYou can ask about these topics:\n\n💼 Apply for Jobs • 📋 Assessments\n🎤 Mock Interviews • 💻 Coding Hub\n📄 ATS Score • 🎯 Objective Exams\n📚 BTech Notes • 🏢 Company Prep\n🏆 Leaderboard • 💰 Pricing Plans\n\nClick the quick options below or simply type your question!`
+      : `🏢 **Welcome, Recruiter!**\n\nHere are the quick hiring workflows I can help you with:\n\n💼 Post a Job • 📋 Assessments & Presets\n👥 Find Candidates • 🎤 Send AI Interview\n📊 Hiring Pipeline • 🏢 Company Profile\n📈 Recruiter Analytics • 💰 Recruiter Pricing\n\nClick any quick option below or type your question!`;
     setMessages((prev) => [
       ...prev.map(m => ({ ...m, isRoleSelect: false })),
       { from: "user", text: userLabel, id: Date.now() },
@@ -453,7 +488,8 @@ export default function ChatBot() {
               <div className="chatbot-bubble-wrap">
                 <div
                   className="chatbot-bubble"
-                  dangerouslySetInnerHTML={{ __html: parseMarkdown(msg.text) }}
+                  onClick={handleBubbleClick}
+                  dangerouslySetInnerHTML={{ __html: parseMarkdown(msg.text, msg.from === "bot") }}
                 />
                 {/* Inline Role Select Buttons */}
                 {msg.isRoleSelect && (
@@ -511,12 +547,12 @@ export default function ChatBot() {
                       {c.label}
                     </button>
                   ))}
-                  {!showAllChips && currentChips.length > 4 && (
+                  {currentChips.length > 4 && (
                     <button
                       className={`chatbot-chip chatbot-chip--more ${mode === "recruiter" ? "chatbot-chip--recruiter" : ""}`}
-                      onClick={() => setShowAllChips(true)}
+                      onClick={() => setShowAllChips((prev) => !prev)}
                     >
-                      +{currentChips.length - 4} More
+                      {showAllChips ? "Show Less" : `+${currentChips.length - 4} More`}
                     </button>
                   )}
                 </>

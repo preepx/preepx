@@ -452,22 +452,33 @@ body.notification-modal-open .chatbot-overlay {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 10px 14px 12px;
+  padding: 10px 14px 10px;
   background: #f8fafc;
+  border-top: 1px solid #f1f5f9;
   flex-shrink: 0;
+  max-height: 145px;
+  overflow-y: auto;
 }
 
 .chatbot-chip {
-  padding: 6px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
   border-radius: 8px;
   font-size: 11.5px;
   font-weight: 500;
+  line-height: 1.2;
   color: #4f46e5;
   background: #ffffff;
   border: 1px solid #e0e7ff;
   cursor: pointer;
   transition: all 0.15s;
   white-space: nowrap;
+}
+
+.chatbot-chip svg {
+  flex-shrink: 0;
 }
 
 .chatbot-chip--more {
@@ -505,7 +516,8 @@ body.notification-modal-open .chatbot-overlay {
 .chatbot-contact-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 10px;
   padding: 8px 16px;
   background: #f8fafc;
   border-top: 1px solid #f1f5f9;
@@ -566,6 +578,15 @@ body.notification-modal-open .chatbot-overlay {
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.chatbot-inline-icon {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  vertical-align: -2.5px;
+  margin-right: 4px;
 }
 
 .chatbot-bubble a:hover {
