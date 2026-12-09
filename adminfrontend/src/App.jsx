@@ -18,6 +18,7 @@ const Recruiters = lazy(() => import('./pages/Recruiters'));
 const RecruiterDetails = lazy(() => import('./pages/RecruiterDetails'));
 const RecruiterPlans = lazy(() => import('./pages/RecruiterPlans'));
 const AdminJobs = lazy(() => import('./pages/AdminJobs'));
+const AdminEvents = lazy(() => import('./pages/AdminEvents'));
 
 function App() {
   return (
@@ -44,6 +45,7 @@ function App() {
             <Route path="btec-pdf-notes/new" element={<BtecNoteForm />} />
             <Route path="btec-pdf-notes/:id/edit" element={<BtecNoteForm />} />
             <Route path="jobs" element={<AdminJobs />} />
+            <Route path="events" element={<AdminEvents />} />
           </Route>
         </Routes>
       </Suspense>

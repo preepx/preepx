@@ -21,6 +21,16 @@ const InterviewLobby = () => {
 
   const streamRef = useRef(null);
   const videoRef = useRef(null);
+  const [isMobileView, setIsMobileView] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 768 : false
+  );
+  const fullscreenSupported =
+    typeof document !== 'undefined' &&
+    Boolean(
+      document.documentElement?.requestFullscreen ||
+      document.documentElement?.webkitRequestFullscreen ||
+      document.documentElement?.msRequestFullscreen
+    );
   const [isFullScreen, setIsFullScreen] = useState(true);
 
   // Dynamic role logic
@@ -28,6 +38,7 @@ const InterviewLobby = () => {
   const userName = location?.state?.userName || 'Candidate';
 
   const enterFullScreen = () => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) return;
     try {
       const doc = document.documentElement;
       if (
@@ -58,17 +69,23 @@ const InterviewLobby = () => {
       setIsFullScreen(isFull);
     };
 
+    const handleResize = () => setIsMobileView(window.innerWidth <= 768);
+    window.addEventListener('resize', handleResize);
+
     document.addEventListener('fullscreenchange', handleFullScreenChange);
     document.addEventListener('webkitfullscreenchange', handleFullScreenChange);
     document.addEventListener('mozfullscreenchange', handleFullScreenChange);
     document.addEventListener('MSFullscreenChange', handleFullScreenChange);
 
-    enterFullScreen(); 
+    if (window.innerWidth > 768) {
+      enterFullScreen();
+    }
     
     // Automatically try to request permissions on load
     requestPermissions();
 
     return () => {
+      window.removeEventListener('resize', handleResize);
       document.removeEventListener('fullscreenchange', handleFullScreenChange);
       document.removeEventListener('webkitfullscreenchange', handleFullScreenChange);
       document.removeEventListener('mozfullscreenchange', handleFullScreenChange);
@@ -90,7 +107,10 @@ const InterviewLobby = () => {
     setChecking(true);
     setDenied(false);
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+        audio: true
+      });
       streamRef.current = stream;
       setCameraGranted(true);
       setMicGranted(true);
@@ -116,9 +136,11 @@ const InterviewLobby = () => {
     navigate('/interview-mode', { state: location.state });
   };
 
+  const showFullscreenWarning = !isMobileView && fullscreenSupported && cameraGranted && micGranted && !isFullScreen;
+
   return (
     <div className="pis-lobby-wrapper">
-      {!isFullScreen && (
+      {showFullscreenWarning && (
         <div className="pis-fullscreen-warning">
           <div className="pis-fullscreen-warning-box">
             <div className="pis-warning-icon-wrap">

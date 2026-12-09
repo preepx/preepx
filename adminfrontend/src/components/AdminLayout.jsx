@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Outlet, NavLink, useNavigate, Navigate } from 'react-router-dom';
-import { LayoutDashboard, Users, CreditCard, LogOut, Menu, X, BookOpen, HelpCircle, FileUp, IndianRupee, Briefcase, ChevronRight, Sun, Moon, Shield } from 'lucide-react';
+import { LayoutDashboard, Users, CreditCard, LogOut, Menu, X, BookOpen, HelpCircle, FileUp, IndianRupee, Briefcase, ChevronRight, Sun, Moon, Shield, CalendarDays } from 'lucide-react';
 import preepxLogo from '../../../frontend/public/preepx_logo.png';
 import './AdminLayout.css';
 
@@ -63,6 +63,11 @@ const AdminLayout = () => {
       <NavLink to="/jobs" className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'} onClick={() => isMobile && setIsMobileMenuOpen(false)}>
         <Briefcase size={20} />
         <span>Third-Party Jobs</span>
+        <ChevronRight size={16} className="nav-chevron" />
+      </NavLink>
+      <NavLink to="/events" className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'} onClick={() => isMobile && setIsMobileMenuOpen(false)}>
+        <CalendarDays size={20} />
+        <span>Hiring Events</span>
         <ChevronRight size={16} className="nav-chevron" />
       </NavLink>
       <div className="nav-section-title">Finance</div>

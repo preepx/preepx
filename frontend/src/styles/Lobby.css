@@ -334,9 +334,36 @@
 
 /* Responsive adjustments */
 @media (max-width: 1000px) {
+  .pis-lobby-wrapper {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .pis-lobby-container {
+    height: auto;
+    min-height: 100dvh;
+    padding: 72px 16px 28px;
+  }
+
+  .pis-lobby-logo {
+    top: 14px;
+    left: 16px;
+  }
+
+  .pis-lobby-logo img {
+    height: 48px;
+  }
+
   .pis-lobby-content {
     flex-direction: column;
-    gap: 40px;
+    gap: 24px;
+    padding: 16px;
+  }
+
+  .pis-device-status-row {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .pis-info-section {
@@ -345,6 +372,6 @@
   }
 
   .pis-role-title {
-    font-size: 2rem;
+    font-size: 1.75rem;
   }
 }

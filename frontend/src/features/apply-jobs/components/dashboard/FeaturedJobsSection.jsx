@@ -14,24 +14,56 @@ export default function FeaturedJobsSection({
   handleApply,
   applying,
   onJobClick,
+  jobFilter = "open",
+  onFilterChange,
+  appliedCount = 0,
 }) {
+  const isAppliedTab = jobFilter === "applied";
+
   return (
     <section className="ajd-card" id="ajd-jobs">
       <div className="ajd-card-head">
         <div>
           <h2>
-            {isSearchActive
-              ? isSearching
-                ? "Searching…"
-                : `Search results (${totalFound})`
-              : "Featured openings"}
+            {isAppliedTab
+              ? `Applied jobs (${appliedCount})`
+              : isSearchActive
+                ? isSearching
+                  ? "Searching…"
+                  : `Search results (${totalFound})`
+                : "Featured openings"}
           </h2>
-          <p className="ajd-card-kicker">Priority apply · verified employers</p>
+          <p className="ajd-card-kicker">
+            {isAppliedTab ? "Roles you have already applied to" : "Priority apply · verified employers"}
+          </p>
         </div>
-        <Link to={viewAllLink} className="ajd-view-link">
+        <Link to={isAppliedTab ? "/apply-jobs/browse?filter=applied" : viewAllLink} className="ajd-view-link">
           View all jobs →
         </Link>
       </div>
+
+      {onFilterChange && (
+        <div className="ajd-job-filters" role="tablist" aria-label="Job filters">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={!isAppliedTab}
+            className={`ajd-job-filter-btn ${!isAppliedTab ? "active" : ""}`}
+            onClick={() => onFilterChange("open")}
+          >
+            Open openings
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={isAppliedTab}
+            className={`ajd-job-filter-btn ${isAppliedTab ? "active" : ""}`}
+            onClick={() => onFilterChange("applied")}
+          >
+            Applied jobs ({appliedCount})
+          </button>
+        </div>
+      )}
       <div className="ajd-job-list">
         {isSearching ? (
           <>
@@ -54,7 +86,11 @@ export default function FeaturedJobsSection({
             ))}
           </>
         ) : displayJobs.length === 0 ? (
-          <p className="ajd-empty">No jobs found. Try a different skill or city.</p>
+          <p className="ajd-empty">
+            {isAppliedTab
+              ? "You haven't applied to any jobs yet."
+              : "No new open jobs right now. Check the Applied jobs tab or adjust your search."}
+          </p>
         ) : (
           displayJobs.map((job) => (
             <div

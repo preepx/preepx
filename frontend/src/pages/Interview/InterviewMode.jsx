@@ -37,8 +37,18 @@ const InterviewMode = () => {
   const [questionTimer, setQuestionTimer] = useState(45);
   const [totalDuration, setTotalDuration] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isMobileView, setIsMobileView] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth <= 768 : false
+  );
+  const fullscreenSupported =
+    typeof document !== "undefined" &&
+    Boolean(
+      document.documentElement?.requestFullscreen ||
+      document.documentElement?.webkitRequestFullscreen ||
+      document.documentElement?.msRequestFullscreen
+    );
   const [showExitModal, setShowExitModal] = useState(false);
-  const [permissionsGranted, setPermissionsGranted] = useState(false);
+  const [permissionsGranted, setPermissionsGranted] = useState(null);
   const [isAudioLoading, setIsAudioLoading] = useState(false);
   const [showCC, setShowCC] = useState(false);
   const [aiText, setAiText] = useState("");
@@ -52,7 +62,10 @@ const InterviewMode = () => {
   const pendingEvalsRef = useRef([]);
 
   // Initialize face detection hook
-  const { faceWarning } = useFaceDetection(webcamRef, isFullscreen && permissionsGranted === true);
+  const { faceWarning } = useFaceDetection(
+    webcamRef,
+    (isMobileView || !fullscreenSupported || isFullscreen) && permissionsGranted === true
+  );
   const timerRef = useRef(null);
   const silenceRef = useRef(null);
   const startTimeRef = useRef(Date.now());
@@ -67,6 +80,19 @@ const InterviewMode = () => {
   const interimRef = useRef("");      // keep track of interim transcript
   const speakRequestIdRef = useRef(0);
 
+  const requestMediaPermissions = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "user", width: { ideal: 480 }, height: { ideal: 360 } },
+        audio: true
+      });
+      setPermissionsGranted(true);
+      stream.getTracks().forEach(t => t.stop());
+    } catch (err) {
+      setPermissionsGranted(false);
+    }
+  };
+
   useEffect(() => {
     const checkIsFull = () => !!(
       document.fullscreenElement ||
@@ -75,45 +101,48 @@ const InterviewMode = () => {
       document.msFullscreenElement
     );
 
-    setIsFullscreen(checkIsFull());
-    isFullScreenRef.current = checkIsFull();
+    const syncViewportAndFullscreen = () => {
+      const mobile = window.innerWidth <= 768;
+      setIsMobileView(mobile);
+      const isFull = checkIsFull();
+      setIsFullscreen(isFull);
+      isFullScreenRef.current = mobile || !fullscreenSupported || isFull;
+    };
+
+    syncViewportAndFullscreen();
 
     const handleFullscreenChange = () => {
       const isFull = checkIsFull();
       setIsFullscreen(isFull);
-      isFullScreenRef.current = isFull;
+      const mobile = window.innerWidth <= 768;
+      isFullScreenRef.current = mobile || !fullscreenSupported || isFull;
 
-      if (!isFull) {
-        if (audioRef.current) audioRef.current.pause();
-      } else {
-        if (audioRef.current) audioRef.current.play().catch(() => { });
+      if (!mobile && fullscreenSupported) {
+        if (!isFull) {
+          if (audioRef.current) audioRef.current.pause();
+        } else {
+          if (audioRef.current) audioRef.current.play().catch(() => { });
+        }
       }
     };
 
+    window.addEventListener("resize", syncViewportAndFullscreen);
     document.addEventListener("fullscreenchange", handleFullscreenChange);
     document.addEventListener("webkitfullscreenchange", handleFullscreenChange);
     document.addEventListener("mozfullscreenchange", handleFullscreenChange);
     document.addEventListener("MSFullscreenChange", handleFullscreenChange);
 
-    // Attempt to enter fullscreen on mount
+    // Attempt to enter fullscreen on mount (desktop only)
     const elem = document.documentElement;
-    if (elem.requestFullscreen) {
+    if (window.innerWidth > 768 && elem.requestFullscreen) {
       elem.requestFullscreen().catch(() => { });
     }
 
     // Check for camera/mic permissions
-    const checkPermissions = async () => {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-        setPermissionsGranted(true);
-        stream.getTracks().forEach(t => t.stop());
-      } catch (err) {
-        setPermissionsGranted(false);
-      }
-    };
-    checkPermissions();
+    requestMediaPermissions();
 
     return () => {
+      window.removeEventListener("resize", syncViewportAndFullscreen);
       document.removeEventListener("fullscreenchange", handleFullscreenChange);
       document.removeEventListener("webkitfullscreenchange", handleFullscreenChange);
       document.removeEventListener("mozfullscreenchange", handleFullscreenChange);
@@ -373,7 +402,7 @@ const InterviewMode = () => {
 
   // ── Advance to next question (non-blocking) ──────────
   const doNext = () => {
-    if (busyRef.current || exitedRef.current) return;
+    if (!introPlayed || busyRef.current || exitedRef.current) return;
     busyRef.current = true;
 
     stopAll();
@@ -690,29 +719,56 @@ const InterviewMode = () => {
   }
 
   const progress = ((currentIndex + 1) / questions.length) * 100;
+  const effectiveFullscreen = isMobileView || !fullscreenSupported || isFullscreen;
 
   return (
     <>
-      {permissionsGranted === false && (
+      {permissionsGranted === null && (
         <div className="fullscreen-warning-overlay" style={{ zIndex: 10001 }}>
           <div className="fullscreen-warning-content">
-            <h2>Camera/Mic Required</h2>
-            <p>Please allow camera and microphone permissions in your browser settings to continue the interview.</p>
-            <button
-              className="enter-fullscreen-btn"
-              onClick={() => window.location.reload()}
-            >
-              I have allowed permissions (Reload)
-            </button>
-            <div className="fullscreen-actions" style={{ marginTop: '16px' }}>
+            <h2>Camera &amp; Microphone Access</h2>
+            <p>Please allow camera and microphone permissions when prompted to start your AI interview.</p>
+            <div className="fullscreen-actions">
               <button className="exit-fullscreen-btn" onClick={() => navigate('/interview')}>
                 Go Back
+              </button>
+              <button
+                className="enter-fullscreen-btn"
+                onClick={requestMediaPermissions}
+              >
+                Allow Camera &amp; Mic
               </button>
             </div>
           </div>
         </div>
       )}
-      {!isFullscreen && permissionsGranted === true && (
+      {permissionsGranted === false && (
+        <div className="fullscreen-warning-overlay" style={{ zIndex: 10001 }}>
+          <div className="fullscreen-warning-content">
+            <h2>Camera/Mic Required</h2>
+            <p>Please allow camera and microphone permissions in your browser settings to continue the interview.</p>
+            <div className="fullscreen-actions">
+              <button className="exit-fullscreen-btn" onClick={() => navigate('/interview')}>
+                Go Back
+              </button>
+              <button
+                className="enter-fullscreen-btn"
+                onClick={requestMediaPermissions}
+              >
+                Allow Permissions
+              </button>
+            </div>
+            <button
+              className="exit-fullscreen-btn"
+              style={{ marginTop: '12px', width: '100%' }}
+              onClick={() => window.location.reload()}
+            >
+              Reload Page
+            </button>
+          </div>
+        </div>
+      )}
+      {!effectiveFullscreen && permissionsGranted === true && (
         <div className="fullscreen-warning-overlay">
           <div className="fullscreen-warning-content">
             <h2>Fullscreen Required</h2>
@@ -735,22 +791,22 @@ const InterviewMode = () => {
         </div>
       )}
       {/* Removed global face warning popup */}
-      <div className={`interview-room ${!isFullscreen ? 'blurred' : ''}`}>
+      <div className={`interview-room ${!effectiveFullscreen ? 'blurred' : ''}`}>
         {/* Header */}
         <div className="im-header">
-          <div className="im-header-left" style={{ gap: '12px' }}>
-            <div className="im-logo" style={{ display: 'flex', alignItems: 'center' }}>
-              <img src="/preepx_logo.png" alt="Preepx Logo" style={{ height: '80px', width: 'auto', display: 'block' }} />
+          <div className="im-header-left">
+            <div className="im-logo">
+              <img src="/preepx_logo.png" alt="Preepx Logo" className="im-logo-img" />
             </div>
             <div className="im-role">{jobRole || jobTitle || role || 'Frontend Developer'}</div>
           </div>
-          <div className="im-header-right" style={{ gap: '16px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', background: 'rgba(255,255,255,0.1)', padding: '6px 16px', borderRadius: '8px' }}>
-              <span style={{ color: '#f8fafc', fontSize: '14px', fontWeight: '600', letterSpacing: '0.5px' }}>Question {currentIndex + 1} / {questions.length}</span>
-              <div style={{ width: '1px', height: '16px', background: 'rgba(255,255,255,0.2)' }}></div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: questionTimer <= 10 ? '#ef4444' : '#fbbf24' }}>
-                <Timer size={16} />
-                <span style={{ fontWeight: 'bold', fontSize: '15px', fontVariantNumeric: 'tabular-nums' }}>
+          <div className="im-header-right">
+            <div className="im-header-stats">
+              <span className="im-q-count">Q {currentIndex + 1}/{questions.length}</span>
+              <div className="im-q-divider" />
+              <div className={`im-q-timer ${questionTimer <= 10 ? "danger" : ""}`}>
+                <Timer size={15} />
+                <span className="im-q-timer-text">
                   00:{questionTimer.toString().padStart(2, '0')}
                 </span>
               </div>
@@ -770,11 +826,8 @@ const InterviewMode = () => {
         <div className="im-main">
           <div className="im-call-container">
             {isAudioLoading && (
-              <div style={{ position: 'absolute', top: '15%', background: 'rgba(99, 102, 241, 0.15)', border: '1px solid rgba(99, 102, 241, 0.3)', color: '#818cf8', padding: '8px 20px', borderRadius: '8px', fontSize: '14px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '10px', zIndex: 10, backdropFilter: 'blur(4px)', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}>
-                <style>{`
-                  @keyframes pulse-dot { 0% { opacity: 0.4; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0.4; transform: scale(0.8); } }
-                `}</style>
-                <span style={{ width: '8px', height: '8px', background: '#818cf8', borderRadius: '50%', display: 'inline-block', animation: 'pulse-dot 1.5s infinite' }}></span>
+              <div className="im-audio-loading-pill">
+                <span className="im-pulse-dot" />
                 Interviewer is preparing to speak...
               </div>
             )}
@@ -794,11 +847,17 @@ const InterviewMode = () => {
 
             <div className="im-pip-container">
               {faceWarning && (
-                <div style={{ position: 'absolute', top: '10px', left: '10px', right: '10px', background: 'rgba(239, 68, 68, 0.9)', color: 'white', padding: '6px', borderRadius: '4px', fontSize: '11px', fontWeight: 'bold', zIndex: 20, textAlign: 'center' }}>
+                <div className="im-face-warn-badge">
                   ⚠️ {faceWarning}
                 </div>
               )}
-              <Webcam ref={webcamRef} audio={false} className="im-webcam" screenshotFormat="image/jpeg" />
+              <Webcam
+                ref={webcamRef}
+                audio={false}
+                className="im-webcam"
+                screenshotFormat="image/jpeg"
+                videoConstraints={{ facingMode: "user", width: { ideal: 480 }, height: { ideal: 360 } }}
+              />
               <div className="im-pip-badges">
                 <span className="im-pip-you">You</span>
                 <div className="im-pip-mic">
@@ -808,12 +867,9 @@ const InterviewMode = () => {
             </div>
 
             {(!aiSpeaking && !isAudioLoading && isListening) && (
-              <div style={{ position: 'absolute', bottom: '24px', right: '24px', width: '280px', background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.4)', color: '#34d399', padding: '8px 16px', borderRadius: '8px', fontSize: '14px', fontWeight: '500', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', zIndex: 10, backdropFilter: 'blur(6px)', boxShadow: '0 4px 15px rgba(0, 0, 0, 0.2)' }}>
-                <style>{`
-                  @keyframes pulse-green { 0% { opacity: 0.4; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0.4; transform: scale(0.8); } }
-                `}</style>
+              <div className="im-speaking-pill">
                 <Mic size={16} />
-                <span style={{ width: '8px', height: '8px', background: '#34d399', borderRadius: '50%', display: 'inline-block', animation: 'pulse-green 1.5s infinite' }}></span>
+                <span className="im-pulse-green-dot" />
                 Speak...
               </div>
             )}
@@ -851,7 +907,8 @@ const InterviewMode = () => {
             <button
               className="im-next-btn"
               onClick={doNext}
-              disabled={saving}
+              disabled={saving || !introPlayed}
+              title={!introPlayed ? "Please wait for greeting to finish" : "Skip question"}
             >
               Skip
               <SkipForward size={18} />

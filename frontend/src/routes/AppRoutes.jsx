@@ -24,8 +24,13 @@ const PUBLIC_PATH_PREFIXES = [
 ];
 
 const FULLSCREEN_ROUTES = [
-  "/interview-mode", "/interview-setup", "/start-interview",
+  "/interview-mode", "/interview-setup", "/lobby", "/start-interview",
   "/feedback", "/objective-exam/take", "/coding-exam", "/assessment",
+];
+
+const HIDE_CHATBOT_ROUTES = [
+  "/interview-mode", "/interview-setup", "/lobby", "/start-interview",
+  "/objective-exam/take", "/coding-exam", "/assessment",
 ];
 
 function isPublicPath(pathname) {
@@ -117,7 +122,9 @@ export default function AppRoutes() {
   const [landingRole, setLandingRole] = useState("candidate");
   const publicRoutes = getPublicRoutes(landingRole, setLandingRole);
   const location = useLocation();
-  const isFullscreen = isFullscreenPath(location.pathname);
+  const hideChatBot = HIDE_CHATBOT_ROUTES.some(
+    (route) => location.pathname === route || location.pathname.startsWith(`${route}/`)
+  );
 
   return (
     <ErrorBoundary>
@@ -143,7 +150,7 @@ export default function AppRoutes() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </LayoutWrapper>
-        {!isFullscreen && <ChatBot />}
+        {!hideChatBot && <ChatBot />}
       </Suspense>
     </ErrorBoundary>
   );

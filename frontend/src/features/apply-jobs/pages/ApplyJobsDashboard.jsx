@@ -11,14 +11,17 @@ import {
   getPublishedJobs,
   applyToJob,
   toggleSaveJob,
-  getSavedJobs
+  getSavedJobs,
+  getEvents,
+  toggleEventRegistration
 } from "../services/candidateJobsAPI";
 import Loader from "@/components/Loader";
 import notify from "@/utils/notify";
 import { getProfile } from "@/services/userAPI";
 import { getStoredUser } from "@/utils/authUtils";
 import {
-  calcCompletion, timeAgo, jobCompany, formatSalary, loadList
+  calcCompletion, timeAgo, jobCompany, formatSalary, loadList,
+  buildAppliedJobSet, buildAppliedJobsList
 } from "../utils/jobHelpers";
 import JobLogo from "../components/JobLogo";
 import {
@@ -59,9 +62,11 @@ export default function ApplyJobsDashboard() {
   const [expOpen, setExpOpen] = useState(false);
   const expRef = useRef(null);
   const [applying, setApplying] = useState(null);
+  const [jobFilter, setJobFilter] = useState("open");
   const [savedIds, setSavedIds] = useState(() => loadList("ajd_saved"));
   const [followed] = useState(() => loadList("ajd_followed"));
-  const [registeredEvents, setRegisteredEvents] = useState(() => loadList("ajd_registered_events"));
+  const [eventsList, setEventsList] = useState([]);
+  const [registeredEvents, setRegisteredEvents] = useState([]);
   const [livePulse, setLivePulse] = useState(0);
   const [alertOpen, setAlertOpen] = useState(false);
   const [alertEmail, setAlertEmail] = useState("");
@@ -127,11 +132,16 @@ export default function ApplyJobsDashboard() {
     Promise.all([
       getApplicationStats().catch(() => ({})),
       getMyApplications().catch(() => []),
-      getPublishedJobs({ limit: 14 }).catch(() => ({ jobs: [] })),
+      getPublishedJobs({ limit: 50 }).catch(() => ({ jobs: [] })),
       getProfile().catch(() => null),
       getSavedJobs().catch(() => []),
-    ]).then(([s, myApps, j, p, saved]) => {
+      getEvents().catch(() => null),
+    ]).then(([s, myApps, j, p, saved, evs]) => {
       setStats(s);
+      if (Array.isArray(evs)) {
+        setEventsList(evs.slice(0, 3));
+        setRegisteredEvents(evs.filter((e) => e.registered).map((e) => e._id || e.id));
+      }
       const appList = Array.isArray(myApps) ? myApps : [];
       setApplications(appList);
       const appJobIds = new Set(
@@ -142,11 +152,13 @@ export default function ApplyJobsDashboard() {
         applied: appJobIds.has(job._id?.toString()) || Boolean(job.applied)
       })));
       setProfileData(p);
-      if (saved && saved.length > 0) {
-        const ids = saved.map((sj) => sj._id || sj);
-        setSavedIds(ids);
-        localStorage.setItem("ajd_saved", JSON.stringify(ids));
-      }
+      const ids = (saved || [])
+        .filter(Boolean)
+        .map((sj) => (sj?._id || sj)?.toString())
+        .filter(Boolean);
+      setSavedIds(ids);
+      localStorage.setItem("ajd_saved", JSON.stringify(ids));
+      window.dispatchEvent(new CustomEvent("saved-jobs-updated", { detail: { count: ids.length } }));
       setLoading(false);
     });
   }, []);
@@ -177,22 +189,54 @@ export default function ApplyJobsDashboard() {
 
   const toggleSave = async (jobId, e) => {
     e.stopPropagation();
+    const idStr = jobId?.toString();
+    if (!idStr) return;
     try {
-      const res = await toggleSaveJob(jobId);
-      const isSaved = res?.data?.saved ?? res?.saved ?? !savedIds.includes(jobId);
-      const next = isSaved ? [...savedIds, jobId] : savedIds.filter((id) => id !== jobId);
+      const res = await toggleSaveJob(idStr);
+      const isSaved = res?.data?.saved ?? res?.saved ?? !savedIds.includes(idStr);
+      const backendCount = res?.data?.savedCount;
+      const next = isSaved
+        ? (savedIds.includes(idStr) ? savedIds : [...savedIds, idStr])
+        : savedIds.filter((id) => id !== idStr);
       setSavedIds(next);
       localStorage.setItem("ajd_saved", JSON.stringify(next));
+      window.dispatchEvent(
+        new CustomEvent("saved-jobs-updated", {
+          detail: { count: typeof backendCount === "number" ? backendCount : next.length },
+        })
+      );
     } catch {
       notify.error("Could not update saved job");
     }
   };
 
-  const registerEvent = (evId) => {
-    const next = [...registeredEvents, evId];
-    setRegisteredEvents(next);
-    localStorage.setItem("ajd_registered_events", JSON.stringify(next));
-    notify.success("You are registered! Check your email for joining pass.");
+  const registerEvent = async (evId, evObj) => {
+    const rawUrl = evObj?.meetingOrPassUrl?.trim();
+    const externalUrl = rawUrl
+      ? (/^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`)
+      : "";
+    if (externalUrl) {
+      window.open(externalUrl, "_blank", "noopener,noreferrer");
+      if (evObj?.registered) return;
+    }
+
+    try {
+      const res = await toggleEventRegistration(
+        evId,
+        externalUrl ? { action: "register" } : {}
+      );
+      const isReg = Boolean(res?.registered);
+      setRegisteredEvents((prev) =>
+        isReg ? (prev.includes(evId) ? prev : [...prev, evId]) : prev.filter((id) => id !== evId)
+      );
+      setEventsList((prev) =>
+        prev.map((ev) => ((ev._id || ev.id) === evId ? { ...ev, registered: isReg } : ev))
+      );
+    } catch {
+      if (!externalUrl) {
+        notify.error("Could not update event registration");
+      }
+    }
   };
 
   const submitAlert = (e) => {
@@ -207,20 +251,55 @@ export default function ApplyJobsDashboard() {
   const recruiterViews = useMemo(() => 14 + (stats?.inProgress || 0) * 3, [stats]);
   const completion = useMemo(() => calcCompletion(profileData), [profileData]);
 
+  const appliedJobIdSet = useMemo(
+    () => buildAppliedJobSet(applications, jobs),
+    [applications, jobs]
+  );
+
+  const appliedJobsList = useMemo(
+    () => buildAppliedJobsList(applications, jobs),
+    [applications, jobs]
+  );
+
+  const openJobs = useMemo(
+    () => jobs.filter((j) => !j.applied && !appliedJobIdSet.has(j._id?.toString())),
+    [jobs, appliedJobIdSet]
+  );
+
   const recommendedJobs = useMemo(() => {
-    const pool = jobs.length ? jobs : [];
-    return [...pool].sort((a, b) => (b.matchScore || 70) - (a.matchScore || 70)).slice(0, 4);
-  }, [jobs]);
+    return [...openJobs].sort((a, b) => (b.matchScore || 70) - (a.matchScore || 70)).slice(0, 4);
+  }, [openJobs]);
+
+  const filteredAppliedJobs = useMemo(() => {
+    if (!isSearchActive) return appliedJobsList;
+    const q = debouncedSearch.trim().toLowerCase();
+    const loc = debouncedLoc.trim().toLowerCase();
+    return appliedJobsList.filter((job) => {
+      const matchSearch = !q ||
+        job.title?.toLowerCase().includes(q) ||
+        job.role?.toLowerCase().includes(q) ||
+        jobCompany(job)?.toLowerCase().includes(q);
+      const matchLoc = !loc || (job.location || "").toLowerCase().includes(loc);
+      return matchSearch && matchLoc;
+    });
+  }, [appliedJobsList, isSearchActive, debouncedSearch, debouncedLoc]);
+
+  const openSearchJobs = useMemo(
+    () => serverSearchJobs.filter((j) => !j.applied && !appliedJobIdSet.has(j._id?.toString())),
+    [serverSearchJobs, appliedJobIdSet]
+  );
 
   const displayJobs = useMemo(() => {
-    if (isSearchActive) return serverSearchJobs;
-    return jobs.slice(0, 7);
-  }, [isSearchActive, serverSearchJobs, jobs]);
+    if (jobFilter === "applied") return filteredAppliedJobs;
+    if (isSearchActive) return openSearchJobs;
+    return openJobs.slice(0, 7);
+  }, [jobFilter, filteredAppliedJobs, isSearchActive, openSearchJobs, openJobs]);
 
   const totalFound = useMemo(() => {
-    if (isSearchActive) return serverSearchTotal;
-    return jobs.length;
-  }, [isSearchActive, serverSearchTotal, jobs.length]);
+    if (jobFilter === "applied") return filteredAppliedJobs.length;
+    if (isSearchActive) return openSearchJobs.length;
+    return openJobs.length;
+  }, [jobFilter, filteredAppliedJobs.length, isSearchActive, openSearchJobs.length, openJobs.length]);
 
   const getViewAllLink = () => {
     const p = new URLSearchParams();
@@ -346,12 +425,17 @@ export default function ApplyJobsDashboard() {
             toggleSave={toggleSave}
             handleApply={handleApply}
             applying={applying}
-            onJobClick={() => navigate("/apply-jobs/browse")}
+            jobFilter={jobFilter}
+            onFilterChange={setJobFilter}
+            appliedCount={appliedJobsList.length}
+            onJobClick={() =>
+              navigate(jobFilter === "applied" ? "/apply-jobs/browse?filter=applied" : "/apply-jobs/browse")
+            }
           />
 
           {/* HIRING EVENTS */}
           <HiringEventsSection
-            events={EVENTS}
+            events={eventsList}
             registeredEvents={registeredEvents}
             onRegister={registerEvent}
           />

@@ -66,3 +66,71 @@ export function loadList(key) {
     return [];
   }
 }
+
+export function extractAppJobId(app) {
+  if (!app) return "";
+  return (app.jobId?._id || app.jobId || app.job || "").toString();
+}
+
+export function buildAppliedJobSet(applications = [], jobs = []) {
+  const set = new Set();
+  applications.forEach((app) => {
+    const id = extractAppJobId(app);
+    if (id) set.add(id);
+  });
+  jobs.forEach((job) => {
+    if (job?.applied && job?._id) set.add(job._id.toString());
+  });
+  return set;
+}
+
+export function buildAppliedJobsList(applications = [], jobs = []) {
+  const jobsById = new Map();
+  jobs.forEach((job) => {
+    if (job?._id) jobsById.set(job._id.toString(), job);
+  });
+
+  const result = [];
+  const seen = new Set();
+
+  applications.forEach((app) => {
+    const id = extractAppJobId(app);
+    if (!id || seen.has(id)) return;
+    seen.add(id);
+
+    const matchedJob = jobsById.get(id);
+    if (matchedJob) {
+      result.push({ ...matchedJob, applied: true, applicationStatus: app.status });
+      return;
+    }
+
+    const pop = app.jobId && typeof app.jobId === "object" ? app.jobId : null;
+    if (!pop) return;
+    result.push({
+      _id: id,
+      title: pop.title || pop.role || "Role",
+      role: pop.role,
+      location: pop.location || "Remote",
+      workMode: pop.workMode || "remote",
+      employmentType: pop.employmentType || "full_time",
+      experienceMin: pop.experienceMin ?? 0,
+      experienceMax: pop.experienceMax ?? 0,
+      skills: pop.skills || pop.requiredSkills || [],
+      companyName: app.recruiterId?.companyName || "Company",
+      createdAt: app.createdAt || pop.createdAt,
+      applied: true,
+      applicationStatus: app.status,
+      matchScore: app.matchScore,
+    });
+  });
+
+  jobs.forEach((job) => {
+    const id = job?._id?.toString();
+    if (job?.applied && id && !seen.has(id)) {
+      seen.add(id);
+      result.push(job);
+    }
+  });
+
+  return result;
+}

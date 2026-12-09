@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import {
-  Bot, Clock, CheckCircle2,
+  Bot, Clock, Video, Calendar, ExternalLink,
   Search, MoreVertical, Building2, Trophy, Star, Sparkles, BarChart2,
-  ArrowRight
+  ArrowRight, Phone, MapPin
 } from "lucide-react";
-import { getMyApplications } from "../services/candidateJobsAPI";
+import { getMyInterviews } from "../services/candidateJobsAPI";
 import Loader from "@/components/Loader";
 import EmptyState from "@/components/EmptyState";
 import '../styles/JobsAssessments.css';
@@ -51,31 +51,65 @@ const getTechIcon = (title) => {
   };
 };
 
+const formatScheduledDate = (iso) => {
+  if (!iso) return "TBA";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "TBA";
+  return d.toLocaleString("en-IN", {
+    day: "numeric",
+    month: "short",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+};
+
+const formatInterviewType = (type) => {
+  if (type === "video") return "Video Call";
+  if (type === "phone") return "Phone Call";
+  if (type === "in_person") return "In-Person";
+  if (type === "ai") return "AI Round";
+  return "Interview";
+};
+
+const normalizeExternalUrl = (url) => {
+  if (!url) return "";
+  const trimmed = url.trim();
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return `https://${trimmed}`;
+};
+
 export default function JobsAiInterviews() {
-  const [interviews, setInterviews] = useState([]);
+  const [aiInterviews, setAiInterviews] = useState([]);
+  const [manualInterviews, setManualInterviews] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState("all");
+  const [filter, setFilter] = useState("ai");
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
 
   useEffect(() => {
-    getMyApplications()
-      .then((apps) => {
-        const list = Array.isArray(apps) ? apps : [];
-        const appInterviewList = list.filter((a) =>
-          ["ai_interview", "interview"].includes(a.status) || a.aiInterviewId || (a.aiInterviewScore && a.aiInterviewScore > 0)
-        ).map((a) => {
+    getMyInterviews()
+      .then((data) => {
+        const rawAi = Array.isArray(data?.aiInterviews) ? data.aiInterviews : [];
+        const rawManual = Array.isArray(data?.manualInterviews) ? data.manualInterviews : [];
+
+        const normalizedAi = rawAi.map((a) => {
           const interviewDoc = typeof a.aiInterviewId === "object" ? a.aiInterviewId : null;
-          const isCompleted = (a.aiInterviewScore && a.aiInterviewScore > 0) || interviewDoc?.status === "completed" || a.status === "hired" || a.status === "selected";
-          const isAIInterviewReady = a.status === "ai_interview" && Boolean(a.aiInterviewId);
+          const isCompleted =
+            (a.aiInterviewScore && a.aiInterviewScore > 0) ||
+            interviewDoc?.status === "completed" ||
+            a.status === "hired" ||
+            a.status === "selected";
+          const isAIInterviewReady = Boolean(a.aiInterviewId) && !isCompleted;
           return {
             id: a._id,
+            kind: "ai",
             applicationId: a._id,
             interviewId: interviewDoc?._id || a.aiInterviewId,
             isAIInterviewReady,
             jobTitle: a.jobId?.title || interviewDoc?.jobTitle || "AI Interview",
             jobRole: a.jobId?.role || interviewDoc?.jobTopic || "Technical Role",
-            companyName: a.recruiterId?.companyName || "Preepx",
+            companyName: a.recruiterId?.companyName || a.jobId?.companyName || "Preepx",
             location: a.jobId?.location || "Remote",
             status: isCompleted ? "completed" : "pending",
             score: a.aiInterviewScore || a.aiInterviewReport?.overallScore || interviewDoc?.totalScore || 0,
@@ -84,34 +118,55 @@ export default function JobsAiInterviews() {
             interviewData: interviewDoc,
             application: a,
             createdAt: a.createdAt || interviewDoc?.createdAt || new Date().toISOString(),
-            isFromApplication: true
+            isFromApplication: true,
           };
         });
 
-        setInterviews(appInterviewList);
+        const normalizedManual = rawManual.map((m) => ({
+          id: m._id,
+          kind: "manual",
+          applicationId: m.applicationId?._id || m.applicationId,
+          jobTitle: m.jobId?.title || "Manual Interview",
+          jobRole: m.jobId?.role || "Recruiter Interview",
+          companyName: m.companyId?.name || m.recruiterId?.companyName || m.jobId?.companyName || "Company",
+          location: m.jobId?.location || "Remote",
+          scheduledAt: m.scheduledAt,
+          interviewType: m.interviewType || "video",
+          meetingLink: m.meetingLink || "",
+          notes: m.notes || "",
+          status: (m.status || "SCHEDULED").toUpperCase(),
+          recruiterFeedback: m.recruiterFeedback || "",
+          rating: m.rating || null,
+          matchScore: m.applicationId?.matchScore || 0,
+          createdAt: m.createdAt || m.scheduledAt || new Date().toISOString(),
+        }));
+
+        setAiInterviews(normalizedAi);
+        setManualInterviews(normalizedManual);
       })
       .catch(() => {
-        setInterviews([]);
+        setAiInterviews([]);
+        setManualInterviews([]);
       })
       .finally(() => {
         setLoading(false);
       });
   }, []);
 
-  const pending = interviews.filter((i) => i.status !== "completed");
-  const completed = interviews.filter((i) => i.status === "completed");
+  const totalCount = aiInterviews.length + manualInterviews.length;
 
-  const filtered = interviews.filter(item => {
-    if (filter === "pending" && item.status === "completed") return false;
-    if (filter === "completed" && item.status !== "completed") return false;
-    if (search.trim()) {
-      const q = search.toLowerCase();
-      const matchTitle = item.jobTitle?.toLowerCase().includes(q);
-      const matchRole = item.jobRole?.toLowerCase().includes(q);
-      const matchCompany = item.companyName?.toLowerCase().includes(q);
-      if (!matchTitle && !matchRole && !matchCompany) return false;
-    }
-    return true;
+  const activeList = filter === "manual" ? manualInterviews : aiInterviews;
+
+  const filtered = activeList.filter((item) => {
+    if (!search.trim()) return true;
+    const q = search.toLowerCase();
+    return (
+      item.jobTitle?.toLowerCase().includes(q) ||
+      item.jobRole?.toLowerCase().includes(q) ||
+      item.companyName?.toLowerCase().includes(q) ||
+      item.notes?.toLowerCase().includes(q) ||
+      item.interviewType?.toLowerCase().includes(q)
+    );
   });
 
   const handleStartAIInterview = (item) => {
@@ -162,40 +217,40 @@ export default function JobsAiInterviews() {
       <section className="jas-hero">
         <div className="jas-hero-left">
           <div className="jas-hero-icon" style={{ background: '#f5f3ff', color: '#7c3aed' }}>
-            <Bot size={22} />
+            <Video size={22} />
           </div>
           <div className="jas-hero-text">
-            <h1>AI Interviews</h1>
-            <p>Take recruiter AI interviews, answer live audio/text questions, and track your performance.</p>
+            <h1>Interviews</h1>
+            <p>Attend your AI interviews and recruiter-scheduled manual interviews in one place.</p>
           </div>
         </div>
 
         <div className="jas-hero-stats">
           <div className="jas-hstat-card" style={{ background: '#f0f9ff', borderColor: '#e0f2fe' }}>
             <div className="jas-hstat-icon" style={{ background: '#e0f2fe', color: '#0284c7' }}>
+              <Video size={24} />
+            </div>
+            <div className="jas-hstat-info">
+              <span className="jas-hstat-val">{totalCount}</span>
+              <span className="jas-hstat-lbl">Total Interviews</span>
+            </div>
+          </div>
+          <div className="jas-hstat-card" style={{ background: '#f5f3ff', borderColor: '#ede9fe' }}>
+            <div className="jas-hstat-icon" style={{ background: '#ede9fe', color: '#7c3aed' }}>
               <Bot size={24} />
             </div>
             <div className="jas-hstat-info">
-              <span className="jas-hstat-val">{interviews.length}</span>
-              <span className="jas-hstat-lbl">Total Interviews</span>
+              <span className="jas-hstat-val">{aiInterviews.length}</span>
+              <span className="jas-hstat-lbl">AI Interview</span>
             </div>
           </div>
           <div className="jas-hstat-card" style={{ background: '#fffbeb', borderColor: '#fef3c7' }}>
             <div className="jas-hstat-icon" style={{ background: '#fef3c7', color: '#d97706' }}>
-              <Clock size={24} />
+              <Calendar size={24} />
             </div>
             <div className="jas-hstat-info">
-              <span className="jas-hstat-val">{pending.length}</span>
-              <span className="jas-hstat-lbl">Pending</span>
-            </div>
-          </div>
-          <div className="jas-hstat-card" style={{ background: '#f0fdf4', borderColor: '#dcfce3' }}>
-            <div className="jas-hstat-icon" style={{ background: '#dcfce3', color: '#166534' }}>
-              <CheckCircle2 size={24} />
-            </div>
-            <div className="jas-hstat-info">
-              <span className="jas-hstat-val">{completed.length}</span>
-              <span className="jas-hstat-lbl">Completed</span>
+              <span className="jas-hstat-val">{manualInterviews.length}</span>
+              <span className="jas-hstat-lbl">Manual Interview</span>
             </div>
           </div>
         </div>
@@ -205,29 +260,23 @@ export default function JobsAiInterviews() {
       <div className="jas-filters-bar">
         <div className="jas-tabs">
           <button
-            className={`jas-tab ${filter === "all" ? "active" : ""}`}
-            onClick={() => setFilter("all")}
+            className={`jas-tab ${filter === "ai" ? "active" : ""}`}
+            onClick={() => setFilter("ai")}
           >
-            All ({interviews.length})
+            AI Interview ({aiInterviews.length})
           </button>
           <button
-            className={`jas-tab ${filter === "pending" ? "active" : ""}`}
-            onClick={() => setFilter("pending")}
+            className={`jas-tab ${filter === "manual" ? "active" : ""}`}
+            onClick={() => setFilter("manual")}
           >
-            Pending ({pending.length})
-          </button>
-          <button
-            className={`jas-tab ${filter === "completed" ? "active" : ""}`}
-            onClick={() => setFilter("completed")}
-          >
-            Completed ({completed.length})
+            Manual Interview ({manualInterviews.length})
           </button>
         </div>
         <div className="jas-filters-right">
           <div className="jas-search-box">
             <Search size={16} color="#94a3b8" />
             <input
-              placeholder="Search AI interviews..."
+              placeholder="Search interviews..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -239,16 +288,126 @@ export default function JobsAiInterviews() {
       {filtered.length === 0 ? (
         <div className="jas-empty-card">
           <EmptyState
-            icon={Bot}
-            title="No AI interviews found"
-            description="You don't have any AI interviews matching your filters. When recruiters invite you to an AI interview, it will appear here."
+            icon={filter === "manual" ? Calendar : Bot}
+            title={filter === "manual" ? "No manual interviews scheduled" : "No AI interviews found"}
+            description={
+              filter === "manual"
+                ? "You don't have any recruiter-scheduled manual interviews right now."
+                : "You don't have any AI interviews matching your search. When recruiters invite you to an AI interview, it will appear here."
+            }
           />
         </div>
       ) : (
         <div className="jas-grid">
           {filtered.map((item) => {
-            const isCompleted = item.status === "completed";
             const techIcon = getTechIcon(item.jobTitle || "");
+
+            if (item.kind === "manual") {
+              const statusUpper = item.status || "SCHEDULED";
+              let pillBg = "#eff6ff";
+              let pillColor = "#2563eb";
+              let pillLabel = "Scheduled";
+              if (statusUpper === "COMPLETED") {
+                pillBg = "#dcfce3";
+                pillColor = "#059669";
+                pillLabel = "Completed";
+              } else if (statusUpper === "RESCHEDULED") {
+                pillBg = "#fef3c7";
+                pillColor = "#d97706";
+                pillLabel = "Rescheduled";
+              } else if (statusUpper === "CANCELLED") {
+                pillBg = "#fee2e2";
+                pillColor = "#dc2626";
+                pillLabel = "Cancelled";
+              }
+
+              const ModeIcon = item.interviewType === "phone" ? Phone : item.interviewType === "in_person" ? MapPin : Video;
+              const joinUrl = normalizeExternalUrl(item.meetingLink);
+
+              return (
+                <article key={item.id} className="jas-card">
+                  <div className="jas-card-top">
+                    <div
+                      className="jas-card-icon-box"
+                      style={{ background: techIcon.bg }}
+                    >
+                      <img
+                        src={techIcon.img}
+                        alt={item.jobTitle}
+                        style={{ width: '22px', height: '22px', objectFit: 'contain' }}
+                      />
+                    </div>
+                    <div className="jas-status-wrap">
+                      <span className="jas-status-pill" style={{ background: pillBg, color: pillColor }}>
+                        {pillLabel}
+                      </span>
+                      <button className="jas-menu-btn" title="Options">
+                        <MoreVertical size={18} />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="jas-card-body">
+                    <h3 className="jas-job-title">{item.jobTitle}</h3>
+                    <p className="jas-job-role">{item.jobRole}</p>
+                    <p className="jas-job-co">
+                      <Building2 size={14} /> {item.companyName}
+                    </p>
+                    {item.notes && (
+                      <p style={{ fontSize: '12.5px', color: '#64748b', marginTop: '6px', lineHeight: 1.4 }}>
+                        {item.notes}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="jas-scores">
+                    <div className="jas-score-col">
+                      <span className="jas-score-lbl"><Calendar size={14} color="#2563eb" /> Schedule</span>
+                      <span className="jas-score-val" style={{ fontSize: '12.5px' }}>{formatScheduledDate(item.scheduledAt)}</span>
+                    </div>
+                    <div className="jas-score-col">
+                      <span className="jas-score-lbl"><ModeIcon size={14} color="#7c3aed" /> Mode</span>
+                      <span className="jas-score-val" style={{ fontSize: '12.5px' }}>{formatInterviewType(item.interviewType)}</span>
+                    </div>
+                    <div className="jas-score-col">
+                      <span className="jas-score-lbl"><Star size={14} color="#10b981" /> {item.recruiterFeedback ? "Outcome" : "Match"}</span>
+                      <span className="jas-score-val" style={{ fontSize: '12.5px' }}>
+                        {item.recruiterFeedback || `${item.matchScore}%`}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="jas-card-footer">
+                    {joinUrl && !["CANCELLED", "COMPLETED"].includes(statusUpper) ? (
+                      <a
+                        href={joinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="jas-action-btn"
+                        style={{ background: "linear-gradient(90deg, #2563eb 0%, #4f46e5 100%)", color: "#ffffff", textDecoration: "none" }}
+                      >
+                        <Video size={16} /> Join Interview <ExternalLink size={14} />
+                      </a>
+                    ) : (
+                      <Link
+                        to="/apply-jobs/my-applications"
+                        className="jas-action-btn"
+                        style={{
+                          background: "#ffffff",
+                          border: "1px solid #cbd5e1",
+                          color: "#334155",
+                          textDecoration: "none"
+                        }}
+                      >
+                        View Application <ArrowRight size={14} />
+                      </Link>
+                    )}
+                  </div>
+                </article>
+              );
+            }
+
+            const isCompleted = item.status === "completed";
 
             // Status pill styling
             let pillBg = "#fef3c7";

@@ -25,3 +25,12 @@ export const toggleSaveJob = (jobId) =>
 
 export const getSavedJobs = () =>
   API.get(`${BASE}/saved`).then((r) => r.data.data);
+
+export const getMyInterviews = () =>
+  API.get(`${BASE}/interviews/me`).then((r) => r.data.data);
+
+export const getEvents = (params) =>
+  API.get(`${BASE}/events`, { params }).then((r) => r.data.data);
+
+export const toggleEventRegistration = (eventId, data = {}) =>
+  API.post(`${BASE}/events/${eventId}/register`, data).then((r) => r.data.data);

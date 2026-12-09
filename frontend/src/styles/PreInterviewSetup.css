@@ -437,15 +437,29 @@
 }
 
 @media (max-width: 900px) {
+  .pis-wrapper {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+    align-items: stretch;
+  }
+
+  .pis-modal {
+    height: auto;
+    min-height: 100dvh;
+    max-height: none;
+    overflow: visible;
+  }
+
   .pis-modal-body {
     flex-direction: column;
-    overflow-y: auto;
+    overflow: visible;
   }
 
   .pis-left-col,
   .pis-right-col {
     flex: none;
-    padding: 1.5rem;
+    padding: 1.25rem;
     overflow: visible;
   }
 
@@ -460,13 +474,16 @@
     bottom: auto;
     right: auto;
     width: 100%;
-    height: 240px;
-    margin-top: 1.5rem;
+    height: 220px;
+    margin-top: 1.25rem;
   }
 
   .pis-modal-footer {
-    padding: 1rem 1.5rem;
+    position: sticky;
+    bottom: 0;
+    padding: 0.9rem 1.25rem;
     justify-content: center;
+    z-index: 20;
   }
 
   .pis-btn-proceed {

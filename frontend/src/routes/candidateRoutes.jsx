@@ -29,6 +29,7 @@ const JobBoard = lazy(() => import("@/features/apply-jobs/pages/JobBoard"));
 const JobsMyApplications = lazy(() => import("@/features/apply-jobs/pages/JobsMyApplications"));
 const JobsAssessments = lazy(() => import("@/features/apply-jobs/pages/JobsAssessments"));
 const JobsAiInterviews = lazy(() => import("@/features/apply-jobs/pages/JobsAiInterviews"));
+const JobsEvents = lazy(() => import("@/features/apply-jobs/pages/JobsEvents"));
 const SavedJobs = lazy(() => import("@/features/apply-jobs/pages/SavedJobs"));
 const MyAssessments = lazy(() => import("@/pages/MyAssessments"));
 const TakeAssessment = lazy(() => import("@/pages/TakeAssessment"));
@@ -239,6 +240,14 @@ export const candidateRoutes = [
     ),
   },
   {
+    path: "/apply-jobs/events",
+    element: (
+      <ProtectedRoute allowedRoles={candidateRoles}>
+        <JobsEvents />
+      </ProtectedRoute>
+    ),
+  },
+  {
     path: "/apply-jobs/my-applications",
     element: (
       <ProtectedRoute allowedRoles={candidateRoles}>
@@ -251,6 +260,14 @@ export const candidateRoutes = [
     element: (
       <ProtectedRoute allowedRoles={candidateRoles}>
         <JobsAssessments />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: "/apply-jobs/interviews",
+    element: (
+      <ProtectedRoute allowedRoles={candidateRoles}>
+        <JobsAiInterviews />
       </ProtectedRoute>
     ),
   },

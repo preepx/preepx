@@ -53,6 +53,14 @@ const {
   deleteAdminJob
 } = require("../controllers/adminJobController");
 
+const {
+  getAdminEvents,
+  createAdminEvent,
+  updateAdminEvent,
+  deleteAdminEvent,
+  uploadEventImage,
+} = require("../controllers/adminEventController");
+
 // Public admin login route
 router.post("/login", adminLogin);
 
@@ -65,6 +73,13 @@ router.post("/jobs/fetch-ai", require("./../controllers/adminJobController").fet
 router.post("/jobs", createAdminJob);
 router.put("/jobs/:id", updateAdminJob);
 router.delete("/jobs/:id", deleteAdminJob);
+
+// Admin Events & Hackathons
+router.post("/events/upload-image", uploadImage.single("image"), uploadEventImage);
+router.get("/events", getAdminEvents);
+router.post("/events", createAdminEvent);
+router.put("/events/:id", updateAdminEvent);
+router.delete("/events/:id", deleteAdminEvent);
 
 router.get("/dashboard", getDashboardStats);
 router.get("/users", getUsers);

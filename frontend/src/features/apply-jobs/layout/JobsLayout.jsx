@@ -6,7 +6,7 @@ import {
   Settings, Moon, Sun, MessageSquare, Menu, X, CalendarDays, Zap, Globe, Bot
 } from "lucide-react";
 import API from "@/utils/api";
-import { getMyApplications, getSavedJobs } from "../services/candidateJobsAPI";
+import { getMyApplications, getSavedJobs, getMyInterviews } from "../services/candidateJobsAPI";
 import { getMyAssessments } from "@/services/assessmentAPI";
 import { useTheme } from "@/hooks/useTheme";
 import { getStoredUser, clearAuth } from "@/utils/authUtils";
@@ -22,14 +22,14 @@ const NAV_SECTIONS = [
     items: [
       { to: "/apply-jobs", icon: LayoutDashboard, label: "Dashboard", exact: true },
       { to: "/apply-jobs/browse", icon: Search, label: "Browse Jobs" },
-      { to: "/apply-jobs#ajd-events", icon: CalendarDays, label: "Events" },
+      { to: "/apply-jobs/events", icon: CalendarDays, label: "Events" },
     ]
   },
   {
     label: "APPLICATIONS",
     items: [
       { to: "/apply-jobs/assessments", icon: ClipboardCheck, label: "Assessments", badgeKey: "assessments" },
-      { to: "/apply-jobs/ai-interviews", icon: Bot, label: "AI Interviews", badgeKey: "aiInterviews" },
+      { to: "/apply-jobs/interviews", icon: Video, label: "Interviews", badgeKey: "aiInterviews" },
       { to: "/apply-jobs/saved", icon: Bookmark, label: "Saved Jobs", badgeKey: "savedJobs" },
       { to: "/apply-jobs/my-applications", icon: Briefcase, label: "My Applications", badgeKey: "applications" },
     ]
@@ -83,25 +83,42 @@ function JobsLayout({ children }) {
     }).catch(() => { setAssessmentBadge(0); });
 
     getSavedJobs().then((data) => {
-      setSavedJobsBadge((data || []).length);
+      setSavedJobsBadge((data || []).filter(Boolean).length);
     }).catch(() => { setSavedJobsBadge(0); });
+
+    const handleSavedJobsUpdate = (e) => {
+      if (typeof e.detail?.count === "number") {
+        setSavedJobsBadge(e.detail.count);
+      } else {
+        getSavedJobs()
+          .then((data) => setSavedJobsBadge((data || []).filter(Boolean).length))
+          .catch(() => {});
+      }
+    };
+    window.addEventListener("saved-jobs-updated", handleSavedJobsUpdate);
+
+    getMyInterviews().then((data) => {
+      const aiCount = (data?.aiInterviews || []).length;
+      const manualCount = (data?.manualInterviews || []).length;
+      setAiInterviewBadge(aiCount + manualCount);
+    }).catch(() => {
+      setAiInterviewBadge(0);
+    });
 
     getMyApplications().then((data) => {
       const allApps = data || [];
       setApplicationBadge(allApps.length);
-
-      const aiCount = allApps.filter((a) =>
-        ["ai_interview", "interview"].includes(a.status) || a.aiInterviewId || (a.aiInterviewScore && a.aiInterviewScore > 0)
-      ).length;
-      setAiInterviewBadge(aiCount);
     }).catch(() => {
       setApplicationBadge(0);
-      setAiInterviewBadge(0);
     });
 
     API.get("/users/notifications").then((res) =>
       setNotifications([...(res.data || [])].reverse())
     ).catch(() => { });
+
+    return () => {
+      window.removeEventListener("saved-jobs-updated", handleSavedJobsUpdate);
+    };
   }, []);
 
   const unreadCount = notifications.filter((n) => !n.read).length;
@@ -329,7 +346,7 @@ function JobsLayout({ children }) {
                   Jobs <span className="jl-tbadge">Live</span>
                 </Link>
 
-                <Link to="/apply-jobs#ajd-events" className="jl-tlink">
+                <Link to="/apply-jobs/events" className="jl-tlink">
                   Events
                 </Link>
                 <div

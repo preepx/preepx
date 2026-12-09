@@ -114,7 +114,7 @@ html {
 /* Interview Room Layout */
 .interview-room {
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   background: radial-gradient(circle at bottom, #1a2420 0%, var(--im-bg-main) 40%);
@@ -144,21 +144,150 @@ html {
 }
 
 .im-logo {
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.im-logo-img {
+  height: 44px;
+  width: auto;
+  display: block;
 }
 
 .im-role {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 500;
   color: #e2e8f0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .im-header-right {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.im-header-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px 14px;
+  border-radius: 8px;
+}
+
+.im-q-count {
+  color: #f8fafc;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.im-q-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.im-q-timer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #fbbf24;
+  white-space: nowrap;
+}
+
+.im-q-timer.danger {
+  color: #ef4444;
+}
+
+.im-q-timer-text {
+  font-weight: 700;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.im-audio-loading-pill {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(99, 102, 241, 0.16);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #818cf8;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 10;
+  max-width: calc(100% - 32px);
+  white-space: nowrap;
+}
+
+.im-pulse-dot,
+.im-pulse-green-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  animation: imPulseDot 1.5s infinite;
+}
+
+.im-pulse-dot {
+  background: #818cf8;
+}
+
+.im-pulse-green-dot {
+  background: #34d399;
+}
+
+@keyframes imPulseDot {
+  0% { opacity: 0.4; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.im-speaking-pill {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  width: 280px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34d399;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  z-index: 10;
+}
+
+.im-face-warn-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  background: rgba(239, 68, 68, 0.92);
+  color: white;
+  padding: 5px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  z-index: 20;
+  text-align: center;
 }
 
 .im-network-icon {
@@ -526,42 +655,127 @@ html {
 
 /* Mobile Responsive */
 @media (max-width: 768px) {
+  .im-header {
+    padding: 10px 14px;
+    height: auto;
+    min-height: 58px;
+    gap: 8px;
+  }
+
+  .im-header-left {
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .im-logo-img {
+    height: 30px;
+  }
+
+  .im-role {
+    font-size: 0.9rem;
+  }
+
+  .im-header-right {
+    gap: 8px;
+  }
+
+  .im-header-stats {
+    padding: 4px 10px;
+    gap: 8px;
+  }
+
+  .im-q-count,
+  .im-q-timer-text {
+    font-size: 12.5px;
+  }
+
+  .im-avatar-small {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+
   .im-main {
-    padding: 0 16px;
+    padding: 0 12px;
+    min-height: 0;
   }
 
   .im-call-container {
-    height: calc(100vh - 140px);
+    height: 100%;
+    max-height: calc(100dvh - 144px);
+  }
+
+  .im-audio-loading-pill {
+    top: 56px;
+    padding: 6px 12px;
+    font-size: 12px;
+    white-space: normal;
+    text-align: center;
   }
 
   .im-big-avatar {
-    width: 100px;
-    height: 100px;
-    font-size: 2.5rem;
+    width: 92px;
+    height: 92px;
+    font-size: 2.3rem;
+    margin-bottom: 36px;
   }
 
   .im-pip-container {
-    width: 100px;
-    height: 140px;
-    bottom: 16px;
-    right: 16px;
+    width: 96px;
+    height: 128px;
+    bottom: 14px;
+    right: 12px;
+  }
+
+  .im-pip-badges {
+    bottom: 6px;
+    left: 6px;
+    gap: 4px;
+  }
+
+  .im-pip-you {
+    font-size: 0.7rem;
+    padding: 2px 7px;
   }
 
   .im-interviewer-pill {
-    top: 16px;
-    left: 16px;
+    top: 12px;
+    left: 12px;
     bottom: auto;
+    padding: 6px 10px;
+    gap: 8px;
+  }
+
+  .im-interviewer-name {
+    font-size: 0.78rem;
+    padding: 3px 9px;
+  }
+
+  .im-speaking-pill {
+    left: 12px;
+    right: auto;
+    bottom: 14px;
+    width: auto;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    gap: 6px;
   }
 
   .im-cc-overlay {
-    left: 16px;
-    right: 132px;
-    /* 100px (pip width) + 16px (gap) + 16px (margin) */
-    bottom: 16px;
+    left: 12px;
+    right: 120px;
+    bottom: 58px;
+    text-align: left;
   }
 
   .im-cc-overlay p {
     font-size: 0.85rem;
+    line-height: 1.4;
+    margin-bottom: 0;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 8px 10px;
+    border-radius: 8px;
   }
 
   .im-cc-overlay .im-cc-answer {
@@ -569,14 +783,64 @@ html {
   }
 
   .im-footer {
-    padding: 0 16px 16px 16px;
+    padding: 8px 14px 14px;
     height: auto;
-    min-height: 70px;
+    min-height: 64px;
+  }
+
+  .im-control-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .im-end-call-btn {
+    width: 56px;
+    height: 42px;
   }
 
   .im-next-btn {
-    padding: 8px 16px;
+    padding: 8px 14px;
     font-size: 0.85rem;
+  }
+
+  .custom-modal-content {
+    width: 92%;
+    padding: 24px 18px;
+  }
+
+  .fullscreen-warning-content {
+    width: 92%;
+    padding: 26px 18px 22px;
+  }
+
+  .fullscreen-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .enter-fullscreen-btn,
+  .exit-fullscreen-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .im-network-icon {
+    display: none;
+  }
+
+  .im-role {
+    max-width: 110px;
+    font-size: 0.82rem;
+  }
+
+  .im-pip-container {
+    width: 84px;
+    height: 112px;
+  }
+
+  .im-cc-overlay {
+    right: 106px;
   }
 }
 

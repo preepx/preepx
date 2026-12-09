@@ -53,8 +53,17 @@ export default function SavedJobs() {
     try {
       const res = await toggleSaveJob(jobId);
       const isSaved = res?.data?.saved ?? res?.saved;
+      const backendCount = res?.data?.savedCount;
       if (!isSaved) {
-        setJobs((prev) => prev.filter((j) => j._id !== jobId));
+        setJobs((prev) => {
+          const nextJobs = prev.filter((j) => j._id !== jobId);
+          window.dispatchEvent(
+            new CustomEvent("saved-jobs-updated", {
+              detail: { count: typeof backendCount === "number" ? backendCount : nextJobs.length },
+            })
+          );
+          return nextJobs;
+        });
 
         // Sync with localStorage for any dashboard listeners
         try {

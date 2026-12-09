@@ -1,14 +1,17 @@
 import React, { useEffect, useState, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Link, useSearchParams } from "react-router-dom";
-import { Briefcase, MapPin, Sparkles, Search, Building2, ChevronRight, CheckCircle, ChevronDown, FileText, Bookmark, Bell, Loader2 } from "lucide-react";
+import {
+  Briefcase, MapPin, Sparkles, Search, Building2, ChevronRight, CheckCircle, ChevronDown,
+  FileText, Bookmark, Bell, Loader2, Mail, MessageCircle, Send, Linkedin, Share2, Link2, Check, Globe
+} from "lucide-react";
 import { getPublishedJobs, applyToJob, toggleSaveJob, getSavedJobs, getMyApplications } from "../services/candidateJobsAPI";
 import { getProfile } from "@/services/userAPI";
 import Loader from "@/components/Loader";
 import EmptyState from "@/components/EmptyState";
 import notify from "@/utils/notify";
 import JobLogo from "../components/JobLogo";
-import { calcCompletion } from "../utils/jobHelpers";
+import { calcCompletion, buildAppliedJobSet, buildAppliedJobsList } from "../utils/jobHelpers";
 import '../styles/JobBoard.css'; // Keep for overrides
 import '../styles/ApplyJobsDashboard.css'; // Reuse premium styles
 
@@ -38,6 +41,10 @@ export default function JobBoard() {
   const [allLocations, setAllLocations] = useState([]);
   const [profileData, setProfileData] = useState(null);
   const [savedIds, setSavedIds] = useState([]);
+  const [showShareMenu, setShowShareMenu] = useState(false);
+  const [copiedJobLink, setCopiedJobLink] = useState(false);
+  const shareMenuRef = useRef(null);
+  const [applications, setApplications] = useState([]);
   const [appliedIds, setAppliedIds] = useState([]);
 
   useEffect(() => {
@@ -47,16 +54,22 @@ export default function JobBoard() {
 
     getSavedJobs()
       .then(saved => {
-        if (saved && saved.length > 0) {
-          setSavedIds(saved.map(sj => sj._id || sj));
-        }
+        const ids = (saved || [])
+          .filter(Boolean)
+          .map(sj => (sj?._id || sj)?.toString())
+          .filter(Boolean);
+        setSavedIds(ids);
+        localStorage.setItem("ajd_saved", JSON.stringify(ids));
+        window.dispatchEvent(new CustomEvent("saved-jobs-updated", { detail: { count: ids.length } }));
       })
       .catch(console.error);
 
     getMyApplications()
       .then(apps => {
-        if (apps && apps.length > 0) {
-          setAppliedIds(apps.map(app => app.jobId?._id || app.jobId));
+        const list = Array.isArray(apps) ? apps : [];
+        setApplications(list);
+        if (list.length > 0) {
+          setAppliedIds(list.map(app => app.jobId?._id || app.jobId).filter(Boolean));
         }
       })
       .catch(console.error);
@@ -64,14 +77,82 @@ export default function JobBoard() {
 
   const handleToggleSave = async (jobId, e) => {
     e?.stopPropagation();
+    const idStr = jobId?.toString();
+    if (!idStr) return;
     try {
-      const res = await toggleSaveJob(jobId);
-      const isSaved = res?.data?.saved ?? res?.saved;
-      setSavedIds(prev => (isSaved ? [...prev, jobId] : prev.filter(x => x !== jobId)));
+      const res = await toggleSaveJob(idStr);
+      const isSaved = res?.data?.saved ?? res?.saved ?? !savedIds.includes(idStr);
+      const backendCount = res?.data?.savedCount;
+      setSavedIds(prev => {
+        const next = isSaved
+          ? (prev.includes(idStr) ? prev : [...prev, idStr])
+          : prev.filter(x => x !== idStr);
+        localStorage.setItem("ajd_saved", JSON.stringify(next));
+        window.dispatchEvent(
+          new CustomEvent("saved-jobs-updated", {
+            detail: { count: typeof backendCount === "number" ? backendCount : next.length },
+          })
+        );
+        return next;
+      });
     } catch (err) {
       notify.error("Failed to save job");
     }
   };
+
+  const getShareInfo = (job) => {
+    const company = job.isThirdParty ? job.externalCompanyName : job.companyName;
+    const url = `${window.location.origin}/apply-jobs/browse?jobId=${job._id}`;
+    const title = `${job.title}${company ? ` at ${company}` : ""}`;
+    const text = `Check out this job opening: ${title}${job.location ? ` (${job.location})` : ""}`;
+    return { url, title, text };
+  };
+
+  const handleCopyJobLink = async (job) => {
+    if (!job?._id) return;
+    const { url } = getShareInfo(job);
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const input = document.createElement("input");
+      input.value = url;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      document.body.removeChild(input);
+    }
+    setCopiedJobLink(true);
+    setTimeout(() => setCopiedJobLink(false), 2000);
+  };
+
+  const handleNativeShare = async (job) => {
+    if (!job?._id || typeof navigator.share !== "function") return;
+    const { url, title, text } = getShareInfo(job);
+    try {
+      await navigator.share({ title, text, url });
+      setShowShareMenu(false);
+    } catch (err) {
+      if (err?.name !== "AbortError") {
+        handleCopyJobLink(job);
+      }
+    }
+  };
+
+  useEffect(() => {
+    setShowShareMenu(false);
+    setCopiedJobLink(false);
+  }, [selectedJob]);
+
+  useEffect(() => {
+    if (!showShareMenu) return;
+    const handleOutside = (e) => {
+      if (shareMenuRef.current && !shareMenuRef.current.contains(e.target)) {
+        setShowShareMenu(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, [showShareMenu]);
 
   useEffect(() => {
     const list = jobs || [];
@@ -139,7 +220,9 @@ export default function JobBoard() {
 
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [applying, setApplying] = useState(null);
-  const [filter, setFilter] = useState("all");
+  const [filter, setFilter] = useState(() =>
+    searchParams.get("filter") === "applied" ? "applied" : "all"
+  );
   const [isFirstLoad, setIsFirstLoad] = useState(true);
   const [isSearching, setIsSearching] = useState(false);
 
@@ -229,7 +312,7 @@ export default function JobBoard() {
       else setLoadingMore(true);
 
       try {
-        const d = await getPublishedJobs({ search: debouncedSearch, page, limit: 14 });
+        const d = await getPublishedJobs({ search: debouncedSearch, page, limit: 50 });
         const newJobs = d.jobs || [];
 
         setJobs(prev => page === 1 ? newJobs : [...prev, ...newJobs]);
@@ -249,8 +332,21 @@ export default function JobBoard() {
     }
   }, [debouncedSearch, page]);
 
+  const appliedJobIdSet = useMemo(
+    () => buildAppliedJobSet(applications, jobs),
+    [applications, jobs]
+  );
+
+  const appliedJobsList = useMemo(
+    () => buildAppliedJobsList(applications, jobs),
+    [applications, jobs]
+  );
+
+  const openJobs = useMemo(() => {
+    return jobs.filter((j) => !j.applied && !appliedJobIdSet.has(j._id?.toString()));
+  }, [jobs, appliedJobIdSet]);
+
   const displayedJobs = useMemo(() => {
-    const list = [...jobs];
     const comparator = (a, b) => {
       // Platform jobs (isThirdParty: false) get highest priority
       const aParty = a.isThirdParty ? 1 : 0;
@@ -259,13 +355,45 @@ export default function JobBoard() {
       return (b.matchScore ?? 0) - (a.matchScore ?? 0);
     };
 
+    if (filter === "applied") {
+      const q = debouncedSearch.trim().toLowerCase();
+      const loc = locationSearch.trim().toLowerCase();
+      return appliedJobsList.filter((j) => {
+        const matchSearch = !q ||
+          j.title?.toLowerCase().includes(q) ||
+          j.role?.toLowerCase().includes(q) ||
+          (j.companyName || j.externalCompanyName || "").toLowerCase().includes(q);
+        const matchLoc = !loc || (j.location || "").toLowerCase().includes(loc);
+        return matchSearch && matchLoc;
+      });
+    }
+
     if (filter === "match") {
-      return list
-        .filter((j) => !j.applied && (j.matchScore ?? 0) >= 35)
+      return [...openJobs]
+        .filter((j) => (j.matchScore ?? 0) >= 35)
         .sort(comparator);
     }
-    return list.sort(comparator);
-  }, [jobs, filter]);
+
+    return [...openJobs].sort(comparator);
+  }, [openJobs, appliedJobsList, filter, debouncedSearch, locationSearch]);
+
+  const visibleRecommendedJobs = useMemo(
+    () =>
+      recommendedJobs
+        .filter((j) => !j.applied && !appliedJobIdSet.has(j._id?.toString()))
+        .slice(0, 4),
+    [recommendedJobs, appliedJobIdSet]
+  );
+
+  useEffect(() => {
+    const targetJobId = searchParams.get("jobId");
+    if (!targetJobId || selectedJob) return;
+    const match =
+      jobs.find((j) => j._id?.toString() === targetJobId) ||
+      appliedJobsList.find((j) => j._id?.toString() === targetJobId) ||
+      recommendedJobs.find((j) => j._id?.toString() === targetJobId);
+    if (match) setSelectedJob(match);
+  }, [searchParams, jobs, appliedJobsList, recommendedJobs, selectedJob]);
 
   useEffect(() => {
     getPublishedJobs({ limit: 50 }).then(d => {
@@ -297,7 +425,7 @@ export default function JobBoard() {
         recommended.push(...remaining);
       }
 
-      setRecommendedJobs(recommended.slice(0, 4));
+      setRecommendedJobs(recommended.slice(0, 12));
     }).catch(console.error);
   }, []);
 
@@ -308,6 +436,9 @@ export default function JobBoard() {
       notify.success(res.message || "Application submitted!");
       setJobs((prev) => prev.map((j) => (j._id === jobId ? { ...j, applied: true } : j)));
       setAppliedIds((prev) => [...prev, jobId]);
+      getMyApplications()
+        .then((apps) => setApplications(Array.isArray(apps) ? apps : []))
+        .catch(() => {});
     } catch (e) {
       notify.error(e.response?.data?.message || "Apply failed");
     } finally {
@@ -441,16 +572,67 @@ export default function JobBoard() {
         {/* LEFT COLUMN: Job Cards */}
         <div className="bj-left-col">
 
+          <div className="bj-filter-bar" role="tablist" aria-label="Job filters">
+            <div className="bj-filter-tabs">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={filter === "all"}
+                className={`bj-filter-tab ${filter === "all" ? "active" : ""}`}
+                onClick={() => setFilter("all")}
+              >
+                Open Jobs ({openJobs.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={filter === "match"}
+                className={`bj-filter-tab ${filter === "match" ? "active" : ""}`}
+                onClick={() => setFilter("match")}
+              >
+                Best Matches
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={filter === "applied"}
+                className={`bj-filter-tab ${filter === "applied" ? "active" : ""}`}
+                onClick={() => setFilter("applied")}
+              >
+                Applied Jobs ({appliedJobsList.length})
+              </button>
+            </div>
+          </div>
+
           <div className="bj-jobs-list" style={{ transition: 'opacity 0.2s' }}>
-            {(initialLoading || isSearching) ? (
+            {(initialLoading || (isSearching && filter !== "applied")) ? (
               <Loader />
             ) : displayedJobs.length === 0 ? (
               <EmptyState
                 icon={Briefcase}
-                title={filter === "match" ? "No strong matches yet" : "No open jobs right now"}
-                description={filter === "match" ? "Add skills on Profile or upload your resume to improve matching." : "Check back soon — recruiters are posting new roles."}
-                actionLabel={filter === "match" ? "Complete Profile" : null}
+                title={
+                  filter === "applied"
+                    ? "No applied jobs yet"
+                    : filter === "match"
+                      ? "No strong matches yet"
+                      : "No open jobs right now"
+                }
+                description={
+                  filter === "applied"
+                    ? "Jobs you apply to will appear here for easy reference."
+                    : filter === "match"
+                      ? "Add skills on Profile or upload your resume to improve matching."
+                      : "Check back soon — recruiters are posting new roles."
+                }
+                actionLabel={
+                  filter === "applied"
+                    ? "Browse Open Jobs"
+                    : filter === "match"
+                      ? "Complete Profile"
+                      : null
+                }
                 actionTo={filter === "match" ? "/apply-jobs/profile" : null}
+                onAction={filter === "applied" ? () => setFilter("all") : undefined}
               />
             ) : (
               displayedJobs.map((job) => (
@@ -497,7 +679,7 @@ export default function JobBoard() {
                         <div className="bjc-salary">₹{job.salaryMin || ''} - {job.salaryMax || ''} LPA</div>
                       )}
                       <button className="bjc-bookmark" onClick={(e) => handleToggleSave(job._id, e)}>
-                        <Bookmark size={18} fill={savedIds.includes(job._id) ? "currentColor" : "none"} />
+                        <Bookmark size={18} fill={savedIds.includes(job._id?.toString()) ? "currentColor" : "none"} />
                       </button>
                     </div>
                     {appliedIds.includes(job._id) || job.applied ? (
@@ -518,7 +700,7 @@ export default function JobBoard() {
             )}
           </div>
 
-          {hasMore && !isSearching && !initialLoading && displayedJobs.length > 0 && (
+          {filter !== "applied" && hasMore && !isSearching && !initialLoading && displayedJobs.length > 0 && (
             <div className="bj-load-more" style={{ textAlign: 'center', marginTop: '30px' }}>
               <button
                 onClick={() => setPage(p => p + 1)}
@@ -561,7 +743,7 @@ export default function JobBoard() {
               <a href="#">View all</a>
             </div>
             <div className="bjw-rec-list">
-              {recommendedJobs.length > 0 ? recommendedJobs.map((job) => {
+              {visibleRecommendedJobs.length > 0 ? visibleRecommendedJobs.map((job) => {
                 const compName = job.isThirdParty ? job.externalCompanyName : job.companyName;
                 const salStr = (job.salaryMin > 0 || job.salaryMax > 0) ? `₹${job.salaryMin} - ${job.salaryMax} LPA` : 'Not Disclosed';
 
@@ -574,7 +756,12 @@ export default function JobBoard() {
                       <span className="bjw-rec-sal">{salStr}</span>
                     </div>
                     <div className="bjw-rec-actions">
-                      <Bookmark size={14} className="bjw-rec-book" onClick={(e) => e.stopPropagation()} />
+                      <Bookmark
+                        size={14}
+                        className="bjw-rec-book"
+                        fill={savedIds.includes(job._id?.toString()) ? "currentColor" : "none"}
+                        onClick={(e) => handleToggleSave(job._id, e)}
+                      />
                       <span className="bjw-rec-time">{`${(parseInt(job._id.slice(-5), 16) % 24) + 1}h ago`}</span>
                     </div>
                   </div>
@@ -633,9 +820,146 @@ export default function JobBoard() {
                   {applying === selectedJob._id ? 'Applying...' : 'Apply Now'}
                 </button>
               )}
-              <button className="bj-modal-icon-btn" style={{ padding: '10px', borderRadius: '8px', cursor: 'pointer' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button>
-              <button className="bj-modal-icon-btn" style={{ padding: '10px', borderRadius: '8px', cursor: 'pointer' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"></path></svg></button>
-              <button className="bj-modal-icon-btn" style={{ padding: '10px', borderRadius: '8px', cursor: 'pointer' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg></button>
+              <button
+                type="button"
+                className={`bj-modal-icon-btn ${savedIds.includes(selectedJob._id?.toString()) ? "is-saved" : ""}`}
+                onClick={(e) => handleToggleSave(selectedJob._id, e)}
+                title={savedIds.includes(selectedJob._id?.toString()) ? "Saved" : "Save job"}
+                aria-label="Save job"
+                style={{ padding: '10px', borderRadius: '8px', cursor: 'pointer' }}
+              >
+                <Bookmark size={20} fill={savedIds.includes(selectedJob._id?.toString()) ? "currentColor" : "none"} />
+              </button>
+              <div className="bj-share-wrap" ref={shareMenuRef}>
+                <button
+                  type="button"
+                  className={`bj-modal-icon-btn ${showShareMenu ? "is-active" : ""}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setShowShareMenu((prev) => !prev);
+                  }}
+                  title="Share job"
+                  aria-label="Share job"
+                  aria-expanded={showShareMenu}
+                  style={{ padding: '10px', borderRadius: '8px', cursor: 'pointer' }}
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                </button>
+
+                {showShareMenu && (() => {
+                  const { url, title, text } = getShareInfo(selectedJob);
+                  const encUrl = encodeURIComponent(url);
+                  const encText = encodeURIComponent(text);
+                  const encSubject = encodeURIComponent(`Job Opportunity: ${title}`);
+                  const encBody = encodeURIComponent(`${text}\n\nView & apply here: ${url}`);
+                  return (
+                    <div className="bj-share-popover" onClick={(e) => e.stopPropagation()}>
+                      <div className="bj-share-popover-head">Share this job</div>
+                      <div className="bj-share-grid">
+                        <button
+                          type="button"
+                          className="bj-share-item"
+                          onClick={() => handleCopyJobLink(selectedJob)}
+                        >
+                          <span className={`bj-share-icon ${copiedJobLink ? "bj-share-icon--copied" : "bj-share-icon--copy"}`}>
+                            {copiedJobLink ? <Check size={16} /> : <Link2 size={16} />}
+                          </span>
+                          <span>{copiedJobLink ? "Copied!" : "Copy Link"}</span>
+                        </button>
+
+                        <a
+                          href={`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="bj-share-item"
+                          onClick={() => setShowShareMenu(false)}
+                        >
+                          <span className="bj-share-icon bj-share-icon--wa">
+                            <MessageCircle size={16} />
+                          </span>
+                          <span>WhatsApp</span>
+                        </a>
+
+                        <a
+                          href={`mailto:?subject=${encSubject}&body=${encBody}`}
+                          className="bj-share-item"
+                          onClick={() => setShowShareMenu(false)}
+                        >
+                          <span className="bj-share-icon bj-share-icon--mail">
+                            <Mail size={16} />
+                          </span>
+                          <span>Mail</span>
+                        </a>
+
+                        <a
+                          href={`https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="bj-share-item"
+                          onClick={() => setShowShareMenu(false)}
+                        >
+                          <span className="bj-share-icon bj-share-icon--li">
+                            <Linkedin size={16} />
+                          </span>
+                          <span>LinkedIn</span>
+                        </a>
+
+                        <a
+                          href={`https://t.me/share/url?url=${encUrl}&text=${encText}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="bj-share-item"
+                          onClick={() => setShowShareMenu(false)}
+                        >
+                          <span className="bj-share-icon bj-share-icon--tg">
+                            <Send size={16} />
+                          </span>
+                          <span>Telegram</span>
+                        </a>
+
+                        <a
+                          href={`https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="bj-share-item"
+                          onClick={() => setShowShareMenu(false)}
+                        >
+                          <span className="bj-share-icon bj-share-icon--x">
+                            <Globe size={16} />
+                          </span>
+                          <span>X / Twitter</span>
+                        </a>
+
+                        <a
+                          href={`https://www.facebook.com/sharer/sharer.php?u=${encUrl}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="bj-share-item"
+                          onClick={() => setShowShareMenu(false)}
+                        >
+                          <span className="bj-share-icon bj-share-icon--fb">
+                            <Share2 size={16} />
+                          </span>
+                          <span>Facebook</span>
+                        </a>
+
+                        {typeof navigator.share === "function" && (
+                          <button
+                            type="button"
+                            className="bj-share-item"
+                            onClick={() => handleNativeShare(selectedJob)}
+                          >
+                            <span className="bj-share-icon bj-share-icon--more">
+                              <Share2 size={16} />
+                            </span>
+                            <span>More</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
+              </div>
             </div>
 
             <h3 className="bj-modal-heading" style={{ fontSize: '1.2rem', marginBottom: '1rem' }}>Location</h3>

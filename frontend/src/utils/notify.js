@@ -11,6 +11,7 @@ const BASE_OPTS = {
 };
 
 function show(message, type) {
+  if (type === "success") return;
   toast.dismiss();
   toast(
     ({ closeToast }) =>
@@ -20,7 +21,7 @@ function show(message, type) {
 }
 
 export const notify = {
-  success: (msg) => show(msg, "success"),
+  success: () => {},
   error: (msg) => show(msg, "error"),
   warning: (msg) => show(msg, "warning"),
   info: (msg) => show(msg, "info"),

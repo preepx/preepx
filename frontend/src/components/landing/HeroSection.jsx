@@ -15,7 +15,7 @@ function HeroSection({ onRecruiterClick }) {
   };
 
   return (
-    <section className="relative flex items-start lg:items-center justify-center px-4 sm:px-6 overflow-hidden lg:min-h-[calc(100vh-70px)] bg-transparent" style={{ paddingTop: '60px', paddingBottom: '40px' }}>
+    <section className="relative flex items-start lg:items-center justify-center px-4 sm:px-6 overflow-hidden lg:min-h-[calc(100vh-70px)] bg-transparent" style={{ paddingTop: '60px', paddingBottom: '40px', paddingLeft: 'clamp(16px, 4vw, 24px)', paddingRight: 'clamp(16px, 4vw, 24px)' }}>
       <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 text-left">
         {/* Left Column: Heading, Subtitle & Buttons */}
         <div className="flex-1 w-full max-w-xl lg:translate-x-12 text-center lg:text-left">
@@ -41,11 +41,11 @@ function HeroSection({ onRecruiterClick }) {
           {/* Action Buttons & Feature Tags Section (Centered relative to the buttons) */}
           <div className="w-full sm:max-w-[412px] mx-auto lg:mx-0" style={{ marginTop: '16px' }}>
             {/* Action Buttons */}
-            <div className="flex flex-row gap-2 sm:gap-3 mb-5 justify-between flex-nowrap w-full">
-              <div className="flex flex-col gap-1 items-center flex-1 w-full sm:w-[195px] lg:w-[200px]">
+            <div className="flex flex-row gap-2.5 sm:gap-3 mb-5 justify-between flex-nowrap w-full">
+              <div className="flex flex-col gap-1 items-center flex-1 min-w-0 w-full sm:w-[195px] lg:w-[200px]">
                 <button
                   onClick={() => navigate('/auth?role=candidate')}
-                  className="group relative inline-flex items-center justify-center text-white transition-all transform hover:-translate-y-0.5 overflow-hidden hover:opacity-90 leading-none w-full h-[38px] sm:h-[46px]"
+                  className="group relative inline-flex items-center justify-center text-white transition-all transform hover:-translate-y-0.5 overflow-hidden hover:opacity-90 leading-none w-full h-[36px] sm:h-[46px]"
                   style={{
                     background: 'linear-gradient(90deg, #3D5EFF 0%, #6017C7 100%)',
                     gap: '4px',
@@ -55,22 +55,22 @@ function HeroSection({ onRecruiterClick }) {
                     boxSizing: 'border-box',
                     fontFamily: 'Inter, sans-serif',
                     fontWeight: 500,
-                    fontSize: 'clamp(9px, 2.5vw, 15px)',
+                    fontSize: 'clamp(10px, 2.8vw, 15px)',
                     letterSpacing: '0px',
                     whiteSpace: 'nowrap'
                   }}
                 >
-                  <img src="/landing/Vector.svg" alt="Candidate" className="w-[10px] h-[10px] min-[360px]:w-[12px] min-[360px]:h-[12px] sm:w-[16px] sm:h-[16px]" />
+                  <img src="/landing/Vector.svg" alt="Candidate" className="w-[11px] h-[11px] min-[360px]:w-[12px] min-[360px]:h-[12px] sm:w-[16px] sm:h-[16px] flex-shrink-0" />
                   <span>I'm a Candidate</span>
                   <span className="ml-0.5 sm:ml-1">→</span>
                 </button>
                 <span className="text-[7.5px] min-[360px]:text-[8.5px] sm:text-[11px] text-[#555] font-medium text-center block w-full leading-tight">Start preparing for your dream role</span>
               </div>
 
-              <div className="flex flex-col gap-1 items-center flex-1 w-full sm:w-[195px] lg:w-[200px]">
+              <div className="flex flex-col gap-1 items-center flex-1 min-w-0 w-full sm:w-[195px] lg:w-[200px]">
                 <button
                   onClick={handleRecruiterClick}
-                  className="group relative inline-flex items-center justify-center text-white transition-all transform hover:-translate-y-0.5 overflow-hidden hover:opacity-90 leading-none w-full h-[38px] sm:h-[46px]"
+                  className="group relative inline-flex items-center justify-center text-white transition-all transform hover:-translate-y-0.5 overflow-hidden hover:opacity-90 leading-none w-full h-[36px] sm:h-[46px]"
                   style={{
                     background: 'linear-gradient(90deg, #3D5EFF 0%, #6017C7 100%)',
                     gap: '4px',
@@ -80,12 +80,12 @@ function HeroSection({ onRecruiterClick }) {
                     boxSizing: 'border-box',
                     fontFamily: 'Inter, sans-serif',
                     fontWeight: 500,
-                    fontSize: 'clamp(9px, 2.5vw, 15px)',
+                    fontSize: 'clamp(10px, 2.8vw, 15px)',
                     letterSpacing: '0px',
                     whiteSpace: 'nowrap'
                   }}
                 >
-                  <img src="/landing/fluent-mdl2_add-work.svg" alt="Recruiter" className="w-[10px] h-[10px] min-[360px]:w-[12px] min-[360px]:h-[12px] sm:w-[16px] sm:h-[16px]" />
+                  <img src="/landing/fluent-mdl2_add-work.svg" alt="Recruiter" className="w-[11px] h-[11px] min-[360px]:w-[12px] min-[360px]:h-[12px] sm:w-[16px] sm:h-[16px] flex-shrink-0" />
                   <span>I'm a Recruiter</span>
                   <span className="ml-0.5 sm:ml-1">→</span>
                 </button>

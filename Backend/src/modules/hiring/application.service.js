@@ -1,5 +1,6 @@
 const Job = require("../../../models/Job");
 const JobApplication = require("../../../models/JobApplication");
+const RecruiterInterview = require("../../../models/RecruiterInterview");
 const User = require("../../../models/User");
 const Recruiter = require("../../../models/Recruiter");
 const matchingService = require("./matching.service");
@@ -190,9 +191,12 @@ const getMyApplications = async (userId) => {
 };
 
 const getApplicationStats = async (userId) => {
-  const apps = await JobApplication.find({ userId }).lean();
+  const [apps, manualInterviewCount] = await Promise.all([
+    JobApplication.find({ userId }).lean(),
+    RecruiterInterview.countDocuments({ userId }),
+  ]);
   const isAssessment = (s) => ["assessment_sent", "assessment_in_progress", "assessment_completed"].includes(s);
-  const isInterview = (s) => ["ai_interview", "interview"].includes(s);
+  const isAiInterview = (a) => a.status === "ai_interview" || Boolean(a.aiInterviewId) || (a.aiInterviewScore && a.aiInterviewScore > 0);
   const isActive = (s) => !["rejected", "archived"].includes(s);
 
   let totalActiveJobs = 0;
@@ -213,7 +217,9 @@ const getApplicationStats = async (userId) => {
     shortlisted: apps.filter((a) => a.status === "shortlisted").length,
     assessments: apps.filter((a) => isAssessment(a.status)).length,
     assessmentsPending: apps.filter((a) => ["assessment_sent", "assessment_in_progress"].includes(a.status)).length,
-    interviews: apps.filter((a) => isInterview(a.status)).length,
+    interviews: apps.filter(isAiInterview).length + manualInterviewCount,
+    aiInterviewsCount: apps.filter(isAiInterview).length,
+    manualInterviewsCount: manualInterviewCount,
     rejected: apps.filter((a) => a.status === "rejected").length,
     hired: apps.filter((a) => ["hired", "selected", "offered"].includes(a.status)).length,
     inProgress: apps.filter((a) => isActive(a.status) && a.status !== "applied" && a.status !== "matched").length,
@@ -228,27 +234,35 @@ const getSavedJobs = async (userId) => {
     select: "title role location workMode experienceMin experienceMax requiredSkills skills status companyName externalCompanyName isThirdParty externalCompanyLogo salaryMin salaryMax createdAt postedAt"
   }).lean();
   if (!user) throw new NotFoundError("User not found");
-  return user.savedJobs || [];
+  return (user.savedJobs || []).filter(Boolean);
 };
 
 const toggleSaveJob = async (userId, jobId) => {
-  const user = await User.findById(userId);
+  const user = await User.findById(userId).select("savedJobs").lean();
   if (!user) throw new NotFoundError("User not found");
-  
+
   // ensure job exists
-  const job = await Job.findById(jobId);
+  const job = await Job.findById(jobId).select("_id").lean();
   if (!job) throw new NotFoundError("Job not found");
 
-  const idx = user.savedJobs.indexOf(jobId);
-  let saved = false;
-  if (idx > -1) {
-    user.savedJobs.splice(idx, 1);
-  } else {
-    user.savedJobs.push(jobId);
-    saved = true;
-  }
-  await user.save();
-  return { saved, jobId };
+  const alreadySaved = (user.savedJobs || []).some(
+    (id) => id && id.toString() === jobId.toString()
+  );
+
+  const update = alreadySaved
+    ? { $pull: { savedJobs: job._id } }
+    : { $addToSet: { savedJobs: job._id } };
+
+  const updated = await User.findByIdAndUpdate(userId, update, {
+    new: true,
+    select: "savedJobs",
+  }).lean();
+
+  return {
+    saved: !alreadySaved,
+    jobId: job._id.toString(),
+    savedCount: (updated?.savedJobs || []).length,
+  };
 };
 
 module.exports = {

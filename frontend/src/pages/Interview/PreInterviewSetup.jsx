@@ -24,15 +24,27 @@ const PreInterviewSetup = () => {
   const [cameraGranted, setCameraGranted] = useState(false);
   const [micGranted, setMicGranted] = useState(false);
   const [denied, setDenied] = useState(false);
+  const [micDenied, setMicDenied] = useState(false);
   const [checking, setChecking] = useState(false);
 
   const [showAllNotes, setShowAllNotes] = useState(false);
   const streamRef = useRef(null);
   const videoRef = useRef(null);
 
+  const [isMobileView, setIsMobileView] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 768 : false
+  );
+  const fullscreenSupported =
+    typeof document !== 'undefined' &&
+    Boolean(
+      document.documentElement?.requestFullscreen ||
+      document.documentElement?.webkitRequestFullscreen ||
+      document.documentElement?.msRequestFullscreen
+    );
   const [isFullScreen, setIsFullScreen] = useState(true);
 
   const enterFullScreen = () => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) return;
     try {
       const doc = document.documentElement;
       if (
@@ -63,18 +75,24 @@ const PreInterviewSetup = () => {
       setIsFullScreen(isFull);
     };
 
+    const handleResize = () => setIsMobileView(window.innerWidth <= 768);
+    window.addEventListener('resize', handleResize);
+
     document.addEventListener('fullscreenchange', handleFullScreenChange);
     document.addEventListener('webkitfullscreenchange', handleFullScreenChange);
     document.addEventListener('mozfullscreenchange', handleFullScreenChange);
     document.addEventListener('MSFullscreenChange', handleFullScreenChange);
 
-    enterFullScreen(); // Try on mount
+    if (window.innerWidth > 768) {
+      enterFullScreen(); // Try on mount for desktop
+    }
 
     navigator.permissions?.query({ name: 'camera' }).then((res) => {
       if (res.state === 'granted') requestCamera();
     }).catch(() => { });
 
     return () => {
+      window.removeEventListener('resize', handleResize);
       document.removeEventListener('fullscreenchange', handleFullScreenChange);
       document.removeEventListener('webkitfullscreenchange', handleFullScreenChange);
       document.removeEventListener('mozfullscreenchange', handleFullScreenChange);
@@ -91,17 +109,19 @@ const PreInterviewSetup = () => {
   }, []);
 
   const requestCamera = async () => {
-    enterFullScreen();
     setChecking(true);
     setDenied(false);
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } } });
       if (streamRef.current) {
         stream.getTracks().forEach(t => streamRef.current.addTrack(t));
       } else {
         streamRef.current = stream;
       }
       setCameraGranted(true);
+      if (videoRef.current && videoRef.current.srcObject !== streamRef.current) {
+        videoRef.current.srcObject = streamRef.current;
+      }
     } catch (err) {
       console.error('Camera access denied:', err);
       setDenied(true);
@@ -111,8 +131,8 @@ const PreInterviewSetup = () => {
   };
 
   const requestAudio = async () => {
-    enterFullScreen();
     setChecking(true);
+    setMicDenied(false);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (streamRef.current) {
@@ -123,6 +143,7 @@ const PreInterviewSetup = () => {
       setMicGranted(true);
     } catch (err) {
       console.error('Audio access denied:', err);
+      setMicDenied(true);
     } finally {
       setChecking(false);
     }
@@ -135,10 +156,11 @@ const PreInterviewSetup = () => {
   };
 
   const ready = cameraGranted && micGranted;
+  const showFullscreenWarning = !isMobileView && fullscreenSupported && ready && !isFullScreen;
 
   return (
     <>
-      {!isFullScreen && (
+      {showFullscreenWarning && (
         <div className="pis-fullscreen-warning">
           <div className="pis-fullscreen-warning-box">
             <div className="pis-warning-icon-wrap">
@@ -201,6 +223,10 @@ const PreInterviewSetup = () => {
                   <div className="pis-card-content">
                     <h3 className="pis-card-title">Audio Check</h3>
                     <p className="pis-card-desc">Required to ensure your microphone is working correctly and audio can be captured during the assessment.</p>
+
+                    {cameraGranted && !micGranted && micDenied && (
+                      <p className="pis-error-text">Microphone access was denied.</p>
+                    )}
 
                     {cameraGranted && !micGranted && (
                       <button

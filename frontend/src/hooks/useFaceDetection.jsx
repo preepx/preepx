@@ -8,22 +8,25 @@ export const useFaceDetection = (webcamRefs, isActive, onViolation) => {
   const [faceWarning, setFaceWarning] = useState(null);
   const [model, setModel] = useState(null);
   const detectIntervalRef = useRef(null);
+  const inFlightRef = useRef(false);
   const warningCountRef = useRef(0);
   const warningActiveRef = useRef(false);
   const navigate = useNavigate();
   
   // Load model once
   useEffect(() => {
+    let cancelled = false;
     const loadModel = async () => {
       try {
         await tf.ready();
         const loadedModel = await blazeface.load();
-        setModel(loadedModel);
+        if (!cancelled) setModel(loadedModel);
       } catch (err) {
         console.error("Failed to load blazeface model", err);
       }
     };
     loadModel();
+    return () => { cancelled = true; };
   }, []);
 
   // Run detection loop
@@ -35,16 +38,19 @@ export const useFaceDetection = (webcamRefs, isActive, onViolation) => {
         clearInterval(detectIntervalRef.current);
         detectIntervalRef.current = null;
       }
+      inFlightRef.current = false;
       setFaceWarning(null); // Clear warnings if not active
       return;
     }
 
     const detect = async () => {
+      if (inFlightRef.current) return;
       // Find the first valid video element that is actually visible (videoWidth > 0)
       const activeRef = refsArray.find(ref => ref?.current?.video?.readyState === 4 && ref?.current?.video?.videoWidth > 0);
       if (!activeRef) return;
       
       const video = activeRef.current.video;
+      inFlightRef.current = true;
       
       try {
         const predictions = await model.estimateFaces(video, false);
@@ -91,10 +97,13 @@ export const useFaceDetection = (webcamRefs, isActive, onViolation) => {
         }
       } catch (err) {
         // Ignore frame errors silently
+      } finally {
+        inFlightRef.current = false;
       }
     };
 
-    detectIntervalRef.current = setInterval(detect, 1000); // Check every second
+    const intervalMs = typeof window !== 'undefined' && window.innerWidth <= 768 ? 2500 : 1500;
+    detectIntervalRef.current = setInterval(detect, intervalMs);
 
     return () => {
       if (detectIntervalRef.current) {

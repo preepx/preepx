@@ -1158,3 +1158,59 @@
 [data-theme="dark"] .ajd-hm-sub {
     color: #94a3b8 !important;
 }
+
+/* ─── DASHBOARD JOB FILTER TABS ─── */
+.ajd-job-filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f1f5f9;
+    flex-wrap: wrap;
+}
+
+.ajd-job-filter-btn {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.ajd-job-filter-btn:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.ajd-job-filter-btn.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .ajd-job-filters {
+    border-bottom-color: #334155;
+}
+
+[data-theme="dark"] .ajd-job-filter-btn {
+    background: #1e293b;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+[data-theme="dark"] .ajd-job-filter-btn:hover {
+    background: #334155;
+    color: #f8fafc;
+}
+
+[data-theme="dark"] .ajd-job-filter-btn.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}

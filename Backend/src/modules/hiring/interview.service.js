@@ -62,4 +62,34 @@ const updateInterview = async (recruiterId, interviewId, data) => {
   return interview;
 };
 
-module.exports = { scheduleInterview, getInterviews, updateInterview };
+const getCandidateInterviews = async (userId) => {
+  const [apps, manualDocs] = await Promise.all([
+    JobApplication.find({
+      userId,
+      $or: [
+        { status: "ai_interview" },
+        { aiInterviewId: { $exists: true, $ne: null } },
+        { aiInterviewScore: { $gt: 0 } },
+      ],
+    })
+      .populate("jobId", "title role location workMode companyName externalCompanyName isThirdParty")
+      .populate("aiInterviewId")
+      .populate("recruiterId", "companyName fullName")
+      .sort({ updatedAt: -1, createdAt: -1 })
+      .lean(),
+    RecruiterInterview.find({ userId })
+      .populate("jobId", "title role location workMode companyName")
+      .populate("companyId", "name logo")
+      .populate("recruiterId", "companyName fullName email")
+      .populate("applicationId", "matchScore status")
+      .sort({ scheduledAt: -1, createdAt: -1 })
+      .lean(),
+  ]);
+
+  return {
+    aiInterviews: apps || [],
+    manualInterviews: manualDocs || [],
+  };
+};
+
+module.exports = { scheduleInterview, getInterviews, updateInterview, getCandidateInterviews };

@@ -26,9 +26,11 @@ const InterviewModal = ({ onClose, onSuccess }) => {
   useEffect(() => {
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
+    window.dispatchEvent(new CustomEvent("notification-modal-toggle", { detail: { open: true } }));
     return () => {
       document.body.style.overflow = "unset";
       document.documentElement.style.overflow = "unset";
+      window.dispatchEvent(new CustomEvent("notification-modal-toggle", { detail: { open: false } }));
     };
   }, []);
 

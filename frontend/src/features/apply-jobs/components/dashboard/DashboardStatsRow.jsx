@@ -43,8 +43,8 @@ export default function DashboardStatsRow({
       bg: "#fef3c7",
       label: "Interviews",
       val: interviewsCount,
-      sub: "Upcoming rounds",
-      to: "/apply-jobs/assessments",
+      sub: "AI & Manual rounds",
+      to: "/apply-jobs/interviews",
     },
   ];
 
