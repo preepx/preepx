@@ -5,73 +5,774 @@
     {
       "id": "netflix-mcq-1",
       "type": "mcq",
-      "title": "Time complexity of binary search",
+      "title": "What is the average time complexity of hash map lookup?",
       "difficulty": "Easy",
-      "topic": "DSA",
+      "topic": "Data Structures",
       "options": [
-        "O(n)",
+        "O(1)",
         "O(log n)",
-        "O(n log n)",
-        "O(1)"
+        "O(n)",
+        "O(n log n)"
       ],
-      "answer": 1,
-      "explanation": "Binary search halves the search space each step, so it runs in O(log n)."
+      "answer": 0,
+      "explanation": "Average lookup is constant time with a suitable hash distribution; worst-case behavior can be linear."
     },
     {
       "id": "netflix-mcq-2",
       "type": "mcq",
-      "title": "Which data structure is best for LRU cache?",
-      "difficulty": "Medium",
-      "topic": "System Design",
+      "title": "Which data structure is commonly used to implement an LRU cache?",
+      "difficulty": "Easy",
+      "topic": "Data Structures",
       "options": [
-        "Array + HashMap",
-        "HashMap + Doubly Linked List",
-        "Binary Heap",
-        "Stack only"
+        "Hash map + doubly linked list",
+        "Stack only",
+        "Queue only",
+        "Binary search tree only"
       ],
-      "answer": 1,
-      "explanation": "An LRU cache needs O(1) get/put. HashMap plus a doubly linked list supports both."
+      "answer": 0,
+      "explanation": "A hash map gives direct lookup and a doubly linked list supports O(1) recency updates and eviction."
     },
     {
       "id": "netflix-mcq-3",
       "type": "mcq",
-      "title": "HTTP 429 typically means",
+      "title": "Which traversal finds shortest paths in an unweighted graph?",
       "difficulty": "Easy",
-      "topic": "Web",
+      "topic": "Graphs",
       "options": [
-        "Unauthorized",
-        "Not Found",
-        "Too Many Requests",
-        "Gateway Timeout"
+        "DFS",
+        "BFS",
+        "Preorder",
+        "Topological sort"
+      ],
+      "answer": 1,
+      "explanation": "BFS explores vertices in increasing edge distance from the source."
+    },
+    {
+      "id": "netflix-mcq-4",
+      "type": "mcq",
+      "title": "What is the time complexity of binary search on a sorted array?",
+      "difficulty": "Easy",
+      "topic": "Algorithms",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 1,
+      "explanation": "Each comparison halves the remaining search interval."
+    },
+    {
+      "id": "netflix-mcq-5",
+      "type": "mcq",
+      "title": "Which technique detects a cycle in a linked list using O(1) extra space?",
+      "difficulty": "Easy",
+      "topic": "Linked Lists",
+      "options": [
+        "Floyd's slow and fast pointers",
+        "Kadane's algorithm",
+        "Binary search",
+        "Merge sort"
+      ],
+      "answer": 0,
+      "explanation": "Floyd's algorithm uses two pointers moving at different speeds."
+    },
+    {
+      "id": "netflix-mcq-6",
+      "type": "mcq",
+      "title": "What does topological sorting produce?",
+      "difficulty": "Easy",
+      "topic": "Graphs",
+      "options": [
+        "A linear ordering respecting DAG edges",
+        "A minimum spanning tree",
+        "A shortest path tree",
+        "A cycle"
+      ],
+      "answer": 0,
+      "explanation": "For each directed edge u to v, u appears before v in a valid topological ordering."
+    },
+    {
+      "id": "netflix-mcq-7",
+      "type": "mcq",
+      "title": "Which data structure is suitable for repeatedly retrieving the smallest element?",
+      "difficulty": "Easy",
+      "topic": "Heaps",
+      "options": [
+        "Min-heap",
+        "Stack",
+        "Queue",
+        "Trie"
+      ],
+      "answer": 0,
+      "explanation": "A min-heap keeps the minimum element at its root."
+    },
+    {
+      "id": "netflix-mcq-8",
+      "type": "mcq",
+      "title": "What is memoization used for?",
+      "difficulty": "Easy",
+      "topic": "Dynamic Programming",
+      "options": [
+        "Caching repeated subproblem results",
+        "Sorting an array",
+        "Avoiding all recursion",
+        "Encrypting values"
+      ],
+      "answer": 0,
+      "explanation": "Memoization avoids recomputing subproblems by storing their results."
+    },
+    {
+      "id": "netflix-mcq-9",
+      "type": "mcq",
+      "title": "Which SQL clause filters rows before grouping?",
+      "difficulty": "Easy",
+      "topic": "SQL",
+      "options": [
+        "HAVING",
+        "WHERE",
+        "ORDER BY",
+        "LIMIT"
+      ],
+      "answer": 1,
+      "explanation": "WHERE filters input rows before aggregation."
+    },
+    {
+      "id": "netflix-mcq-10",
+      "type": "mcq",
+      "title": "Which SQL clause filters groups after aggregation?",
+      "difficulty": "Easy",
+      "topic": "SQL",
+      "options": [
+        "WHERE",
+        "JOIN",
+        "HAVING",
+        "DISTINCT"
       ],
       "answer": 2,
-      "explanation": "429 Too Many Requests is returned when rate limits are exceeded."
+      "explanation": "HAVING applies conditions to aggregated groups."
+    },
+    {
+      "id": "netflix-mcq-11",
+      "type": "mcq",
+      "title": "What is the purpose of a database index?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "Speed up selected data retrieval",
+        "Encrypt rows",
+        "Guarantee no duplicate data",
+        "Replace transactions"
+      ],
+      "answer": 0,
+      "explanation": "Indexes can speed up reads but add storage and write overhead."
+    },
+    {
+      "id": "netflix-mcq-12",
+      "type": "mcq",
+      "title": "Which property ensures committed transaction data survives a crash?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "Atomicity",
+        "Consistency",
+        "Isolation",
+        "Durability"
+      ],
+      "answer": 3,
+      "explanation": "Durability is the ACID property that protects committed changes."
+    },
+    {
+      "id": "netflix-mcq-13",
+      "type": "mcq",
+      "title": "What does horizontal scaling mean?",
+      "difficulty": "Easy",
+      "topic": "System Design",
+      "options": [
+        "Adding more service instances",
+        "Increasing RAM on one machine",
+        "Reducing replicas",
+        "Removing load balancers"
+      ],
+      "answer": 0,
+      "explanation": "Horizontal scaling adds machines or instances to increase capacity."
+    },
+    {
+      "id": "netflix-mcq-14",
+      "type": "mcq",
+      "title": "What is the role of a load balancer?",
+      "difficulty": "Easy",
+      "topic": "System Design",
+      "options": [
+        "Distribute incoming requests across instances",
+        "Store passwords",
+        "Compile source code",
+        "Normalize database tables"
+      ],
+      "answer": 0,
+      "explanation": "A load balancer spreads traffic and can improve availability."
+    },
+    {
+      "id": "netflix-mcq-15",
+      "type": "mcq",
+      "title": "What is a cache stampede?",
+      "difficulty": "Easy",
+      "topic": "Caching",
+      "options": [
+        "Many requests recompute an expired cache entry simultaneously",
+        "A cache stores sorted data",
+        "A cache never expires",
+        "A database index is missing"
+      ],
+      "answer": 0,
+      "explanation": "A popular key expiring can cause many requests to hit the backing store together."
+    },
+    {
+      "id": "netflix-mcq-16",
+      "type": "mcq",
+      "title": "Which technique can reduce cache stampedes?",
+      "difficulty": "Easy",
+      "topic": "Caching",
+      "options": [
+        "Request coalescing and TTL jitter",
+        "Deleting all indexes",
+        "Disabling monitoring",
+        "Retrying every request immediately"
+      ],
+      "answer": 0,
+      "explanation": "Coalescing duplicate work and staggering expirations reduce synchronized recomputation."
+    },
+    {
+      "id": "netflix-mcq-17",
+      "type": "mcq",
+      "title": "What is the purpose of a circuit breaker?",
+      "difficulty": "Easy",
+      "topic": "Resilience",
+      "options": [
+        "Temporarily stop calls to an unhealthy dependency",
+        "Encrypt database files",
+        "Sort requests",
+        "Create user sessions"
+      ],
+      "answer": 0,
+      "explanation": "A circuit breaker prevents repeated calls from worsening dependency failures."
+    },
+    {
+      "id": "netflix-mcq-18",
+      "type": "mcq",
+      "title": "What is a message queue useful for?",
+      "difficulty": "Easy",
+      "topic": "Distributed Systems",
+      "options": [
+        "Decoupling asynchronous producers and consumers",
+        "Replacing authorization",
+        "Making every operation synchronous",
+        "Rendering video frames"
+      ],
+      "answer": 0,
+      "explanation": "Queues buffer work and decouple services, while consumers must handle retries and duplicates."
+    },
+    {
+      "id": "netflix-mcq-19",
+      "type": "mcq",
+      "title": "What does eventual consistency mean?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Replicas converge if updates stop and propagation succeeds",
+        "Every read is always latest",
+        "All transactions are serializable",
+        "Writes cannot be delayed"
+      ],
+      "answer": 0,
+      "explanation": "Eventual consistency permits temporary divergence before replicas converge."
+    },
+    {
+      "id": "netflix-mcq-20",
+      "type": "mcq",
+      "title": "What does p99 latency represent?",
+      "difficulty": "Medium",
+      "topic": "Observability",
+      "options": [
+        "Latency below which 99% of requests complete",
+        "Average CPU utilization",
+        "Total request count",
+        "Median response size"
+      ],
+      "answer": 0,
+      "explanation": "The 99th percentile highlights slow requests hidden by averages."
+    },
+    {
+      "id": "netflix-mcq-21",
+      "type": "mcq",
+      "title": "What is a CDN primarily used for?",
+      "difficulty": "Medium",
+      "topic": "Streaming Infrastructure",
+      "options": [
+        "Caching and delivering content closer to viewers",
+        "Storing passwords",
+        "Running SQL joins",
+        "Issuing payment cards"
+      ],
+      "answer": 0,
+      "explanation": "A content delivery network caches and serves content from geographically distributed edge locations."
+    },
+    {
+      "id": "netflix-mcq-22",
+      "type": "mcq",
+      "title": "What is adaptive bitrate streaming?",
+      "difficulty": "Medium",
+      "topic": "Streaming Infrastructure",
+      "options": [
+        "Changing video bitrate based on network and device conditions",
+        "Encoding every video at one fixed bitrate",
+        "Increasing frame rate without re-encoding",
+        "Downloading every quality at once"
+      ],
+      "answer": 0,
+      "explanation": "The player switches among encoded renditions to balance quality and rebuffering."
+    },
+    {
+      "id": "netflix-mcq-23",
+      "type": "mcq",
+      "title": "What is a manifest in HTTP adaptive streaming?",
+      "difficulty": "Medium",
+      "topic": "Streaming Infrastructure",
+      "options": [
+        "A file describing available media segments and renditions",
+        "A database backup",
+        "A TLS certificate",
+        "A user profile"
+      ],
+      "answer": 0,
+      "explanation": "A manifest describes media variants and segment locations for the player."
+    },
+    {
+      "id": "netflix-mcq-24",
+      "type": "mcq",
+      "title": "What does DRM generally provide in streaming services?",
+      "difficulty": "Medium",
+      "topic": "Streaming Security",
+      "options": [
+        "Content protection and license-controlled playback",
+        "Faster DNS resolution",
+        "Database sharding",
+        "Video compression"
+      ],
+      "answer": 0,
+      "explanation": "Digital rights management controls access to protected media through licenses and keys."
+    },
+    {
+      "id": "netflix-mcq-25",
+      "type": "mcq",
+      "title": "What is a common purpose of video transcoding?",
+      "difficulty": "Medium",
+      "topic": "Streaming Infrastructure",
+      "options": [
+        "Creating multiple codecs, resolutions, or bitrates",
+        "Authenticating users",
+        "Balancing database writes",
+        "Compressing log files only"
+      ],
+      "answer": 0,
+      "explanation": "Transcoding creates renditions suited to different devices, bandwidths, and playback formats."
+    },
+    {
+      "id": "netflix-mcq-26",
+      "type": "mcq",
+      "title": "Which HTTP status code indicates that a requested resource was not found?",
+      "difficulty": "Medium",
+      "topic": "Backend",
+      "options": [
+        "200",
+        "301",
+        "404",
+        "503"
+      ],
+      "answer": 2,
+      "explanation": "404 indicates that the server cannot find the requested resource."
+    },
+    {
+      "id": "netflix-mcq-27",
+      "type": "mcq",
+      "title": "Which HTTP method is designed to be idempotent?",
+      "difficulty": "Medium",
+      "topic": "Backend",
+      "options": [
+        "POST",
+        "PUT",
+        "PATCH",
+        "CONNECT"
+      ],
+      "answer": 1,
+      "explanation": "PUT is intended to be idempotent when repeated with the same representation."
+    },
+    {
+      "id": "netflix-mcq-28",
+      "type": "mcq",
+      "title": "Why use idempotency keys in APIs?",
+      "difficulty": "Medium",
+      "topic": "Backend",
+      "options": [
+        "Prevent duplicate effects when a client retries",
+        "Encrypt the request",
+        "Increase payload size",
+        "Replace authentication"
+      ],
+      "answer": 0,
+      "explanation": "The server recognizes repeated requests with the same key and avoids repeating side effects."
+    },
+    {
+      "id": "netflix-mcq-29",
+      "type": "mcq",
+      "title": "What is the purpose of OAuth 2.0?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "Delegated authorization",
+        "Video transcoding",
+        "Database replication",
+        "DNS caching"
+      ],
+      "answer": 0,
+      "explanation": "OAuth enables a client to obtain scoped authorization to access resources."
+    },
+    {
+      "id": "netflix-mcq-30",
+      "type": "mcq",
+      "title": "What is the principle of least privilege?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "Grant only the access required for a task",
+        "Give all users administrator access",
+        "Share one root account",
+        "Disable authorization"
+      ],
+      "answer": 0,
+      "explanation": "Least privilege limits the impact of compromised identities and mistakes."
+    },
+    {
+      "id": "netflix-mcq-31",
+      "type": "mcq",
+      "title": "Which practice is appropriate for storing passwords?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "Salted, purpose-built password hashing",
+        "Plaintext storage",
+        "Base64 encoding",
+        "Reversible encryption with a hard-coded key"
+      ],
+      "answer": 0,
+      "explanation": "Use a modern password hashing algorithm with unique salts and suitable work factors."
+    },
+    {
+      "id": "netflix-mcq-32",
+      "type": "mcq",
+      "title": "What does TLS protect?",
+      "difficulty": "Medium",
+      "topic": "Networking",
+      "options": [
+        "Confidentiality and integrity of data in transit",
+        "Database normalization",
+        "Video resolution",
+        "CPU scheduling"
+      ],
+      "answer": 0,
+      "explanation": "TLS protects network communication and authenticates the server."
+    },
+    {
+      "id": "netflix-mcq-33",
+      "type": "mcq",
+      "title": "Which protocol is connection-oriented and provides ordered reliable delivery?",
+      "difficulty": "Medium",
+      "topic": "Networking",
+      "options": [
+        "UDP",
+        "TCP",
+        "IP",
+        "DNS"
+      ],
+      "answer": 1,
+      "explanation": "TCP provides a reliable ordered byte stream."
+    },
+    {
+      "id": "netflix-mcq-34",
+      "type": "mcq",
+      "title": "What is a race condition?",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "options": [
+        "An outcome depends on timing of concurrent operations",
+        "A sorted SQL query",
+        "A cache hit",
+        "A compile-time warning"
+      ],
+      "answer": 0,
+      "explanation": "Unsynchronized shared-state access can produce timing-dependent results."
+    },
+    {
+      "id": "netflix-mcq-35",
+      "type": "mcq",
+      "title": "What does a mutex provide?",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "options": [
+        "Mutual exclusion around a critical section",
+        "Automatic replication",
+        "Network encryption",
+        "Load balancing"
+      ],
+      "answer": 0,
+      "explanation": "A mutex allows only one owner at a time for protected code."
+    },
+    {
+      "id": "netflix-mcq-36",
+      "type": "mcq",
+      "title": "What is the main purpose of Kubernetes?",
+      "difficulty": "Medium",
+      "topic": "Cloud & DevOps",
+      "options": [
+        "Orchestrate containerized workloads",
+        "Design relational schemas",
+        "Encode video",
+        "Issue user tokens"
+      ],
+      "answer": 0,
+      "explanation": "Kubernetes automates deployment, scaling, and management of containerized applications."
+    },
+    {
+      "id": "netflix-mcq-37",
+      "type": "mcq",
+      "title": "What is CI/CD intended to automate?",
+      "difficulty": "Medium",
+      "topic": "Cloud & DevOps",
+      "options": [
+        "Build, test, and delivery workflows",
+        "All code review decisions",
+        "Production incident response only",
+        "Database schema design"
+      ],
+      "answer": 0,
+      "explanation": "CI/CD makes validation and delivery repeatable; it does not guarantee bug-free releases."
+    },
+    {
+      "id": "netflix-mcq-38",
+      "type": "mcq",
+      "title": "What is a blue-green deployment?",
+      "difficulty": "Medium",
+      "topic": "Cloud & DevOps",
+      "options": [
+        "Switching traffic between two production-like environments",
+        "Deploying only on Fridays",
+        "Updating every server simultaneously without rollback",
+        "Running two databases with no replication"
+      ],
+      "answer": 0,
+      "explanation": "Blue-green deployment allows traffic to move between environments and supports rollback."
+    },
+    {
+      "id": "netflix-mcq-39",
+      "type": "mcq",
+      "title": "What is the purpose of observability?",
+      "difficulty": "Medium",
+      "topic": "Reliability",
+      "options": [
+        "Understanding internal system behavior from outputs such as logs, metrics, and traces",
+        "Replacing unit tests",
+        "Eliminating all failures",
+        "Reducing source code size"
+      ],
+      "answer": 0,
+      "explanation": "Observability helps diagnose behavior and failures in complex systems."
+    },
+    {
+      "id": "netflix-mcq-40",
+      "type": "mcq",
+      "title": "Which metric is especially useful for detecting streaming startup problems?",
+      "difficulty": "Medium",
+      "topic": "Streaming Metrics",
+      "options": [
+        "Time to first frame",
+        "Number of source files",
+        "Database table count",
+        "Developer commit count"
+      ],
+      "answer": 0,
+      "explanation": "Startup delay measures how long a viewer waits before playback begins."
+    },
+    {
+      "id": "netflix-mcq-41",
+      "type": "mcq",
+      "title": "What does rebuffering ratio measure?",
+      "difficulty": "Medium",
+      "topic": "Streaming Metrics",
+      "options": [
+        "The share of playback time spent stalled for additional data",
+        "The percentage of users with accounts",
+        "The number of video encodes",
+        "The cache hit ratio of SQL queries"
+      ],
+      "answer": 0,
+      "explanation": "Rebuffering captures playback interruptions relative to viewing time."
+    },
+    {
+      "id": "netflix-mcq-42",
+      "type": "mcq",
+      "title": "What is a common trade-off of precomputing personalized recommendations?",
+      "difficulty": "Medium",
+      "topic": "Recommendations",
+      "options": [
+        "Lower read latency but higher storage and freshness complexity",
+        "No need for ranking",
+        "Guaranteed perfect relevance",
+        "Elimination of all data pipelines"
+      ],
+      "answer": 0,
+      "explanation": "Precomputation can speed reads but requires storage, refresh logic, and handling changing user behavior."
+    },
+    {
+      "id": "netflix-mcq-43",
+      "type": "mcq",
+      "title": "What is collaborative filtering based on?",
+      "difficulty": "Medium",
+      "topic": "Recommendations",
+      "options": [
+        "Patterns in user-item interactions",
+        "Only the file size of a video",
+        "Random selection",
+        "HTTP response codes"
+      ],
+      "answer": 0,
+      "explanation": "Collaborative filtering uses interaction patterns across users and items."
+    },
+    {
+      "id": "netflix-mcq-44",
+      "type": "mcq",
+      "title": "What is A/B testing used for?",
+      "difficulty": "Hard",
+      "topic": "Experimentation",
+      "options": [
+        "Comparing variants using controlled user assignment",
+        "Encrypting user data",
+        "Replacing monitoring",
+        "Guaranteeing causation from any metric change"
+      ],
+      "answer": 0,
+      "explanation": "A controlled experiment estimates the effect of a change when assignment and analysis are sound."
+    },
+    {
+      "id": "netflix-mcq-45",
+      "type": "mcq",
+      "title": "What is a feature flag?",
+      "difficulty": "Hard",
+      "topic": "Software Delivery",
+      "options": [
+        "A runtime-controlled switch for enabling functionality",
+        "A database primary key",
+        "A video codec",
+        "A TLS cipher"
+      ],
+      "answer": 0,
+      "explanation": "Feature flags allow controlled rollout, experimentation, and quick disabling."
+    },
+    {
+      "id": "netflix-mcq-46",
+      "type": "mcq",
+      "title": "What is a common reason to use microservices?",
+      "difficulty": "Hard",
+      "topic": "Architecture",
+      "options": [
+        "Independent deployment and scaling of bounded services",
+        "Eliminating network failures",
+        "Removing data ownership",
+        "Guaranteeing lower latency"
+      ],
+      "answer": 0,
+      "explanation": "Microservices can enable independent ownership and scaling but introduce distributed-system complexity."
+    },
+    {
+      "id": "netflix-mcq-47",
+      "type": "mcq",
+      "title": "What is the purpose of a service mesh?",
+      "difficulty": "Hard",
+      "topic": "Architecture",
+      "options": [
+        "Managing service-to-service communication concerns",
+        "Encoding video files",
+        "Replacing application databases",
+        "Rendering UI components"
+      ],
+      "answer": 0,
+      "explanation": "A service mesh can provide traffic management, identity, encryption, and telemetry between services."
+    },
+    {
+      "id": "netflix-mcq-48",
+      "type": "mcq",
+      "title": "What is backpressure?",
+      "difficulty": "Hard",
+      "topic": "Distributed Systems",
+      "options": [
+        "A way to prevent producers from overwhelming consumers",
+        "A video compression method",
+        "A SQL isolation level",
+        "A password hashing algorithm"
+      ],
+      "answer": 0,
+      "explanation": "Backpressure limits or signals production when downstream capacity is constrained."
+    },
+    {
+      "id": "netflix-mcq-49",
+      "type": "mcq",
+      "title": "What is a dead-letter queue?",
+      "difficulty": "Hard",
+      "topic": "Distributed Systems",
+      "options": [
+        "A place for messages that repeatedly fail processing",
+        "A queue for completed requests only",
+        "A database index",
+        "A cache policy"
+      ],
+      "answer": 0,
+      "explanation": "Dead-letter queues isolate messages that cannot be processed successfully for investigation or replay."
+    },
+    {
+      "id": "netflix-mcq-50",
+      "type": "mcq",
+      "title": "What does a bloom filter do?",
+      "difficulty": "Hard",
+      "topic": "Data Structures",
+      "options": [
+        "Tests set membership with possible false positives",
+        "Stores sorted values exactly",
+        "Finds shortest paths",
+        "Encrypts data"
+      ],
+      "answer": 0,
+      "explanation": "Bloom filters are space-efficient and can report false positives but not false negatives."
     },
     {
       "id": "netflix-code-1",
       "type": "coding",
       "title": "Two Sum",
       "difficulty": "Easy",
-      "topic": "Arrays",
-      "statement": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. Assume exactly one solution exists. This is a common Netflix screening question.",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an integer array and a target, return the indices of two distinct elements whose values add to the target.",
       "examples": [
         {
-          "input": "nums = [2,7,11,15], target = 9",
+          "input": "{\"nums\":[2,7,11,15],\"target\":9}",
           "output": "[0,1]"
-        },
-        {
-          "input": "nums = [3,2,4], target = 6",
-          "output": "[1,2]"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^4. You may not use the same element twice.",
+      "constraints": "2 <= nums.length <= 10^5; exactly one solution.",
       "starterCode": {
-        "javascript": "function twoSum(nums, target) {\n  // write your solution\n}\n",
-        "python": "def two_sum(nums, target):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a hashmap from value -> index.",
-        "For each number x, look up target - x."
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
       ]
     },
     {
@@ -79,123 +780,912 @@
       "type": "coding",
       "title": "Valid Parentheses",
       "difficulty": "Easy",
-      "topic": "Stack",
-      "statement": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Open brackets must be closed in the correct order.",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether a string containing (), {}, and [] is balanced and correctly nested.",
       "examples": [
         {
-          "input": "s = \"()\"",
+          "input": "{\"s\":\"{[()]}\"}",
           "output": "true"
-        },
-        {
-          "input": "s = \"()[]{}\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"(]\"",
-          "output": "false"
         }
       ],
-      "constraints": "1 <= s.length <= 10^4",
+      "constraints": "0 <= s.length <= 10^5.",
       "starterCode": {
-        "javascript": "function isValid(s) {\n  // write your solution\n}\n",
-        "python": "def is_valid(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a stack.",
-        "Push opening brackets and pop on matching close."
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
       ]
     },
     {
       "id": "netflix-code-3",
       "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
-      "difficulty": "Medium",
-      "topic": "Sliding Window",
-      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
+      "title": "Reverse Linked List",
+      "difficulty": "Easy",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Reverse a singly linked list and return the new head.",
       "examples": [
         {
-          "input": "s = \"abcabcbb\"",
-          "output": "3"
-        },
-        {
-          "input": "s = \"bbbbb\"",
-          "output": "1"
+          "input": "{\"head\":[1,2,3,4]}",
+          "output": "[4,3,2,1]"
         }
       ],
-      "constraints": "0 <= s.length <= 5 * 10^4",
+      "constraints": "0 <= nodes <= 10^5.",
       "starterCode": {
-        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}\n",
-        "python": "def length_of_longest_substring(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Sliding window + set/map of last seen index."
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
       ]
     },
     {
       "id": "netflix-code-4",
       "type": "coding",
-      "title": "Merge K Sorted Lists",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "You are given an array of k linked-lists, each sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the length of the longest substring without repeated characters.",
       "examples": [
         {
-          "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
+          "input": "{\"s\":\"abcabcbb\"}",
+          "output": "3"
+        }
+      ],
+      "constraints": "0 <= s.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-5",
+      "type": "coding",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Merge all overlapping intervals.",
+      "examples": [
+        {
+          "input": "{\"intervals\":[[1,3],[2,6],[8,10],[15,18]]}",
+          "output": "[[1,6],[8,10],[15,18]]"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-6",
+      "type": "coding",
+      "title": "Maximum Subarray",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the largest sum among all contiguous subarrays.",
+      "examples": [
+        {
+          "input": "{\"nums\":[-2,1,-3,4,-1,2,1,-5,4]}",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-7",
+      "type": "coding",
+      "title": "Product of Array Except Self",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return an array where each position is the product of all other elements, without division.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,2,3,4]}",
+          "output": "[24,12,8,6]"
+        }
+      ],
+      "constraints": "2 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-8",
+      "type": "coding",
+      "title": "Number of Islands",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Count connected groups of land in a grid using four-directional adjacency.",
+      "examples": [
+        {
+          "input": "{\"grid\":[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= rows, columns <= 300.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-9",
+      "type": "coding",
+      "title": "Course Schedule",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether all courses can be completed given prerequisite pairs.",
+      "examples": [
+        {
+          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= numCourses <= 2 * 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-10",
+      "type": "coding",
+      "title": "Top K Frequent Elements",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the k most frequent integers in an array.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,1,1,2,2,3],\"k\":2}",
+          "output": "[1,2]"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-11",
+      "type": "coding",
+      "title": "LRU Cache",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design get and put operations for an LRU cache with O(1) average time complexity.",
+      "examples": [
+        {
+          "input": "{\"capacity\":2,\"ops\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2]]}",
+          "output": "[null,null,1,null,-1]"
+        }
+      ],
+      "constraints": "1 <= capacity <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-12",
+      "type": "coding",
+      "title": "Coin Change",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the minimum number of coins needed to make amount, or -1 if impossible.",
+      "examples": [
+        {
+          "input": "{\"coins\":[1,2,5],\"amount\":11}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= coins.length <= 12; 0 <= amount <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-13",
+      "type": "coding",
+      "title": "Binary Tree Level Order Traversal",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the values of a binary tree grouped by depth.",
+      "examples": [
+        {
+          "input": "{\"root\":[3,9,20,null,null,15,7]}",
+          "output": "[[3],[9,20],[15,7]]"
+        }
+      ],
+      "constraints": "0 <= nodes <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-14",
+      "type": "coding",
+      "title": "Search in Rotated Sorted Array",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Search for target in a rotated sorted array of distinct values and return its index or -1.",
+      "examples": [
+        {
+          "input": "{\"nums\":[4,5,6,7,0,1,2],\"target\":0}",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-15",
+      "type": "coding",
+      "title": "Kth Largest Element in an Array",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the kth largest element in an unsorted array.",
+      "examples": [
+        {
+          "input": "{\"nums\":[3,2,1,5,6,4],\"k\":2}",
+          "output": "5"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-16",
+      "type": "coding",
+      "title": "Minimum Window Substring",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the shortest substring of s containing all characters of t with multiplicity.",
+      "examples": [
+        {
+          "input": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
+          "output": "\"BANC\""
+        }
+      ],
+      "constraints": "1 <= s.length, t.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-17",
+      "type": "coding",
+      "title": "Word Break",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether s can be segmented into words from the supplied dictionary.",
+      "examples": [
+        {
+          "input": "{\"s\":\"leetcode\",\"wordDict\":[\"leet\",\"code\"]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= s.length <= 300.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-18",
+      "type": "coding",
+      "title": "Find Median from Data Stream",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design a structure supporting addNum and median retrieval.",
+      "examples": [
+        {
+          "input": "{\"ops\":[[\"add\",1],[\"add\",2],[\"median\"],[\"add\",3],[\"median\"]]}",
+          "output": "[null,null,1.5,null,2]"
+        }
+      ],
+      "constraints": "At most 10^5 operations.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-19",
+      "type": "coding",
+      "title": "Dijkstra Shortest Path",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given a weighted directed graph with non-negative weights, return shortest distances from a source.",
+      "examples": [
+        {
+          "input": "{\"n\":4,\"edges\":[[0,1,2],[0,2,5],[1,2,1],[2,3,2]],\"source\":0}",
+          "output": "[0,2,3,5]"
+        }
+      ],
+      "constraints": "1 <= n <= 10^5; weights are non-negative.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-20",
+      "type": "coding",
+      "title": "Design a Rate Limiter",
+      "difficulty": "Hard",
+      "topic": "Streaming / Backend",
+      "statement": "Implement a per-client sliding-window limiter allowing at most limit requests in a window.",
+      "examples": [
+        {
+          "input": "{\"events\":[[\"u1\",0],[\"u1\",10],[\"u1\",100]],\"limit\":2,\"windowMs\":100}",
+          "output": "[true,true,false]"
+        }
+      ],
+      "constraints": "Events arrive in non-decreasing timestamp order.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-21",
+      "type": "coding",
+      "title": "Design a CDN Cache",
+      "difficulty": "Hard",
+      "topic": "Streaming / Backend",
+      "statement": "Implement a simple cache that maps content keys to values and evicts the least recently used item when capacity is exceeded.",
+      "examples": [
+        {
+          "input": "{\"capacity\":2,\"ops\":[[\"put\",\"a\",\"A\"],[\"put\",\"b\",\"B\"],[\"get\",\"a\"],[\"put\",\"c\",\"C\"],[\"get\",\"b\"]]}",
+          "output": "[null,null,\"A\",null,null]"
+        }
+      ],
+      "constraints": "1 <= capacity <= 10^5; operations <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-22",
+      "type": "coding",
+      "title": "Merge K Sorted Lists",
+      "difficulty": "Hard",
+      "topic": "Streaming / Backend",
+      "statement": "Merge k sorted linked lists into one sorted linked list.",
+      "examples": [
+        {
+          "input": "{\"lists\":[[1,4,5],[1,3,4],[2,6]]}",
           "output": "[1,1,2,3,4,4,5,6]"
         }
       ],
-      "constraints": "k == lists.length, 0 <= k <= 10^4",
+      "constraints": "0 <= total nodes <= 10^5.",
       "starterCode": {
-        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}\n",
-        "python": "def merge_k_lists(lists):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Min-heap of current heads.",
-        "Divide and conquer merge."
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-23",
+      "type": "coding",
+      "title": "Topological Sort",
+      "difficulty": "Hard",
+      "topic": "Streaming / Backend",
+      "statement": "Return any valid topological ordering of a directed acyclic graph.",
+      "examples": [
+        {
+          "input": "{\"n\":4,\"edges\":[[0,1],[0,2],[1,3],[2,3]]}",
+          "output": "[0,1,2,3]"
+        }
+      ],
+      "constraints": "0 <= n <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-24",
+      "type": "coding",
+      "title": "Design a Trending Titles Counter",
+      "difficulty": "Hard",
+      "topic": "Streaming / Backend",
+      "statement": "Process title-view events and return the top k titles by view count, with deterministic tie-breaking.",
+      "examples": [
+        {
+          "input": "{\"events\":[\"A\",\"B\",\"A\",\"C\",\"A\"],\"k\":2}",
+          "output": "[\"A\",\"B\"]"
+        }
+      ],
+      "constraints": "0 <= events.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "netflix-code-25",
+      "type": "coding",
+      "title": "Sliding Window Maximum",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the maximum value in every contiguous window of size k.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,3,-1,-3,5,3,6,7],\"k\":3}",
+          "output": "[3,3,5,5,6,7]"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify constraints and edge cases before selecting an algorithm.",
+        "Explain the time and space complexity of your solution."
       ]
     },
     {
       "id": "netflix-th-1",
       "type": "theory",
-      "title": "How would you design a URL shortener like those used at Netflix?",
+      "title": "Design a video-on-demand streaming platform.",
       "difficulty": "Medium",
       "topic": "System Design",
-      "prompt": "Walk through requirements, API, data model, hashing/encoding, scale (reads vs writes), and how you handle collisions and analytics.",
+      "prompt": "Cover upload, transcoding, object storage, origin servers, CDN distribution, manifests, playback APIs, and observability.",
       "keyPoints": [
-        "Clarify functional vs non-functional requirements",
-        "Base62 encoding of a unique id",
-        "Cache hot URLs, shard by key",
-        "301 vs 302 redirect tradeoff"
+        "Cover upload, transcoding, object storage, origin servers, CDN distribution, manifests, playback APIs, and observability."
       ],
-      "modelAnswer": "Start with create/redirect APIs and a mapping of shortCode -> longUrl. Generate unique IDs (Snowflake or DB sequence) and encode in Base62. Put a cache in front of the DB for hot keys, replicate for read-heavy traffic, and store analytics asynchronously. Handle collisions by retrying with a new id."
+      "modelAnswer": "Ingest source media, validate it, transcode into multiple codecs and bitrates, package segments and manifests, store them durably, and distribute through origin and CDN layers. Playback services authorize access and provide manifests. Monitor startup time, rebuffering, errors, and cost."
     },
     {
       "id": "netflix-th-2",
       "type": "theory",
-      "title": "Explain REST vs GraphQL",
-      "difficulty": "Easy",
-      "topic": "Backend",
-      "prompt": "When would you pick REST, and when GraphQL, in a large product company?",
+      "title": "Explain adaptive bitrate streaming.",
+      "difficulty": "Medium",
+      "topic": "Streaming",
+      "prompt": "Discuss multiple renditions, segment selection, bandwidth estimation, buffer health, and quality switches.",
       "keyPoints": [
-        "REST is resource-oriented and cache-friendly",
-        "GraphQL reduces over/under fetching",
-        "GraphQL needs query cost limits"
+        "Discuss multiple renditions, segment selection, bandwidth estimation, buffer health, and quality switches."
       ],
-      "modelAnswer": "REST fits public APIs, HTTP caching, and simple CRUD. GraphQL fits complex client views that need nested data without multiple round trips. At scale you still version carefully, add persisted queries, and protect the graph with depth/cost limits."
+      "modelAnswer": "Content is encoded into multiple bitrate/resolution renditions and divided into segments. The player estimates network capacity and buffer health, then selects a rendition per segment to balance quality against rebuffering."
     },
     {
       "id": "netflix-th-3",
       "type": "theory",
-      "title": "CAP theorem in interviews",
-      "difficulty": "Hard",
-      "topic": "Distributed Systems",
-      "prompt": "Explain CAP and give a real example of CP vs AP systems.",
+      "title": "How would you reduce video startup time?",
+      "difficulty": "Medium",
+      "topic": "Streaming Performance",
+      "prompt": "Discuss DNS/TLS and manifest latency, initial segment size, CDN proximity, prefetching, player startup policy, and measurement.",
       "keyPoints": [
-        "Network partitions force a consistency vs availability choice",
-        "CP example: ZooKeeper, etcd",
-        "AP example: Dynamo-style stores with eventual consistency"
+        "Discuss DNS/TLS and manifest latency, initial segment size, CDN proximity, prefetching, player startup policy, and measurement."
       ],
-      "modelAnswer": "During a partition you cannot have both linearizable consistency and full availability. CP systems refuse some requests to stay consistent. AP systems keep serving and reconcile later. Most product systems mix both: strong consistency for payments, eventual for feeds."
+      "modelAnswer": "Measure time to first frame by device, region, and network. Optimize manifest and initial-segment delivery, use nearby CDN edges, reduce unnecessary startup requests, and prefetch carefully. Validate with p95/p99 startup metrics and rebuffering guardrails."
+    },
+    {
+      "id": "netflix-th-4",
+      "type": "theory",
+      "title": "How would you reduce rebuffering during playback?",
+      "difficulty": "Medium",
+      "topic": "Streaming Performance",
+      "prompt": "Cover bitrate adaptation, buffer strategy, CDN capacity, segment duration, network variability, and telemetry.",
+      "keyPoints": [
+        "Cover bitrate adaptation, buffer strategy, CDN capacity, segment duration, network variability, and telemetry."
+      ],
+      "modelAnswer": "Use adaptive bitrate selection based on throughput and buffer, ensure CDN capacity and cache efficiency, tune segment and buffer policies, and detect poor network conditions early. Evaluate rebuffering ratio alongside video quality."
+    },
+    {
+      "id": "netflix-th-5",
+      "type": "theory",
+      "title": "Design a global CDN strategy for a streaming service.",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Discuss edge placement, origin shielding, cache keys, TTLs, invalidation, regional failover, and cache hit ratio.",
+      "keyPoints": [
+        "Discuss edge placement, origin shielding, cache keys, TTLs, invalidation, regional failover, and cache hit ratio."
+      ],
+      "modelAnswer": "Serve popular segments from regional edge caches, use origin shielding to protect origins, design cache keys carefully, and set TTLs based on content mutability. Monitor hit ratio, origin load, delivery latency, and regional failures."
+    },
+    {
+      "id": "netflix-th-6",
+      "type": "theory",
+      "title": "How would you design a content recommendation service?",
+      "difficulty": "Medium",
+      "topic": "Recommendations",
+      "prompt": "Discuss candidate generation, ranking, user/item features, freshness, cold start, experimentation, and feedback loops.",
+      "keyPoints": [
+        "Discuss candidate generation, ranking, user/item features, freshness, cold start, experimentation, and feedback loops."
+      ],
+      "modelAnswer": "Generate candidates from collaborative and content-based signals, rank them using contextual features, handle cold-start users and titles, and refresh features as behavior changes. Evaluate relevance and long-term satisfaction with offline metrics and controlled experiments."
+    },
+    {
+      "id": "netflix-th-7",
+      "type": "theory",
+      "title": "Explain collaborative filtering and content-based recommendation.",
+      "difficulty": "Medium",
+      "topic": "Recommendations",
+      "prompt": "Compare interaction-based similarity with metadata or feature-based matching, including cold-start trade-offs.",
+      "keyPoints": [
+        "Compare interaction-based similarity with metadata or feature-based matching, including cold-start trade-offs."
+      ],
+      "modelAnswer": "Collaborative filtering learns from user-item interaction patterns, while content-based methods use item and user attributes. Hybrid systems combine them; content signals help cold start while collaborative signals capture collective preferences."
+    },
+    {
+      "id": "netflix-th-8",
+      "type": "theory",
+      "title": "How would you evaluate a recommendation ranking model?",
+      "difficulty": "Medium",
+      "topic": "Machine Learning",
+      "prompt": "Discuss offline ranking metrics, online experiments, guardrail metrics, bias, and long-term outcomes.",
+      "keyPoints": [
+        "Discuss offline ranking metrics, online experiments, guardrail metrics, bias, and long-term outcomes."
+      ],
+      "modelAnswer": "Use offline metrics such as ranking quality and calibration for iteration, then validate with randomized experiments. Track engagement and satisfaction guardrails, diversity, novelty, and long-term retention rather than optimizing clicks alone."
+    },
+    {
+      "id": "netflix-th-9",
+      "type": "theory",
+      "title": "Design an A/B testing platform for product experiments.",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Cover assignment, randomization, exposure logging, metric computation, guardrails, contamination, and statistical validity.",
+      "keyPoints": [
+        "Cover assignment, randomization, exposure logging, metric computation, guardrails, contamination, and statistical validity."
+      ],
+      "modelAnswer": "Assign users consistently using a randomization unit, log exposures and outcomes with versioned schemas, compute predeclared metrics, monitor guardrails, and account for sample-ratio mismatch and interference. Preserve experiment metadata for reproducibility."
+    },
+    {
+      "id": "netflix-th-10",
+      "type": "theory",
+      "title": "How would you design a personalized home page at scale?",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Discuss candidate sources, ranking, caching, fan-out, latency budgets, experimentation, and fallback behavior.",
+      "keyPoints": [
+        "Discuss candidate sources, ranking, caching, fan-out, latency budgets, experimentation, and fallback behavior."
+      ],
+      "modelAnswer": "Gather candidates from relevant content sources, rank with user and context signals, cache stable features, and enforce a strict latency budget. Use fallbacks when ranking dependencies fail and measure relevance and page latency."
+    },
+    {
+      "id": "netflix-th-11",
+      "type": "theory",
+      "title": "Explain the role of a manifest in adaptive streaming.",
+      "difficulty": "Medium",
+      "topic": "Streaming",
+      "prompt": "Describe how a manifest references variants, codecs, and media segments in HLS or DASH-like workflows.",
+      "keyPoints": [
+        "Describe how a manifest references variants, codecs, and media segments in HLS or DASH-like workflows."
+      ],
+      "modelAnswer": "A manifest describes available representations and where media segments can be fetched. The player reads it to choose a rendition and request segments as playback progresses."
+    },
+    {
+      "id": "netflix-th-12",
+      "type": "theory",
+      "title": "What is the difference between HLS and MPEG-DASH at a high level?",
+      "difficulty": "Medium",
+      "topic": "Streaming",
+      "prompt": "Compare protocol ecosystems, manifest formats, segment delivery, and device support without assuming one universal winner.",
+      "keyPoints": [
+        "Compare protocol ecosystems, manifest formats, segment delivery, and device support without assuming one universal winner."
+      ],
+      "modelAnswer": "HLS and MPEG-DASH are HTTP-based adaptive streaming approaches with different manifest and ecosystem conventions. Device compatibility, DRM, encoding workflow, and operational support guide the choice."
+    },
+    {
+      "id": "netflix-th-13",
+      "type": "theory",
+      "title": "What is DRM and how does license-based playback work?",
+      "difficulty": "Medium",
+      "topic": "Streaming Security",
+      "prompt": "Discuss encrypted media, license acquisition, device capabilities, key handling, and authorization.",
+      "keyPoints": [
+        "Discuss encrypted media, license acquisition, device capabilities, key handling, and authorization."
+      ],
+      "modelAnswer": "DRM systems encrypt media and require an authorized player to obtain a license under defined policies. Secure key handling and device support matter; DRM complements rather than replaces access control and platform security."
+    },
+    {
+      "id": "netflix-th-14",
+      "type": "theory",
+      "title": "How would you protect premium content from unauthorized access?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "prompt": "Cover authentication, entitlement checks, signed URLs or cookies, DRM, token expiry, and abuse monitoring.",
+      "keyPoints": [
+        "Cover authentication, entitlement checks, signed URLs or cookies, DRM, token expiry, and abuse monitoring."
+      ],
+      "modelAnswer": "Authenticate users, verify subscription and regional entitlements, issue short-lived playback authorization, protect media with DRM where required, and monitor suspicious sharing or scraping. Avoid exposing long-lived origin credentials."
+    },
+    {
+      "id": "netflix-th-15",
+      "type": "theory",
+      "title": "Explain how you would design a transcoding job pipeline.",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Discuss job queues, worker pools, resource scheduling, retries, idempotency, output validation, and workflow state.",
+      "keyPoints": [
+        "Discuss job queues, worker pools, resource scheduling, retries, idempotency, output validation, and workflow state."
+      ],
+      "modelAnswer": "Create a durable job per source asset, schedule workers based on codec and resource needs, make jobs idempotent, retry transient failures, validate outputs, and persist workflow state. Isolate poison jobs and monitor queue age."
+    },
+    {
+      "id": "netflix-th-16",
+      "type": "theory",
+      "title": "How would you handle a failed or partially completed transcode?",
+      "difficulty": "Medium",
+      "topic": "Reliability",
+      "prompt": "Discuss checkpoints, retries, temporary outputs, validation, cleanup, and idempotent publishing.",
+      "keyPoints": [
+        "Discuss checkpoints, retries, temporary outputs, validation, cleanup, and idempotent publishing."
+      ],
+      "modelAnswer": "Write outputs to temporary locations, validate all required renditions, and publish atomically only when complete. Retry transient stages safely, clean orphaned artifacts, and expose job state for operations."
+    },
+    {
+      "id": "netflix-th-17",
+      "type": "theory",
+      "title": "Explain cache invalidation for video segments and metadata.",
+      "difficulty": "Medium",
+      "topic": "Caching",
+      "prompt": "Distinguish immutable content-addressed segments from mutable metadata and discuss versioned URLs.",
+      "keyPoints": [
+        "Distinguish immutable content-addressed segments from mutable metadata and discuss versioned URLs."
+      ],
+      "modelAnswer": "Use immutable or versioned URLs for media segments so cached content does not need mutation. Apply shorter TTLs or explicit invalidation to mutable metadata and manifests, and ensure cache keys include relevant variants."
+    },
+    {
+      "id": "netflix-th-18",
+      "type": "theory",
+      "title": "How would you design a distributed view-counting pipeline?",
+      "difficulty": "Medium",
+      "topic": "Data Engineering",
+      "prompt": "Discuss event ingestion, deduplication, aggregation windows, late events, approximate counts, and durable storage.",
+      "keyPoints": [
+        "Discuss event ingestion, deduplication, aggregation windows, late events, approximate counts, and durable storage."
+      ],
+      "modelAnswer": "Ingest playback events through a durable stream, deduplicate using event or session identifiers, aggregate by title and time window, handle late arrivals, and store both near-real-time and corrected aggregates. Define what counts as a view."
+    },
+    {
+      "id": "netflix-th-19",
+      "type": "theory",
+      "title": "How would you identify and prevent fake viewing activity?",
+      "difficulty": "Medium",
+      "topic": "Trust & Safety",
+      "prompt": "Discuss anomaly signals, rate limits, device/account patterns, bot detection, false positives, and review processes.",
+      "keyPoints": [
+        "Discuss anomaly signals, rate limits, device/account patterns, bot detection, false positives, and review processes."
+      ],
+      "modelAnswer": "Combine rate and behavior anomalies, account and device signals, and network patterns. Apply proportionate controls, preserve appeal or review paths, and evaluate false positives so legitimate households are not penalized."
+    },
+    {
+      "id": "netflix-th-20",
+      "type": "theory",
+      "title": "How would you design a resilient playback API?",
+      "difficulty": "Medium",
+      "topic": "Backend",
+      "prompt": "Cover stateless instances, entitlement dependencies, timeouts, circuit breakers, regional routing, and graceful fallback.",
+      "keyPoints": [
+        "Cover stateless instances, entitlement dependencies, timeouts, circuit breakers, regional routing, and graceful fallback."
+      ],
+      "modelAnswer": "Keep API instances stateless, use bounded dependency calls, cache safe entitlement data, apply circuit breakers, and route around unhealthy regions. Return explicit playback states and avoid granting access when authorization is uncertain."
+    },
+    {
+      "id": "netflix-th-21",
+      "type": "theory",
+      "title": "Explain eventual consistency and where it is acceptable in a streaming platform.",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Distinguish recommendations, view counts, and analytics from authorization and subscription state.",
+      "keyPoints": [
+        "Distinguish recommendations, view counts, and analytics from authorization and subscription state."
+      ],
+      "modelAnswer": "Recommendation lists, view counts, and analytics can tolerate bounded staleness. Subscription entitlement and access decisions need stronger correctness guarantees. Identify each source of truth and freshness expectation."
+    },
+    {
+      "id": "netflix-th-22",
+      "type": "theory",
+      "title": "How would you design a subscription entitlement service?",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Discuss plans, billing events, state transitions, caching, retries, revocation, and audit history.",
+      "keyPoints": [
+        "Discuss plans, billing events, state transitions, caching, retries, revocation, and audit history."
+      ],
+      "modelAnswer": "Maintain an authoritative subscription state updated from trusted billing events, process events idempotently, model explicit states and effective times, cache short-lived entitlement results, and support rapid revocation and audit."
+    },
+    {
+      "id": "netflix-th-23",
+      "type": "theory",
+      "title": "How do you prevent duplicate processing in event-driven services?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Discuss at-least-once delivery, idempotency keys, transactional outbox, deduplication, and replay.",
+      "keyPoints": [
+        "Discuss at-least-once delivery, idempotency keys, transactional outbox, deduplication, and replay."
+      ],
+      "modelAnswer": "Assume messages can be delivered more than once. Use stable event IDs, persist deduplication with the business update, publish through an outbox where appropriate, and make replay safe."
+    },
+    {
+      "id": "netflix-th-24",
+      "type": "theory",
+      "title": "What is the transactional outbox pattern?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Explain atomic database update plus outbox record, asynchronous publishing, and idempotent consumers.",
+      "keyPoints": [
+        "Explain atomic database update plus outbox record, asynchronous publishing, and idempotent consumers."
+      ],
+      "modelAnswer": "Write the business change and an outbox event in one database transaction. A publisher sends events asynchronously; consumers remain idempotent because delivery may repeat."
+    },
+    {
+      "id": "netflix-th-25",
+      "type": "theory",
+      "title": "How would you investigate a p99 latency regression?",
+      "difficulty": "Medium",
+      "topic": "Observability",
+      "prompt": "Discuss metrics, traces, service segmentation, resource saturation, recent deployments, and mitigation.",
+      "keyPoints": [
+        "Discuss metrics, traces, service segmentation, resource saturation, recent deployments, and mitigation."
+      ],
+      "modelAnswer": "Compare percentiles by endpoint, region, and device; inspect traces and resource saturation; correlate with deploys and traffic shifts; mitigate safely, then add a regression test or alert."
+    },
+    {
+      "id": "netflix-th-26",
+      "type": "theory",
+      "title": "Which metrics matter most for a streaming experience?",
+      "difficulty": "Hard",
+      "topic": "Observability",
+      "prompt": "Include startup time, rebuffering ratio, bitrate, playback failures, CDN hit ratio, latency, and completion.",
+      "keyPoints": [
+        "Include startup time, rebuffering ratio, bitrate, playback failures, CDN hit ratio, latency, and completion."
+      ],
+      "modelAnswer": "Track time to first frame, rebuffering ratio, delivered bitrate, playback failures, completion, and CDN hit ratio. Segment by region, device, app version, and network to find localized issues."
+    },
+    {
+      "id": "netflix-th-27",
+      "type": "theory",
+      "title": "How would you design a service for high-volume playback telemetry?",
+      "difficulty": "Hard",
+      "topic": "Data Engineering",
+      "prompt": "Discuss event schema, ingestion throughput, partitioning, retention, aggregation, privacy, and backpressure.",
+      "keyPoints": [
+        "Discuss event schema, ingestion throughput, partitioning, retention, aggregation, privacy, and backpressure."
+      ],
+      "modelAnswer": "Use versioned compact events, partition streams by a stable key, buffer through durable ingestion, aggregate continuously, and define retention and privacy controls. Apply backpressure and monitor lag."
+    },
+    {
+      "id": "netflix-th-28",
+      "type": "theory",
+      "title": "Explain horizontal versus vertical scaling.",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "Define adding instances versus increasing resources on one machine and discuss limits and coordination.",
+      "keyPoints": [
+        "Define adding instances versus increasing resources on one machine and discuss limits and coordination."
+      ],
+      "modelAnswer": "Vertical scaling increases resources on a node but has hardware limits. Horizontal scaling adds nodes and requires load balancing, partitioning, and distributed coordination."
+    },
+    {
+      "id": "netflix-th-29",
+      "type": "theory",
+      "title": "What are the trade-offs between microservices and a monolith?",
+      "difficulty": "Hard",
+      "topic": "Architecture",
+      "prompt": "Discuss independent deployability, team boundaries, operational overhead, network failures, and data ownership.",
+      "keyPoints": [
+        "Discuss independent deployability, team boundaries, operational overhead, network failures, and data ownership."
+      ],
+      "modelAnswer": "A monolith can simplify development and transactions early on; microservices support independent ownership and scaling but add network, deployment, and observability complexity. Split around clear domain boundaries when justified."
+    },
+    {
+      "id": "netflix-th-30",
+      "type": "theory",
+      "title": "How would you design a feature flag system for gradual releases?",
+      "difficulty": "Hard",
+      "topic": "Software Delivery",
+      "prompt": "Discuss targeting, percentage rollout, consistency, kill switches, audit, and stale flag cleanup.",
+      "keyPoints": [
+        "Discuss targeting, percentage rollout, consistency, kill switches, audit, and stale flag cleanup."
+      ],
+      "modelAnswer": "Store versioned flag definitions, evaluate targeting consistently, roll out gradually, monitor guardrails, and support a fast kill switch. Audit changes and remove stale flags to limit complexity."
     }
   ]
 }

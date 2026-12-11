@@ -5,73 +5,774 @@
     {
       "id": "paypal-mcq-1",
       "type": "mcq",
-      "title": "Time complexity of binary search",
+      "title": "What is the primary role of a payment gateway?",
       "difficulty": "Easy",
-      "topic": "DSA",
+      "topic": "Payments",
       "options": [
-        "O(n)",
-        "O(log n)",
-        "O(n log n)",
-        "O(1)"
+        "Securely transmit payment information between a merchant and payment processor",
+        "Store product images",
+        "Replace a bank account",
+        "Guarantee every transaction is approved"
       ],
-      "answer": 1,
-      "explanation": "Binary search halves the search space each step, so it runs in O(log n)."
+      "answer": 0,
+      "explanation": "A payment gateway securely captures and transmits payment details for authorization; approval is still determined by the payment flow and issuer."
     },
     {
       "id": "paypal-mcq-2",
       "type": "mcq",
-      "title": "Which data structure is best for LRU cache?",
-      "difficulty": "Medium",
-      "topic": "System Design",
+      "title": "What does an authorization response indicate?",
+      "difficulty": "Easy",
+      "topic": "Payments",
       "options": [
-        "Array + HashMap",
-        "HashMap + Doubly Linked List",
-        "Binary Heap",
-        "Stack only"
+        "The issuer or payment system approved or declined the requested transaction",
+        "The funds have necessarily settled to the merchant",
+        "A refund has been completed",
+        "The card has been permanently verified"
       ],
-      "answer": 1,
-      "explanation": "An LRU cache needs O(1) get/put. HashMap plus a doubly linked list supports both."
+      "answer": 0,
+      "explanation": "Authorization is an approval or decline decision, not the same as settlement."
     },
     {
       "id": "paypal-mcq-3",
       "type": "mcq",
-      "title": "HTTP 429 typically means",
+      "title": "What is payment capture?",
       "difficulty": "Easy",
-      "topic": "Web",
+      "topic": "Payments",
       "options": [
-        "Unauthorized",
-        "Not Found",
-        "Too Many Requests",
-        "Gateway Timeout"
+        "Requesting collection of previously authorized funds",
+        "Creating a customer login",
+        "Reversing a chargeback",
+        "Generating a checkout page"
+      ],
+      "answer": 0,
+      "explanation": "Capture completes the collection step for an authorized payment, depending on the payment method and flow."
+    },
+    {
+      "id": "paypal-mcq-4",
+      "type": "mcq",
+      "title": "What is settlement in card payments?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "The process through which funds are transferred between participants",
+        "The process of encrypting a password",
+        "The creation of a payment token",
+        "The user's checkout click"
+      ],
+      "answer": 0,
+      "explanation": "Settlement is the movement of funds between financial institutions and payment participants."
+    },
+    {
+      "id": "paypal-mcq-5",
+      "type": "mcq",
+      "title": "What is a chargeback?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "A cardholder dispute that can result in a transaction reversal",
+        "A normal recurring payment",
+        "A merchant login failure",
+        "A payment authorization token"
+      ],
+      "answer": 0,
+      "explanation": "A chargeback is a dispute initiated through the cardholder's issuer that may reverse funds."
+    },
+    {
+      "id": "paypal-mcq-6",
+      "type": "mcq",
+      "title": "What is a payment refund?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "A merchant-initiated return of all or part of a payment",
+        "A bank's authorization request",
+        "A payment retry",
+        "A dispute evidence upload"
+      ],
+      "answer": 0,
+      "explanation": "A refund returns some or all of a previously captured payment."
+    },
+    {
+      "id": "paypal-mcq-7",
+      "type": "mcq",
+      "title": "Why are idempotency keys useful in payment APIs?",
+      "difficulty": "Easy",
+      "topic": "API Design",
+      "options": [
+        "They help prevent duplicate processing when a request is retried",
+        "They encrypt card numbers",
+        "They speed up DNS resolution",
+        "They replace authentication"
+      ],
+      "answer": 0,
+      "explanation": "An idempotency key lets a server recognize retries of the same logical operation and avoid duplicate effects."
+    },
+    {
+      "id": "paypal-mcq-8",
+      "type": "mcq",
+      "title": "What should an API do when the same idempotency key is reused with a different request body?",
+      "difficulty": "Easy",
+      "topic": "API Design",
+      "options": [
+        "Reject it as a conflicting reuse",
+        "Always create a second payment",
+        "Silently overwrite the first request",
+        "Return an unrelated cached response"
+      ],
+      "answer": 0,
+      "explanation": "A key should identify one logical request; reusing it with different parameters should be treated as a conflict."
+    },
+    {
+      "id": "paypal-mcq-9",
+      "type": "mcq",
+      "title": "Which HTTP status code commonly indicates a successfully created payment resource?",
+      "difficulty": "Easy",
+      "topic": "API Design",
+      "options": [
+        "200",
+        "201",
+        "301",
+        "404"
+      ],
+      "answer": 1,
+      "explanation": "201 Created is commonly used when a request creates a resource."
+    },
+    {
+      "id": "paypal-mcq-10",
+      "type": "mcq",
+      "title": "Which HTTP status code indicates that the client has sent too many requests?",
+      "difficulty": "Easy",
+      "topic": "API Design",
+      "options": [
+        "400",
+        "401",
+        "429",
+        "503"
       ],
       "answer": 2,
-      "explanation": "429 Too Many Requests is returned when rate limits are exceeded."
+      "explanation": "429 Too Many Requests is used for rate limiting."
+    },
+    {
+      "id": "paypal-mcq-11",
+      "type": "mcq",
+      "title": "What is the purpose of OAuth 2.0?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "Delegated authorization to access protected resources",
+        "Database normalization",
+        "Compressing payment payloads",
+        "Replacing TLS"
+      ],
+      "answer": 0,
+      "explanation": "OAuth 2.0 is an authorization framework for delegated access."
+    },
+    {
+      "id": "paypal-mcq-12",
+      "type": "mcq",
+      "title": "What does TLS provide for an API connection?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "Encryption in transit and server authentication, with optional client authentication",
+        "Encryption of database backups only",
+        "Protection from all application bugs",
+        "Automatic fraud detection"
+      ],
+      "answer": 0,
+      "explanation": "TLS protects data in transit and authenticates the server; client certificates can optionally authenticate clients."
+    },
+    {
+      "id": "paypal-mcq-13",
+      "type": "mcq",
+      "title": "Why should payment card data be tokenized?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "Reduce exposure of sensitive card data by using a substitute token",
+        "Make all transactions irreversible",
+        "Remove the need for access controls",
+        "Guarantee zero fraud"
+      ],
+      "answer": 0,
+      "explanation": "Tokenization replaces sensitive data with a token, reducing the systems that handle raw card data."
+    },
+    {
+      "id": "paypal-mcq-14",
+      "type": "mcq",
+      "title": "What is the principle of least privilege?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "Grant only the permissions necessary for a task",
+        "Give every service administrator access",
+        "Share credentials across teams",
+        "Disable audit logs"
+      ],
+      "answer": 0,
+      "explanation": "Least privilege limits the impact of compromised accounts and mistakes."
+    },
+    {
+      "id": "paypal-mcq-15",
+      "type": "mcq",
+      "title": "What is PCI DSS concerned with?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "Protecting payment card account data",
+        "Optimizing Java garbage collection",
+        "Managing DNS zones",
+        "Standardizing REST pagination"
+      ],
+      "answer": 0,
+      "explanation": "PCI DSS defines security requirements for environments that store, process, or transmit payment card data."
+    },
+    {
+      "id": "paypal-mcq-16",
+      "type": "mcq",
+      "title": "What is a webhook?",
+      "difficulty": "Easy",
+      "topic": "API Design",
+      "options": [
+        "An HTTP callback sent when an event occurs",
+        "A database index",
+        "A browser cookie",
+        "A synchronous SQL transaction"
+      ],
+      "answer": 0,
+      "explanation": "Webhooks notify another system about events without requiring it to poll continuously."
+    },
+    {
+      "id": "paypal-mcq-17",
+      "type": "mcq",
+      "title": "Why should webhook handlers verify signatures?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "To authenticate that the event came from the expected sender and was not altered",
+        "To improve JSON formatting",
+        "To increase request body size",
+        "To avoid storing event IDs"
+      ],
+      "answer": 0,
+      "explanation": "Signature verification helps establish webhook authenticity and integrity."
+    },
+    {
+      "id": "paypal-mcq-18",
+      "type": "mcq",
+      "title": "How should a webhook consumer handle duplicate event delivery?",
+      "difficulty": "Easy",
+      "topic": "Distributed Systems",
+      "options": [
+        "Process events idempotently and track event identifiers",
+        "Assume delivery happens exactly once",
+        "Delete all earlier events",
+        "Retry forever without recording state"
+      ],
+      "answer": 0,
+      "explanation": "Webhook delivery may be repeated, so consumers should safely deduplicate and make side effects idempotent."
+    },
+    {
+      "id": "paypal-mcq-19",
+      "type": "mcq",
+      "title": "What is eventual consistency?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Replicas may temporarily differ but converge when updates propagate",
+        "Every read is guaranteed to return the latest write",
+        "All operations are globally serializable",
+        "A database has no replication"
+      ],
+      "answer": 0,
+      "explanation": "Eventual consistency permits temporary divergence while replicas converge."
+    },
+    {
+      "id": "paypal-mcq-20",
+      "type": "mcq",
+      "title": "What is a distributed transaction?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "A transaction involving multiple independent services or resource managers",
+        "A query with multiple WHERE clauses",
+        "A transaction that uses only one table",
+        "A payment made in multiple currencies"
+      ],
+      "answer": 0,
+      "explanation": "Distributed transactions coordinate work across multiple participants and require careful failure handling."
+    },
+    {
+      "id": "paypal-mcq-21",
+      "type": "mcq",
+      "title": "What does the Saga pattern use?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "A sequence of local transactions with compensating actions",
+        "One global database lock for every service",
+        "A single long-running SQL statement",
+        "Only client-side retries"
+      ],
+      "answer": 0,
+      "explanation": "Sagas coordinate distributed workflows through local commits and compensating actions when later steps fail."
+    },
+    {
+      "id": "paypal-mcq-22",
+      "type": "mcq",
+      "title": "What is a circuit breaker pattern used for?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Stop repeated calls to a failing dependency temporarily",
+        "Encrypt every request body",
+        "Replace message queues",
+        "Guarantee a dependency is available"
+      ],
+      "answer": 0,
+      "explanation": "A circuit breaker limits cascading failures by failing fast while a dependency is unhealthy."
+    },
+    {
+      "id": "paypal-mcq-23",
+      "type": "mcq",
+      "title": "What is the purpose of a message queue in payment systems?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Decouple services and buffer asynchronous work",
+        "Store passwords in plaintext",
+        "Guarantee that messages are never duplicated",
+        "Replace transaction validation"
+      ],
+      "answer": 0,
+      "explanation": "Queues support asynchronous processing and decoupling, but consumers still need retry and deduplication strategies."
+    },
+    {
+      "id": "paypal-mcq-24",
+      "type": "mcq",
+      "title": "What is a dead-letter queue?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "A place for messages that cannot be successfully processed after configured attempts",
+        "A queue for completed payments only",
+        "A database backup folder",
+        "A cache eviction policy"
+      ],
+      "answer": 0,
+      "explanation": "Dead-letter queues isolate repeatedly failing messages for inspection and controlled recovery."
+    },
+    {
+      "id": "paypal-mcq-25",
+      "type": "mcq",
+      "title": "What is the average lookup complexity of a hash map?",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 0,
+      "explanation": "Hash maps provide average constant-time lookup under a suitable hash distribution."
+    },
+    {
+      "id": "paypal-mcq-26",
+      "type": "mcq",
+      "title": "Which data structure is commonly used to implement an LRU cache efficiently?",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "options": [
+        "Hash map and doubly linked list",
+        "Stack only",
+        "Queue only",
+        "Binary tree only"
+      ],
+      "answer": 0,
+      "explanation": "The map provides lookup while the list supports constant-time recency updates and eviction."
+    },
+    {
+      "id": "paypal-mcq-27",
+      "type": "mcq",
+      "title": "What is the time complexity of binary search on a sorted array?",
+      "difficulty": "Medium",
+      "topic": "Algorithms",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 1,
+      "explanation": "Binary search halves the search interval after each comparison."
+    },
+    {
+      "id": "paypal-mcq-28",
+      "type": "mcq",
+      "title": "Which traversal finds shortest paths in an unweighted graph?",
+      "difficulty": "Medium",
+      "topic": "Algorithms",
+      "options": [
+        "DFS",
+        "BFS",
+        "Inorder traversal",
+        "Postorder traversal"
+      ],
+      "answer": 1,
+      "explanation": "BFS explores vertices in increasing number of edges from the source."
+    },
+    {
+      "id": "paypal-mcq-29",
+      "type": "mcq",
+      "title": "What does a database unique constraint enforce?",
+      "difficulty": "Medium",
+      "topic": "Database Design",
+      "options": [
+        "No duplicate values for the constrained key",
+        "Every row is encrypted",
+        "Rows are stored in sorted order",
+        "Every query uses an index"
+      ],
+      "answer": 0,
+      "explanation": "A unique constraint prevents duplicate key values, subject to the database's NULL semantics."
+    },
+    {
+      "id": "paypal-mcq-30",
+      "type": "mcq",
+      "title": "What is the purpose of a database transaction?",
+      "difficulty": "Medium",
+      "topic": "Database Design",
+      "options": [
+        "Group related operations into a unit with defined consistency and durability behavior",
+        "Compress all database tables",
+        "Make every query asynchronous",
+        "Replace application validation"
+      ],
+      "answer": 0,
+      "explanation": "Transactions provide controlled atomicity and consistency boundaries for related operations."
+    },
+    {
+      "id": "paypal-mcq-31",
+      "type": "mcq",
+      "title": "What does ACID stand for?",
+      "difficulty": "Medium",
+      "topic": "Database Design",
+      "options": [
+        "Atomicity, Consistency, Isolation, Durability",
+        "Availability, Caching, Indexing, Distribution",
+        "Atomicity, Compression, Isolation, Deployment",
+        "Access, Consistency, Integrity, Durability"
+      ],
+      "answer": 0,
+      "explanation": "ACID describes core transaction properties."
+    },
+    {
+      "id": "paypal-mcq-32",
+      "type": "mcq",
+      "title": "What is a database index primarily used for?",
+      "difficulty": "Medium",
+      "topic": "Database Design",
+      "options": [
+        "Speed up selected data retrieval operations",
+        "Guarantee no deadlocks",
+        "Replace foreign keys",
+        "Encrypt stored records"
+      ],
+      "answer": 0,
+      "explanation": "Indexes can improve reads but add storage and write-maintenance overhead."
+    },
+    {
+      "id": "paypal-mcq-33",
+      "type": "mcq",
+      "title": "What is a race condition?",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "options": [
+        "Program behavior depends on timing or interleaving of concurrent operations",
+        "A query runs slowly",
+        "A server has multiple CPUs",
+        "A transaction is read-only"
+      ],
+      "answer": 0,
+      "explanation": "Race conditions arise when concurrent operations access shared state without sufficient coordination."
+    },
+    {
+      "id": "paypal-mcq-34",
+      "type": "mcq",
+      "title": "What is optimistic locking commonly based on?",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "options": [
+        "A version number or timestamp checked during update",
+        "Holding an exclusive lock for the whole session",
+        "Disabling concurrent writes",
+        "Using a larger connection pool"
+      ],
+      "answer": 0,
+      "explanation": "Optimistic locking detects conflicting updates by checking a version field."
+    },
+    {
+      "id": "paypal-mcq-35",
+      "type": "mcq",
+      "title": "What is horizontal scaling?",
+      "difficulty": "Medium",
+      "topic": "Cloud & Architecture",
+      "options": [
+        "Adding more service instances or nodes",
+        "Adding more RAM to one machine only",
+        "Reducing the number of replicas",
+        "Moving all data to one server"
+      ],
+      "answer": 0,
+      "explanation": "Horizontal scaling increases capacity by adding nodes or instances."
+    },
+    {
+      "id": "paypal-mcq-36",
+      "type": "mcq",
+      "title": "What is the role of a load balancer?",
+      "difficulty": "Medium",
+      "topic": "Cloud & Architecture",
+      "options": [
+        "Distribute incoming requests across healthy instances",
+        "Store all transaction records",
+        "Compile application code",
+        "Generate API keys"
+      ],
+      "answer": 0,
+      "explanation": "Load balancers distribute traffic and can route around unhealthy instances."
+    },
+    {
+      "id": "paypal-mcq-37",
+      "type": "mcq",
+      "title": "What is the main benefit of caching?",
+      "difficulty": "Medium",
+      "topic": "Cloud & Architecture",
+      "options": [
+        "Reduce repeated work and improve response latency",
+        "Guarantee permanent data durability",
+        "Eliminate all database writes",
+        "Make authorization unnecessary"
+      ],
+      "answer": 0,
+      "explanation": "Caching can reduce latency and backend load, provided freshness and invalidation are handled correctly."
+    },
+    {
+      "id": "paypal-mcq-38",
+      "type": "mcq",
+      "title": "What is cache invalidation?",
+      "difficulty": "Medium",
+      "topic": "Cloud & Architecture",
+      "options": [
+        "Removing or updating cached data when the source changes",
+        "Encrypting cache keys",
+        "Creating a new database schema",
+        "Retrying failed payments"
+      ],
+      "answer": 0,
+      "explanation": "Invalidation keeps cached values from remaining stale beyond the system's accepted consistency model."
+    },
+    {
+      "id": "paypal-mcq-39",
+      "type": "mcq",
+      "title": "What is the purpose of rate limiting?",
+      "difficulty": "Medium",
+      "topic": "API Design",
+      "options": [
+        "Control request volume to protect service capacity and fairness",
+        "Guarantee that all requests succeed",
+        "Encrypt HTTP headers",
+        "Replace authentication"
+      ],
+      "answer": 0,
+      "explanation": "Rate limits protect services from overload and help allocate capacity."
+    },
+    {
+      "id": "paypal-mcq-40",
+      "type": "mcq",
+      "title": "What is a common risk of retrying a payment request without idempotency?",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "options": [
+        "The customer may be charged more than once",
+        "The payment is always declined",
+        "The database becomes read-only",
+        "The request becomes encrypted"
+      ],
+      "answer": 0,
+      "explanation": "A retry after an ambiguous timeout can duplicate a payment unless the operation is idempotent."
+    },
+    {
+      "id": "paypal-mcq-41",
+      "type": "mcq",
+      "title": "Why should a payment system distinguish authorization from capture?",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "options": [
+        "They are separate stages with different business and settlement implications",
+        "They are always the same network message",
+        "Capture happens before authorization in every flow",
+        "Authorization is a refund"
+      ],
+      "answer": 0,
+      "explanation": "Separating authorization and capture supports delayed capture, voids, and clearer transaction state."
+    },
+    {
+      "id": "paypal-mcq-42",
+      "type": "mcq",
+      "title": "What is a payment reconciliation process?",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "options": [
+        "Matching internal payment records against processor, bank, or settlement records",
+        "Encrypting all customer data",
+        "Generating checkout UI",
+        "Deleting failed transactions"
+      ],
+      "answer": 0,
+      "explanation": "Reconciliation identifies missing, duplicated, delayed, or mismatched financial records."
+    },
+    {
+      "id": "paypal-mcq-43",
+      "type": "mcq",
+      "title": "What is a fraud false positive?",
+      "difficulty": "Hard",
+      "topic": "Risk & Fraud",
+      "options": [
+        "A legitimate transaction incorrectly flagged as suspicious",
+        "A fraudulent transaction approved",
+        "A duplicate webhook",
+        "A declined API authentication"
+      ],
+      "answer": 0,
+      "explanation": "False positives block legitimate customers and create friction or lost sales."
+    },
+    {
+      "id": "paypal-mcq-44",
+      "type": "mcq",
+      "title": "Why can device and behavioral signals help fraud detection?",
+      "difficulty": "Hard",
+      "topic": "Risk & Fraud",
+      "options": [
+        "They add contextual signals that can improve risk assessment",
+        "They guarantee the user's identity",
+        "They remove the need for transaction monitoring",
+        "They replace issuer authorization"
+      ],
+      "answer": 0,
+      "explanation": "Signals such as device reputation and behavioral patterns can contribute to risk models but are not definitive proof."
+    },
+    {
+      "id": "paypal-mcq-45",
+      "type": "mcq",
+      "title": "What is the purpose of a risk score?",
+      "difficulty": "Hard",
+      "topic": "Risk & Fraud",
+      "options": [
+        "Estimate the likelihood or severity of a risky event to guide decisions",
+        "Store a card's CVV",
+        "Guarantee a chargeback will be won",
+        "Replace transaction identifiers"
+      ],
+      "answer": 0,
+      "explanation": "Risk scores help systems apply policies such as review, step-up verification, or decline."
+    },
+    {
+      "id": "paypal-mcq-46",
+      "type": "mcq",
+      "title": "What is a chargeback representment process?",
+      "difficulty": "Hard",
+      "topic": "Risk & Fraud",
+      "options": [
+        "Submitting evidence to challenge a disputed transaction",
+        "Capturing an authorized payment",
+        "Issuing a customer refund",
+        "Rotating API credentials"
+      ],
+      "answer": 0,
+      "explanation": "Representment is the process of submitting evidence through the dispute process to contest a chargeback."
+    },
+    {
+      "id": "paypal-mcq-47",
+      "type": "mcq",
+      "title": "What is the purpose of KYC checks?",
+      "difficulty": "Hard",
+      "topic": "Compliance",
+      "options": [
+        "Verify customer identity and assess relevant onboarding risks",
+        "Improve database indexing",
+        "Compress API payloads",
+        "Replace encryption"
+      ],
+      "answer": 0,
+      "explanation": "Know Your Customer controls support identity verification and financial-crime risk management."
+    },
+    {
+      "id": "paypal-mcq-48",
+      "type": "mcq",
+      "title": "What is the purpose of audit logging in payment systems?",
+      "difficulty": "Hard",
+      "topic": "Security & Compliance",
+      "options": [
+        "Create traceable records of important actions and events",
+        "Store secret keys in application logs",
+        "Replace monitoring",
+        "Make every transaction reversible"
+      ],
+      "answer": 0,
+      "explanation": "Audit logs support investigations, accountability, and compliance when protected against tampering and sensitive-data leakage."
+    },
+    {
+      "id": "paypal-mcq-49",
+      "type": "mcq",
+      "title": "Why should logs avoid recording full card numbers or CVVs?",
+      "difficulty": "Hard",
+      "topic": "Security",
+      "options": [
+        "Sensitive payment data should not be exposed in logs",
+        "Logs must contain every request field",
+        "It slows down JSON parsing",
+        "Card data cannot be encrypted"
+      ],
+      "answer": 0,
+      "explanation": "Logging sensitive authentication data increases exposure and can violate security requirements."
+    },
+    {
+      "id": "paypal-mcq-50",
+      "type": "mcq",
+      "title": "What is a correlation ID?",
+      "difficulty": "Hard",
+      "topic": "Observability",
+      "options": [
+        "An identifier used to trace a request across multiple services",
+        "A payment authorization code",
+        "A database primary key for every table",
+        "A password reset token"
+      ],
+      "answer": 0,
+      "explanation": "Correlation IDs connect logs and traces for one distributed request."
     },
     {
       "id": "paypal-code-1",
       "type": "coding",
       "title": "Two Sum",
       "difficulty": "Easy",
-      "topic": "Arrays",
-      "statement": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. Assume exactly one solution exists. This is a common PayPal screening question.",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an integer array and a target, return the indices of two distinct elements that sum to the target.",
       "examples": [
         {
-          "input": "nums = [2,7,11,15], target = 9",
+          "input": "{\"nums\":[2,7,11,15],\"target\":9}",
           "output": "[0,1]"
-        },
-        {
-          "input": "nums = [3,2,4], target = 6",
-          "output": "[1,2]"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^4. You may not use the same element twice.",
+      "constraints": "2 <= nums.length <= 10^5; exactly one solution.",
       "starterCode": {
-        "javascript": "function twoSum(nums, target) {\n  // write your solution\n}\n",
-        "python": "def two_sum(nums, target):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a hashmap from value -> index.",
-        "For each number x, look up target - x."
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
       ]
     },
     {
@@ -79,123 +780,912 @@
       "type": "coding",
       "title": "Valid Parentheses",
       "difficulty": "Easy",
-      "topic": "Stack",
-      "statement": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Open brackets must be closed in the correct order.",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether brackets in a string are balanced and correctly nested.",
       "examples": [
         {
-          "input": "s = \"()\"",
+          "input": "{\"s\":\"{[()]}\"}",
           "output": "true"
-        },
-        {
-          "input": "s = \"()[]{}\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"(]\"",
-          "output": "false"
         }
       ],
-      "constraints": "1 <= s.length <= 10^4",
+      "constraints": "0 <= s.length <= 10^5.",
       "starterCode": {
-        "javascript": "function isValid(s) {\n  // write your solution\n}\n",
-        "python": "def is_valid(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a stack.",
-        "Push opening brackets and pop on matching close."
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
       ]
     },
     {
       "id": "paypal-code-3",
       "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
-      "difficulty": "Medium",
-      "topic": "Sliding Window",
-      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
+      "title": "Reverse Linked List",
+      "difficulty": "Easy",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Reverse a singly linked list and return its new head.",
       "examples": [
         {
-          "input": "s = \"abcabcbb\"",
-          "output": "3"
-        },
-        {
-          "input": "s = \"bbbbb\"",
-          "output": "1"
+          "input": "{\"head\":[1,2,3,4]}",
+          "output": "[4,3,2,1]"
         }
       ],
-      "constraints": "0 <= s.length <= 5 * 10^4",
+      "constraints": "0 <= nodes <= 10^5.",
       "starterCode": {
-        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}\n",
-        "python": "def length_of_longest_substring(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Sliding window + set/map of last seen index."
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
       ]
     },
     {
       "id": "paypal-code-4",
       "type": "coding",
-      "title": "Merge K Sorted Lists",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "You are given an array of k linked-lists, each sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the length of the longest substring without repeated characters.",
       "examples": [
         {
-          "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
-          "output": "[1,1,2,3,4,4,5,6]"
+          "input": "{\"s\":\"abcabcbb\"}",
+          "output": "3"
         }
       ],
-      "constraints": "k == lists.length, 0 <= k <= 10^4",
+      "constraints": "0 <= s.length <= 10^5.",
       "starterCode": {
-        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}\n",
-        "python": "def merge_k_lists(lists):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Min-heap of current heads.",
-        "Divide and conquer merge."
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-5",
+      "type": "coding",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Merge all overlapping intervals.",
+      "examples": [
+        {
+          "input": "{\"intervals\":[[1,3],[2,6],[8,10]]}",
+          "output": "[[1,6],[8,10]]"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-6",
+      "type": "coding",
+      "title": "Maximum Subarray",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Find the largest sum of any contiguous subarray.",
+      "examples": [
+        {
+          "input": "{\"nums\":[-2,1,-3,4,-1,2,1,-5,4]}",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-7",
+      "type": "coding",
+      "title": "Product of Array Except Self",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return products excluding each current element without using division.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,2,3,4]}",
+          "output": "[24,12,8,6]"
+        }
+      ],
+      "constraints": "2 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-8",
+      "type": "coding",
+      "title": "Number of Islands",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Count connected components of land in a binary grid using four-directional adjacency.",
+      "examples": [
+        {
+          "input": "{\"grid\":[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= rows, columns <= 300.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-9",
+      "type": "coding",
+      "title": "Course Schedule",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether all courses can be completed from prerequisite pairs.",
+      "examples": [
+        {
+          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= numCourses <= 2 * 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-10",
+      "type": "coding",
+      "title": "Top K Frequent Elements",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the k most frequent values in an integer array.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,1,1,2,2,3],\"k\":2}",
+          "output": "[1,2]"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-11",
+      "type": "coding",
+      "title": "LRU Cache",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design get and put operations with O(1) average time complexity.",
+      "examples": [
+        {
+          "input": "{\"capacity\":2,\"ops\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2]]}",
+          "output": "[null,null,1,null,-1]"
+        }
+      ],
+      "constraints": "1 <= capacity <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-12",
+      "type": "coding",
+      "title": "Coin Change",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the minimum number of coins needed to make an amount, or -1 if impossible.",
+      "examples": [
+        {
+          "input": "{\"coins\":[1,2,5],\"amount\":11}",
+          "output": "3"
+        }
+      ],
+      "constraints": "0 <= amount <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-13",
+      "type": "coding",
+      "title": "Binary Tree Level Order Traversal",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the values of a binary tree grouped by depth.",
+      "examples": [
+        {
+          "input": "{\"root\":[3,9,20,null,null,15,7]}",
+          "output": "[[3],[9,20],[15,7]]"
+        }
+      ],
+      "constraints": "0 <= nodes <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-14",
+      "type": "coding",
+      "title": "Search in Rotated Sorted Array",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Find target in a rotated sorted array of distinct values.",
+      "examples": [
+        {
+          "input": "{\"nums\":[4,5,6,7,0,1,2],\"target\":0}",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-15",
+      "type": "coding",
+      "title": "Kth Largest Element",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the kth largest element in an unsorted array.",
+      "examples": [
+        {
+          "input": "{\"nums\":[3,2,1,5,6,4],\"k\":2}",
+          "output": "5"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-16",
+      "type": "coding",
+      "title": "Minimum Window Substring",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Find the smallest substring containing all characters of t with multiplicity.",
+      "examples": [
+        {
+          "input": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
+          "output": "\"BANC\""
+        }
+      ],
+      "constraints": "1 <= s.length, t.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-17",
+      "type": "coding",
+      "title": "Word Break",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether a string can be segmented into words from a dictionary.",
+      "examples": [
+        {
+          "input": "{\"s\":\"leetcode\",\"wordDict\":[\"leet\",\"code\"]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= s.length <= 300.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-18",
+      "type": "coding",
+      "title": "Find Median from Data Stream",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design a data structure supporting addNum and median retrieval.",
+      "examples": [
+        {
+          "input": "{\"ops\":[[\"add\",1],[\"add\",2],[\"median\"],[\"add\",3],[\"median\"]]}",
+          "output": "[null,null,1.5,null,2]"
+        }
+      ],
+      "constraints": "At most 10^5 operations.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-19",
+      "type": "coding",
+      "title": "Dijkstra Shortest Path",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Find shortest distances from a source in a directed graph with non-negative edge weights.",
+      "examples": [
+        {
+          "input": "{\"n\":4,\"edges\":[[0,1,2],[0,2,5],[1,2,1],[2,3,2]],\"source\":0}",
+          "output": "[0,2,3,5]"
+        }
+      ],
+      "constraints": "1 <= n <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-20",
+      "type": "coding",
+      "title": "Implement a Sliding-Window Rate Limiter",
+      "difficulty": "Hard",
+      "topic": "Payments / Backend / Distributed Systems",
+      "statement": "Allow at most limit requests per client during a rolling time window.",
+      "examples": [
+        {
+          "input": "{\"events\":[[\"u1\",0],[\"u1\",10],[\"u1\",100]],\"limit\":2,\"windowMs\":100}",
+          "output": "[true,true,false]"
+        }
+      ],
+      "constraints": "Events arrive in non-decreasing timestamp order.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-21",
+      "type": "coding",
+      "title": "Idempotent Payment Request Handler",
+      "difficulty": "Hard",
+      "topic": "Payments / Backend / Distributed Systems",
+      "statement": "Given a sequence of requests with idempotency keys and payloads, return the stored result for repeats and reject key reuse with a different payload.",
+      "examples": [
+        {
+          "input": "{\"requests\":[[\"k1\",\"pay-10\"],[\"k1\",\"pay-10\"],[\"k1\",\"pay-20\"]]}",
+          "output": "[\"created\",\"created\",\"conflict\"]"
+        }
+      ],
+      "constraints": "At most 10^5 requests; keys and payloads are strings.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-22",
+      "type": "coding",
+      "title": "Webhook Event Deduplication",
+      "difficulty": "Hard",
+      "topic": "Payments / Backend / Distributed Systems",
+      "statement": "Given webhook event IDs, return the IDs that should be processed, ignoring repeats.",
+      "examples": [
+        {
+          "input": "{\"eventIds\":[\"e1\",\"e2\",\"e1\",\"e3\",\"e2\"]}",
+          "output": "[\"e1\",\"e2\",\"e3\"]"
+        }
+      ],
+      "constraints": "0 <= eventIds.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-23",
+      "type": "coding",
+      "title": "Payment Ledger Balance",
+      "difficulty": "Hard",
+      "topic": "Payments / Backend / Distributed Systems",
+      "statement": "Given signed ledger entries for an account, calculate the final balance and total credits and debits.",
+      "examples": [
+        {
+          "input": "{\"openingBalance\":1000,\"entries\":[100,-50,25,-10]}",
+          "output": "{\"balance\":1065,\"credits\":125,\"debits\":60}"
+        }
+      ],
+      "constraints": "Amounts are integer minor units; 0 <= entries.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-24",
+      "type": "coding",
+      "title": "Reconcile Transactions",
+      "difficulty": "Hard",
+      "topic": "Payments / Backend / Distributed Systems",
+      "statement": "Match internal and external transaction records by reference and amount; report matched, missing, and mismatched references.",
+      "examples": [
+        {
+          "input": "{\"internal\":[[\"a\",100],[\"b\",200]],\"external\":[[\"a\",100],[\"b\",190],[\"c\",50]]}",
+          "output": "{\"matched\":[\"a\"],\"mismatched\":[\"b\"],\"missingInternal\":[\"c\"]}"
+        }
+      ],
+      "constraints": "References are unique within each input list.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
+      ]
+    },
+    {
+      "id": "paypal-code-25",
+      "type": "coding",
+      "title": "Retry with Exponential Backoff",
+      "difficulty": "Hard",
+      "topic": "Payments / Backend / Distributed Systems",
+      "statement": "Generate retry delays for a failed operation using base delay, maximum delay, and retry count.",
+      "examples": [
+        {
+          "input": "{\"baseMs\":100,\"maxMs\":500,\"retries\":4}",
+          "output": "[100,200,400,500]"
+        }
+      ],
+      "constraints": "0 <= retries <= 30; values are non-negative integers.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases, retries, and failure behavior before implementation.",
+        "State the time and space complexity and explain how you would test the solution."
       ]
     },
     {
       "id": "paypal-th-1",
       "type": "theory",
-      "title": "How would you design a URL shortener like those used at PayPal?",
+      "title": "Explain the lifecycle of an online payment.",
       "difficulty": "Medium",
-      "topic": "System Design",
-      "prompt": "Walk through requirements, API, data model, hashing/encoding, scale (reads vs writes), and how you handle collisions and analytics.",
+      "topic": "Payments",
+      "prompt": "Cover checkout, authentication, authorization, capture, settlement, and reconciliation.",
       "keyPoints": [
-        "Clarify functional vs non-functional requirements",
-        "Base62 encoding of a unique id",
-        "Cache hot URLs, shard by key",
-        "301 vs 302 redirect tradeoff"
+        "Cover checkout, authentication, authorization, capture, settlement, and reconciliation."
       ],
-      "modelAnswer": "Start with create/redirect APIs and a mapping of shortCode -> longUrl. Generate unique IDs (Snowflake or DB sequence) and encode in Base62. Put a cache in front of the DB for hot keys, replicate for read-heavy traffic, and store analytics asynchronously. Handle collisions by retrying with a new id."
+      "modelAnswer": "A typical card payment starts when a customer submits checkout details. The payment service validates the request and routes authorization through the processor/acquirer to the issuer. If approved, the merchant may capture immediately or later. Settlement moves funds between participants, and reconciliation compares the resulting records."
     },
     {
       "id": "paypal-th-2",
       "type": "theory",
-      "title": "Explain REST vs GraphQL",
-      "difficulty": "Easy",
-      "topic": "Backend",
-      "prompt": "When would you pick REST, and when GraphQL, in a large product company?",
+      "title": "What is the difference between authorization, capture, and settlement?",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "prompt": "Define each stage and explain why they should be represented as separate states.",
       "keyPoints": [
-        "REST is resource-oriented and cache-friendly",
-        "GraphQL reduces over/under fetching",
-        "GraphQL needs query cost limits"
+        "Define each stage and explain why they should be represented as separate states."
       ],
-      "modelAnswer": "REST fits public APIs, HTTP caching, and simple CRUD. GraphQL fits complex client views that need nested data without multiple round trips. At scale you still version carefully, add persisted queries, and protect the graph with depth/cost limits."
+      "modelAnswer": "Authorization is the approval or decline decision for a requested amount. Capture requests collection of an authorized amount. Settlement is the subsequent movement of funds between financial participants. They occur at different times and should not be treated as interchangeable."
     },
     {
       "id": "paypal-th-3",
       "type": "theory",
-      "title": "CAP theorem in interviews",
-      "difficulty": "Hard",
-      "topic": "Distributed Systems",
-      "prompt": "Explain CAP and give a real example of CP vs AP systems.",
+      "title": "How would you design an idempotent payment creation API?",
+      "difficulty": "Medium",
+      "topic": "API Design",
+      "prompt": "Discuss client-generated keys, persistence, request fingerprint, concurrency, response replay, and retention.",
       "keyPoints": [
-        "Network partitions force a consistency vs availability choice",
-        "CP example: ZooKeeper, etcd",
-        "AP example: Dynamo-style stores with eventual consistency"
+        "Discuss client-generated keys, persistence, request fingerprint, concurrency, response replay, and retention."
       ],
-      "modelAnswer": "During a partition you cannot have both linearizable consistency and full availability. CP systems refuse some requests to stay consistent. AP systems keep serving and reconcile later. Most product systems mix both: strong consistency for payments, eventual for feeds."
+      "modelAnswer": "Require an idempotency key for payment creation. Persist the key with a normalized request fingerprint and operation status under a uniqueness constraint. Concurrent requests with the same key must converge on one operation. Return the stored result for an identical retry and reject reuse with different parameters."
+    },
+    {
+      "id": "paypal-th-4",
+      "type": "theory",
+      "title": "How do you handle a timeout after sending a payment request?",
+      "difficulty": "Medium",
+      "topic": "Reliability",
+      "prompt": "Discuss ambiguous outcomes, status lookup, idempotent retry, and avoiding blind duplicate submissions.",
+      "keyPoints": [
+        "Discuss ambiguous outcomes, status lookup, idempotent retry, and avoiding blind duplicate submissions."
+      ],
+      "modelAnswer": "A timeout does not prove the payment failed; the processor may have completed it while the response was lost. Query the operation using its stable reference or idempotency key. Retry only through an idempotent flow and reconcile unresolved outcomes rather than creating a fresh payment."
+    },
+    {
+      "id": "paypal-th-5",
+      "type": "theory",
+      "title": "Explain webhook delivery guarantees and how to build a reliable consumer.",
+      "difficulty": "Medium",
+      "topic": "API Design",
+      "prompt": "Discuss at-least-once delivery, signature verification, deduplication, durable queues, retries, and ordering.",
+      "keyPoints": [
+        "Discuss at-least-once delivery, signature verification, deduplication, durable queues, retries, and ordering."
+      ],
+      "modelAnswer": "Treat webhook delivery as potentially repeated and delayed. Verify the signature and timestamp, persist the event ID before acknowledging, and process through an idempotent handler. Use bounded retries and a dead-letter path; do not assume events arrive in order."
+    },
+    {
+      "id": "paypal-th-6",
+      "type": "theory",
+      "title": "How would you secure a payment API?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "prompt": "Cover TLS, authentication, authorization, validation, secrets, tokenization, rate limits, logging, and monitoring.",
+      "keyPoints": [
+        "Cover TLS, authentication, authorization, validation, secrets, tokenization, rate limits, logging, and monitoring."
+      ],
+      "modelAnswer": "Use TLS, strong service authentication, scoped authorization, strict validation, secret rotation, and least privilege. Avoid handling raw card data where tokenization can be used. Rate-limit sensitive operations, protect webhook endpoints, and ensure logs never expose secrets or sensitive payment data."
+    },
+    {
+      "id": "paypal-th-7",
+      "type": "theory",
+      "title": "Explain tokenization and its role in reducing payment-data exposure.",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "prompt": "Define tokens, vault/token service, mapping protection, and limits of tokenization.",
+      "keyPoints": [
+        "Define tokens, vault/token service, mapping protection, and limits of tokenization."
+      ],
+      "modelAnswer": "Tokenization substitutes a token for sensitive payment credentials. A protected vault or payment provider maintains the mapping. Applications can use tokens for permitted operations without repeatedly handling raw card data, reducing exposure but not eliminating all compliance obligations."
+    },
+    {
+      "id": "paypal-th-8",
+      "type": "theory",
+      "title": "What is PCI DSS and how does it affect application architecture?",
+      "difficulty": "Medium",
+      "topic": "Compliance",
+      "prompt": "Discuss scope, cardholder data environment, segmentation, access controls, logging, and provider responsibilities.",
+      "keyPoints": [
+        "Discuss scope, cardholder data environment, segmentation, access controls, logging, and provider responsibilities."
+      ],
+      "modelAnswer": "PCI DSS applies to systems that store, process, or transmit payment card account data and connected systems that can affect their security. Architecture should minimize scope, use provider-hosted fields or tokenization where appropriate, segment environments, restrict access, and maintain required monitoring and controls."
+    },
+    {
+      "id": "paypal-th-9",
+      "type": "theory",
+      "title": "How would you detect and prevent duplicate charges?",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "prompt": "Discuss idempotency, unique business references, state transitions, concurrency control, and reconciliation.",
+      "keyPoints": [
+        "Discuss idempotency, unique business references, state transitions, concurrency control, and reconciliation."
+      ],
+      "modelAnswer": "Use a stable payment intent or order reference with a database uniqueness constraint and idempotency key. Enforce legal state transitions and serialize or safely coordinate concurrent capture attempts. Reconcile processor records to detect duplicates that escape online safeguards."
+    },
+    {
+      "id": "paypal-th-10",
+      "type": "theory",
+      "title": "How would you model payment states in a database?",
+      "difficulty": "Medium",
+      "topic": "Database Design",
+      "prompt": "Discuss explicit states, immutable events, allowed transitions, references, timestamps, and audit history.",
+      "keyPoints": [
+        "Discuss explicit states, immutable events, allowed transitions, references, timestamps, and audit history."
+      ],
+      "modelAnswer": "Store a payment record with a stable identifier, amount, currency, current state, provider reference, and timestamps. Record state changes in an append-only event or audit table. Define allowed transitions, use transactional updates, and make retries safe."
+    },
+    {
+      "id": "paypal-th-11",
+      "type": "theory",
+      "title": "Explain payment reconciliation and why it matters.",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "prompt": "Discuss internal ledger versus processor/bank reports, matching keys, timing differences, exceptions, and auditability.",
+      "keyPoints": [
+        "Discuss internal ledger versus processor/bank reports, matching keys, timing differences, exceptions, and auditability."
+      ],
+      "modelAnswer": "Reconciliation compares internal payment and ledger entries with processor, acquirer, and bank settlement records. It detects missing, duplicated, delayed, or mismatched transactions. Exceptions should be tracked to resolution with traceable evidence."
+    },
+    {
+      "id": "paypal-th-12",
+      "type": "theory",
+      "title": "What is a double-entry ledger and why is it useful?",
+      "difficulty": "Medium",
+      "topic": "Payments & Accounting",
+      "prompt": "Explain balanced debit/credit entries, immutable records, and deriving balances.",
+      "keyPoints": [
+        "Explain balanced debit/credit entries, immutable records, and deriving balances."
+      ],
+      "modelAnswer": "A double-entry ledger records each financial movement as equal debits and credits across accounts. Entries balance by construction and provide an auditable history. Balances can be derived from entries, with corrections represented by compensating entries rather than silently editing history."
+    },
+    {
+      "id": "paypal-th-13",
+      "type": "theory",
+      "title": "How would you design a chargeback and dispute workflow?",
+      "difficulty": "Medium",
+      "topic": "Risk & Disputes",
+      "prompt": "Cover dispute intake, deadlines, evidence collection, state machine, notifications, and outcomes.",
+      "keyPoints": [
+        "Cover dispute intake, deadlines, evidence collection, state machine, notifications, and outcomes."
+      ],
+      "modelAnswer": "Create a dispute record linked to the original payment, track reason codes and deadlines, gather relevant evidence, and model states such as received, evidence submitted, won, or lost. Notify affected teams and reconcile the final financial outcome."
+    },
+    {
+      "id": "paypal-th-14",
+      "type": "theory",
+      "title": "What signals can help identify potentially fraudulent payments?",
+      "difficulty": "Medium",
+      "topic": "Risk & Fraud",
+      "prompt": "Discuss velocity, device, account history, location consistency, behavioral patterns, and false-positive trade-offs.",
+      "keyPoints": [
+        "Discuss velocity, device, account history, location consistency, behavioral patterns, and false-positive trade-offs."
+      ],
+      "modelAnswer": "Risk systems can combine transaction velocity, device reputation, account history, behavioral signals, and consistency checks. Signals should be evaluated probabilistically and monitored for drift, bias, and false positives. High-risk cases may trigger step-up verification or review."
+    },
+    {
+      "id": "paypal-th-15",
+      "type": "theory",
+      "title": "How do you balance fraud prevention with checkout conversion?",
+      "difficulty": "Medium",
+      "topic": "Risk & Fraud",
+      "prompt": "Discuss risk-based friction, step-up authentication, monitoring, segmentation, and experimentation.",
+      "keyPoints": [
+        "Discuss risk-based friction, step-up authentication, monitoring, segmentation, and experimentation."
+      ],
+      "modelAnswer": "Apply friction proportionally to risk rather than challenging every customer equally. Use step-up verification for suspicious cases, monitor fraud loss and conversion together, segment results, and test policy changes with controlled experiments."
+    },
+    {
+      "id": "paypal-th-16",
+      "type": "theory",
+      "title": "Explain the Saga pattern for a multi-service payment workflow.",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Use payment authorization, order reservation, fulfillment, compensating actions, and failure handling.",
+      "keyPoints": [
+        "Use payment authorization, order reservation, fulfillment, compensating actions, and failure handling."
+      ],
+      "modelAnswer": "A saga breaks a workflow into local transactions coordinated by events or an orchestrator. If a later step fails, compensating actions such as voiding an authorization or releasing inventory restore business consistency. Each step and compensation must be idempotent."
+    },
+    {
+      "id": "paypal-th-17",
+      "type": "theory",
+      "title": "How would you make a payment service resilient to processor outages?",
+      "difficulty": "Medium",
+      "topic": "Reliability",
+      "prompt": "Discuss timeouts, circuit breakers, bounded retries, queues, fallback policy, status checks, and reconciliation.",
+      "keyPoints": [
+        "Discuss timeouts, circuit breakers, bounded retries, queues, fallback policy, status checks, and reconciliation."
+      ],
+      "modelAnswer": "Set strict timeouts, use circuit breakers and bounded retries with jitter, and queue safe asynchronous work where appropriate. Avoid retrying ambiguous non-idempotent operations. Expose clear pending states, use provider status queries, and reconcile after recovery."
+    },
+    {
+      "id": "paypal-th-18",
+      "type": "theory",
+      "title": "How would you design rate limiting for a public payment API?",
+      "difficulty": "Medium",
+      "topic": "API Design",
+      "prompt": "Discuss per-client quotas, token bucket or sliding window, distributed coordination, burst policy, and response headers.",
+      "keyPoints": [
+        "Discuss per-client quotas, token bucket or sliding window, distributed coordination, burst policy, and response headers."
+      ],
+      "modelAnswer": "Authenticate the caller, apply per-client and endpoint-specific limits, and choose a token bucket or sliding-window policy based on burst requirements. In a multi-instance deployment, coordinate counters through a shared store or gateway. Return 429 with retry guidance."
+    },
+    {
+      "id": "paypal-th-19",
+      "type": "theory",
+      "title": "What are the trade-offs between synchronous and asynchronous payment processing?",
+      "difficulty": "Medium",
+      "topic": "Architecture",
+      "prompt": "Discuss user feedback, latency, reliability, state transitions, queues, and eventual completion.",
+      "keyPoints": [
+        "Discuss user feedback, latency, reliability, state transitions, queues, and eventual completion."
+      ],
+      "modelAnswer": "Synchronous processing gives immediate feedback but couples checkout latency to provider availability. Asynchronous processing improves decoupling and retry control but requires pending states, event handling, and user notifications. Many systems combine synchronous authorization with asynchronous follow-up work."
+    },
+    {
+      "id": "paypal-th-20",
+      "type": "theory",
+      "title": "How would you design a high-availability payment platform?",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Cover stateless services, multi-zone deployment, data replication, queues, dependency isolation, observability, and recovery objectives.",
+      "keyPoints": [
+        "Cover stateless services, multi-zone deployment, data replication, queues, dependency isolation, observability, and recovery objectives."
+      ],
+      "modelAnswer": "Deploy stateless services across failure zones behind health-aware load balancing. Use durable storage, replication, queue-based decoupling, tested failover, and dependency isolation. Define RPO/RTO, monitor end-to-end payment success, and test recovery procedures."
+    },
+    {
+      "id": "paypal-th-21",
+      "type": "theory",
+      "title": "How do you handle ordering and duplicate delivery in event-driven payment systems?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Discuss partition keys, sequence numbers, idempotent consumers, outbox pattern, and reconciliation.",
+      "keyPoints": [
+        "Discuss partition keys, sequence numbers, idempotent consumers, outbox pattern, and reconciliation."
+      ],
+      "modelAnswer": "Partition related events by payment or account key when ordering is required. Include event IDs and sequence/version information, persist consumer progress, and make handlers idempotent. The transactional outbox pattern can keep database state changes and event publication consistent."
+    },
+    {
+      "id": "paypal-th-22",
+      "type": "theory",
+      "title": "Explain the transactional outbox pattern.",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Describe atomic database update plus outbox insert, relay, duplicate publication, and idempotent consumption.",
+      "keyPoints": [
+        "Describe atomic database update plus outbox insert, relay, duplicate publication, and idempotent consumption."
+      ],
+      "modelAnswer": "The service writes its business change and an outbox event in the same database transaction. A relay publishes pending events and marks them delivered. Since publication can repeat after a crash, consumers deduplicate by event ID."
+    },
+    {
+      "id": "paypal-th-23",
+      "type": "theory",
+      "title": "How would you optimize a slow SQL query used by a payment service?",
+      "difficulty": "Medium",
+      "topic": "Database & Performance",
+      "prompt": "Discuss query plan, indexes, cardinality, selectivity, bind variables, lock waits, and production-safe testing.",
+      "keyPoints": [
+        "Discuss query plan, indexes, cardinality, selectivity, bind variables, lock waits, and production-safe testing."
+      ],
+      "modelAnswer": "Measure the slow query and inspect its actual execution plan, row estimates, and wait profile. Check indexes and predicate selectivity, use bind variables, avoid unnecessary row retrieval, and test changes with representative data and concurrency."
+    },
+    {
+      "id": "paypal-th-24",
+      "type": "theory",
+      "title": "How would you design a ledger table for correctness and auditability?",
+      "difficulty": "Medium",
+      "topic": "Database Design",
+      "prompt": "Discuss immutable entries, decimal/integer minor units, currency, account references, constraints, and indexes.",
+      "keyPoints": [
+        "Discuss immutable entries, decimal/integer minor units, currency, account references, constraints, and indexes."
+      ],
+      "modelAnswer": "Use immutable ledger entries with account, transaction reference, direction, amount in integer minor units or exact decimal precision, currency, and creation time. Add constraints and unique references to prevent duplicates. Represent corrections with reversing or compensating entries."
+    },
+    {
+      "id": "paypal-th-25",
+      "type": "theory",
+      "title": "What is optimistic concurrency control and where could it help in payment systems?",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "prompt": "Explain version columns, compare-and-swap updates, conflict handling, and when pessimistic locking is preferable.",
+      "keyPoints": [
+        "Explain version columns, compare-and-swap updates, conflict handling, and when pessimistic locking is preferable."
+      ],
+      "modelAnswer": "Optimistic concurrency uses a version column or conditional update to detect conflicting changes. It can protect state transitions without holding long locks. Under high contention, carefully scoped pessimistic locking or serialized processing may be more suitable."
+    },
+    {
+      "id": "paypal-th-26",
+      "type": "theory",
+      "title": "How would you monitor a payment platform in production?",
+      "difficulty": "Hard",
+      "topic": "Observability",
+      "prompt": "Include success rate, authorization rate, latency percentiles, declines, duplicate rate, queue lag, webhook lag, reconciliation breaks, and dependency health.",
+      "keyPoints": [
+        "Include success rate, authorization rate, latency percentiles, declines, duplicate rate, queue lag, webhook lag, reconciliation breaks, and dependency health."
+      ],
+      "modelAnswer": "Monitor end-to-end payment success and authorization rates, latency percentiles, provider-specific errors, duplicate attempts, pending-payment age, queue and webhook lag, and reconciliation exceptions. Alert on customer-impacting changes and trace requests across services."
+    },
+    {
+      "id": "paypal-th-27",
+      "type": "theory",
+      "title": "What is an SLO and how would you define one for a payment API?",
+      "difficulty": "Hard",
+      "topic": "Reliability",
+      "prompt": "Discuss availability/latency indicators, measurement window, error budget, exclusions, and user impact.",
+      "keyPoints": [
+        "Discuss availability/latency indicators, measurement window, error budget, exclusions, and user impact."
+      ],
+      "modelAnswer": "An SLO is a target for a measurable service-level indicator. For a payment API, define successful valid-request availability and latency percentiles over a rolling window, with clear treatment of client errors and provider dependencies. Use the error budget to guide reliability work."
+    },
+    {
+      "id": "paypal-th-28",
+      "type": "theory",
+      "title": "How would you protect sensitive data in application logs and traces?",
+      "difficulty": "Hard",
+      "topic": "Security",
+      "prompt": "Discuss redaction, allowlisted fields, tokenized identifiers, access controls, retention, and audit.",
+      "keyPoints": [
+        "Discuss redaction, allowlisted fields, tokenized identifiers, access controls, retention, and audit."
+      ],
+      "modelAnswer": "Use structured logging with an allowlist of safe fields. Redact credentials and payment data, use non-sensitive correlation identifiers, restrict log access, define retention, and test redaction paths. Never log CVV or secrets."
+    },
+    {
+      "id": "paypal-th-29",
+      "type": "theory",
+      "title": "How would you design a customer-facing payment status API?",
+      "difficulty": "Hard",
+      "topic": "API Design",
+      "prompt": "Discuss stable resource IDs, pending/authorized/captured/failed/refunded states, timestamps, pagination, and avoiding leakage.",
+      "keyPoints": [
+        "Discuss stable resource IDs, pending/authorized/captured/failed/refunded states, timestamps, pagination, and avoiding leakage."
+      ],
+      "modelAnswer": "Expose a stable payment resource with a documented state machine, amount, currency, timestamps, and safe error information. Treat uncertain outcomes as pending until confirmed, use authorization checks on every lookup, and avoid exposing provider internals or sensitive details."
+    },
+    {
+      "id": "paypal-th-30",
+      "type": "theory",
+      "title": "Explain how you would investigate a sudden increase in payment declines.",
+      "difficulty": "Hard",
+      "topic": "Incident Response",
+      "prompt": "Discuss segmentation by issuer/processor/country/payment method, error codes, recent deployments, provider health, and rollback/escalation.",
+      "keyPoints": [
+        "Discuss segmentation by issuer/processor/country/payment method, error codes, recent deployments, provider health, and rollback/escalation."
+      ],
+      "modelAnswer": "First confirm the metric and customer impact, then segment declines by processor, issuer response, geography, payment method, and application version. Compare with deployment and provider health timelines. Mitigate through rollback or routing changes only when evidence supports them, and communicate status clearly."
     }
   ]
 }

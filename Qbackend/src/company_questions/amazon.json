@@ -15,37 +15,742 @@
         "O(1)"
       ],
       "answer": 1,
-      "explanation": "Binary search halves the search space each step, so it runs in O(log n)."
+      "explanation": "Each step halves the remaining search space."
     },
     {
       "id": "amazon-mcq-2",
       "type": "mcq",
-      "title": "Which data structure is best for LRU cache?",
-      "difficulty": "Medium",
-      "topic": "System Design",
+      "title": "Which structure supports average O(1) key lookup?",
+      "difficulty": "Easy",
+      "topic": "Data Structures",
       "options": [
-        "Array + HashMap",
-        "HashMap + Doubly Linked List",
-        "Binary Heap",
-        "Stack only"
+        "Array",
+        "HashMap",
+        "Linked list",
+        "Binary search tree without balancing"
       ],
       "answer": 1,
-      "explanation": "An LRU cache needs O(1) get/put. HashMap plus a doubly linked list supports both."
+      "explanation": "A hash table provides average constant-time lookup."
     },
     {
       "id": "amazon-mcq-3",
       "type": "mcq",
-      "title": "HTTP 429 typically means",
+      "title": "Which data structure is most suitable for an LRU cache?",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "options": [
+        "Queue only",
+        "HashMap + doubly linked list",
+        "Binary heap",
+        "Stack only"
+      ],
+      "answer": 1,
+      "explanation": "The map locates entries and the list maintains recency in O(1)."
+    },
+    {
+      "id": "amazon-mcq-4",
+      "type": "mcq",
+      "title": "What does HTTP status 429 indicate?",
       "difficulty": "Easy",
       "topic": "Web",
       "options": [
         "Unauthorized",
         "Not Found",
         "Too Many Requests",
-        "Gateway Timeout"
+        "Bad Gateway"
       ],
       "answer": 2,
-      "explanation": "429 Too Many Requests is returned when rate limits are exceeded."
+      "explanation": "429 indicates that the client has sent too many requests."
+    },
+    {
+      "id": "amazon-mcq-5",
+      "type": "mcq",
+      "title": "Which traversal of a BST returns values in sorted order?",
+      "difficulty": "Easy",
+      "topic": "Trees",
+      "options": [
+        "Preorder",
+        "Postorder",
+        "Inorder",
+        "Level order"
+      ],
+      "answer": 2,
+      "explanation": "Inorder traversal visits left subtree, node, then right subtree."
+    },
+    {
+      "id": "amazon-mcq-6",
+      "type": "mcq",
+      "title": "What is the worst-case time complexity of quicksort?",
+      "difficulty": "Medium",
+      "topic": "Algorithms",
+      "options": [
+        "O(log n)",
+        "O(n)",
+        "O(n log n)",
+        "O(n^2)"
+      ],
+      "answer": 3,
+      "explanation": "Repeatedly choosing highly unbalanced pivots leads to quadratic time."
+    },
+    {
+      "id": "amazon-mcq-7",
+      "type": "mcq",
+      "title": "Which algorithm finds shortest paths from one source with non-negative edge weights?",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "DFS",
+        "Dijkstra",
+        "Kruskal",
+        "Topological sort"
+      ],
+      "answer": 1,
+      "explanation": "Dijkstra repeatedly finalizes the closest unvisited vertex."
+    },
+    {
+      "id": "amazon-mcq-8",
+      "type": "mcq",
+      "title": "Which data structure is used by BFS?",
+      "difficulty": "Easy",
+      "topic": "Graphs",
+      "options": [
+        "Stack",
+        "Queue",
+        "Heap",
+        "Hash set only"
+      ],
+      "answer": 1,
+      "explanation": "A FIFO queue explores vertices level by level."
+    },
+    {
+      "id": "amazon-mcq-9",
+      "type": "mcq",
+      "title": "What is the average-case lookup complexity of a balanced BST?",
+      "difficulty": "Medium",
+      "topic": "Trees",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 1,
+      "explanation": "A balanced tree has logarithmic height."
+    },
+    {
+      "id": "amazon-mcq-10",
+      "type": "mcq",
+      "title": "Which sorting algorithm is stable by default?",
+      "difficulty": "Easy",
+      "topic": "Algorithms",
+      "options": [
+        "Heap sort",
+        "Selection sort",
+        "Merge sort",
+        "Quick sort"
+      ],
+      "answer": 2,
+      "explanation": "Standard merge sort preserves the relative order of equal elements."
+    },
+    {
+      "id": "amazon-mcq-11",
+      "type": "mcq",
+      "title": "What is the space complexity of an iterative binary search?",
+      "difficulty": "Easy",
+      "topic": "Algorithms",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 0,
+      "explanation": "The iterative implementation uses a constant number of variables."
+    },
+    {
+      "id": "amazon-mcq-12",
+      "type": "mcq",
+      "title": "Which SQL clause filters groups after aggregation?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "WHERE",
+        "ORDER BY",
+        "HAVING",
+        "LIMIT"
+      ],
+      "answer": 2,
+      "explanation": "HAVING applies conditions to grouped/aggregated rows."
+    },
+    {
+      "id": "amazon-mcq-13",
+      "type": "mcq",
+      "title": "Which index structure is commonly used by relational databases?",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "options": [
+        "B-tree/B+ tree",
+        "Stack",
+        "Trie only",
+        "Disjoint set"
+      ],
+      "answer": 0,
+      "explanation": "B-tree-family indexes support efficient ordered lookup and range scans."
+    },
+    {
+      "id": "amazon-mcq-14",
+      "type": "mcq",
+      "title": "What does ACID's isolation property address?",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "options": [
+        "Durability after crash",
+        "Concurrent transaction interference",
+        "Data encryption",
+        "Schema validation"
+      ],
+      "answer": 1,
+      "explanation": "Isolation controls how concurrent transactions observe one another."
+    },
+    {
+      "id": "amazon-mcq-15",
+      "type": "mcq",
+      "title": "Which HTTP method is generally idempotent?",
+      "difficulty": "Easy",
+      "topic": "Web",
+      "options": [
+        "POST",
+        "PATCH",
+        "PUT",
+        "CONNECT"
+      ],
+      "answer": 2,
+      "explanation": "Repeating a PUT request with the same representation has the same intended effect."
+    },
+    {
+      "id": "amazon-mcq-16",
+      "type": "mcq",
+      "title": "What is the purpose of a database transaction?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "Compress rows",
+        "Group operations into an atomic unit",
+        "Create indexes automatically",
+        "Encrypt network traffic"
+      ],
+      "answer": 1,
+      "explanation": "Transactions provide all-or-nothing execution and related guarantees."
+    },
+    {
+      "id": "amazon-mcq-17",
+      "type": "mcq",
+      "title": "Which cache eviction policy removes the least recently used item?",
+      "difficulty": "Easy",
+      "topic": "System Design",
+      "options": [
+        "FIFO",
+        "LRU",
+        "Random",
+        "LFU"
+      ],
+      "answer": 1,
+      "explanation": "LRU evicts the entry whose last access was oldest."
+    },
+    {
+      "id": "amazon-mcq-18",
+      "type": "mcq",
+      "title": "What is a common purpose of a message queue?",
+      "difficulty": "Easy",
+      "topic": "Distributed Systems",
+      "options": [
+        "Tight coupling",
+        "Asynchronous communication",
+        "Replacing all databases",
+        "Encrypting passwords"
+      ],
+      "answer": 1,
+      "explanation": "Queues decouple producers and consumers and absorb bursts."
+    },
+    {
+      "id": "amazon-mcq-19",
+      "type": "mcq",
+      "title": "What does horizontal scaling mean?",
+      "difficulty": "Easy",
+      "topic": "System Design",
+      "options": [
+        "Adding CPU to one machine",
+        "Adding more machines/instances",
+        "Reducing replicas",
+        "Moving data to a larger disk"
+      ],
+      "answer": 1,
+      "explanation": "Horizontal scaling increases capacity by adding nodes."
+    },
+    {
+      "id": "amazon-mcq-20",
+      "type": "mcq",
+      "title": "Which consistency model guarantees reads see the latest completed write?",
+      "difficulty": "Hard",
+      "topic": "Distributed Systems",
+      "options": [
+        "Eventual consistency",
+        "Strong/linearizable consistency",
+        "Read-your-writes only",
+        "Best effort"
+      ],
+      "answer": 1,
+      "explanation": "Linearizability provides a single real-time-consistent order of operations."
+    },
+    {
+      "id": "amazon-mcq-21",
+      "type": "mcq",
+      "title": "What is a primary key?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "A nullable display field",
+        "A unique row identifier",
+        "A secondary cache",
+        "A foreign table"
+      ],
+      "answer": 1,
+      "explanation": "A primary key uniquely identifies each row and cannot be null."
+    },
+    {
+      "id": "amazon-mcq-22",
+      "type": "mcq",
+      "title": "Which technique helps prevent SQL injection?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "String concatenation",
+        "Parameterized queries",
+        "Disabling indexes",
+        "Using GET requests"
+      ],
+      "answer": 1,
+      "explanation": "Bound parameters separate SQL code from user-supplied values."
+    },
+    {
+      "id": "amazon-mcq-23",
+      "type": "mcq",
+      "title": "What does a 503 HTTP status usually mean?",
+      "difficulty": "Easy",
+      "topic": "Web",
+      "options": [
+        "Service Unavailable",
+        "Created",
+        "Moved Permanently",
+        "Forbidden"
+      ],
+      "answer": 0,
+      "explanation": "503 indicates temporary inability to handle the request."
+    },
+    {
+      "id": "amazon-mcq-24",
+      "type": "mcq",
+      "title": "Which structure is ideal for repeatedly extracting the minimum element?",
+      "difficulty": "Easy",
+      "topic": "Data Structures",
+      "options": [
+        "Min-heap",
+        "Stack",
+        "Queue",
+        "Unsorted linked list"
+      ],
+      "answer": 0,
+      "explanation": "A min-heap supports O(1) peek and O(log n) extraction."
+    },
+    {
+      "id": "amazon-mcq-25",
+      "type": "mcq",
+      "title": "What is the time complexity of inserting into a binary heap?",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "options": [
+        "O(1) worst case",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 1,
+      "explanation": "The inserted element may move along the heap height."
+    },
+    {
+      "id": "amazon-mcq-26",
+      "type": "mcq",
+      "title": "Which algorithm detects a cycle in a directed graph using DFS?",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "Union-find alone",
+        "DFS with recursion-stack/colour states",
+        "Binary search",
+        "Sliding window"
+      ],
+      "answer": 1,
+      "explanation": "A back edge to a currently visiting vertex indicates a cycle."
+    },
+    {
+      "id": "amazon-mcq-27",
+      "type": "mcq",
+      "title": "What does a foreign key enforce?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "Uniqueness of every column",
+        "Referential integrity",
+        "Encryption",
+        "Sorting"
+      ],
+      "answer": 1,
+      "explanation": "A foreign key ensures referenced values correspond to a key in another table."
+    },
+    {
+      "id": "amazon-mcq-28",
+      "type": "mcq",
+      "title": "Which design pattern separates object creation from use?",
+      "difficulty": "Medium",
+      "topic": "Software Design",
+      "options": [
+        "Observer",
+        "Factory",
+        "Decorator",
+        "Adapter"
+      ],
+      "answer": 1,
+      "explanation": "A factory encapsulates construction decisions."
+    },
+    {
+      "id": "amazon-mcq-29",
+      "type": "mcq",
+      "title": "What is the main purpose of a load balancer?",
+      "difficulty": "Easy",
+      "topic": "System Design",
+      "options": [
+        "Store permanent data",
+        "Distribute traffic across servers",
+        "Compile code",
+        "Replace DNS"
+      ],
+      "answer": 1,
+      "explanation": "Load balancers spread requests and can improve availability."
+    },
+    {
+      "id": "amazon-mcq-30",
+      "type": "mcq",
+      "title": "What is eventual consistency?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "All replicas update instantly",
+        "Replicas converge if no new updates occur",
+        "Reads always fail",
+        "Writes are synchronous across all regions"
+      ],
+      "answer": 1,
+      "explanation": "Replicas may temporarily differ but converge after updates propagate."
+    },
+    {
+      "id": "amazon-mcq-31",
+      "type": "mcq",
+      "title": "Which TCP property distinguishes it from UDP?",
+      "difficulty": "Easy",
+      "topic": "Networking",
+      "options": [
+        "Connectionless delivery",
+        "Reliable ordered byte stream",
+        "No congestion control",
+        "Message boundaries preserved"
+      ],
+      "answer": 1,
+      "explanation": "TCP provides ordered, reliable delivery with retransmission."
+    },
+    {
+      "id": "amazon-mcq-32",
+      "type": "mcq",
+      "title": "What is the purpose of a CDN?",
+      "difficulty": "Easy",
+      "topic": "System Design",
+      "options": [
+        "Run database migrations",
+        "Cache content near users",
+        "Manage source control",
+        "Replace application servers"
+      ],
+      "answer": 1,
+      "explanation": "A CDN reduces latency and origin load by serving cached content at edge locations."
+    },
+    {
+      "id": "amazon-mcq-33",
+      "type": "mcq",
+      "title": "Which approach is best for password storage?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "Plain text",
+        "Reversible Base64",
+        "Salted slow password hash",
+        "MD5 without salt"
+      ],
+      "answer": 2,
+      "explanation": "Use a password-hashing algorithm such as Argon2id, bcrypt, or scrypt with a unique salt."
+    },
+    {
+      "id": "amazon-mcq-34",
+      "type": "mcq",
+      "title": "What does Docker primarily package?",
+      "difficulty": "Easy",
+      "topic": "DevOps",
+      "options": [
+        "Only source code",
+        "Application and its runtime dependencies",
+        "A physical server",
+        "A database schema only"
+      ],
+      "answer": 1,
+      "explanation": "Containers package an application with dependencies for consistent execution."
+    },
+    {
+      "id": "amazon-mcq-35",
+      "type": "mcq",
+      "title": "In a REST API, which status code is appropriate after successful resource creation?",
+      "difficulty": "Easy",
+      "topic": "Web",
+      "options": [
+        "200",
+        "201",
+        "204",
+        "404"
+      ],
+      "answer": 1,
+      "explanation": "201 Created indicates a resource was successfully created."
+    },
+    {
+      "id": "amazon-mcq-36",
+      "type": "mcq",
+      "title": "What is the purpose of idempotency keys in payment APIs?",
+      "difficulty": "Medium",
+      "topic": "Backend",
+      "options": [
+        "Encrypt payment cards",
+        "Prevent duplicate effects on retries",
+        "Speed up DNS",
+        "Replace authentication"
+      ],
+      "answer": 1,
+      "explanation": "A stable key lets the server recognize and safely deduplicate retried requests."
+    },
+    {
+      "id": "amazon-mcq-37",
+      "type": "mcq",
+      "title": "Which approach reduces N+1 query problems?",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "options": [
+        "Fetching each relation separately",
+        "Batching/eager loading where appropriate",
+        "Removing all indexes",
+        "Using random IDs"
+      ],
+      "answer": 1,
+      "explanation": "Batch fetching reduces repeated round trips for related records."
+    },
+    {
+      "id": "amazon-mcq-38",
+      "type": "mcq",
+      "title": "What is a deadlock?",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "options": [
+        "A process using no CPU",
+        "Processes waiting indefinitely on each other's resources",
+        "A cache miss",
+        "A failed DNS lookup"
+      ],
+      "answer": 1,
+      "explanation": "A circular wait over held resources can prevent all involved processes from progressing."
+    },
+    {
+      "id": "amazon-mcq-39",
+      "type": "mcq",
+      "title": "Which scheduling algorithm gives each process a fixed time slice?",
+      "difficulty": "Easy",
+      "topic": "Operating Systems",
+      "options": [
+        "FCFS",
+        "Round Robin",
+        "Shortest Job First",
+        "Priority only"
+      ],
+      "answer": 1,
+      "explanation": "Round Robin cycles through processes using a time quantum."
+    },
+    {
+      "id": "amazon-mcq-40",
+      "type": "mcq",
+      "title": "What is the main benefit of a composite database index?",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "options": [
+        "It indexes multiple columns together",
+        "It encrypts multiple columns",
+        "It removes duplicates automatically",
+        "It guarantees no table scans"
+      ],
+      "answer": 0,
+      "explanation": "A composite index can accelerate queries filtering or ordering by its indexed column prefix."
+    },
+    {
+      "id": "amazon-mcq-41",
+      "type": "mcq",
+      "title": "Which AWS service is object storage?",
+      "difficulty": "Easy",
+      "topic": "Cloud",
+      "options": [
+        "Amazon EC2",
+        "Amazon S3",
+        "Amazon RDS",
+        "Amazon VPC"
+      ],
+      "answer": 1,
+      "explanation": "Amazon S3 stores objects in buckets."
+    },
+    {
+      "id": "amazon-mcq-42",
+      "type": "mcq",
+      "title": "Which AWS service provides managed relational databases?",
+      "difficulty": "Easy",
+      "topic": "Cloud",
+      "options": [
+        "Amazon SQS",
+        "Amazon RDS",
+        "Amazon CloudFront",
+        "AWS Lambda"
+      ],
+      "answer": 1,
+      "explanation": "Amazon RDS manages relational database engines."
+    },
+    {
+      "id": "amazon-mcq-43",
+      "type": "mcq",
+      "title": "What is the purpose of a circuit breaker in microservices?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Compress requests",
+        "Stop repeated calls to a failing dependency temporarily",
+        "Encrypt messages",
+        "Guarantee exactly-once delivery"
+      ],
+      "answer": 1,
+      "explanation": "A circuit breaker prevents cascading failures by failing fast while a dependency recovers."
+    },
+    {
+      "id": "amazon-mcq-44",
+      "type": "mcq",
+      "title": "Which approach is commonly used for distributed rate limiting?",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "options": [
+        "A single process-local counter only",
+        "Token bucket or leaky bucket with shared state",
+        "Sorting requests alphabetically",
+        "Increasing client timeouts"
+      ],
+      "answer": 1,
+      "explanation": "Token-bucket/leaky-bucket algorithms control request rates, often using shared atomic state."
+    },
+    {
+      "id": "amazon-mcq-45",
+      "type": "mcq",
+      "title": "What does Big-O describe?",
+      "difficulty": "Easy",
+      "topic": "Algorithms",
+      "options": [
+        "Exact runtime in milliseconds",
+        "Asymptotic growth as input size increases",
+        "Only memory usage",
+        "Compiler optimization level"
+      ],
+      "answer": 1,
+      "explanation": "Big-O characterizes an upper-bound growth rate while abstracting constants."
+    },
+    {
+      "id": "amazon-mcq-46",
+      "type": "mcq",
+      "title": "Which graph representation is space-efficient for sparse graphs?",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "Adjacency matrix",
+        "Adjacency list",
+        "Full transitive closure",
+        "2D distance table"
+      ],
+      "answer": 1,
+      "explanation": "An adjacency list uses O(V+E) space."
+    },
+    {
+      "id": "amazon-mcq-47",
+      "type": "mcq",
+      "title": "What is a race condition?",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "options": [
+        "A deterministic compile error",
+        "Outcome depends on timing/interleaving of concurrent operations",
+        "A network timeout",
+        "A sorting property"
+      ],
+      "answer": 1,
+      "explanation": "Unsynchronized concurrent access can make results depend on execution order."
+    },
+    {
+      "id": "amazon-mcq-48",
+      "type": "mcq",
+      "title": "Which technique is commonly used to make read-heavy systems faster?",
+      "difficulty": "Easy",
+      "topic": "System Design",
+      "options": [
+        "Remove replicas",
+        "Caching",
+        "Disable indexes",
+        "Serialize every request"
+      ],
+      "answer": 1,
+      "explanation": "Caching avoids repeated expensive reads from the primary data store."
+    },
+    {
+      "id": "amazon-mcq-49",
+      "type": "mcq",
+      "title": "What is a materialized view?",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "options": [
+        "A virtual machine",
+        "A stored result of a query",
+        "A database connection",
+        "A foreign key"
+      ],
+      "answer": 1,
+      "explanation": "A materialized view persists query results and must be refreshed or maintained."
+    },
+    {
+      "id": "amazon-mcq-50",
+      "type": "mcq",
+      "title": "What does a 401 response generally indicate?",
+      "difficulty": "Easy",
+      "topic": "Web",
+      "options": [
+        "Forbidden despite valid identity",
+        "Authentication is required or invalid",
+        "Resource created",
+        "Rate limited"
+      ],
+      "answer": 1,
+      "explanation": "401 indicates missing or invalid authentication credentials."
     },
     {
       "id": "amazon-code-1",
@@ -53,7 +758,7 @@
       "title": "Two Sum",
       "difficulty": "Easy",
       "topic": "Arrays",
-      "statement": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. Assume exactly one solution exists. This is a common Amazon screening question.",
+      "statement": "Given an integer array nums and target, return the indices of two distinct elements whose sum equals target. Exactly one solution exists.",
       "examples": [
         {
           "input": "nums = [2,7,11,15], target = 9",
@@ -64,14 +769,14 @@
           "output": "[1,2]"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^4. You may not use the same element twice.",
+      "constraints": "2 <= nums.length <= 10^4",
       "starterCode": {
-        "javascript": "function twoSum(nums, target) {\n  // write your solution\n}\n",
-        "python": "def two_sum(nums, target):\n    # write your solution\n    pass\n"
+        "javascript": "function twoSum(nums, target) {\n  // write your solution\n}",
+        "python": "def two_sum(nums, target):\n    pass"
       },
       "hints": [
-        "Use a hashmap from value -> index.",
-        "For each number x, look up target - x."
+        "Use a hashmap from value to index.",
+        "For each x, check whether target - x was seen."
       ]
     },
     {
@@ -80,12 +785,8 @@
       "title": "Valid Parentheses",
       "difficulty": "Easy",
       "topic": "Stack",
-      "statement": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Open brackets must be closed in the correct order.",
+      "statement": "Given a string containing only brackets, determine whether every opening bracket is closed in the correct order.",
       "examples": [
-        {
-          "input": "s = \"()\"",
-          "output": "true"
-        },
         {
           "input": "s = \"()[]{}\"",
           "output": "true"
@@ -97,12 +798,12 @@
       ],
       "constraints": "1 <= s.length <= 10^4",
       "starterCode": {
-        "javascript": "function isValid(s) {\n  // write your solution\n}\n",
-        "python": "def is_valid(s):\n    # write your solution\n    pass\n"
+        "javascript": "function isValid(s) {\n  // write your solution\n}",
+        "python": "def is_valid(s):\n    pass"
       },
       "hints": [
-        "Use a stack.",
-        "Push opening brackets and pop on matching close."
+        "Use a stack for opening brackets.",
+        "Each closing bracket must match the stack top."
       ]
     },
     {
@@ -111,7 +812,7 @@
       "title": "Longest Substring Without Repeating Characters",
       "difficulty": "Medium",
       "topic": "Sliding Window",
-      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
+      "statement": "Return the length of the longest substring containing no repeated characters.",
       "examples": [
         {
           "input": "s = \"abcabcbb\"",
@@ -124,11 +825,12 @@
       ],
       "constraints": "0 <= s.length <= 5 * 10^4",
       "starterCode": {
-        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}\n",
-        "python": "def length_of_longest_substring(s):\n    # write your solution\n    pass\n"
+        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}",
+        "python": "def length_of_longest_substring(s):\n    pass"
       },
       "hints": [
-        "Sliding window + set/map of last seen index."
+        "Use a sliding window.",
+        "Track the last seen index of each character."
       ]
     },
     {
@@ -137,37 +839,523 @@
       "title": "Merge K Sorted Lists",
       "difficulty": "Hard",
       "topic": "Heaps",
-      "statement": "You are given an array of k linked-lists, each sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.",
+      "statement": "Merge k sorted linked lists into one sorted linked list and return its head.",
       "examples": [
         {
           "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
           "output": "[1,1,2,3,4,4,5,6]"
         }
       ],
-      "constraints": "k == lists.length, 0 <= k <= 10^4",
+      "constraints": "0 <= k <= 10^4",
       "starterCode": {
-        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}\n",
-        "python": "def merge_k_lists(lists):\n    # write your solution\n    pass\n"
+        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}",
+        "python": "def merge_k_lists(lists):\n    pass"
       },
       "hints": [
-        "Min-heap of current heads.",
-        "Divide and conquer merge."
+        "Maintain a min-heap of list heads.",
+        "Alternatively merge lists in pairs."
+      ]
+    },
+    {
+      "id": "amazon-code-5",
+      "type": "coding",
+      "title": "Best Time to Buy and Sell Stock",
+      "difficulty": "Easy",
+      "topic": "Arrays",
+      "statement": "Given daily stock prices, choose one day to buy and a later day to sell to maximize profit. Return zero if no profit is possible.",
+      "examples": [
+        {
+          "input": "prices = [7,1,5,3,6,4]",
+          "output": "5"
+        },
+        {
+          "input": "prices = [7,6,4,3,1]",
+          "output": "0"
+        }
+      ],
+      "constraints": "1 <= prices.length <= 10^5",
+      "starterCode": {
+        "javascript": "function maxProfit(prices) {\n  // write your solution\n}",
+        "python": "def max_profit(prices):\n    pass"
+      },
+      "hints": [
+        "Track the minimum price seen so far.",
+        "Update the best difference at each day."
+      ]
+    },
+    {
+      "id": "amazon-code-6",
+      "type": "coding",
+      "title": "Product of Array Except Self",
+      "difficulty": "Medium",
+      "topic": "Arrays",
+      "statement": "Return an array where each position contains the product of all input values except the value at that position. Do not use division.",
+      "examples": [
+        {
+          "input": "nums = [1,2,3,4]",
+          "output": "[24,12,8,6]"
+        }
+      ],
+      "constraints": "2 <= nums.length <= 10^5",
+      "starterCode": {
+        "javascript": "function productExceptSelf(nums) {\n  // write your solution\n}",
+        "python": "def product_except_self(nums):\n    pass"
+      },
+      "hints": [
+        "Build prefix products.",
+        "Multiply by suffix products in a second pass."
+      ]
+    },
+    {
+      "id": "amazon-code-7",
+      "type": "coding",
+      "title": "Maximum Subarray",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "statement": "Find the contiguous subarray with the largest sum and return that sum.",
+      "examples": [
+        {
+          "input": "nums = [-2,1,-3,4,-1,2,1,-5,4]",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5",
+      "starterCode": {
+        "javascript": "function maxSubArray(nums) {\n  // write your solution\n}",
+        "python": "def max_sub_array(nums):\n    pass"
+      },
+      "hints": [
+        "At each index decide whether to extend or restart.",
+        "This is Kadane's algorithm."
+      ]
+    },
+    {
+      "id": "amazon-code-8",
+      "type": "coding",
+      "title": "Group Anagrams",
+      "difficulty": "Medium",
+      "topic": "Hashing",
+      "statement": "Group strings that are anagrams of one another. The order of groups does not matter.",
+      "examples": [
+        {
+          "input": "strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
+          "output": "[[\"eat\",\"tea\",\"ate\"],[\"tan\",\"nat\"],[\"bat\"]]"
+        }
+      ],
+      "constraints": "1 <= strs.length <= 10^4",
+      "starterCode": {
+        "javascript": "function groupAnagrams(strs) {\n  // write your solution\n}",
+        "python": "def group_anagrams(strs):\n    pass"
+      },
+      "hints": [
+        "Use a canonical key such as sorted characters or a frequency tuple.",
+        "Store strings by key in a map."
+      ]
+    },
+    {
+      "id": "amazon-code-9",
+      "type": "coding",
+      "title": "Top K Frequent Elements",
+      "difficulty": "Medium",
+      "topic": "Heaps",
+      "statement": "Return the k most frequent integers in an array. Any order is acceptable.",
+      "examples": [
+        {
+          "input": "nums = [1,1,1,2,2,3], k = 2",
+          "output": "[1,2]"
+        }
+      ],
+      "constraints": "1 <= k <= number of unique values",
+      "starterCode": {
+        "javascript": "function topKFrequent(nums, k) {\n  // write your solution\n}",
+        "python": "def top_k_frequent(nums, k):\n    pass"
+      },
+      "hints": [
+        "Count frequencies with a hashmap.",
+        "Use a heap or bucket sort."
+      ]
+    },
+    {
+      "id": "amazon-code-10",
+      "type": "coding",
+      "title": "Search in Rotated Sorted Array",
+      "difficulty": "Medium",
+      "topic": "Binary Search",
+      "statement": "Search for target in a rotated ascending array with distinct values. Return its index or -1.",
+      "examples": [
+        {
+          "input": "nums = [4,5,6,7,0,1,2], target = 0",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 5000",
+      "starterCode": {
+        "javascript": "function search(nums, target) {\n  // write your solution\n}",
+        "python": "def search(nums, target):\n    pass"
+      },
+      "hints": [
+        "At least one half is sorted.",
+        "Determine which half can contain the target."
+      ]
+    },
+    {
+      "id": "amazon-code-11",
+      "type": "coding",
+      "title": "Number of Islands",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Given a grid of '1' land and '0' water, count connected islands using horizontal and vertical adjacency.",
+      "examples": [
+        {
+          "input": "grid = [[\"1\",\"1\",\"0\"],[\"1\",\"0\",\"0\"],[\"0\",\"0\",\"1\"]]",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= rows, columns <= 300",
+      "starterCode": {
+        "javascript": "function numIslands(grid) {\n  // write your solution\n}",
+        "python": "def num_islands(grid):\n    pass"
+      },
+      "hints": [
+        "Scan every cell.",
+        "Run DFS/BFS when an unvisited land cell is found."
+      ]
+    },
+    {
+      "id": "amazon-code-12",
+      "type": "coding",
+      "title": "Clone Graph",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Return a deep copy of a connected undirected graph given a reference to one node.",
+      "examples": [
+        {
+          "input": "adjList = [[2,4],[1,3],[2,4],[1,3]]",
+          "output": "A cloned graph with the same adjacency"
+        }
+      ],
+      "constraints": "0 <= number of nodes <= 100",
+      "starterCode": {
+        "javascript": "function cloneGraph(node) {\n  // write your solution\n}",
+        "python": "def clone_graph(node):\n    pass"
+      },
+      "hints": [
+        "Use a map from original node to cloned node.",
+        "Traverse with BFS or DFS."
+      ]
+    },
+    {
+      "id": "amazon-code-13",
+      "type": "coding",
+      "title": "Course Schedule",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Given course prerequisites, determine whether all courses can be completed.",
+      "examples": [
+        {
+          "input": "numCourses = 2, prerequisites = [[1,0]]",
+          "output": "true"
+        },
+        {
+          "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
+          "output": "false"
+        }
+      ],
+      "constraints": "1 <= numCourses <= 2000",
+      "starterCode": {
+        "javascript": "function canFinish(numCourses, prerequisites) {\n  // write your solution\n}",
+        "python": "def can_finish(num_courses, prerequisites):\n    pass"
+      },
+      "hints": [
+        "Model prerequisites as a directed graph.",
+        "Use topological sorting or cycle detection."
+      ]
+    },
+    {
+      "id": "amazon-code-14",
+      "type": "coding",
+      "title": "LRU Cache",
+      "difficulty": "Medium",
+      "topic": "Design",
+      "statement": "Design an LRU cache with O(1) average get and put operations.",
+      "examples": [
+        {
+          "input": "capacity=2; put(1,1); put(2,2); get(1); put(3,3); get(2)",
+          "output": "get(1)=1; get(2)=-1"
+        }
+      ],
+      "constraints": "1 <= capacity <= 3000",
+      "starterCode": {
+        "javascript": "class LRUCache {\n  constructor(capacity) {}\n  get(key) {}\n  put(key, value) {}\n}",
+        "python": "class LRUCache:\n    def __init__(self, capacity):\n        pass\n    def get(self, key):\n        pass\n    def put(self, key, value):\n        pass"
+      },
+      "hints": [
+        "Combine a hashmap and doubly linked list.",
+        "Move accessed nodes to the most-recent end."
+      ]
+    },
+    {
+      "id": "amazon-code-15",
+      "type": "coding",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "topic": "Intervals",
+      "statement": "Given intervals, merge all overlapping intervals and return the resulting non-overlapping intervals.",
+      "examples": [
+        {
+          "input": "intervals = [[1,3],[2,6],[8,10],[15,18]]",
+          "output": "[[1,6],[8,10],[15,18]]"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^4",
+      "starterCode": {
+        "javascript": "function merge(intervals) {\n  // write your solution\n}",
+        "python": "def merge(intervals):\n    pass"
+      },
+      "hints": [
+        "Sort by start time.",
+        "Merge when the next start is <= current end."
+      ]
+    },
+    {
+      "id": "amazon-code-16",
+      "type": "coding",
+      "title": "Kth Largest Element in an Array",
+      "difficulty": "Medium",
+      "topic": "Heaps",
+      "statement": "Return the kth largest element in an unsorted array. Duplicates count as separate positions.",
+      "examples": [
+        {
+          "input": "nums = [3,2,1,5,6,4], k = 2",
+          "output": "5"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length",
+      "starterCode": {
+        "javascript": "function findKthLargest(nums, k) {\n  // write your solution\n}",
+        "python": "def find_kth_largest(nums, k):\n    pass"
+      },
+      "hints": [
+        "Use a min-heap of size k.",
+        "Quickselect is another expected approach."
+      ]
+    },
+    {
+      "id": "amazon-code-17",
+      "type": "coding",
+      "title": "Daily Temperatures",
+      "difficulty": "Medium",
+      "topic": "Monotonic Stack",
+      "statement": "For each day, return how many days must pass until a warmer temperature; return zero if none exists.",
+      "examples": [
+        {
+          "input": "temperatures = [73,74,75,71,69,72,76,73]",
+          "output": "[1,1,4,2,1,1,0,0]"
+        }
+      ],
+      "constraints": "1 <= temperatures.length <= 10^5",
+      "starterCode": {
+        "javascript": "function dailyTemperatures(temperatures) {\n  // write your solution\n}",
+        "python": "def daily_temperatures(temperatures):\n    pass"
+      },
+      "hints": [
+        "Maintain indices in a decreasing monotonic stack.",
+        "Resolve earlier days when a warmer day appears."
+      ]
+    },
+    {
+      "id": "amazon-code-18",
+      "type": "coding",
+      "title": "Coin Change",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "statement": "Given coin denominations and an amount, return the fewest coins needed to make the amount, or -1 if impossible.",
+      "examples": [
+        {
+          "input": "coins = [1,2,5], amount = 11",
+          "output": "3"
+        }
+      ],
+      "constraints": "0 <= amount <= 10^4",
+      "starterCode": {
+        "javascript": "function coinChange(coins, amount) {\n  // write your solution\n}",
+        "python": "def coin_change(coins, amount):\n    pass"
+      },
+      "hints": [
+        "Define dp[a] as the minimum coins for amount a.",
+        "Build answers from smaller amounts."
+      ]
+    },
+    {
+      "id": "amazon-code-19",
+      "type": "coding",
+      "title": "Word Break",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "statement": "Determine whether a string can be segmented into a space-separated sequence of dictionary words.",
+      "examples": [
+        {
+          "input": "s = \"leetcode\", wordDict = [\"leet\",\"code\"]",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= s.length <= 300",
+      "starterCode": {
+        "javascript": "function wordBreak(s, wordDict) {\n  // write your solution\n}",
+        "python": "def word_break(s, word_dict):\n    pass"
+      },
+      "hints": [
+        "Use dp over string prefixes.",
+        "Try dictionary words ending at each position."
+      ]
+    },
+    {
+      "id": "amazon-code-20",
+      "type": "coding",
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "difficulty": "Medium",
+      "topic": "Trees",
+      "statement": "Given a binary tree and two nodes, return their lowest common ancestor.",
+      "examples": [
+        {
+          "input": "root=[3,5,1,6,2,0,8,null,null,7,4], p=5, q=1",
+          "output": "3"
+        }
+      ],
+      "constraints": "2 <= number of nodes <= 10^5",
+      "starterCode": {
+        "javascript": "function lowestCommonAncestor(root, p, q) {\n  // write your solution\n}",
+        "python": "def lowest_common_ancestor(root, p, q):\n    pass"
+      },
+      "hints": [
+        "A recursive call returns a target node when found.",
+        "If left and right both return non-null, current node is the answer."
+      ]
+    },
+    {
+      "id": "amazon-code-21",
+      "type": "coding",
+      "title": "Serialize and Deserialize Binary Tree",
+      "difficulty": "Hard",
+      "topic": "Trees",
+      "statement": "Design algorithms to serialize a binary tree to a string and deserialize it back to the original structure.",
+      "examples": [
+        {
+          "input": "root = [1,2,3,null,null,4,5]",
+          "output": "Deserialized tree equals original"
+        }
+      ],
+      "constraints": "0 <= number of nodes <= 10^4",
+      "starterCode": {
+        "javascript": "function serialize(root) {\n  // write your solution\n}\nfunction deserialize(data) {\n  // write your solution\n}",
+        "python": "def serialize(root):\n    pass\ndef deserialize(data):\n    pass"
+      },
+      "hints": [
+        "Use preorder traversal with null markers or level order.",
+        "Ensure the format is unambiguous."
+      ]
+    },
+    {
+      "id": "amazon-code-22",
+      "type": "coding",
+      "title": "Trapping Rain Water",
+      "difficulty": "Hard",
+      "topic": "Two Pointers",
+      "statement": "Given non-negative bar heights, compute how much rain water can be trapped after raining.",
+      "examples": [
+        {
+          "input": "height = [0,1,0,2,1,0,1,3,2,1,2,1]",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= height.length <= 2 * 10^4",
+      "starterCode": {
+        "javascript": "function trap(height) {\n  // write your solution\n}",
+        "python": "def trap(height):\n    pass"
+      },
+      "hints": [
+        "Use two pointers and track left/right maximums.",
+        "Water at a position is bounded by the smaller side."
+      ]
+    },
+    {
+      "id": "amazon-code-23",
+      "type": "coding",
+      "title": "Median of Two Sorted Arrays",
+      "difficulty": "Hard",
+      "topic": "Binary Search",
+      "statement": "Find the median of two sorted arrays in O(log(min(m,n))) time.",
+      "examples": [
+        {
+          "input": "nums1=[1,3], nums2=[2]",
+          "output": "2.0"
+        }
+      ],
+      "constraints": "0 <= m,n <= 1000; at least one array is non-empty",
+      "starterCode": {
+        "javascript": "function findMedianSortedArrays(nums1, nums2) {\n  // write your solution\n}",
+        "python": "def find_median_sorted_arrays(nums1, nums2):\n    pass"
+      },
+      "hints": [
+        "Binary search a partition in the shorter array.",
+        "Ensure left partition values do not exceed right partition values."
+      ]
+    },
+    {
+      "id": "amazon-code-24",
+      "type": "coding",
+      "title": "Implement Trie",
+      "difficulty": "Medium",
+      "topic": "Design",
+      "statement": "Implement a trie supporting insert, search, and startsWith for lowercase English words.",
+      "examples": [
+        {
+          "input": "insert(\"apple\"); search(\"apple\"); startsWith(\"app\")",
+          "output": "true; true"
+        }
+      ],
+      "constraints": "1 <= word.length <= 2000",
+      "starterCode": {
+        "javascript": "class Trie {\n  constructor() {}\n  insert(word) {}\n  search(word) {}\n  startsWith(prefix) {}\n}",
+        "python": "class Trie:\n    def __init__(self):\n        pass\n    def insert(self, word):\n        pass\n    def search(self, word):\n        pass\n    def startsWith(self, prefix):\n        pass"
+      },
+      "hints": [
+        "Each node maps characters to child nodes.",
+        "Mark nodes that terminate complete words."
+      ]
+    },
+    {
+      "id": "amazon-code-25",
+      "type": "coding",
+      "title": "Find Median from Data Stream",
+      "difficulty": "Hard",
+      "topic": "Heaps",
+      "statement": "Design a data structure that supports adding integers and returning the median of all values seen so far.",
+      "examples": [
+        {
+          "input": "addNum(1); addNum(2); findMedian(); addNum(3); findMedian()",
+          "output": "1.5; 2.0"
+        }
+      ],
+      "constraints": "At most 5 * 10^4 operations",
+      "starterCode": {
+        "javascript": "class MedianFinder {\n  constructor() {}\n  addNum(num) {}\n  findMedian() {}\n}",
+        "python": "class MedianFinder:\n    def __init__(self):\n        pass\n    def addNum(self, num):\n        pass\n    def findMedian(self):\n        pass"
+      },
+      "hints": [
+        "Use a max-heap for the lower half and min-heap for the upper half.",
+        "Keep heap sizes balanced."
       ]
     },
     {
       "id": "amazon-th-1",
       "type": "theory",
-      "title": "How would you design a URL shortener like those used at Amazon?",
+      "title": "Design a URL shortener",
       "difficulty": "Medium",
       "topic": "System Design",
-      "prompt": "Walk through requirements, API, data model, hashing/encoding, scale (reads vs writes), and how you handle collisions and analytics.",
-      "keyPoints": [
-        "Clarify functional vs non-functional requirements",
-        "Base62 encoding of a unique id",
-        "Cache hot URLs, shard by key",
-        "301 vs 302 redirect tradeoff"
-      ],
-      "modelAnswer": "Start with create/redirect APIs and a mapping of shortCode -> longUrl. Generate unique IDs (Snowflake or DB sequence) and encode in Base62. Put a cache in front of the DB for hot keys, replicate for read-heavy traffic, and store analytics asynchronously. Handle collisions by retrying with a new id."
+      "prompt": "Design a service that converts long URLs into short links and redirects users.",
+      "keyPoints": "Clarify requirements and scale; Base62 IDs; storage schema; caching; collision handling; analytics.",
+      "modelAnswer": "Create and redirect APIs backed by shortCode-to-longURL mappings. Generate unique IDs and encode them in Base62. Cache hot mappings, use durable replicated storage, and send click analytics asynchronously. Discuss expiration, abuse prevention, and redirect status codes."
     },
     {
       "id": "amazon-th-2",
@@ -175,27 +1363,289 @@
       "title": "Explain REST vs GraphQL",
       "difficulty": "Easy",
       "topic": "Backend",
-      "prompt": "When would you pick REST, and when GraphQL, in a large product company?",
-      "keyPoints": [
-        "REST is resource-oriented and cache-friendly",
-        "GraphQL reduces over/under fetching",
-        "GraphQL needs query cost limits"
-      ],
-      "modelAnswer": "REST fits public APIs, HTTP caching, and simple CRUD. GraphQL fits complex client views that need nested data without multiple round trips. At scale you still version carefully, add persisted queries, and protect the graph with depth/cost limits."
+      "prompt": "Compare REST and GraphQL and explain when you would choose each.",
+      "keyPoints": "Resource-oriented endpoints; over/under-fetching; caching; schema; query depth/cost limits.",
+      "modelAnswer": "REST is straightforward, cache-friendly, and works well for resource APIs. GraphQL is useful when clients need flexible nested data in fewer round trips. GraphQL requires query-cost limits, authorization at field boundaries, and careful caching."
     },
     {
       "id": "amazon-th-3",
       "type": "theory",
-      "title": "CAP theorem in interviews",
+      "title": "Explain the CAP theorem",
       "difficulty": "Hard",
       "topic": "Distributed Systems",
-      "prompt": "Explain CAP and give a real example of CP vs AP systems.",
-      "keyPoints": [
-        "Network partitions force a consistency vs availability choice",
-        "CP example: ZooKeeper, etcd",
-        "AP example: Dynamo-style stores with eventual consistency"
-      ],
-      "modelAnswer": "During a partition you cannot have both linearizable consistency and full availability. CP systems refuse some requests to stay consistent. AP systems keep serving and reconcile later. Most product systems mix both: strong consistency for payments, eventual for feeds."
+      "prompt": "Explain consistency, availability, and partition tolerance with practical examples.",
+      "keyPoints": "Network partition; consistency vs availability during partition; CP/AP trade-offs; real systems mix models.",
+      "modelAnswer": "When a network partition occurs, a distributed system must trade off serving every request against preserving strong consistency. CP systems may reject or delay operations; AP systems continue serving and reconcile later. The choice should be made per operation and business requirement."
+    },
+    {
+      "id": "amazon-th-4",
+      "type": "theory",
+      "title": "Design an e-commerce cart",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Design a shopping cart that works across devices and supports guest and signed-in users.",
+      "keyPoints": "Cart APIs; cart identity; persistence; merge rules; concurrency; pricing validation.",
+      "modelAnswer": "Use a cart service with APIs to add, update, remove, and read items. Persist carts by user ID or guest token, merge guest carts after login, and use versioning or conditional updates for concurrent changes. Revalidate price, inventory, and promotions at checkout."
+    },
+    {
+      "id": "amazon-th-5",
+      "type": "theory",
+      "title": "Explain database indexing",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "prompt": "What is an index, how does it speed up queries, and what are its costs?",
+      "keyPoints": "B-tree; lookup and range scans; write overhead; storage; selectivity; composite index order.",
+      "modelAnswer": "An index is an auxiliary structure that helps the database locate rows without scanning the whole table. B-tree indexes support equality and range queries. They consume storage and add work to inserts, updates, and deletes, so indexes should match real query patterns."
+    },
+    {
+      "id": "amazon-th-6",
+      "type": "theory",
+      "title": "SQL vs NoSQL",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "prompt": "Compare relational and non-relational databases and explain how to choose.",
+      "keyPoints": "Schema and relationships; transactions; access patterns; scaling; consistency; operational complexity.",
+      "modelAnswer": "Relational databases are strong for structured data, joins, constraints, and transactions. NoSQL systems can fit high-scale key-value, document, or wide-column access patterns. Choose based on data relationships, query patterns, consistency needs, and operational trade-offs—not trend."
+    },
+    {
+      "id": "amazon-th-7",
+      "type": "theory",
+      "title": "Explain ACID properties",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "prompt": "Describe atomicity, consistency, isolation, and durability with an example.",
+      "keyPoints": "All-or-nothing; constraints; concurrent transactions; committed data survives failures.",
+      "modelAnswer": "A bank transfer should debit one account and credit another atomically. Consistency preserves database rules, isolation controls concurrent effects, and durability ensures committed changes survive failures."
+    },
+    {
+      "id": "amazon-th-8",
+      "type": "theory",
+      "title": "How does an HTTP request work?",
+      "difficulty": "Easy",
+      "topic": "Networking",
+      "prompt": "Walk through a browser request to a backend service.",
+      "keyPoints": "DNS; TCP/TLS; HTTP request; load balancer; application; database/cache; response.",
+      "modelAnswer": "The client resolves the hostname through DNS, establishes a transport connection and usually TLS, then sends an HTTP request. A load balancer routes it to an application instance, which authenticates, executes business logic, accesses dependencies, and returns a response."
+    },
+    {
+      "id": "amazon-th-9",
+      "type": "theory",
+      "title": "Explain TCP vs UDP",
+      "difficulty": "Easy",
+      "topic": "Networking",
+      "prompt": "Compare TCP and UDP and give use cases.",
+      "keyPoints": "Connection-oriented; ordered reliable stream; retransmission; datagrams; latency trade-offs.",
+      "modelAnswer": "TCP provides reliable, ordered byte-stream delivery with congestion control, making it suitable for many web and database connections. UDP sends independent datagrams with lower protocol overhead and is useful when applications can tolerate or handle loss, such as real-time media."
+    },
+    {
+      "id": "amazon-th-10",
+      "type": "theory",
+      "title": "What happens when you type a URL into a browser?",
+      "difficulty": "Medium",
+      "topic": "Web",
+      "prompt": "Explain the major steps from entering a URL to seeing a rendered page.",
+      "keyPoints": "URL parsing; DNS; connection/TLS; HTTP; response; HTML parsing; CSSOM; JS; paint.",
+      "modelAnswer": "The browser parses the URL, resolves DNS, connects to the server, negotiates TLS when needed, and sends an HTTP request. It parses HTML, discovers resources, builds the DOM and CSSOM, executes scripts, computes layout, and paints pixels."
+    },
+    {
+      "id": "amazon-th-11",
+      "type": "theory",
+      "title": "Explain process vs thread",
+      "difficulty": "Easy",
+      "topic": "Operating Systems",
+      "prompt": "What distinguishes a process from a thread?",
+      "keyPoints": "Address space; resources; execution unit; context switching; synchronization.",
+      "modelAnswer": "A process has its own virtual address space and operating-system resources. Threads are execution paths within a process and share its memory, making communication cheaper but requiring synchronization to avoid races."
+    },
+    {
+      "id": "amazon-th-12",
+      "type": "theory",
+      "title": "What is a deadlock and how can it be prevented?",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "prompt": "Explain deadlock conditions and practical prevention strategies.",
+      "keyPoints": "Mutual exclusion; hold and wait; no preemption; circular wait; lock ordering; timeout.",
+      "modelAnswer": "Deadlock occurs when processes wait forever for resources held by one another. The classic necessary conditions are mutual exclusion, hold-and-wait, no preemption, and circular wait. Consistent lock ordering, timeouts, and reducing lock scope help prevent it."
+    },
+    {
+      "id": "amazon-th-13",
+      "type": "theory",
+      "title": "Explain caching strategies",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Compare cache-aside, write-through, and write-behind.",
+      "keyPoints": "Cache-aside; write-through; write-behind; TTL; invalidation; stale data.",
+      "modelAnswer": "With cache-aside, the application loads misses from the database and populates the cache. Write-through updates cache and database together; write-behind buffers writes for later persistence. Choose based on freshness, latency, and data-loss tolerance."
+    },
+    {
+      "id": "amazon-th-14",
+      "type": "theory",
+      "title": "How would you design a rate limiter?",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Design a rate limiter for a public API across multiple application instances.",
+      "keyPoints": "Requirements; fixed/sliding window; token bucket; distributed state; atomicity; response headers.",
+      "modelAnswer": "A token bucket allows bursts up to bucket capacity while enforcing a long-term refill rate. In a distributed deployment, keep counters in shared low-latency storage and use atomic updates. Define keys by user, API key, or IP and return 429 with retry guidance."
+    },
+    {
+      "id": "amazon-th-15",
+      "type": "theory",
+      "title": "Explain message queues and event-driven architecture",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Why use a queue between services, and what failure cases must be handled?",
+      "keyPoints": "Decoupling; buffering; retries; dead-letter queue; at-least-once; idempotent consumer.",
+      "modelAnswer": "A queue lets producers and consumers operate independently and absorbs traffic spikes. Consumers should be idempotent because delivery is commonly at least once. Add bounded retries, dead-letter handling, observability, and schema/version management."
+    },
+    {
+      "id": "amazon-th-16",
+      "type": "theory",
+      "title": "How do you make an API idempotent?",
+      "difficulty": "Medium",
+      "topic": "Backend",
+      "prompt": "Explain idempotency and how to implement it for a payment endpoint.",
+      "keyPoints": "Stable idempotency key; request fingerprint; stored result; expiry; concurrency control.",
+      "modelAnswer": "The client sends a unique idempotency key for one logical operation. The server stores the key, request fingerprint, and result under a uniqueness constraint. Repeated requests return the original result, while conflicting payloads using the same key are rejected."
+    },
+    {
+      "id": "amazon-th-17",
+      "type": "theory",
+      "title": "Explain microservices vs monolith",
+      "difficulty": "Easy",
+      "topic": "Architecture",
+      "prompt": "Compare the two architectures and discuss when a monolith is preferable.",
+      "keyPoints": "Deployment boundaries; independent scaling; network failures; data ownership; operational cost.",
+      "modelAnswer": "A modular monolith is often simpler for a small team because deployment, testing, and transactions are easier. Microservices help when domains need independent ownership, deployment, or scaling, but add network failures, observability, data consistency, and operational overhead."
+    },
+    {
+      "id": "amazon-th-18",
+      "type": "theory",
+      "title": "How would you handle a slow database query?",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "prompt": "Describe a systematic approach to diagnosing and improving a slow query.",
+      "keyPoints": "Measure; execution plan; indexes; selectivity; query shape; N+1; pagination; load.",
+      "modelAnswer": "Start with query metrics and the execution plan rather than guessing. Check scans, joins, cardinality estimates, missing or unused indexes, and N+1 access. Reduce fetched columns and rows, use suitable pagination, and validate improvements under realistic load."
+    },
+    {
+      "id": "amazon-th-19",
+      "type": "theory",
+      "title": "Explain database normalization",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "prompt": "What are 1NF, 2NF, and 3NF, and why might denormalization be used?",
+      "keyPoints": "Atomic values; full dependency on key; no transitive dependency; anomalies; read optimization.",
+      "modelAnswer": "Normalization reduces duplication and update anomalies by organizing data around dependencies. 1NF requires atomic values, 2NF removes partial dependency on a composite key, and 3NF removes transitive dependency. Denormalization may improve read performance when its consistency cost is managed."
+    },
+    {
+      "id": "amazon-th-20",
+      "type": "theory",
+      "title": "What is eventual consistency and how do you handle it?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Explain user-visible consequences and mitigation techniques.",
+      "keyPoints": "Replica lag; convergence; read-your-writes; versioning; retries; reconciliation.",
+      "modelAnswer": "Eventual consistency means replicas can temporarily return different values but converge if updates stop. Applications can provide read-your-writes through sticky reads or version tokens, expose pending states, and reconcile conflicting updates with explicit rules."
+    },
+    {
+      "id": "amazon-th-21",
+      "type": "theory",
+      "title": "Explain authentication vs authorization",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "prompt": "Differentiate the two concepts and describe a secure API flow.",
+      "keyPoints": "Identity verification; permission checks; sessions/tokens; scopes/roles; least privilege.",
+      "modelAnswer": "Authentication verifies who the caller is; authorization determines what that identity may do. A secure API validates the session or token, then checks permissions for the requested resource and action. Never rely only on client-side checks."
+    },
+    {
+      "id": "amazon-th-22",
+      "type": "theory",
+      "title": "How should passwords be stored?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "prompt": "Describe secure password storage and common mistakes.",
+      "keyPoints": "Argon2id/bcrypt/scrypt; unique salt; work factor; no plaintext; no fast hash.",
+      "modelAnswer": "Store a salted password hash using a dedicated slow password-hashing algorithm such as Argon2id, bcrypt, or scrypt with an appropriate work factor. Never store plaintext or use a fast general-purpose hash such as unsalted SHA-256."
+    },
+    {
+      "id": "amazon-th-23",
+      "type": "theory",
+      "title": "Explain Docker containers",
+      "difficulty": "Easy",
+      "topic": "DevOps",
+      "prompt": "What is a container, and how is it different from a virtual machine?",
+      "keyPoints": "Namespaces; cgroups; shared host kernel; image layers; isolation; portability.",
+      "modelAnswer": "A container packages an application and dependencies while sharing the host kernel, using OS isolation features. A VM runs a guest operating system on virtualized hardware. Containers are typically lighter, but their isolation model differs from a VM."
+    },
+    {
+      "id": "amazon-th-24",
+      "type": "theory",
+      "title": "What is Kubernetes used for?",
+      "difficulty": "Medium",
+      "topic": "DevOps",
+      "prompt": "Explain the roles of Pods, Deployments, and Services.",
+      "keyPoints": "Scheduling; desired state; replicas; rolling updates; stable networking; health checks.",
+      "modelAnswer": "Kubernetes orchestrates containerized workloads. Pods are the smallest deployable units, Deployments manage replica sets and rollout state, and Services provide stable network access to changing Pods. Readiness and liveness probes help manage traffic and recovery."
+    },
+    {
+      "id": "amazon-th-25",
+      "type": "theory",
+      "title": "Explain horizontal vs vertical scaling",
+      "difficulty": "Easy",
+      "topic": "System Design",
+      "prompt": "Compare scaling up and scaling out, including limitations.",
+      "keyPoints": "Bigger machine; more instances; state; load balancing; partitioning; cost.",
+      "modelAnswer": "Vertical scaling adds resources to one machine and is simple until hardware or cost limits are reached. Horizontal scaling adds instances and improves capacity and resilience, but requires load balancing, shared or partitioned state, and coordination."
+    },
+    {
+      "id": "amazon-th-26",
+      "type": "theory",
+      "title": "Design a notification system",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "Design a system that sends email, SMS, and push notifications at scale.",
+      "keyPoints": "API; preference service; queue; workers; provider adapters; retries; dedupe; tracking.",
+      "modelAnswer": "Accept notification requests through an API, validate preferences and templates, then enqueue jobs. Channel-specific workers call providers with retry and backoff policies. Use idempotency, per-user throttles, dead-letter queues, delivery status tracking, and metrics."
+    },
+    {
+      "id": "amazon-th-27",
+      "type": "theory",
+      "title": "Design a file upload service",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Design secure large-file uploads and downloads for a web application.",
+      "keyPoints": "Direct object storage upload; pre-signed URLs; multipart; metadata; validation; scanning; CDN.",
+      "modelAnswer": "Keep large file bytes out of the application server. The backend authorizes an upload and issues a short-lived pre-signed object-storage URL. Use multipart upload for large files, validate size/type, scan content, store metadata, and serve downloads through controlled URLs or a CDN."
+    },
+    {
+      "id": "amazon-th-28",
+      "type": "theory",
+      "title": "How do you ensure reliability in a distributed system?",
+      "difficulty": "Hard",
+      "topic": "Distributed Systems",
+      "prompt": "Discuss techniques to keep a service reliable when dependencies fail.",
+      "keyPoints": "Timeouts; retries with jitter; circuit breakers; bulkheads; redundancy; health checks; SLOs.",
+      "modelAnswer": "Set timeouts on every network call, retry only transient failures with bounded exponential backoff and jitter, and use circuit breakers and bulkheads to contain faults. Add redundancy, graceful degradation, monitoring, and service-level objectives."
+    },
+    {
+      "id": "amazon-th-29",
+      "type": "theory",
+      "title": "Explain sharding and replication",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "prompt": "What problems do sharding and replication solve, and what trade-offs do they introduce?",
+      "keyPoints": "Partition data; shard key; hot partitions; read replicas; lag; rebalancing.",
+      "modelAnswer": "Sharding splits data across nodes to distribute storage and write load; replication copies data to improve availability and read capacity. Sharding complicates cross-shard queries and rebalancing, while replicas introduce lag and stale reads."
+    },
+    {
+      "id": "amazon-th-30",
+      "type": "theory",
+      "title": "How would you investigate a production incident?",
+      "difficulty": "Medium",
+      "topic": "Behavioral/Operations",
+      "prompt": "Describe a structured response to elevated error rates after a deployment.",
+      "keyPoints": "Assess impact; mitigate; dashboards/logs/traces; rollback; communicate; root cause; action items.",
+      "modelAnswer": "First assess user impact and stabilize the system, often by rollback or disabling a risky feature. Use metrics, logs, and traces to isolate the change or dependency. Communicate status, preserve evidence, identify root cause, and create measurable prevention actions."
     }
   ]
 }

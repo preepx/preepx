@@ -5,73 +5,774 @@
     {
       "id": "walmart-mcq-1",
       "type": "mcq",
-      "title": "Time complexity of binary search",
+      "title": "What is Walmart's core business model?",
       "difficulty": "Easy",
-      "topic": "DSA",
+      "topic": "Retail",
       "options": [
-        "O(n)",
-        "O(log n)",
-        "O(n log n)",
-        "O(1)"
+        "Large-scale retail through stores and digital commerce",
+        "Only a subscription-based software service",
+        "Only a wholesale marketplace",
+        "A payment card network"
       ],
-      "answer": 1,
-      "explanation": "Binary search halves the search space each step, so it runs in O(log n)."
+      "answer": 0,
+      "explanation": "Walmart operates a large retail business spanning physical stores, e-commerce, and related services."
     },
     {
       "id": "walmart-mcq-2",
       "type": "mcq",
-      "title": "Which data structure is best for LRU cache?",
-      "difficulty": "Medium",
-      "topic": "System Design",
+      "title": "What does omnichannel retail mean?",
+      "difficulty": "Easy",
+      "topic": "Retail",
       "options": [
-        "Array + HashMap",
-        "HashMap + Doubly Linked List",
-        "Binary Heap",
-        "Stack only"
+        "Connecting shopping experiences across stores, websites, apps, pickup, and delivery",
+        "Selling products through only one channel",
+        "Using multiple unrelated inventory systems",
+        "Moving every store transaction to cash"
       ],
-      "answer": 1,
-      "explanation": "An LRU cache needs O(1) get/put. HashMap plus a doubly linked list supports both."
+      "answer": 0,
+      "explanation": "Omnichannel retail connects customer journeys and operations across physical and digital channels."
     },
     {
       "id": "walmart-mcq-3",
       "type": "mcq",
-      "title": "HTTP 429 typically means",
+      "title": "What is buy online, pick up in store (BOPIS)?",
       "difficulty": "Easy",
-      "topic": "Web",
+      "topic": "E-commerce",
       "options": [
-        "Unauthorized",
-        "Not Found",
-        "Too Many Requests",
-        "Gateway Timeout"
+        "A customer orders online and collects the order at a store",
+        "A customer buys in store and receives a digital receipt only",
+        "A supplier ships directly to another supplier",
+        "A store transfers all inventory to a warehouse"
       ],
-      "answer": 2,
-      "explanation": "429 Too Many Requests is returned when rate limits are exceeded."
+      "answer": 0,
+      "explanation": "BOPIS combines online ordering with store-based fulfillment."
+    },
+    {
+      "id": "walmart-mcq-4",
+      "type": "mcq",
+      "title": "What is a retail SKU?",
+      "difficulty": "Easy",
+      "topic": "Inventory",
+      "options": [
+        "A stock keeping unit used to identify a distinct product or variant",
+        "A customer loyalty password",
+        "A payment authorization code",
+        "A delivery vehicle identifier"
+      ],
+      "answer": 0,
+      "explanation": "An SKU identifies a sellable product or variant for inventory and merchandising operations."
+    },
+    {
+      "id": "walmart-mcq-5",
+      "type": "mcq",
+      "title": "What is a stockout?",
+      "difficulty": "Easy",
+      "topic": "Inventory",
+      "options": [
+        "A product is unavailable when a customer wants to buy it",
+        "A product has been discounted",
+        "A supplier has changed its address",
+        "A payment has been reversed"
+      ],
+      "answer": 0,
+      "explanation": "Stockouts represent lost availability and can lead to lost sales or substitution."
+    },
+    {
+      "id": "walmart-mcq-6",
+      "type": "mcq",
+      "title": "What is inventory shrink?",
+      "difficulty": "Easy",
+      "topic": "Inventory",
+      "options": [
+        "The difference between recorded inventory and actual inventory due to loss, damage, theft, or error",
+        "A planned reduction in product dimensions",
+        "A seasonal price discount",
+        "A supplier lead-time increase"
+      ],
+      "answer": 0,
+      "explanation": "Shrink is the gap between book inventory and physical inventory, often caused by theft, damage, or process errors."
+    },
+    {
+      "id": "walmart-mcq-7",
+      "type": "mcq",
+      "title": "What is demand forecasting used for in retail?",
+      "difficulty": "Easy",
+      "topic": "Analytics",
+      "options": [
+        "Estimating future product demand to guide replenishment and planning",
+        "Generating employee passwords",
+        "Encrypting checkout transactions",
+        "Replacing all supplier contracts"
+      ],
+      "answer": 0,
+      "explanation": "Demand forecasts help determine replenishment, staffing, assortment, and distribution needs."
+    },
+    {
+      "id": "walmart-mcq-8",
+      "type": "mcq",
+      "title": "What is a distribution center?",
+      "difficulty": "Easy",
+      "topic": "Supply Chain",
+      "options": [
+        "A facility that receives, stores, sorts, and ships goods through the supply chain",
+        "A customer-facing payment terminal",
+        "A store loyalty program",
+        "A database replication service"
+      ],
+      "answer": 0,
+      "explanation": "Distribution centers consolidate and move inventory to stores or customers."
+    },
+    {
+      "id": "walmart-mcq-9",
+      "type": "mcq",
+      "title": "What is cross-docking?",
+      "difficulty": "Easy",
+      "topic": "Supply Chain",
+      "options": [
+        "Moving inbound goods to outbound shipments with little or no storage",
+        "Storing every item for a fixed 90 days",
+        "Returning all goods to the manufacturer",
+        "Counting inventory only at checkout"
+      ],
+      "answer": 0,
+      "explanation": "Cross-docking reduces storage time by transferring goods between inbound and outbound flows."
+    },
+    {
+      "id": "walmart-mcq-10",
+      "type": "mcq",
+      "title": "What is last-mile delivery?",
+      "difficulty": "Easy",
+      "topic": "Logistics",
+      "options": [
+        "The final delivery leg from a local facility or hub to the customer",
+        "Transport from a factory to a port",
+        "The first step in supplier onboarding",
+        "The movement of data between databases"
+      ],
+      "answer": 0,
+      "explanation": "Last-mile delivery is the final stage that brings an order to the customer."
+    },
+    {
+      "id": "walmart-mcq-11",
+      "type": "mcq",
+      "title": "What is order management responsible for?",
+      "difficulty": "Easy",
+      "topic": "E-commerce",
+      "options": [
+        "Coordinating order capture, sourcing, fulfillment, status, and exceptions",
+        "Setting employee compensation",
+        "Designing product packaging only",
+        "Managing only in-store cash drawers"
+      ],
+      "answer": 0,
+      "explanation": "Order management coordinates the lifecycle of customer orders across channels and fulfillment locations."
+    },
+    {
+      "id": "walmart-mcq-12",
+      "type": "mcq",
+      "title": "What is a customer 360 view?",
+      "difficulty": "Easy",
+      "topic": "Customer Experience",
+      "options": [
+        "A unified view of customer interactions and relevant profile data across channels",
+        "A 360-degree product photograph",
+        "A store floor plan",
+        "A warehouse inventory count"
+      ],
+      "answer": 0,
+      "explanation": "A customer 360 view brings together relevant customer information to support service and personalization."
+    },
+    {
+      "id": "walmart-mcq-13",
+      "type": "mcq",
+      "title": "What is a product recommendation system designed to do?",
+      "difficulty": "Easy",
+      "topic": "Personalization",
+      "options": [
+        "Suggest relevant products based on signals such as behavior, context, and item attributes",
+        "Guarantee that every customer buys the same product",
+        "Replace inventory accuracy controls",
+        "Determine employee schedules"
+      ],
+      "answer": 0,
+      "explanation": "Recommendation systems rank products likely to be relevant to a customer or shopping context."
+    },
+    {
+      "id": "walmart-mcq-14",
+      "type": "mcq",
+      "title": "What is A/B testing?",
+      "difficulty": "Easy",
+      "topic": "Experimentation",
+      "options": [
+        "Comparing variants using controlled assignment and outcome metrics",
+        "Deploying two production versions without measurement",
+        "Testing only database backups",
+        "Comparing two employees' performance"
+      ],
+      "answer": 0,
+      "explanation": "A/B testing compares variants under a defined experiment to estimate the impact of a change."
+    },
+    {
+      "id": "walmart-mcq-15",
+      "type": "mcq",
+      "title": "Why is conversion rate important in e-commerce?",
+      "difficulty": "Easy",
+      "topic": "Analytics",
+      "options": [
+        "It measures the share of visitors or sessions that complete a desired purchase action",
+        "It measures the number of warehouses",
+        "It measures average supplier distance",
+        "It measures database CPU utilization"
+      ],
+      "answer": 0,
+      "explanation": "Conversion rate indicates how effectively traffic turns into purchases, subject to a clearly defined denominator."
+    },
+    {
+      "id": "walmart-mcq-16",
+      "type": "mcq",
+      "title": "What is average order value (AOV)?",
+      "difficulty": "Easy",
+      "topic": "Analytics",
+      "options": [
+        "Revenue divided by the number of orders for a defined period",
+        "Orders divided by store count",
+        "Inventory value divided by employee count",
+        "Profit divided by website visits"
+      ],
+      "answer": 0,
+      "explanation": "AOV is commonly calculated as total order revenue divided by the number of orders."
+    },
+    {
+      "id": "walmart-mcq-17",
+      "type": "mcq",
+      "title": "What is a planogram?",
+      "difficulty": "Easy",
+      "topic": "Merchandising",
+      "options": [
+        "A visual plan for product placement on shelves or displays",
+        "A customer payment schedule",
+        "A warehouse network topology",
+        "A software release calendar"
+      ],
+      "answer": 0,
+      "explanation": "Planograms specify how products should be arranged in retail space."
+    },
+    {
+      "id": "walmart-mcq-18",
+      "type": "mcq",
+      "title": "What is price elasticity of demand?",
+      "difficulty": "Easy",
+      "topic": "Economics",
+      "options": [
+        "How strongly quantity demanded responds to a price change",
+        "How quickly a barcode is scanned",
+        "How often a supplier changes a SKU",
+        "How much memory a pricing service uses"
+      ],
+      "answer": 0,
+      "explanation": "Price elasticity measures the responsiveness of demand to price changes."
+    },
+    {
+      "id": "walmart-mcq-19",
+      "type": "mcq",
+      "title": "What is a loss leader?",
+      "difficulty": "Medium",
+      "topic": "Retail Strategy",
+      "options": [
+        "A product priced very aggressively to attract shoppers who may buy other items",
+        "A product with the highest gross margin",
+        "An item that cannot be returned",
+        "A product with no inventory record"
+      ],
+      "answer": 0,
+      "explanation": "A loss leader can attract traffic, with the expectation that broader basket purchases support the economics."
+    },
+    {
+      "id": "walmart-mcq-20",
+      "type": "mcq",
+      "title": "What is gross margin?",
+      "difficulty": "Medium",
+      "topic": "Finance",
+      "options": [
+        "Revenue minus cost of goods sold, often expressed as a percentage of revenue",
+        "Revenue minus all taxes only",
+        "Inventory divided by sales",
+        "Orders minus returns"
+      ],
+      "answer": 0,
+      "explanation": "Gross margin measures the difference between revenue and cost of goods sold relative to revenue."
+    },
+    {
+      "id": "walmart-mcq-21",
+      "type": "mcq",
+      "title": "What is the purpose of a point-of-sale (POS) system?",
+      "difficulty": "Medium",
+      "topic": "Store Technology",
+      "options": [
+        "Recording checkout transactions and supporting payment and sales workflows",
+        "Forecasting national weather",
+        "Managing supplier factory machinery",
+        "Routing internet traffic between data centers"
+      ],
+      "answer": 0,
+      "explanation": "POS systems capture sales at checkout and may integrate payments, pricing, promotions, and inventory updates."
+    },
+    {
+      "id": "walmart-mcq-22",
+      "type": "mcq",
+      "title": "Why should POS systems tolerate temporary network outages?",
+      "difficulty": "Medium",
+      "topic": "Reliability",
+      "options": [
+        "Store checkout must remain resilient while safely synchronizing data later",
+        "Offline mode guarantees every payment is approved",
+        "It removes the need for reconciliation",
+        "It prevents all inventory discrepancies"
+      ],
+      "answer": 0,
+      "explanation": "Store systems may need carefully controlled offline capabilities and reconciliation when connectivity returns."
+    },
+    {
+      "id": "walmart-mcq-23",
+      "type": "mcq",
+      "title": "What is a warehouse management system (WMS)?",
+      "difficulty": "Medium",
+      "topic": "Supply Chain Technology",
+      "options": [
+        "Software that manages warehouse receiving, storage, picking, packing, and shipping",
+        "Software used only for payroll",
+        "A customer review website",
+        "A card issuer authorization platform"
+      ],
+      "answer": 0,
+      "explanation": "A WMS coordinates warehouse operations and inventory movement."
+    },
+    {
+      "id": "walmart-mcq-24",
+      "type": "mcq",
+      "title": "What is a transportation management system (TMS)?",
+      "difficulty": "Medium",
+      "topic": "Supply Chain Technology",
+      "options": [
+        "Software that plans, executes, and optimizes transportation operations",
+        "A product recommendation engine",
+        "A point-of-sale receipt printer",
+        "A customer identity provider"
+      ],
+      "answer": 0,
+      "explanation": "A TMS supports shipment planning, carrier selection, tracking, and freight operations."
+    },
+    {
+      "id": "walmart-mcq-25",
+      "type": "mcq",
+      "title": "What is electronic data interchange (EDI) commonly used for in retail?",
+      "difficulty": "Medium",
+      "topic": "Integration",
+      "options": [
+        "Exchanging standardized business documents such as purchase orders and invoices between organizations",
+        "Rendering web pages",
+        "Encrypting local disk sectors",
+        "Creating product recommendation embeddings"
+      ],
+      "answer": 0,
+      "explanation": "EDI enables structured exchange of documents between retailers, suppliers, and logistics partners."
+    },
+    {
+      "id": "walmart-mcq-26",
+      "type": "mcq",
+      "title": "What is an API gateway?",
+      "difficulty": "Medium",
+      "topic": "Backend Engineering",
+      "options": [
+        "A component that routes API requests and can enforce cross-cutting policies",
+        "A physical store entrance",
+        "A warehouse conveyor controller",
+        "A database table constraint"
+      ],
+      "answer": 0,
+      "explanation": "An API gateway can centralize routing, authentication, rate limiting, and observability for services."
+    },
+    {
+      "id": "walmart-mcq-27",
+      "type": "mcq",
+      "title": "What is the purpose of a cache in a product catalog service?",
+      "difficulty": "Medium",
+      "topic": "Backend Engineering",
+      "options": [
+        "Reducing repeated reads and improving response latency for frequently accessed data",
+        "Guaranteeing inventory is always current without invalidation",
+        "Replacing the system of record",
+        "Storing payment card CVV values"
+      ],
+      "answer": 0,
+      "explanation": "Caching can reduce load and latency, but freshness and invalidation must be designed carefully."
+    },
+    {
+      "id": "walmart-mcq-28",
+      "type": "mcq",
+      "title": "What is cache invalidation?",
+      "difficulty": "Medium",
+      "topic": "Backend Engineering",
+      "options": [
+        "Removing or updating cached data when the underlying data changes",
+        "Encrypting the cache key",
+        "Compressing API responses",
+        "Increasing database replication lag"
+      ],
+      "answer": 0,
+      "explanation": "Invalidation keeps cached values from remaining stale after relevant source data changes."
+    },
+    {
+      "id": "walmart-mcq-29",
+      "type": "mcq",
+      "title": "What is eventual consistency in a distributed retail system?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Different replicas or services may temporarily disagree before converging",
+        "Every read always returns the latest global write",
+        "All services share one synchronous database transaction",
+        "The system never replicates data"
+      ],
+      "answer": 0,
+      "explanation": "Eventual consistency permits temporary divergence while updates propagate across services."
+    },
+    {
+      "id": "walmart-mcq-30",
+      "type": "mcq",
+      "title": "Why is idempotency important for order creation APIs?",
+      "difficulty": "Medium",
+      "topic": "API Design",
+      "options": [
+        "It prevents client retries from creating duplicate orders",
+        "It makes all requests execute faster",
+        "It eliminates authentication",
+        "It guarantees inventory is unlimited"
+      ],
+      "answer": 0,
+      "explanation": "An idempotent request can be retried without repeating its business side effects."
+    },
+    {
+      "id": "walmart-mcq-31",
+      "type": "mcq",
+      "title": "What is a message queue useful for in order fulfillment?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Decoupling order events from asynchronous picking, packing, and notification workflows",
+        "Replacing all databases",
+        "Guaranteeing messages are delivered exactly once without application logic",
+        "Storing product images"
+      ],
+      "answer": 0,
+      "explanation": "Queues buffer work and decouple services, while consumers still need idempotency and failure handling."
+    },
+    {
+      "id": "walmart-mcq-32",
+      "type": "mcq",
+      "title": "What is a dead-letter queue?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "A destination for messages that repeatedly fail processing",
+        "A list of discontinued products",
+        "A database index",
+        "A queue containing only successful orders"
+      ],
+      "answer": 0,
+      "explanation": "Dead-letter queues isolate poison messages for inspection and controlled recovery."
+    },
+    {
+      "id": "walmart-mcq-33",
+      "type": "mcq",
+      "title": "What is horizontal scaling?",
+      "difficulty": "Medium",
+      "topic": "Cloud Architecture",
+      "options": [
+        "Adding more service instances or nodes",
+        "Increasing RAM on one server only",
+        "Reducing the number of replicas",
+        "Combining all services into one process"
+      ],
+      "answer": 0,
+      "explanation": "Horizontal scaling increases capacity by adding instances or nodes."
+    },
+    {
+      "id": "walmart-mcq-34",
+      "type": "mcq",
+      "title": "What does a load balancer do?",
+      "difficulty": "Medium",
+      "topic": "Cloud Architecture",
+      "options": [
+        "Distributes incoming requests across service instances",
+        "Calculates product retail prices",
+        "Creates purchase orders",
+        "Stores customer passwords"
+      ],
+      "answer": 0,
+      "explanation": "Load balancers distribute traffic and can avoid unhealthy instances."
+    },
+    {
+      "id": "walmart-mcq-35",
+      "type": "mcq",
+      "title": "What is a database index used for?",
+      "difficulty": "Medium",
+      "topic": "Database",
+      "options": [
+        "Speeding up selected queries at the cost of storage and write overhead",
+        "Guaranteeing that data is never duplicated",
+        "Encrypting every database column",
+        "Replacing transaction isolation"
+      ],
+      "answer": 0,
+      "explanation": "Indexes improve access paths for queries but consume space and add write maintenance."
+    },
+    {
+      "id": "walmart-mcq-36",
+      "type": "mcq",
+      "title": "What is database normalization?",
+      "difficulty": "Medium",
+      "topic": "Database",
+      "options": [
+        "Structuring relational data to reduce redundancy and update anomalies",
+        "Compressing all rows into one string",
+        "Replicating data across regions",
+        "Encrypting database backups"
+      ],
+      "answer": 0,
+      "explanation": "Normalization organizes data and relationships to reduce unnecessary duplication and anomalies."
+    },
+    {
+      "id": "walmart-mcq-37",
+      "type": "mcq",
+      "title": "What does ACID stand for?",
+      "difficulty": "Medium",
+      "topic": "Database",
+      "options": [
+        "Atomicity, Consistency, Isolation, Durability",
+        "Availability, Caching, Indexing, Distribution",
+        "Atomicity, Compression, Integrity, Deployment",
+        "Access, Consistency, Isolation, Deletion"
+      ],
+      "answer": 0,
+      "explanation": "ACID describes key properties of reliable database transactions."
+    },
+    {
+      "id": "walmart-mcq-38",
+      "type": "mcq",
+      "title": "What is the average lookup complexity of a hash map?",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 0,
+      "explanation": "Hash maps provide average constant-time lookup under a suitable hash distribution."
+    },
+    {
+      "id": "walmart-mcq-39",
+      "type": "mcq",
+      "title": "What is the time complexity of binary search on a sorted array?",
+      "difficulty": "Medium",
+      "topic": "Algorithms",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 1,
+      "explanation": "Binary search halves the remaining search interval at each step."
+    },
+    {
+      "id": "walmart-mcq-40",
+      "type": "mcq",
+      "title": "Which data structure is commonly used for breadth-first search?",
+      "difficulty": "Medium",
+      "topic": "Algorithms",
+      "options": [
+        "Queue",
+        "Stack only",
+        "Hash set only",
+        "Heap only"
+      ],
+      "answer": 0,
+      "explanation": "BFS uses a queue to process vertices in increasing distance from the source."
+    },
+    {
+      "id": "walmart-mcq-41",
+      "type": "mcq",
+      "title": "What is the purpose of a topological sort?",
+      "difficulty": "Medium",
+      "topic": "Algorithms",
+      "options": [
+        "Ordering vertices in a directed acyclic graph so dependencies come first",
+        "Sorting any array in constant time",
+        "Finding a shortest path in every weighted graph",
+        "Balancing a binary search tree"
+      ],
+      "answer": 0,
+      "explanation": "Topological ordering is useful for dependency scheduling in a DAG."
+    },
+    {
+      "id": "walmart-mcq-42",
+      "type": "mcq",
+      "title": "What is a race condition?",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "options": [
+        "Program behavior depends on the timing of concurrent operations",
+        "A product has multiple SKUs",
+        "A query uses a composite index",
+        "A request returns HTTP 404"
+      ],
+      "answer": 0,
+      "explanation": "Race conditions arise when concurrent operations access shared state without adequate coordination."
+    },
+    {
+      "id": "walmart-mcq-43",
+      "type": "mcq",
+      "title": "What is optimistic locking commonly based on?",
+      "difficulty": "Hard",
+      "topic": "Concurrency",
+      "options": [
+        "A version number checked during updates",
+        "A single global lock held forever",
+        "Disabling all concurrent writes",
+        "A longer cache TTL"
+      ],
+      "answer": 0,
+      "explanation": "Optimistic locking detects conflicting updates by comparing a version or timestamp."
+    },
+    {
+      "id": "walmart-mcq-44",
+      "type": "mcq",
+      "title": "What is a service-level objective (SLO)?",
+      "difficulty": "Hard",
+      "topic": "Reliability",
+      "options": [
+        "A target for a measurable reliability or performance indicator",
+        "A product category",
+        "A database foreign key",
+        "A supplier contract price"
+      ],
+      "answer": 0,
+      "explanation": "An SLO defines a target for an indicator such as availability or latency."
+    },
+    {
+      "id": "walmart-mcq-45",
+      "type": "mcq",
+      "title": "What is distributed tracing used for?",
+      "difficulty": "Hard",
+      "topic": "Observability",
+      "options": [
+        "Following a request across multiple services",
+        "Replacing all logs and metrics",
+        "Encrypting database tables",
+        "Scheduling warehouse workers"
+      ],
+      "answer": 0,
+      "explanation": "Distributed tracing links spans across services to diagnose latency and failures."
+    },
+    {
+      "id": "walmart-mcq-46",
+      "type": "mcq",
+      "title": "What is a data lake commonly used for?",
+      "difficulty": "Hard",
+      "topic": "Data Engineering",
+      "options": [
+        "Storing large volumes of raw and processed data for analytics",
+        "Processing only point-of-sale card authorizations",
+        "Replacing all operational databases",
+        "Managing employee access badges"
+      ],
+      "answer": 0,
+      "explanation": "A data lake can hold varied data for batch, streaming, and analytical workloads."
+    },
+    {
+      "id": "walmart-mcq-47",
+      "type": "mcq",
+      "title": "What is ETL?",
+      "difficulty": "Hard",
+      "topic": "Data Engineering",
+      "options": [
+        "Extract, Transform, Load",
+        "Encode, Transfer, Link",
+        "Evaluate, Test, Launch",
+        "Event, Trigger, Log"
+      ],
+      "answer": 0,
+      "explanation": "ETL extracts data from sources, transforms it, and loads it into a target system."
+    },
+    {
+      "id": "walmart-mcq-48",
+      "type": "mcq",
+      "title": "What is a feature store used for in machine learning?",
+      "difficulty": "Hard",
+      "topic": "Machine Learning",
+      "options": [
+        "Managing and serving reusable model features for training and inference",
+        "Storing only model source code",
+        "Replacing model evaluation",
+        "Scheduling store deliveries"
+      ],
+      "answer": 0,
+      "explanation": "Feature stores help keep feature definitions and values consistent across model training and serving."
+    },
+    {
+      "id": "walmart-mcq-49",
+      "type": "mcq",
+      "title": "What is a false positive in retail fraud detection?",
+      "difficulty": "Hard",
+      "topic": "Risk & Fraud",
+      "options": [
+        "A legitimate transaction incorrectly flagged as suspicious",
+        "A fraudulent transaction approved",
+        "An order delivered late",
+        "A duplicate product SKU"
+      ],
+      "answer": 0,
+      "explanation": "False positives create unnecessary friction for legitimate customers and can reduce conversion."
+    },
+    {
+      "id": "walmart-mcq-50",
+      "type": "mcq",
+      "title": "Why is data privacy important in personalization?",
+      "difficulty": "Hard",
+      "topic": "Privacy",
+      "options": [
+        "Customer data should be collected and used with appropriate purpose, access, and retention controls",
+        "Personalization requires collecting every possible data field",
+        "Privacy rules apply only to paper records",
+        "Anonymization makes all data risk-free"
+      ],
+      "answer": 0,
+      "explanation": "Personalization should use appropriate data, minimize collection, protect access, and honor applicable privacy requirements."
     },
     {
       "id": "walmart-code-1",
       "type": "coding",
       "title": "Two Sum",
       "difficulty": "Easy",
-      "topic": "Arrays",
-      "statement": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. Assume exactly one solution exists. This is a common Walmart screening question.",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an integer array and a target, return the indices of two distinct elements that sum to the target.",
       "examples": [
         {
-          "input": "nums = [2,7,11,15], target = 9",
+          "input": "{\"nums\":[2,7,11,15],\"target\":9}",
           "output": "[0,1]"
-        },
-        {
-          "input": "nums = [3,2,4], target = 6",
-          "output": "[1,2]"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^4. You may not use the same element twice.",
+      "constraints": "2 <= nums.length <= 10^5; exactly one solution.",
       "starterCode": {
-        "javascript": "function twoSum(nums, target) {\n  // write your solution\n}\n",
-        "python": "def two_sum(nums, target):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a hashmap from value -> index.",
-        "For each number x, look up target - x."
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
       ]
     },
     {
@@ -79,123 +780,912 @@
       "type": "coding",
       "title": "Valid Parentheses",
       "difficulty": "Easy",
-      "topic": "Stack",
-      "statement": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Open brackets must be closed in the correct order.",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether a string of brackets is balanced and correctly nested.",
       "examples": [
         {
-          "input": "s = \"()\"",
+          "input": "{\"s\":\"{[()]}\"}",
           "output": "true"
-        },
-        {
-          "input": "s = \"()[]{}\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"(]\"",
-          "output": "false"
         }
       ],
-      "constraints": "1 <= s.length <= 10^4",
+      "constraints": "0 <= s.length <= 10^5.",
       "starterCode": {
-        "javascript": "function isValid(s) {\n  // write your solution\n}\n",
-        "python": "def is_valid(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a stack.",
-        "Push opening brackets and pop on matching close."
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
       ]
     },
     {
       "id": "walmart-code-3",
       "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
-      "difficulty": "Medium",
-      "topic": "Sliding Window",
-      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
+      "title": "Reverse Linked List",
+      "difficulty": "Easy",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Reverse a singly linked list and return its new head.",
       "examples": [
         {
-          "input": "s = \"abcabcbb\"",
-          "output": "3"
-        },
-        {
-          "input": "s = \"bbbbb\"",
-          "output": "1"
+          "input": "{\"head\":[1,2,3,4]}",
+          "output": "[4,3,2,1]"
         }
       ],
-      "constraints": "0 <= s.length <= 5 * 10^4",
+      "constraints": "0 <= nodes <= 10^5.",
       "starterCode": {
-        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}\n",
-        "python": "def length_of_longest_substring(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Sliding window + set/map of last seen index."
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
       ]
     },
     {
       "id": "walmart-code-4",
       "type": "coding",
-      "title": "Merge K Sorted Lists",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "You are given an array of k linked-lists, each sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the length of the longest substring without repeated characters.",
       "examples": [
         {
-          "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
-          "output": "[1,1,2,3,4,4,5,6]"
+          "input": "{\"s\":\"abcabcbb\"}",
+          "output": "3"
         }
       ],
-      "constraints": "k == lists.length, 0 <= k <= 10^4",
+      "constraints": "0 <= s.length <= 10^5.",
       "starterCode": {
-        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}\n",
-        "python": "def merge_k_lists(lists):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Min-heap of current heads.",
-        "Divide and conquer merge."
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-5",
+      "type": "coding",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Merge all overlapping intervals.",
+      "examples": [
+        {
+          "input": "{\"intervals\":[[1,3],[2,6],[8,10]]}",
+          "output": "[[1,6],[8,10]]"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-6",
+      "type": "coding",
+      "title": "Maximum Subarray",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Find the maximum sum of a contiguous subarray.",
+      "examples": [
+        {
+          "input": "{\"nums\":[-2,1,-3,4,-1,2,1,-5,4]}",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-7",
+      "type": "coding",
+      "title": "Product of Array Except Self",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the product of all elements except the current one without division.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,2,3,4]}",
+          "output": "[24,12,8,6]"
+        }
+      ],
+      "constraints": "2 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-8",
+      "type": "coding",
+      "title": "Number of Islands",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Count connected components of land in a binary grid using four-directional adjacency.",
+      "examples": [
+        {
+          "input": "{\"grid\":[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= rows, columns <= 300.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-9",
+      "type": "coding",
+      "title": "Course Schedule",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether all courses can be completed given prerequisite pairs.",
+      "examples": [
+        {
+          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= numCourses <= 2 * 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-10",
+      "type": "coding",
+      "title": "Top K Frequent Elements",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the k most frequent values in an integer array.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,1,1,2,2,3],\"k\":2}",
+          "output": "[1,2]"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-11",
+      "type": "coding",
+      "title": "LRU Cache",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design get and put operations with O(1) average time complexity.",
+      "examples": [
+        {
+          "input": "{\"capacity\":2,\"ops\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2]]}",
+          "output": "[null,null,1,null,-1]"
+        }
+      ],
+      "constraints": "1 <= capacity <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-12",
+      "type": "coding",
+      "title": "Coin Change",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the minimum number of coins needed to make an amount, or -1 if impossible.",
+      "examples": [
+        {
+          "input": "{\"coins\":[1,2,5],\"amount\":11}",
+          "output": "3"
+        }
+      ],
+      "constraints": "0 <= amount <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-13",
+      "type": "coding",
+      "title": "Binary Tree Level Order Traversal",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return tree values grouped by depth.",
+      "examples": [
+        {
+          "input": "{\"root\":[3,9,20,null,null,15,7]}",
+          "output": "[[3],[9,20],[15,7]]"
+        }
+      ],
+      "constraints": "0 <= nodes <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-14",
+      "type": "coding",
+      "title": "Search in Rotated Sorted Array",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Find a target in a rotated sorted array of distinct integers.",
+      "examples": [
+        {
+          "input": "{\"nums\":[4,5,6,7,0,1,2],\"target\":0}",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-15",
+      "type": "coding",
+      "title": "Kth Largest Element",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the kth largest element in an unsorted array.",
+      "examples": [
+        {
+          "input": "{\"nums\":[3,2,1,5,6,4],\"k\":2}",
+          "output": "5"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-16",
+      "type": "coding",
+      "title": "Minimum Window Substring",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Find the smallest substring containing all characters of t with multiplicity.",
+      "examples": [
+        {
+          "input": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
+          "output": "\"BANC\""
+        }
+      ],
+      "constraints": "1 <= s.length, t.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-17",
+      "type": "coding",
+      "title": "Word Break",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether a string can be segmented into dictionary words.",
+      "examples": [
+        {
+          "input": "{\"s\":\"leetcode\",\"wordDict\":[\"leet\",\"code\"]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= s.length <= 300.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-18",
+      "type": "coding",
+      "title": "Find Median from Data Stream",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design a structure supporting insertion and median retrieval.",
+      "examples": [
+        {
+          "input": "{\"ops\":[[\"add\",1],[\"add\",2],[\"median\"],[\"add\",3],[\"median\"]]}",
+          "output": "[null,null,1.5,null,2]"
+        }
+      ],
+      "constraints": "At most 10^5 operations.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-19",
+      "type": "coding",
+      "title": "Dijkstra Shortest Path",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Find shortest distances from a source in a directed graph with non-negative edge weights.",
+      "examples": [
+        {
+          "input": "{\"n\":4,\"edges\":[[0,1,2],[0,2,5],[1,2,1],[2,3,2]],\"source\":0}",
+          "output": "[0,2,3,5]"
+        }
+      ],
+      "constraints": "1 <= n <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-20",
+      "type": "coding",
+      "title": "Deduplicate Order Events",
+      "difficulty": "Hard",
+      "topic": "Retail / E-commerce / Backend",
+      "statement": "Given order event IDs, return only the first occurrence of each ID while preserving order.",
+      "examples": [
+        {
+          "input": "{\"ids\":[\"o1\",\"o2\",\"o1\",\"o3\",\"o2\"]}",
+          "output": "[\"o1\",\"o2\",\"o3\"]"
+        }
+      ],
+      "constraints": "0 <= ids.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-21",
+      "type": "coding",
+      "title": "Idempotent Order Creation",
+      "difficulty": "Hard",
+      "topic": "Retail / E-commerce / Backend",
+      "statement": "Given requests with an idempotency key and order payload, return the original result for identical retries and flag conflicting key reuse.",
+      "examples": [
+        {
+          "input": "{\"requests\":[[\"k1\",\"cart-A\"],[\"k1\",\"cart-A\"],[\"k1\",\"cart-B\"]]}",
+          "output": "[\"created\",\"replayed\",\"conflict\"]"
+        }
+      ],
+      "constraints": "At most 10^5 requests; keys and payloads are strings.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-22",
+      "type": "coding",
+      "title": "Reconcile Store Inventory",
+      "difficulty": "Hard",
+      "topic": "Retail / E-commerce / Backend",
+      "statement": "Compare recorded and counted stock by SKU and return each SKU's variance.",
+      "examples": [
+        {
+          "input": "{\"recorded\":{\"A\":10,\"B\":8},\"counted\":{\"A\":9,\"B\":10}}",
+          "output": "{\"A\":-1,\"B\":2}"
+        }
+      ],
+      "constraints": "SKU keys are unique; quantities are non-negative integers.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-23",
+      "type": "coding",
+      "title": "Top Selling Products",
+      "difficulty": "Hard",
+      "topic": "Retail / E-commerce / Backend",
+      "statement": "Given product IDs from completed orders, return the k most frequently ordered products, breaking ties by product ID ascending.",
+      "examples": [
+        {
+          "input": "{\"products\":[\"p2\",\"p1\",\"p2\",\"p3\",\"p1\",\"p2\"],\"k\":2}",
+          "output": "[\"p2\",\"p1\"]"
+        }
+      ],
+      "constraints": "1 <= products.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-24",
+      "type": "coding",
+      "title": "Delivery Slot Capacity",
+      "difficulty": "Hard",
+      "topic": "Retail / E-commerce / Backend",
+      "statement": "For each requested delivery slot, accept the request only if its accepted count remains below capacity.",
+      "examples": [
+        {
+          "input": "{\"slots\":[\"10AM\",\"10AM\",\"11AM\",\"10AM\"],\"capacity\":{\"10AM\":2,\"11AM\":1}}",
+          "output": "[true,true,true,false]"
+        }
+      ],
+      "constraints": "At most 10^5 requests; capacity values are non-negative integers.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
+      ]
+    },
+    {
+      "id": "walmart-code-25",
+      "type": "coding",
+      "title": "Calculate Basket Total",
+      "difficulty": "Hard",
+      "topic": "Retail / E-commerce / Backend",
+      "statement": "Calculate a basket's subtotal after item quantities and unit prices, then apply a percentage discount and return the rounded minor-unit total.",
+      "examples": [
+        {
+          "input": "{\"items\":[[100,2],[250,1]],\"discountPercent\":10}",
+          "output": "405"
+        }
+      ],
+      "constraints": "Prices are integer minor units; quantities are non-negative; discount is 0 to 100.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and expected input/output formats before coding.",
+        "Explain time and space complexity and test failure scenarios."
       ]
     },
     {
       "id": "walmart-th-1",
       "type": "theory",
-      "title": "How would you design a URL shortener like those used at Walmart?",
+      "title": "Explain omnichannel retail architecture.",
       "difficulty": "Medium",
-      "topic": "System Design",
-      "prompt": "Walk through requirements, API, data model, hashing/encoding, scale (reads vs writes), and how you handle collisions and analytics.",
+      "topic": "Retail Technology",
+      "prompt": "Discuss channel consistency, shared customer/order context, inventory visibility, and fulfillment orchestration.",
       "keyPoints": [
-        "Clarify functional vs non-functional requirements",
-        "Base62 encoding of a unique id",
-        "Cache hot URLs, shard by key",
-        "301 vs 302 redirect tradeoff"
+        "Discuss channel consistency, shared customer/order context, inventory visibility, and fulfillment orchestration."
       ],
-      "modelAnswer": "Start with create/redirect APIs and a mapping of shortCode -> longUrl. Generate unique IDs (Snowflake or DB sequence) and encode in Base62. Put a cache in front of the DB for hot keys, replicate for read-heavy traffic, and store analytics asynchronously. Handle collisions by retrying with a new id."
+      "modelAnswer": "An omnichannel architecture connects stores, web, mobile, pickup, and delivery experiences. It needs consistent product and customer context, accurate inventory visibility, and an order management layer that can source and fulfill orders across locations. Systems must also handle partial failures and eventual consistency between channels."
     },
     {
       "id": "walmart-th-2",
       "type": "theory",
-      "title": "Explain REST vs GraphQL",
-      "difficulty": "Easy",
-      "topic": "Backend",
-      "prompt": "When would you pick REST, and when GraphQL, in a large product company?",
+      "title": "How would you design an order management system?",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Cover order capture, validation, sourcing, reservation, fulfillment, status, cancellation, and returns.",
       "keyPoints": [
-        "REST is resource-oriented and cache-friendly",
-        "GraphQL reduces over/under fetching",
-        "GraphQL needs query cost limits"
+        "Cover order capture, validation, sourcing, reservation, fulfillment, status, cancellation, and returns."
       ],
-      "modelAnswer": "REST fits public APIs, HTTP caching, and simple CRUD. GraphQL fits complex client views that need nested data without multiple round trips. At scale you still version carefully, add persisted queries, and protect the graph with depth/cost limits."
+      "modelAnswer": "An order management system accepts and validates orders, checks availability, reserves inventory, selects a fulfillment node, and coordinates picking, packing, shipping, or pickup. It tracks state transitions, supports cancellations and returns, and publishes events to downstream services. Idempotency and reconciliation are essential for retries."
     },
     {
       "id": "walmart-th-3",
       "type": "theory",
-      "title": "CAP theorem in interviews",
-      "difficulty": "Hard",
-      "topic": "Distributed Systems",
-      "prompt": "Explain CAP and give a real example of CP vs AP systems.",
+      "title": "How would you prevent overselling inventory across stores and online channels?",
+      "difficulty": "Medium",
+      "topic": "Inventory & Distributed Systems",
+      "prompt": "Discuss reservation, atomic conditional updates, inventory buffers, event propagation, and reconciliation.",
       "keyPoints": [
-        "Network partitions force a consistency vs availability choice",
-        "CP example: ZooKeeper, etcd",
-        "AP example: Dynamo-style stores with eventual consistency"
+        "Discuss reservation, atomic conditional updates, inventory buffers, event propagation, and reconciliation."
       ],
-      "modelAnswer": "During a partition you cannot have both linearizable consistency and full availability. CP systems refuse some requests to stay consistent. AP systems keep serving and reconcile later. Most product systems mix both: strong consistency for payments, eventual for feeds."
+      "modelAnswer": "Maintain an authoritative available-to-promise quantity and reserve stock atomically when orders are accepted. Use safety buffers where inventory signals are delayed, publish changes to channels, and reconcile physical counts. A reservation should expire or be released when an order fails or is cancelled."
+    },
+    {
+      "id": "walmart-th-4",
+      "type": "theory",
+      "title": "Explain available-to-promise (ATP) inventory.",
+      "difficulty": "Medium",
+      "topic": "Inventory",
+      "prompt": "Distinguish physical on-hand, reserved, safety stock, inbound supply, and promise horizon.",
+      "keyPoints": [
+        "Distinguish physical on-hand, reserved, safety stock, inbound supply, and promise horizon."
+      ],
+      "modelAnswer": "ATP estimates the quantity that can be promised to customers after accounting for on-hand stock, existing reservations, safety stock, and eligible inbound supply. The calculation must consider location, lead time, and fulfillment constraints."
+    },
+    {
+      "id": "walmart-th-5",
+      "type": "theory",
+      "title": "How would you design a product catalog service?",
+      "difficulty": "Medium",
+      "topic": "Backend Engineering",
+      "prompt": "Cover product/variant model, attributes, search indexing, caching, localization, and data governance.",
+      "keyPoints": [
+        "Cover product/variant model, attributes, search indexing, caching, localization, and data governance."
+      ],
+      "modelAnswer": "Model products separately from sellable variants such as size or color. Store structured attributes and category relationships, validate catalog updates, and publish changes to search indexes and caches. Keep catalog data distinct from location-specific inventory and price where appropriate."
+    },
+    {
+      "id": "walmart-th-6",
+      "type": "theory",
+      "title": "How would you build a fast product search experience?",
+      "difficulty": "Medium",
+      "topic": "Search & Data",
+      "prompt": "Discuss indexing, tokenization, facets, relevance, typo tolerance, caching, and freshness.",
+      "keyPoints": [
+        "Discuss indexing, tokenization, facets, relevance, typo tolerance, caching, and freshness."
+      ],
+      "modelAnswer": "Use a search index optimized for text retrieval and filters. Support facets, synonyms, typo tolerance, and relevance ranking, with caching for popular queries. Define an indexing pipeline and acceptable freshness delay so product updates propagate reliably."
+    },
+    {
+      "id": "walmart-th-7",
+      "type": "theory",
+      "title": "How would you design a store pickup workflow?",
+      "difficulty": "Medium",
+      "topic": "E-commerce",
+      "prompt": "Cover order validation, store selection, stock reservation, picking, substitution, ready notification, and handoff.",
+      "keyPoints": [
+        "Cover order validation, store selection, stock reservation, picking, substitution, ready notification, and handoff."
+      ],
+      "modelAnswer": "After checkout, choose a suitable store based on availability and operational capacity, then reserve stock. A store associate picks the items and handles permitted substitutions or exceptions. Notify the customer when ready and verify the handoff to close the order."
+    },
+    {
+      "id": "walmart-th-8",
+      "type": "theory",
+      "title": "How would you optimize last-mile delivery?",
+      "difficulty": "Medium",
+      "topic": "Logistics",
+      "prompt": "Discuss batching, route optimization, capacity, time windows, travel time, and service-level tradeoffs.",
+      "keyPoints": [
+        "Discuss batching, route optimization, capacity, time windows, travel time, and service-level tradeoffs."
+      ],
+      "modelAnswer": "Represent deliveries as stops with locations, time windows, package constraints, and service times. Optimize routes subject to vehicle and capacity constraints, batch nearby orders when feasible, and update ETAs using current conditions. Measure cost per delivery alongside on-time performance and customer experience."
+    },
+    {
+      "id": "walmart-th-9",
+      "type": "theory",
+      "title": "Explain demand forecasting for retail products.",
+      "difficulty": "Medium",
+      "topic": "Analytics",
+      "prompt": "Discuss historical sales, seasonality, promotions, price, stockouts, hierarchy, and forecast error.",
+      "keyPoints": [
+        "Discuss historical sales, seasonality, promotions, price, stockouts, hierarchy, and forecast error."
+      ],
+      "modelAnswer": "Retail forecasts combine historical sales with seasonality, promotions, price, product lifecycle, and external signals. Forecasts should account for stockouts because observed sales may understate demand. Evaluate accuracy by product and location, and feed forecast error into replenishment decisions."
+    },
+    {
+      "id": "walmart-th-10",
+      "type": "theory",
+      "title": "How would you measure inventory accuracy?",
+      "difficulty": "Medium",
+      "topic": "Inventory",
+      "prompt": "Discuss cycle counts, book-to-physical variance, shrink, root causes, and location-level metrics.",
+      "keyPoints": [
+        "Discuss cycle counts, book-to-physical variance, shrink, root causes, and location-level metrics."
+      ],
+      "modelAnswer": "Compare recorded stock with physical counts using cycle counting and targeted audits. Track absolute and directional variance by SKU and location, investigate receiving, picking, damage, and shrink causes, and measure how quickly discrepancies are corrected."
+    },
+    {
+      "id": "walmart-th-11",
+      "type": "theory",
+      "title": "How would you design a recommendation system for a retail app?",
+      "difficulty": "Medium",
+      "topic": "Machine Learning",
+      "prompt": "Cover candidate generation, ranking, behavioral and catalog features, cold start, experimentation, and guardrails.",
+      "keyPoints": [
+        "Cover candidate generation, ranking, behavioral and catalog features, cold start, experimentation, and guardrails."
+      ],
+      "modelAnswer": "Generate candidate products from co-occurrence, content similarity, popularity, and customer behavior, then rank them using contextual features. Handle cold-start users with contextual or popular items. Evaluate offline and through controlled experiments, while guarding against unavailable products and poor relevance."
+    },
+    {
+      "id": "walmart-th-12",
+      "type": "theory",
+      "title": "How would you run an A/B test for a checkout change?",
+      "difficulty": "Medium",
+      "topic": "Experimentation",
+      "prompt": "Define hypothesis, randomization unit, primary metric, guardrails, sample size, duration, and interference risks.",
+      "keyPoints": [
+        "Define hypothesis, randomization unit, primary metric, guardrails, sample size, duration, and interference risks."
+      ],
+      "modelAnswer": "State a measurable hypothesis and randomly assign users or sessions consistently. Choose a primary conversion metric and guardrails such as payment failures, cancellations, and latency. Estimate sample size before the test, run long enough to cover relevant cycles, and check for assignment or instrumentation problems."
+    },
+    {
+      "id": "walmart-th-13",
+      "type": "theory",
+      "title": "How would you investigate a sudden increase in cart abandonment?",
+      "difficulty": "Medium",
+      "topic": "Analytics & Incident Response",
+      "prompt": "Segment by device, channel, geography, payment method, release, latency, stock availability, and error code.",
+      "keyPoints": [
+        "Segment by device, channel, geography, payment method, release, latency, stock availability, and error code."
+      ],
+      "modelAnswer": "Verify instrumentation and identify when the increase began. Segment by device, channel, geography, payment method, and product availability, then correlate with releases, latency, and payment errors. Prioritize customer-impacting failures, mitigate, and confirm recovery using funnel metrics."
+    },
+    {
+      "id": "walmart-th-14",
+      "type": "theory",
+      "title": "What is the role of a warehouse management system?",
+      "difficulty": "Medium",
+      "topic": "Supply Chain",
+      "prompt": "Discuss receiving, put-away, slotting, picking, packing, shipping, and inventory synchronization.",
+      "keyPoints": [
+        "Discuss receiving, put-away, slotting, picking, packing, shipping, and inventory synchronization."
+      ],
+      "modelAnswer": "A WMS manages warehouse execution from receiving and put-away through replenishment, picking, packing, and shipping. It coordinates tasks and locations, tracks inventory movement, and integrates with order and transportation systems."
+    },
+    {
+      "id": "walmart-th-15",
+      "type": "theory",
+      "title": "Explain EDI integration with suppliers.",
+      "difficulty": "Medium",
+      "topic": "Integration",
+      "prompt": "Discuss standard business documents, acknowledgements, validation, retries, and exception management.",
+      "keyPoints": [
+        "Discuss standard business documents, acknowledgements, validation, retries, and exception management."
+      ],
+      "modelAnswer": "EDI exchanges structured documents such as purchase orders, acknowledgements, advance ship notices, and invoices. Robust integrations validate partner-specific mappings, track acknowledgements, retry safely, and route malformed or unmatched documents to exception workflows."
+    },
+    {
+      "id": "walmart-th-16",
+      "type": "theory",
+      "title": "How would you design a reliable POS-to-inventory integration?",
+      "difficulty": "Medium",
+      "topic": "Store Technology",
+      "prompt": "Discuss local transaction capture, durable event queue, offline mode, deduplication, ordering, and reconciliation.",
+      "keyPoints": [
+        "Discuss local transaction capture, durable event queue, offline mode, deduplication, ordering, and reconciliation."
+      ],
+      "modelAnswer": "The POS should durably record sales and publish inventory events with unique transaction IDs. A local queue can buffer events during connectivity loss. The inventory consumer deduplicates events, handles ordering where required, and reconciles against store counts and transaction records."
+    },
+    {
+      "id": "walmart-th-17",
+      "type": "theory",
+      "title": "How should a retail system handle returns and exchanges?",
+      "difficulty": "Medium",
+      "topic": "Order Lifecycle",
+      "prompt": "Discuss original order linkage, eligibility, refund method, restocking disposition, fraud checks, and audit trail.",
+      "keyPoints": [
+        "Discuss original order linkage, eligibility, refund method, restocking disposition, fraud checks, and audit trail."
+      ],
+      "modelAnswer": "A returns service validates policy and links the return to the original order and items. It records condition and disposition, updates inventory when appropriate, and initiates the correct refund or exchange workflow. Exceptions and approvals should be auditable."
+    },
+    {
+      "id": "walmart-th-18",
+      "type": "theory",
+      "title": "How would you design a promotion and pricing service?",
+      "difficulty": "Medium",
+      "topic": "Retail Systems",
+      "prompt": "Cover rule evaluation, precedence, eligibility, time windows, stacking, currency, and explainability.",
+      "keyPoints": [
+        "Cover rule evaluation, precedence, eligibility, time windows, stacking, currency, and explainability."
+      ],
+      "modelAnswer": "Represent promotions as explicit rules with eligibility, effective windows, limits, and stacking behavior. Evaluate them deterministically against a basket and return both the final price and an explanation of applied discounts. Version rules and test conflicting promotions before rollout."
+    },
+    {
+      "id": "walmart-th-19",
+      "type": "theory",
+      "title": "How would you keep prices consistent across channels?",
+      "difficulty": "Medium",
+      "topic": "Retail Systems",
+      "prompt": "Discuss price authority, effective timestamps, cache invalidation, channel rules, and auditability.",
+      "keyPoints": [
+        "Discuss price authority, effective timestamps, cache invalidation, channel rules, and auditability."
+      ],
+      "modelAnswer": "Maintain an authoritative price source with explicit effective times and channel or location rules. Publish updates to channel caches and search indexes, monitor propagation lag, and record price versions so checkout can explain or resolve discrepancies."
+    },
+    {
+      "id": "walmart-th-20",
+      "type": "theory",
+      "title": "Explain event-driven architecture in a retail platform.",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Discuss domain events, producers/consumers, schemas, delivery guarantees, replay, and idempotency.",
+      "keyPoints": [
+        "Discuss domain events, producers/consumers, schemas, delivery guarantees, replay, and idempotency."
+      ],
+      "modelAnswer": "Services publish domain events such as OrderPlaced or InventoryAdjusted. Consumers independently update search, notifications, analytics, and fulfillment views. Schema evolution, idempotent consumers, dead-letter handling, and replay are required to operate the system safely."
+    },
+    {
+      "id": "walmart-th-21",
+      "type": "theory",
+      "title": "How would you handle duplicate order events?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Discuss event IDs, consumer inbox/deduplication table, transaction boundaries, and idempotent side effects.",
+      "keyPoints": [
+        "Discuss event IDs, consumer inbox/deduplication table, transaction boundaries, and idempotent side effects."
+      ],
+      "modelAnswer": "Give each event a stable ID and persist processed IDs in an inbox or deduplication table. Commit the deduplication record and business update atomically where possible. External side effects should also use idempotency keys or an outbox workflow."
+    },
+    {
+      "id": "walmart-th-22",
+      "type": "theory",
+      "title": "What is the transactional outbox pattern and when would you use it?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Explain atomic database write plus outbox row, publisher, at-least-once delivery, and consumer deduplication.",
+      "keyPoints": [
+        "Explain atomic database write plus outbox row, publisher, at-least-once delivery, and consumer deduplication."
+      ],
+      "modelAnswer": "The service writes its business change and an event row in one database transaction. A publisher later sends pending rows to the message broker. Since publication may repeat after a crash, consumers deduplicate by event ID. This avoids the dual-write problem."
+    },
+    {
+      "id": "walmart-th-23",
+      "type": "theory",
+      "title": "How would you make a retail microservice resilient to dependency failures?",
+      "difficulty": "Medium",
+      "topic": "Reliability",
+      "prompt": "Discuss deadlines, timeouts, circuit breakers, bounded retries, fallbacks, bulkheads, and graceful degradation.",
+      "keyPoints": [
+        "Discuss deadlines, timeouts, circuit breakers, bounded retries, fallbacks, bulkheads, and graceful degradation."
+      ],
+      "modelAnswer": "Set deadlines and timeouts, retry only transient failures with backoff and jitter, and use circuit breakers to stop repeated calls to unhealthy dependencies. Bulkheads isolate resource pools. Degrade gracefully where possible, such as showing cached catalog data while clearly marking uncertain availability."
+    },
+    {
+      "id": "walmart-th-24",
+      "type": "theory",
+      "title": "How would you scale a high-traffic product catalog API?",
+      "difficulty": "Medium",
+      "topic": "Cloud Architecture",
+      "prompt": "Discuss stateless services, CDN, cache tiers, read replicas, partitioning, hot keys, and load testing.",
+      "keyPoints": [
+        "Discuss stateless services, CDN, cache tiers, read replicas, partitioning, hot keys, and load testing."
+      ],
+      "modelAnswer": "Keep API instances stateless and scale horizontally behind a load balancer. Use a CDN for static assets, cache popular catalog responses, and optimize database indexes and read paths. Identify hot keys and invalidation risks, then validate capacity through realistic load tests."
+    },
+    {
+      "id": "walmart-th-25",
+      "type": "theory",
+      "title": "How would you design a data pipeline for retail analytics?",
+      "difficulty": "Medium",
+      "topic": "Data Engineering",
+      "prompt": "Cover ingestion, schema registry, raw/curated zones, batch and streaming, quality checks, lineage, and privacy.",
+      "keyPoints": [
+        "Cover ingestion, schema registry, raw/curated zones, batch and streaming, quality checks, lineage, and privacy."
+      ],
+      "modelAnswer": "Ingest operational events and batch extracts into a durable raw layer, validate schemas and data quality, and transform them into curated analytical models. Support both streaming and batch use cases, track lineage, and enforce access and retention controls."
+    },
+    {
+      "id": "walmart-th-26",
+      "type": "theory",
+      "title": "What data quality checks matter for sales and inventory data?",
+      "difficulty": "Hard",
+      "topic": "Data Engineering",
+      "prompt": "Discuss completeness, uniqueness, referential integrity, valid ranges, freshness, reconciliation, and anomaly detection.",
+      "keyPoints": [
+        "Discuss completeness, uniqueness, referential integrity, valid ranges, freshness, reconciliation, and anomaly detection."
+      ],
+      "modelAnswer": "Check that required identifiers and timestamps exist, keys are unique where expected, quantities and prices are in valid ranges, and references resolve. Monitor freshness and reconcile sales against POS or financial records and inventory movement. Alert on unexplained volume shifts."
+    },
+    {
+      "id": "walmart-th-27",
+      "type": "theory",
+      "title": "How would you protect customer data in personalization systems?",
+      "difficulty": "Hard",
+      "topic": "Privacy & Security",
+      "prompt": "Discuss minimization, purpose limitation, access control, retention, consent/preferences, and audit logs.",
+      "keyPoints": [
+        "Discuss minimization, purpose limitation, access control, retention, consent/preferences, and audit logs."
+      ],
+      "modelAnswer": "Collect only data needed for a defined purpose, restrict access by role and service, and apply retention and deletion policies. Respect applicable customer choices and legal requirements, protect data in transit and at rest, and audit sensitive access."
+    },
+    {
+      "id": "walmart-th-28",
+      "type": "theory",
+      "title": "How would you secure APIs used by stores, suppliers, and mobile apps?",
+      "difficulty": "Hard",
+      "topic": "Security",
+      "prompt": "Cover identity, scoped authorization, mTLS or OAuth where suitable, secrets, validation, rate limiting, and audit.",
+      "keyPoints": [
+        "Cover identity, scoped authorization, mTLS or OAuth where suitable, secrets, validation, rate limiting, and audit."
+      ],
+      "modelAnswer": "Use strong client identity and scoped authorization, such as OAuth-based access or mutual TLS for service integrations where appropriate. Validate inputs, rotate secrets, rate-limit sensitive operations, and log security-relevant events without exposing credentials or personal data."
+    },
+    {
+      "id": "walmart-th-29",
+      "type": "theory",
+      "title": "How would you test an order fulfillment platform?",
+      "difficulty": "Hard",
+      "topic": "Testing",
+      "prompt": "Cover unit, integration, contract, end-to-end, concurrency, chaos, and business invariants.",
+      "keyPoints": [
+        "Cover unit, integration, contract, end-to-end, concurrency, chaos, and business invariants."
+      ],
+      "modelAnswer": "Test order state transitions and pricing rules with unit tests, service boundaries with contract and integration tests, and customer journeys end to end. Simulate duplicate events, inventory races, store outages, delayed carriers, and payment timeouts. Assert business invariants such as no overselling beyond defined rules."
+    },
+    {
+      "id": "walmart-th-30",
+      "type": "theory",
+      "title": "Describe how you would prioritize a production incident affecting checkout.",
+      "difficulty": "Hard",
+      "topic": "Incident Response",
+      "prompt": "Discuss severity, customer impact, scope, mitigation, communication, verification, and follow-up.",
+      "keyPoints": [
+        "Discuss severity, customer impact, scope, mitigation, communication, verification, and follow-up."
+      ],
+      "modelAnswer": "Assess how many customers and transactions are affected and whether money or orders are at risk. Stabilize the checkout path, communicate known facts and workarounds, and coordinate a rollback or mitigation. Verify recovery with transaction success and error metrics, then document root cause and prevention."
     }
   ]
 }

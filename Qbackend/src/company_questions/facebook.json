@@ -1,13 +1,13 @@
 {
   "slug": "facebook",
-  "company_name": "Facebook",
+  "company_name": "Meta (Facebook)",
   "questions": [
     {
       "id": "facebook-mcq-1",
       "type": "mcq",
       "title": "Time complexity of binary search",
       "difficulty": "Easy",
-      "topic": "DSA",
+      "topic": "Algorithms",
       "options": [
         "O(n)",
         "O(log n)",
@@ -15,37 +15,742 @@
         "O(1)"
       ],
       "answer": 1,
-      "explanation": "Binary search halves the search space each step, so it runs in O(log n)."
+      "explanation": "Each step halves the remaining sorted search interval."
     },
     {
       "id": "facebook-mcq-2",
       "type": "mcq",
-      "title": "Which data structure is best for LRU cache?",
-      "difficulty": "Medium",
-      "topic": "System Design",
+      "title": "Which structure supports average O(1) key lookup?",
+      "difficulty": "Easy",
+      "topic": "Data Structures",
       "options": [
-        "Array + HashMap",
-        "HashMap + Doubly Linked List",
-        "Binary Heap",
-        "Stack only"
+        "Stack",
+        "Hash map",
+        "Binary search tree",
+        "Queue"
       ],
       "answer": 1,
-      "explanation": "An LRU cache needs O(1) get/put. HashMap plus a doubly linked list supports both."
+      "explanation": "A hash map provides average constant-time lookup, insertion and deletion."
     },
     {
       "id": "facebook-mcq-3",
       "type": "mcq",
-      "title": "HTTP 429 typically means",
+      "title": "Which traversal finds the shortest path in an unweighted graph?",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "DFS",
+        "BFS",
+        "Inorder",
+        "Topological sort"
+      ],
+      "answer": 1,
+      "explanation": "BFS explores vertices level by level, so the first visit gives a shortest path by edge count."
+    },
+    {
+      "id": "facebook-mcq-4",
+      "type": "mcq",
+      "title": "What is the average time complexity of hash-table lookup?",
+      "difficulty": "Easy",
+      "topic": "Data Structures",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 0,
+      "explanation": "With a suitable hash function and controlled load factor, lookup is O(1) on average."
+    },
+    {
+      "id": "facebook-mcq-5",
+      "type": "mcq",
+      "title": "Which data structure is commonly used for BFS?",
+      "difficulty": "Easy",
+      "topic": "Graphs",
+      "options": [
+        "Stack",
+        "Queue",
+        "Heap",
+        "Trie"
+      ],
+      "answer": 1,
+      "explanation": "A FIFO queue processes vertices in discovery order."
+    },
+    {
+      "id": "facebook-mcq-6",
+      "type": "mcq",
+      "title": "What is the worst-case time complexity of quicksort?",
+      "difficulty": "Medium",
+      "topic": "Algorithms",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(n²)",
+        "O(log n)"
+      ],
+      "answer": 2,
+      "explanation": "Repeated highly unbalanced partitions can produce quadratic work."
+    },
+    {
+      "id": "facebook-mcq-7",
+      "type": "mcq",
+      "title": "Which structure is best for implementing an LRU cache with O(1) operations?",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "options": [
+        "Hash map + doubly linked list",
+        "Binary heap",
+        "Queue only",
+        "Trie"
+      ],
+      "answer": 0,
+      "explanation": "The map locates entries and the list maintains recency with constant-time relinking."
+    },
+    {
+      "id": "facebook-mcq-8",
+      "type": "mcq",
+      "title": "What does HTTP 429 indicate?",
       "difficulty": "Easy",
       "topic": "Web",
       "options": [
         "Unauthorized",
         "Not Found",
         "Too Many Requests",
-        "Gateway Timeout"
+        "Bad Gateway"
       ],
       "answer": 2,
-      "explanation": "429 Too Many Requests is returned when rate limits are exceeded."
+      "explanation": "429 signals that the client has exceeded a rate limit."
+    },
+    {
+      "id": "facebook-mcq-9",
+      "type": "mcq",
+      "title": "Which HTTP method is normally idempotent?",
+      "difficulty": "Medium",
+      "topic": "Web",
+      "options": [
+        "POST",
+        "PATCH",
+        "PUT",
+        "CONNECT"
+      ],
+      "answer": 2,
+      "explanation": "Repeating a PUT request with the same representation should leave the resource in the same state."
+    },
+    {
+      "id": "facebook-mcq-10",
+      "type": "mcq",
+      "title": "What is the purpose of an index in a relational database?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "Encrypt rows",
+        "Speed up selected lookups",
+        "Guarantee no duplicates",
+        "Replace transactions"
+      ],
+      "answer": 1,
+      "explanation": "Indexes can reduce rows/pages scanned, at the cost of storage and write overhead."
+    },
+    {
+      "id": "facebook-mcq-11",
+      "type": "mcq",
+      "title": "Which SQL clause filters groups after aggregation?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "WHERE",
+        "ORDER BY",
+        "HAVING",
+        "LIMIT"
+      ],
+      "answer": 2,
+      "explanation": "HAVING applies conditions to grouped/aggregated results."
+    },
+    {
+      "id": "facebook-mcq-12",
+      "type": "mcq",
+      "title": "What does ACID stand for?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "Atomicity, Consistency, Isolation, Durability",
+        "Availability, Caching, Indexing, Distribution",
+        "Atomicity, Concurrency, Integrity, Delivery",
+        "Access, Consistency, Isolation, Dependency"
+      ],
+      "answer": 0,
+      "explanation": "ACID describes key transaction guarantees."
+    },
+    {
+      "id": "facebook-mcq-13",
+      "type": "mcq",
+      "title": "Which isolation anomaly is a non-repeatable read?",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "options": [
+        "A row read twice changes because another transaction committed an update",
+        "A transaction reads uncommitted data",
+        "Two rows are inserted with same primary key",
+        "A query returns rows in random order"
+      ],
+      "answer": 0,
+      "explanation": "A second read of the same row returns a different committed value."
+    },
+    {
+      "id": "facebook-mcq-14",
+      "type": "mcq",
+      "title": "What is a database deadlock?",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "options": [
+        "A slow query",
+        "Transactions wait cyclically for locks held by one another",
+        "A missing index",
+        "A replica lagging behind"
+      ],
+      "answer": 1,
+      "explanation": "A cycle in the wait-for graph prevents the involved transactions from progressing."
+    },
+    {
+      "id": "facebook-mcq-15",
+      "type": "mcq",
+      "title": "Which mechanism helps prevent duplicate processing of retried API requests?",
+      "difficulty": "Medium",
+      "topic": "Backend",
+      "options": [
+        "Idempotency key",
+        "Random delay only",
+        "HTTP 404",
+        "Client-side sorting"
+      ],
+      "answer": 0,
+      "explanation": "A stable idempotency key lets the server recognize and safely replay a prior operation."
+    },
+    {
+      "id": "facebook-mcq-16",
+      "type": "mcq",
+      "title": "What is eventual consistency?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "All replicas update simultaneously",
+        "Replicas may temporarily differ but converge if updates stop",
+        "Reads are always linearizable",
+        "Writes are never replicated"
+      ],
+      "answer": 1,
+      "explanation": "The system permits temporary divergence while promising convergence under stated assumptions."
+    },
+    {
+      "id": "facebook-mcq-17",
+      "type": "mcq",
+      "title": "In CAP, what does P represent?",
+      "difficulty": "Easy",
+      "topic": "Distributed Systems",
+      "options": [
+        "Performance",
+        "Partition tolerance",
+        "Persistence",
+        "Parallelism"
+      ],
+      "answer": 1,
+      "explanation": "P is the ability to continue operating despite network partitions."
+    },
+    {
+      "id": "facebook-mcq-18",
+      "type": "mcq",
+      "title": "Which cache eviction policy removes the least recently used entry?",
+      "difficulty": "Easy",
+      "topic": "Caching",
+      "options": [
+        "FIFO",
+        "LFU",
+        "LRU",
+        "Random"
+      ],
+      "answer": 2,
+      "explanation": "LRU tracks access recency and evicts the entry unused for the longest time."
+    },
+    {
+      "id": "facebook-mcq-19",
+      "type": "mcq",
+      "title": "What is a common use of a CDN?",
+      "difficulty": "Easy",
+      "topic": "Web",
+      "options": [
+        "Run SQL joins",
+        "Cache content near users",
+        "Replace authentication",
+        "Compile JavaScript"
+      ],
+      "answer": 1,
+      "explanation": "A CDN serves cached assets from geographically distributed edge locations."
+    },
+    {
+      "id": "facebook-mcq-20",
+      "type": "mcq",
+      "title": "Which technique reduces repeated expensive database reads?",
+      "difficulty": "Easy",
+      "topic": "Caching",
+      "options": [
+        "Caching",
+        "Increasing JSON size",
+        "Polling more often",
+        "Disabling indexes"
+      ],
+      "answer": 0,
+      "explanation": "A cache stores reusable results closer to the application or user."
+    },
+    {
+      "id": "facebook-mcq-21",
+      "type": "mcq",
+      "title": "What does a load balancer do?",
+      "difficulty": "Easy",
+      "topic": "System Design",
+      "options": [
+        "Distributes incoming traffic across servers",
+        "Stores passwords",
+        "Compiles code",
+        "Replaces DNS records permanently"
+      ],
+      "answer": 0,
+      "explanation": "It routes requests among healthy backends using a configured balancing policy."
+    },
+    {
+      "id": "facebook-mcq-22",
+      "type": "mcq",
+      "title": "Which approach is suitable for asynchronous event processing?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Message queue",
+        "CSS grid",
+        "Browser localStorage only",
+        "Synchronous recursion"
+      ],
+      "answer": 0,
+      "explanation": "A queue decouples producers and consumers and supports buffering and retries."
+    },
+    {
+      "id": "facebook-mcq-23",
+      "type": "mcq",
+      "title": "What is a primary key?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "A column or column set uniquely identifying a row",
+        "A non-unique search hint",
+        "A database backup",
+        "A foreign server"
+      ],
+      "answer": 0,
+      "explanation": "A primary key uniquely identifies each row and cannot be null."
+    },
+    {
+      "id": "facebook-mcq-24",
+      "type": "mcq",
+      "title": "What does a foreign key enforce?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "Referential integrity",
+        "Encryption at rest",
+        "Query caching",
+        "Sorting"
+      ],
+      "answer": 0,
+      "explanation": "It constrains references to valid rows in a related table."
+    },
+    {
+      "id": "facebook-mcq-25",
+      "type": "mcq",
+      "title": "Which data structure is ideal for prefix-based word lookup?",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "options": [
+        "Trie",
+        "Stack",
+        "Heap",
+        "Disjoint set"
+      ],
+      "answer": 0,
+      "explanation": "A trie shares common prefixes and supports prefix searches efficiently."
+    },
+    {
+      "id": "facebook-mcq-26",
+      "type": "mcq",
+      "title": "What is the time complexity of inserting into a binary min-heap?",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "options": [
+        "O(1) worst case",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 1,
+      "explanation": "The new element may bubble up along the heap height."
+    },
+    {
+      "id": "facebook-mcq-27",
+      "type": "mcq",
+      "title": "Which algorithm finds a minimum spanning tree?",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "Dijkstra",
+        "Kruskal",
+        "KMP",
+        "Floyd cycle detection"
+      ],
+      "answer": 1,
+      "explanation": "Kruskal sorts edges and uses disjoint sets to add safe edges."
+    },
+    {
+      "id": "facebook-mcq-28",
+      "type": "mcq",
+      "title": "Dijkstra's algorithm requires what edge-weight condition?",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "All weights are non-negative",
+        "All weights are equal",
+        "Weights must be negative",
+        "Graph must be a tree"
+      ],
+      "answer": 0,
+      "explanation": "Negative edges can invalidate Dijkstra's greedy finalization."
+    },
+    {
+      "id": "facebook-mcq-29",
+      "type": "mcq",
+      "title": "What is a topological ordering defined for?",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "Directed acyclic graphs",
+        "Undirected complete graphs only",
+        "Any cyclic graph",
+        "A heap"
+      ],
+      "answer": 0,
+      "explanation": "A DAG ordering places each vertex before all vertices it points to."
+    },
+    {
+      "id": "facebook-mcq-30",
+      "type": "mcq",
+      "title": "Which technique is commonly used to detect a cycle in a directed graph?",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "DFS with visiting states",
+        "Binary search",
+        "Sliding window",
+        "Prefix sum"
+      ],
+      "answer": 0,
+      "explanation": "A back-edge to a node currently on the DFS recursion path indicates a cycle."
+    },
+    {
+      "id": "facebook-mcq-31",
+      "type": "mcq",
+      "title": "What is memoization?",
+      "difficulty": "Easy",
+      "topic": "Algorithms",
+      "options": [
+        "Caching results of subproblems",
+        "Sorting in place",
+        "Randomized pivot selection",
+        "Compressing strings"
+      ],
+      "answer": 0,
+      "explanation": "Memoization avoids recomputing results for repeated states."
+    },
+    {
+      "id": "facebook-mcq-32",
+      "type": "mcq",
+      "title": "Which problem pattern is a sliding window especially suited for?",
+      "difficulty": "Easy",
+      "topic": "Algorithms",
+      "options": [
+        "Contiguous subarray/substring constraints",
+        "Arbitrary graph coloring",
+        "Finding a minimum spanning tree",
+        "Parsing SQL schemas"
+      ],
+      "answer": 0,
+      "explanation": "A window maintains a contiguous range while moving its boundaries."
+    },
+    {
+      "id": "facebook-mcq-33",
+      "type": "mcq",
+      "title": "What does a monotonic stack help solve efficiently?",
+      "difficulty": "Medium",
+      "topic": "Algorithms",
+      "options": [
+        "Next greater/smaller element problems",
+        "Shortest paths with negative edges",
+        "Range database backups",
+        "String serialization"
+      ],
+      "answer": 0,
+      "explanation": "Maintaining monotonic order lets each element enter and leave the stack at most once."
+    },
+    {
+      "id": "facebook-mcq-34",
+      "type": "mcq",
+      "title": "What is the purpose of a semaphore?",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "options": [
+        "Control concurrent access to a limited resource",
+        "Allocate IP addresses",
+        "Index a database",
+        "Compress network packets"
+      ],
+      "answer": 0,
+      "explanation": "A semaphore maintains a permit count to coordinate concurrent operations."
+    },
+    {
+      "id": "facebook-mcq-35",
+      "type": "mcq",
+      "title": "What is a race condition?",
+      "difficulty": "Easy",
+      "topic": "Operating Systems",
+      "options": [
+        "Result depends on timing/interleaving of concurrent operations",
+        "A CPU benchmark",
+        "A database schema mismatch",
+        "A network route"
+      ],
+      "answer": 0,
+      "explanation": "Unsynchronized shared-state access can make results depend on execution order."
+    },
+    {
+      "id": "facebook-mcq-36",
+      "type": "mcq",
+      "title": "Which protocol provides reliable, ordered byte-stream delivery?",
+      "difficulty": "Easy",
+      "topic": "Networking",
+      "options": [
+        "UDP",
+        "TCP",
+        "IP",
+        "ARP"
+      ],
+      "answer": 1,
+      "explanation": "TCP provides connection-oriented reliable ordered delivery."
+    },
+    {
+      "id": "facebook-mcq-37",
+      "type": "mcq",
+      "title": "What is TLS primarily used for?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "Protecting data in transit",
+        "Database sharding",
+        "Image resizing",
+        "Load balancing"
+      ],
+      "answer": 0,
+      "explanation": "TLS provides encryption, integrity and server authentication (and optionally client authentication)."
+    },
+    {
+      "id": "facebook-mcq-38",
+      "type": "mcq",
+      "title": "Why should passwords be stored using a salted password hash?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "To make offline cracking harder and prevent identical hashes for identical passwords",
+        "To allow plaintext recovery",
+        "To reduce network latency",
+        "To avoid authorization checks"
+      ],
+      "answer": 0,
+      "explanation": "A unique salt defeats precomputed tables and makes equal passwords hash differently."
+    },
+    {
+      "id": "facebook-mcq-39",
+      "type": "mcq",
+      "title": "What is the main purpose of OAuth 2.0?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "Delegated authorization",
+        "Password hashing",
+        "Database replication",
+        "Transport compression"
+      ],
+      "answer": 0,
+      "explanation": "OAuth 2.0 lets a client obtain limited access to resources on behalf of a resource owner."
+    },
+    {
+      "id": "facebook-mcq-40",
+      "type": "mcq",
+      "title": "What is a JWT commonly used for?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "Representing signed claims between parties",
+        "Encrypting database disks",
+        "Replacing TLS",
+        "Storing large media files"
+      ],
+      "answer": 0,
+      "explanation": "A JWT can carry claims and be integrity-protected; it is not automatically encrypted."
+    },
+    {
+      "id": "facebook-mcq-41",
+      "type": "mcq",
+      "title": "What does CORS control?",
+      "difficulty": "Medium",
+      "topic": "Web",
+      "options": [
+        "Which cross-origin browser requests may access responses",
+        "Database row locking",
+        "Server-side CPU scheduling",
+        "DNS replication"
+      ],
+      "answer": 0,
+      "explanation": "CORS is a browser-enforced mechanism based on server response headers."
+    },
+    {
+      "id": "facebook-mcq-42",
+      "type": "mcq",
+      "title": "What is React's virtual DOM used for?",
+      "difficulty": "Easy",
+      "topic": "Frontend",
+      "options": [
+        "Representing UI changes for efficient reconciliation",
+        "Persisting data in SQL",
+        "Routing TCP packets",
+        "Encrypting state"
+      ],
+      "answer": 0,
+      "explanation": "React compares rendered element trees and applies necessary updates to the host environment."
+    },
+    {
+      "id": "facebook-mcq-43",
+      "type": "mcq",
+      "title": "Why are stable keys used when rendering React lists?",
+      "difficulty": "Medium",
+      "topic": "Frontend",
+      "options": [
+        "To preserve element identity across list changes",
+        "To encrypt each component",
+        "To force every item to remount",
+        "To sort data automatically"
+      ],
+      "answer": 0,
+      "explanation": "Keys help reconciliation match items correctly when elements are inserted, removed or reordered."
+    },
+    {
+      "id": "facebook-mcq-44",
+      "type": "mcq",
+      "title": "What is the purpose of database sharding?",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "options": [
+        "Horizontally partition data across multiple database nodes",
+        "Create a single backup",
+        "Encrypt columns",
+        "Avoid all indexes"
+      ],
+      "answer": 0,
+      "explanation": "Sharding distributes data and load, but introduces routing and rebalancing complexity."
+    },
+    {
+      "id": "facebook-mcq-45",
+      "type": "mcq",
+      "title": "What is a hot key in a distributed cache?",
+      "difficulty": "Medium",
+      "topic": "Caching",
+      "options": [
+        "A key receiving disproportionately high traffic",
+        "An expired key",
+        "A key with no value",
+        "A database primary key"
+      ],
+      "answer": 0,
+      "explanation": "Hot keys can overload a single cache shard or backend partition."
+    },
+    {
+      "id": "facebook-mcq-46",
+      "type": "mcq",
+      "title": "Which strategy can help protect a service from repeated failing downstream calls?",
+      "difficulty": "Medium",
+      "topic": "Reliability",
+      "options": [
+        "Circuit breaker",
+        "Busy waiting",
+        "Unbounded retries",
+        "Disable timeouts"
+      ],
+      "answer": 0,
+      "explanation": "A circuit breaker temporarily stops calls to a failing dependency and allows recovery."
+    },
+    {
+      "id": "facebook-mcq-47",
+      "type": "mcq",
+      "title": "What is backpressure in a streaming system?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Slowing or limiting producers when consumers cannot keep up",
+        "Increasing payload size",
+        "Dropping all acknowledgements",
+        "Encrypting events"
+      ],
+      "answer": 0,
+      "explanation": "Backpressure prevents unbounded queues and resource exhaustion."
+    },
+    {
+      "id": "facebook-mcq-48",
+      "type": "mcq",
+      "title": "Which metric is most useful for measuring tail latency?",
+      "difficulty": "Medium",
+      "topic": "Observability",
+      "options": [
+        "p99 latency",
+        "Average payload size",
+        "Number of source files",
+        "CPU model"
+      ],
+      "answer": 0,
+      "explanation": "p99 shows the latency below which 99% of requests complete."
+    },
+    {
+      "id": "facebook-mcq-49",
+      "type": "mcq",
+      "title": "What is a canary deployment?",
+      "difficulty": "Easy",
+      "topic": "DevOps",
+      "options": [
+        "Releasing to a small subset before wider rollout",
+        "Deploying without tests",
+        "Replacing every server at once",
+        "Running only local builds"
+      ],
+      "answer": 0,
+      "explanation": "A small rollout limits blast radius and provides production feedback."
+    },
+    {
+      "id": "facebook-mcq-50",
+      "type": "mcq",
+      "title": "What does CI commonly automate?",
+      "difficulty": "Easy",
+      "topic": "DevOps",
+      "options": [
+        "Builds and tests on code changes",
+        "Manual product pricing",
+        "Database business approvals",
+        "User password recovery"
+      ],
+      "answer": 0,
+      "explanation": "Continuous integration validates changes through automated build and test pipelines."
     },
     {
       "id": "facebook-code-1",
@@ -53,7 +758,7 @@
       "title": "Two Sum",
       "difficulty": "Easy",
       "topic": "Arrays",
-      "statement": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. Assume exactly one solution exists. This is a common Facebook screening question.",
+      "statement": "Given an integer array nums and target, return the indices of two distinct elements whose values add to target. Exactly one solution exists.",
       "examples": [
         {
           "input": "nums = [2,7,11,15], target = 9",
@@ -64,14 +769,13 @@
           "output": "[1,2]"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^4. You may not use the same element twice.",
+      "constraints": "2 <= nums.length <= 10^4",
       "starterCode": {
-        "javascript": "function twoSum(nums, target) {\n  // write your solution\n}\n",
-        "python": "def two_sum(nums, target):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Use a hashmap from value -> index.",
-        "For each number x, look up target - x."
+        "Use a hash map from value to index; check target - nums before inserting nums[i]."
       ]
     },
     {
@@ -80,14 +784,10 @@
       "title": "Valid Parentheses",
       "difficulty": "Easy",
       "topic": "Stack",
-      "statement": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Open brackets must be closed in the correct order.",
+      "statement": "Given a string containing only (), {}, and [], determine whether brackets are correctly matched and nested.",
       "examples": [
         {
           "input": "s = \"()\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"()[]{}\"",
           "output": "true"
         },
         {
@@ -97,12 +797,11 @@
       ],
       "constraints": "1 <= s.length <= 10^4",
       "starterCode": {
-        "javascript": "function isValid(s) {\n  // write your solution\n}\n",
-        "python": "def is_valid(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Use a stack.",
-        "Push opening brackets and pop on matching close."
+        "Push opening brackets; on a closing bracket, verify and pop the matching opener."
       ]
     },
     {
@@ -111,7 +810,7 @@
       "title": "Longest Substring Without Repeating Characters",
       "difficulty": "Medium",
       "topic": "Sliding Window",
-      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
+      "statement": "Return the length of the longest substring containing no repeated characters.",
       "examples": [
         {
           "input": "s = \"abcabcbb\"",
@@ -124,78 +823,962 @@
       ],
       "constraints": "0 <= s.length <= 5 * 10^4",
       "starterCode": {
-        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}\n",
-        "python": "def length_of_longest_substring(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Sliding window + set/map of last seen index."
+        "Maintain a sliding window and the last-seen index of each character."
       ]
     },
     {
       "id": "facebook-code-4",
       "type": "coding",
-      "title": "Merge K Sorted Lists",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "You are given an array of k linked-lists, each sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.",
+      "title": "Binary Tree Level Order Traversal",
+      "difficulty": "Medium",
+      "topic": "Trees",
+      "statement": "Given the root of a binary tree, return the values level by level from left to right.",
       "examples": [
         {
-          "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
-          "output": "[1,1,2,3,4,4,5,6]"
+          "input": "root = [3,9,20,null,null,15,7]",
+          "output": "[[3],[9,20],[15,7]]"
         }
       ],
-      "constraints": "k == lists.length, 0 <= k <= 10^4",
+      "constraints": "0 <= number of nodes <= 2000",
       "starterCode": {
-        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}\n",
-        "python": "def merge_k_lists(lists):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Min-heap of current heads.",
-        "Divide and conquer merge."
+        "Use BFS with a queue; process the queue size at the start of each level."
+      ]
+    },
+    {
+      "id": "facebook-code-5",
+      "type": "coding",
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "difficulty": "Medium",
+      "topic": "Trees",
+      "statement": "Given a binary tree and two existing nodes p and q, return their lowest common ancestor.",
+      "examples": [
+        {
+          "input": "root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 1",
+          "output": "3"
+        }
+      ],
+      "constraints": "All node values are unique; p and q exist in the tree.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use recursion: return the current node if it is null, p or q; combine left and right results."
+      ]
+    },
+    {
+      "id": "facebook-code-6",
+      "type": "coding",
+      "title": "Clone Graph",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Given a reference to a node in a connected undirected graph, return a deep copy of the graph.",
+      "examples": [
+        {
+          "input": "adjList = [[2,4],[1,3],[2,4],[1,3]]",
+          "output": "[[2,4],[1,3],[2,4],[1,3]]"
+        }
+      ],
+      "constraints": "1 <= number of nodes <= 100",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use DFS or BFS with a map from original node to cloned node to handle cycles."
+      ]
+    },
+    {
+      "id": "facebook-code-7",
+      "type": "coding",
+      "title": "Course Schedule",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Given numCourses and prerequisite pairs, determine whether all courses can be completed.",
+      "examples": [
+        {
+          "input": "numCourses = 2, prerequisites = [[1,0]]",
+          "output": "true"
+        },
+        {
+          "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
+          "output": "false"
+        }
+      ],
+      "constraints": "1 <= numCourses <= 2000",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Detect a directed cycle using DFS states or Kahn's topological sort."
+      ]
+    },
+    {
+      "id": "facebook-code-8",
+      "type": "coding",
+      "title": "Number of Islands",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Given a grid of '1' land and '0' water, count the connected islands using four-directional adjacency.",
+      "examples": [
+        {
+          "input": "grid = [[\"1\",\"1\",\"0\"],[\"1\",\"0\",\"0\"],[\"0\",\"0\",\"1\"]]",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= rows, columns <= 300",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Scan the grid and run BFS/DFS from each unvisited land cell."
+      ]
+    },
+    {
+      "id": "facebook-code-9",
+      "type": "coding",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "topic": "Intervals",
+      "statement": "Given intervals, merge all overlapping intervals and return the resulting non-overlapping intervals.",
+      "examples": [
+        {
+          "input": "intervals = [[1,3],[2,6],[8,10],[15,18]]",
+          "output": "[[1,6],[8,10],[15,18]]"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^4",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Sort by start, then merge into the last output interval when ranges overlap."
+      ]
+    },
+    {
+      "id": "facebook-code-10",
+      "type": "coding",
+      "title": "Product of Array Except Self",
+      "difficulty": "Medium",
+      "topic": "Arrays",
+      "statement": "Return an array where each position contains the product of all other elements, without using division.",
+      "examples": [
+        {
+          "input": "nums = [1,2,3,4]",
+          "output": "[24,12,8,6]"
+        }
+      ],
+      "constraints": "2 <= nums.length <= 10^5",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Build prefix products and multiply by suffix products; target O(n) time and O(1) extra space excluding output."
+      ]
+    },
+    {
+      "id": "facebook-code-11",
+      "type": "coding",
+      "title": "Top K Frequent Elements",
+      "difficulty": "Medium",
+      "topic": "Heaps / Hashing",
+      "statement": "Given an integer array nums and integer k, return the k most frequent elements.",
+      "examples": [
+        {
+          "input": "nums = [1,1,1,2,2,3], k = 2",
+          "output": "[1,2]"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Count frequencies, then use a heap or bucket sort."
+      ]
+    },
+    {
+      "id": "facebook-code-12",
+      "type": "coding",
+      "title": "Kth Largest Element in an Array",
+      "difficulty": "Medium",
+      "topic": "Heaps / Quickselect",
+      "statement": "Return the kth largest element in an unsorted array.",
+      "examples": [
+        {
+          "input": "nums = [3,2,1,5,6,4], k = 2",
+          "output": "5"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use quickselect for average O(n), or a min-heap of size k."
+      ]
+    },
+    {
+      "id": "facebook-code-13",
+      "type": "coding",
+      "title": "Sliding Window Maximum",
+      "difficulty": "Hard",
+      "topic": "Sliding Window / Deque",
+      "statement": "Given nums and window size k, return the maximum value in every contiguous window of size k.",
+      "examples": [
+        {
+          "input": "nums = [1,3,-1,-3,5,3,6,7], k = 3",
+          "output": "[3,3,5,5,6,7]"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Maintain indices in a decreasing deque; remove expired indices from the front."
+      ]
+    },
+    {
+      "id": "facebook-code-14",
+      "type": "coding",
+      "title": "Minimum Remove to Make Valid Parentheses",
+      "difficulty": "Medium",
+      "topic": "Stack / Strings",
+      "statement": "Remove the minimum number of parentheses so the resulting string is valid; preserve all other characters and their order.",
+      "examples": [
+        {
+          "input": "s = \"lee(t(c)o)de)\"",
+          "output": "\"lee(t(c)o)de\""
+        },
+        {
+          "input": "s = \"a)b(c)d\"",
+          "output": "\"ab(c)d\""
+        }
+      ],
+      "constraints": "1 <= s.length <= 10^5",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Track unmatched opening indices and mark unmatched closing parentheses for removal."
+      ]
+    },
+    {
+      "id": "facebook-code-15",
+      "type": "coding",
+      "title": "Valid Word Abbreviation",
+      "difficulty": "Easy",
+      "topic": "Strings / Two Pointers",
+      "statement": "Given a word and an abbreviation, determine whether the abbreviation correctly represents the word. Numeric parts cannot have leading zeroes.",
+      "examples": [
+        {
+          "input": "word = \"internationalization\", abbr = \"i12iz4n\"",
+          "output": "true"
+        },
+        {
+          "input": "word = \"apple\", abbr = \"a2e\"",
+          "output": "false"
+        }
+      ],
+      "constraints": "1 <= word.length, abbr.length <= 20",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Walk both strings; parse each number and advance the word pointer by that amount."
+      ]
+    },
+    {
+      "id": "facebook-code-16",
+      "type": "coding",
+      "title": "Group Anagrams",
+      "difficulty": "Medium",
+      "topic": "Hashing / Strings",
+      "statement": "Group strings that are anagrams of one another. Return groups in any order.",
+      "examples": [
+        {
+          "input": "strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
+          "output": "[[\"eat\",\"tea\",\"ate\"],[\"tan\",\"nat\"],[\"bat\"]]"
+        }
+      ],
+      "constraints": "1 <= strs.length <= 10^4",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use a canonical key such as sorted characters or a 26-count frequency tuple."
+      ]
+    },
+    {
+      "id": "facebook-code-17",
+      "type": "coding",
+      "title": "Longest Palindromic Substring",
+      "difficulty": "Medium",
+      "topic": "Strings",
+      "statement": "Return the longest palindromic substring in s.",
+      "examples": [
+        {
+          "input": "s = \"babad\"",
+          "output": "\"bab\" or \"aba\""
+        }
+      ],
+      "constraints": "1 <= s.length <= 1000",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Expand around every odd and even center."
+      ]
+    },
+    {
+      "id": "facebook-code-18",
+      "type": "coding",
+      "title": "Basic Calculator II",
+      "difficulty": "Medium",
+      "topic": "Stack / Parsing",
+      "statement": "Evaluate a string expression containing non-negative integers and +, -, *, / with spaces; division truncates toward zero.",
+      "examples": [
+        {
+          "input": "s = \"3+2*2\"",
+          "output": "7"
+        },
+        {
+          "input": "s = \" 3/2 \"",
+          "output": "1"
+        }
+      ],
+      "constraints": "1 <= s.length <= 3 * 10^5",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Parse numbers and apply multiplication/division immediately; defer addition/subtraction with a stack or running total."
+      ]
+    },
+    {
+      "id": "facebook-code-19",
+      "type": "coding",
+      "title": "Subarray Sum Equals K",
+      "difficulty": "Medium",
+      "topic": "Prefix Sum",
+      "statement": "Count the number of continuous subarrays whose sum equals k.",
+      "examples": [
+        {
+          "input": "nums = [1,1,1], k = 2",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 2 * 10^4",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use prefix sums and a frequency map of previously seen prefix sums."
+      ]
+    },
+    {
+      "id": "facebook-code-20",
+      "type": "coding",
+      "title": "Find Median from Data Stream",
+      "difficulty": "Hard",
+      "topic": "Heaps",
+      "statement": "Design a data structure that supports adding numbers and returning the median of all numbers seen so far.",
+      "examples": [
+        {
+          "input": "addNum(1), addNum(2), findMedian(), addNum(3), findMedian()",
+          "output": "1.5, 2.0"
+        }
+      ],
+      "constraints": "At most 5 * 10^4 operations",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use a max-heap for the lower half and a min-heap for the upper half."
+      ]
+    },
+    {
+      "id": "facebook-code-21",
+      "type": "coding",
+      "title": "Serialize and Deserialize Binary Tree",
+      "difficulty": "Hard",
+      "topic": "Trees / Design",
+      "statement": "Design algorithms to serialize a binary tree to a string and deserialize it back to the original structure.",
+      "examples": [
+        {
+          "input": "root = [1,2,3,null,null,4,5]",
+          "output": "[1,2,3,null,null,4,5] after round trip"
+        }
+      ],
+      "constraints": "0 <= number of nodes <= 10^4",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use preorder with null markers or level-order traversal; ensure the format is unambiguous."
+      ]
+    },
+    {
+      "id": "facebook-code-22",
+      "type": "coding",
+      "title": "Minimum Window Substring",
+      "difficulty": "Hard",
+      "topic": "Sliding Window",
+      "statement": "Given strings s and t, return the smallest substring of s containing every character of t with multiplicity.",
+      "examples": [
+        {
+          "input": "s = \"ADOBECODEBANC\", t = \"ABC\"",
+          "output": "\"BANC\""
+        }
+      ],
+      "constraints": "1 <= s.length, t.length <= 10^5",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use a frequency map and expand/shrink a sliding window while all required counts are satisfied."
+      ]
+    },
+    {
+      "id": "facebook-code-23",
+      "type": "coding",
+      "title": "3Sum",
+      "difficulty": "Medium",
+      "topic": "Arrays / Two Pointers",
+      "statement": "Return all unique triplets [a,b,c] such that a+b+c=0; do not return duplicate triplets.",
+      "examples": [
+        {
+          "input": "nums = [-1,0,1,2,-1,-4]",
+          "output": "[[-1,-1,2],[-1,0,1]]"
+        }
+      ],
+      "constraints": "3 <= nums.length <= 3000",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Sort, fix one element, and use two pointers while skipping duplicates."
+      ]
+    },
+    {
+      "id": "facebook-code-24",
+      "type": "coding",
+      "title": "Word Break",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "statement": "Given a string s and a dictionary of words, determine whether s can be segmented into a space-separated sequence of dictionary words.",
+      "examples": [
+        {
+          "input": "s = \"leetcode\", wordDict = [\"leet\",\"code\"]",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= s.length <= 300; dictionary words are non-empty.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use DP where dp[i] indicates whether the prefix ending at i can be segmented."
+      ]
+    },
+    {
+      "id": "facebook-code-25",
+      "type": "coding",
+      "title": "Design Rate Limiter",
+      "difficulty": "Medium",
+      "topic": "System Design / OOP",
+      "statement": "Implement a per-user rate limiter allowing at most N requests in a rolling time window. Define the API and handle concurrent requests safely.",
+      "examples": [
+        {
+          "input": "limit = 3 requests per 60 seconds; user sends 4 requests within 10 seconds",
+          "output": "first 3 accepted; 4th rejected"
+        }
+      ],
+      "constraints": "Support many users and concurrent calls; discuss memory cleanup.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use a token bucket or sliding-window counter/log; synchronize updates or use atomic storage operations."
       ]
     },
     {
       "id": "facebook-th-1",
       "type": "theory",
-      "title": "How would you design a URL shortener like those used at Facebook?",
-      "difficulty": "Medium",
+      "title": "Design a News Feed for Facebook",
+      "difficulty": "Hard",
       "topic": "System Design",
-      "prompt": "Walk through requirements, API, data model, hashing/encoding, scale (reads vs writes), and how you handle collisions and analytics.",
+      "prompt": "Design a personalized feed for users following friends, pages and groups. Cover APIs, ranking, fan-out, storage, caching, freshness and pagination.",
       "keyPoints": [
-        "Clarify functional vs non-functional requirements",
-        "Base62 encoding of a unique id",
-        "Cache hot URLs, shard by key",
-        "301 vs 302 redirect tradeoff"
+        "Fan-out on write vs fan-out on read",
+        "Hybrid approach for celebrities/high-fanout accounts",
+        "Ranking service and feature signals",
+        "Cursor pagination, cache invalidation and abuse controls"
       ],
-      "modelAnswer": "Start with create/redirect APIs and a mapping of shortCode -> longUrl. Generate unique IDs (Snowflake or DB sequence) and encode in Base62. Put a cache in front of the DB for hot keys, replicate for read-heavy traffic, and store analytics asynchronously. Handle collisions by retrying with a new id."
+      "modelAnswer": "Store posts and follow edges separately. For ordinary accounts, fan out post IDs to follower feed stores asynchronously; for very high-fanout accounts, merge their recent posts at read time. Rank candidate posts using freshness, relationship and engagement signals. Cache feed pages, use cursor pagination, and keep ranking features and delivery pipelines observable."
     },
     {
       "id": "facebook-th-2",
       "type": "theory",
-      "title": "Explain REST vs GraphQL",
-      "difficulty": "Easy",
-      "topic": "Backend",
-      "prompt": "When would you pick REST, and when GraphQL, in a large product company?",
+      "title": "Design a Reels / Short Video Recommendation System",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "Design a short-video feed that recommends relevant clips with low startup latency and continuous personalization.",
       "keyPoints": [
-        "REST is resource-oriented and cache-friendly",
-        "GraphQL reduces over/under fetching",
-        "GraphQL needs query cost limits"
+        "Candidate generation and ranking",
+        "Watch time, skips, likes, shares and negative feedback",
+        "Feature/event pipelines",
+        "Online serving, experimentation and safety"
       ],
-      "modelAnswer": "REST fits public APIs, HTTP caching, and simple CRUD. GraphQL fits complex client views that need nested data without multiple round trips. At scale you still version carefully, add persisted queries, and protect the graph with depth/cost limits."
+      "modelAnswer": "Collect interaction events, generate candidates from collaborative, content and social signals, then rank them with a low-latency model. Precompute user/item embeddings and cache candidate pools. Stream feedback into feature pipelines, run controlled experiments, and apply integrity, freshness and safety constraints."
     },
     {
       "id": "facebook-th-3",
       "type": "theory",
-      "title": "CAP theorem in interviews",
-      "difficulty": "Hard",
-      "topic": "Distributed Systems",
-      "prompt": "Explain CAP and give a real example of CP vs AP systems.",
+      "title": "Design a People You May Know System",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Recommend likely real-world connections using a large social graph.",
       "keyPoints": [
-        "Network partitions force a consistency vs availability choice",
-        "CP example: ZooKeeper, etcd",
-        "AP example: Dynamo-style stores with eventual consistency"
+        "Mutual friends and graph neighborhoods",
+        "Candidate generation and ranking",
+        "Privacy and block-list filtering",
+        "Deduplication and feedback"
       ],
-      "modelAnswer": "During a partition you cannot have both linearizable consistency and full availability. CP systems refuse some requests to stay consistent. AP systems keep serving and reconcile later. Most product systems mix both: strong consistency for payments, eventual for feeds."
+      "modelAnswer": "Generate candidates from two-hop graph neighborhoods, shared groups or other permitted signals. Rank by mutual connections and relevance, filter blocked or already-connected users, and enforce privacy settings before serving. Track hides and reports as negative feedback."
+    },
+    {
+      "id": "facebook-th-4",
+      "type": "theory",
+      "title": "Design a photo sharing service",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Design upload, storage, processing and delivery for user photos at global scale.",
+      "keyPoints": [
+        "Object storage and metadata database",
+        "Upload authorization and resumable uploads",
+        "Thumbnail generation pipeline",
+        "CDN and access control"
+      ],
+      "modelAnswer": "Upload media directly to object storage using short-lived signed URLs. Store metadata and ownership in a database, process thumbnails asynchronously, and deliver through a CDN. Authorize every private-media request and use lifecycle policies for cleanup."
+    },
+    {
+      "id": "facebook-th-5",
+      "type": "theory",
+      "title": "Design a messaging service like Messenger",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "Design one-to-one and group messaging with delivery, read receipts, offline users and multi-device synchronization.",
+      "keyPoints": [
+        "Conversation/message data model",
+        "WebSocket or persistent connection gateway",
+        "Durable queue and message ordering",
+        "Push notifications, retries and idempotency"
+      ],
+      "modelAnswer": "Persist messages before acknowledging them, assign conversation-scoped sequence numbers, and deliver over persistent connections when possible. Queue messages for offline devices, use idempotent delivery identifiers, and send push notifications as a wake-up mechanism."
+    },
+    {
+      "id": "facebook-th-6",
+      "type": "theory",
+      "title": "Design an event collection and analytics pipeline",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "Design a service that collects high-volume product events and makes them available for near-real-time analytics.",
+      "keyPoints": [
+        "Ingestion API and schema validation",
+        "Partitioned message log",
+        "At-least-once delivery and deduplication",
+        "Stream processing, storage and late events"
+      ],
+      "modelAnswer": "Validate and batch events at ingestion, write them to a partitioned durable log, and process asynchronously. Use event IDs for deduplication, handle late/out-of-order events with event time, and separate hot analytical storage from long-term data lake retention."
+    },
+    {
+      "id": "facebook-th-7",
+      "type": "theory",
+      "title": "Design an ad click aggregation system",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "Design a system that records ad impressions and clicks and computes reliable campaign metrics.",
+      "keyPoints": [
+        "High-throughput event ingestion",
+        "Deduplication and fraud filtering",
+        "Windowed aggregation",
+        "Attribution and delayed events"
+      ],
+      "modelAnswer": "Ingest immutable impression/click events into a durable stream, deduplicate by event ID, apply fraud and validity checks, and aggregate by campaign/time window. Support late-event correction and reconcile near-real-time metrics with offline batch results."
+    },
+    {
+      "id": "facebook-th-8",
+      "type": "theory",
+      "title": "Design a rate limiter for Meta APIs",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Design a distributed rate limiter supporting limits by user, app and endpoint.",
+      "keyPoints": [
+        "Token bucket or sliding window",
+        "Atomic distributed counters",
+        "Hot-key mitigation",
+        "429 responses and retry-after"
+      ],
+      "modelAnswer": "Use token bucket for smooth bursts or sliding-window counters for strict rolling limits. Keep updates atomic in a low-latency shared store, partition by identity, return 429 with Retry-After, and define fail-open/fail-closed behavior for store outages."
+    },
+    {
+      "id": "facebook-th-9",
+      "type": "theory",
+      "title": "Design a notification service",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Design push, email and in-app notifications for a large social platform.",
+      "keyPoints": [
+        "Preference and eligibility checks",
+        "Fan-out and queueing",
+        "Deduplication and retries",
+        "Priority, batching and delivery analytics"
+      ],
+      "modelAnswer": "Create notification events from product actions, apply user preferences and rate caps, then enqueue by channel and priority. Workers deliver with bounded retries and idempotency keys. Track delivery outcomes and suppress duplicates or stale notifications."
+    },
+    {
+      "id": "facebook-th-10",
+      "type": "theory",
+      "title": "Design a social graph storage service",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "Represent and query a large directed social graph for follow, friend and mutual-connection features.",
+      "keyPoints": [
+        "Adjacency representation",
+        "Partitioning by user ID",
+        "Read/write patterns and caching",
+        "Consistency and privacy enforcement"
+      ],
+      "modelAnswer": "Store outgoing and incoming adjacency separately or use a graph-oriented partitioned representation. Partition by user, cache high-degree neighborhoods, and use asynchronous materialized views for expensive mutual-connection queries. Apply block and privacy filters at query time."
+    },
+    {
+      "id": "facebook-th-11",
+      "type": "theory",
+      "title": "Explain the Meta coding interview expectations",
+      "difficulty": "Medium",
+      "topic": "Interview Process",
+      "prompt": "Describe what the official Meta software engineering guide says interviewers assess in coding rounds.",
+      "keyPoints": [
+        "Problem solving and communication",
+        "Coding efficiency and correctness",
+        "Code organization and style",
+        "Testing edge cases and complexity"
+      ],
+      "modelAnswer": "Meta's published guide describes coding as a core full-loop interview type. Candidates should clarify requirements, explain an approach, implement clean and correct code, test edge cases, and discuss complexity. The exact number and format of rounds can vary by role and recruiter guidance."
+    },
+    {
+      "id": "facebook-th-12",
+      "type": "theory",
+      "title": "How would you handle a disagreement with a teammate?",
+      "difficulty": "Medium",
+      "topic": "Behavioral",
+      "prompt": "Give a specific example of a technical disagreement and explain how you reached a decision.",
+      "keyPoints": [
+        "State the shared goal",
+        "Use evidence and trade-offs",
+        "Listen and seek alignment",
+        "Explain outcome and learning"
+      ],
+      "modelAnswer": "Use a concise STAR example. Describe the disagreement without blaming, compare options against measurable requirements, invite the other person's evidence, agree on a decision or experiment, and report the result and what you learned."
+    },
+    {
+      "id": "facebook-th-13",
+      "type": "theory",
+      "title": "Tell me about a project you are proud of",
+      "difficulty": "Medium",
+      "topic": "Behavioral",
+      "prompt": "Explain a project, your individual contribution, technical challenges and measurable impact.",
+      "keyPoints": [
+        "Problem and users",
+        "Your ownership",
+        "Technical decisions and trade-offs",
+        "Outcome and reflection"
+      ],
+      "modelAnswer": "Choose a project where your personal contribution is clear. Explain the user problem, constraints, architecture, one difficult decision, measurable outcome, and what you would improve next."
+    },
+    {
+      "id": "facebook-th-14",
+      "type": "theory",
+      "title": "Describe a time you received difficult feedback",
+      "difficulty": "Medium",
+      "topic": "Behavioral",
+      "prompt": "Explain feedback you received, how you responded and what changed afterward.",
+      "keyPoints": [
+        "Listen without defensiveness",
+        "Clarify expected behavior",
+        "Create an action plan",
+        "Show evidence of improvement"
+      ],
+      "modelAnswer": "Use a real example. Acknowledge the feedback, ask for concrete examples, agree on a change, follow up with the person, and explain the observable improvement."
+    },
+    {
+      "id": "facebook-th-15",
+      "type": "theory",
+      "title": "How do you prioritize when multiple projects are urgent?",
+      "difficulty": "Medium",
+      "topic": "Behavioral",
+      "prompt": "Describe how you manage competing priorities and communicate trade-offs.",
+      "keyPoints": [
+        "Impact and urgency",
+        "Dependencies and risk",
+        "Stakeholder alignment",
+        "Visible progress and renegotiation"
+      ],
+      "modelAnswer": "Compare work by user impact, deadlines, risk and dependencies. Align priorities with stakeholders, communicate what will slip, break work into milestones, and revisit when new information arrives."
+    },
+    {
+      "id": "facebook-th-16",
+      "type": "theory",
+      "title": "Explain REST vs GraphQL",
+      "difficulty": "Easy",
+      "topic": "Backend",
+      "prompt": "Compare REST and GraphQL and explain when each is appropriate for a large product.",
+      "keyPoints": [
+        "Resource-oriented endpoints vs client-selected fields",
+        "Caching and network round trips",
+        "Schema evolution",
+        "Query complexity and authorization"
+      ],
+      "modelAnswer": "REST is straightforward and works well with HTTP caching and resource semantics. GraphQL lets clients request nested data in fewer round trips but needs query-cost limits, field-level authorization, persisted queries and careful caching."
+    },
+    {
+      "id": "facebook-th-17",
+      "type": "theory",
+      "title": "Explain SQL indexes and their trade-offs",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "prompt": "Explain how a B-tree index works conceptually and when indexes can hurt performance.",
+      "keyPoints": [
+        "Faster selective reads",
+        "Extra storage",
+        "Write amplification",
+        "Composite index column order"
+      ],
+      "modelAnswer": "An index maintains an ordered search structure so the database can locate qualifying rows without scanning the whole table. It costs disk and makes inserts/updates/deletes more expensive. Choose composite column order based on common predicates and sort patterns."
+    },
+    {
+      "id": "facebook-th-18",
+      "type": "theory",
+      "title": "How would you investigate a slow API?",
+      "difficulty": "Medium",
+      "topic": "Reliability / Observability",
+      "prompt": "A production API's p99 latency has increased. Describe a systematic investigation.",
+      "keyPoints": [
+        "Check latency by endpoint and dependency",
+        "Inspect traces, logs and metrics",
+        "Look for saturation and queueing",
+        "Mitigate, verify and prevent recurrence"
+      ],
+      "modelAnswer": "Compare p50/p95/p99 and error rates, inspect distributed traces, identify slow dependencies and resource saturation, then mitigate with rollback, capacity or targeted fixes. Verify recovery and add regression tests or alerts."
+    },
+    {
+      "id": "facebook-th-19",
+      "type": "theory",
+      "title": "Explain database replication and read replicas",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "prompt": "Explain primary-replica replication, lag and how an application should use read replicas.",
+      "keyPoints": [
+        "Replication modes",
+        "Read-after-write consistency",
+        "Failover",
+        "Replica lag monitoring"
+      ],
+      "modelAnswer": "A primary accepts writes and replicates changes to read replicas. Replicas scale read traffic but may lag, so route consistency-sensitive reads to the primary or use session-aware strategies. Monitor lag and define safe promotion/failover procedures."
+    },
+    {
+      "id": "facebook-th-20",
+      "type": "theory",
+      "title": "Explain sharding and shard-key selection",
+      "difficulty": "Hard",
+      "topic": "Databases / System Design",
+      "prompt": "Explain horizontal sharding and choose a shard key for a high-volume social product.",
+      "keyPoints": [
+        "Even distribution",
+        "Query locality",
+        "Hot partitions",
+        "Resharding and cross-shard queries"
+      ],
+      "modelAnswer": "Choose a key that distributes traffic and aligns with dominant access patterns, such as user ID for user-owned data. Monitor skew and hot users, plan for resharding, and avoid designs that require frequent cross-shard joins."
+    },
+    {
+      "id": "facebook-th-21",
+      "type": "theory",
+      "title": "How do you make an API idempotent?",
+      "difficulty": "Medium",
+      "topic": "Backend",
+      "prompt": "Explain how to safely retry a create/payment-like request without creating duplicate effects.",
+      "keyPoints": [
+        "Idempotency key",
+        "Request/result persistence",
+        "Atomic state transition",
+        "Key expiry and payload mismatch"
+      ],
+      "modelAnswer": "The client supplies a unique key for a logical operation. The server stores the key with request identity and result atomically; retries return the prior result. Reject reuse with a different payload and define retention and concurrency behavior."
+    },
+    {
+      "id": "facebook-th-22",
+      "type": "theory",
+      "title": "Explain eventual consistency vs strong consistency",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Compare consistency models and give examples of product features that may use each.",
+      "keyPoints": [
+        "Read-your-writes and linearizability",
+        "Replica convergence",
+        "User experience trade-offs",
+        "Conflict resolution"
+      ],
+      "modelAnswer": "Strong consistency is useful when users must immediately observe a committed change, such as sensitive account settings. Eventual consistency can suit counters or feed projections where brief staleness is acceptable. The choice should be explicit per operation."
+    },
+    {
+      "id": "facebook-th-23",
+      "type": "theory",
+      "title": "How would you prevent abuse and spam on a social platform?",
+      "difficulty": "Medium",
+      "topic": "Trust and Safety",
+      "prompt": "Describe layered defenses against fake accounts, spam posts and coordinated abuse.",
+      "keyPoints": [
+        "Rate limits and account reputation",
+        "Content and behavior signals",
+        "Human review and appeals",
+        "Privacy and false-positive monitoring"
+      ],
+      "modelAnswer": "Combine rate limits, reputation signals, anomaly detection, content classifiers and user reports. Apply graduated friction, preserve audit trails, provide appeals for consequential actions, and measure both abuse reduction and false positives."
+    },
+    {
+      "id": "facebook-th-24",
+      "type": "theory",
+      "title": "Explain A/B testing for a feed-ranking change",
+      "difficulty": "Medium",
+      "topic": "Experimentation",
+      "prompt": "Design an experiment to evaluate a new ranking model without harming user experience.",
+      "keyPoints": [
+        "Hypothesis and primary metric",
+        "Randomization unit",
+        "Guardrail metrics",
+        "Sample size, duration and interference"
+      ],
+      "modelAnswer": "State a measurable hypothesis, randomize at a stable user-level unit, define a primary metric such as meaningful interactions and guardrails such as hides, reports and latency. Check sample ratio, run long enough for power and novelty effects, and analyze heterogeneous impacts."
+    },
+    {
+      "id": "facebook-th-25",
+      "type": "theory",
+      "title": "What is the difference between precision and recall?",
+      "difficulty": "Easy",
+      "topic": "Machine Learning",
+      "prompt": "Explain precision and recall using a spam classifier example.",
+      "keyPoints": [
+        "Precision measures correctness among predicted positives",
+        "Recall measures coverage of actual positives",
+        "Threshold trade-off",
+        "Class imbalance"
+      ],
+      "modelAnswer": "Precision is true positives divided by predicted positives; recall is true positives divided by actual positives. A stricter threshold often increases precision and lowers recall. Choose based on the cost of missed spam versus wrongly flagging legitimate content."
+    },
+    {
+      "id": "facebook-th-26",
+      "type": "theory",
+      "title": "How would you evaluate a recommendation system?",
+      "difficulty": "Medium",
+      "topic": "Machine Learning",
+      "prompt": "Describe offline and online evaluation for a personalized recommendation model.",
+      "keyPoints": [
+        "Ranking metrics such as NDCG/Recall@K",
+        "Offline data leakage and bias",
+        "Online controlled experiments",
+        "Long-term and safety metrics"
+      ],
+      "modelAnswer": "Use temporal holdouts and ranking metrics offline, checking leakage and popularity bias. Validate online with controlled experiments and monitor engagement, retention, diversity, user feedback, latency and safety guardrails."
+    },
+    {
+      "id": "facebook-th-27",
+      "type": "theory",
+      "title": "Explain caching strategies for a personalized feed",
+      "difficulty": "Hard",
+      "topic": "Caching / System Design",
+      "prompt": "What would you cache in a personalized feed, and how would you handle invalidation?",
+      "keyPoints": [
+        "Candidate IDs vs rendered feed pages",
+        "TTL and freshness",
+        "Cache keys and user segmentation",
+        "Invalidation and fan-out updates"
+      ],
+      "modelAnswer": "Cache candidate post IDs or precomputed feed pages with user-specific keys and short TTLs. New posts and relationship changes can invalidate or update affected entries asynchronously. Keep authoritative post/privacy checks at read time to avoid serving revoked content."
+    },
+    {
+      "id": "facebook-th-28",
+      "type": "theory",
+      "title": "How do you design pagination for a changing feed?",
+      "difficulty": "Medium",
+      "topic": "Backend",
+      "prompt": "Compare offset pagination and cursor pagination for a feed with frequent new posts.",
+      "keyPoints": [
+        "Offset drift and deep-page cost",
+        "Stable cursor ordering",
+        "Tie-breaker key",
+        "Deleted or hidden items"
+      ],
+      "modelAnswer": "Use cursor pagination based on a stable ordering tuple such as (rank/time, post ID). It avoids many offset-shift problems as new posts arrive. Define behavior for deleted posts and changing ranking scores."
+    },
+    {
+      "id": "facebook-th-29",
+      "type": "theory",
+      "title": "Explain the trade-offs of WebSockets vs polling",
+      "difficulty": "Medium",
+      "topic": "Networking / Backend",
+      "prompt": "Choose a communication method for real-time chat presence and message delivery.",
+      "keyPoints": [
+        "Persistent connection overhead",
+        "Latency and server state",
+        "Reconnect and backoff",
+        "Fallback behavior"
+      ],
+      "modelAnswer": "WebSockets provide low-latency bidirectional communication but require connection management, scaling and reconnect logic. Polling is simpler but adds latency and repeated requests. Use push/persistent connections for active sessions and durable queues for offline delivery."
+    },
+    {
+      "id": "facebook-th-30",
+      "type": "theory",
+      "title": "What are p50, p95 and p99 latency?",
+      "difficulty": "Easy",
+      "topic": "Observability",
+      "prompt": "Explain percentile latency and why average latency alone can be misleading.",
+      "keyPoints": [
+        "Percentile interpretation",
+        "Tail latency",
+        "Outliers and user impact",
+        "Segment by endpoint/region"
+      ],
+      "modelAnswer": "p95 is the latency at or below which 95% of requests complete; p99 describes the slowest tail. Averages can hide severe slowdowns for a minority of users, so monitor percentiles by route and region."
     }
   ]
 }

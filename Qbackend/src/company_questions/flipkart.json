@@ -5,7 +5,7 @@
     {
       "id": "flipkart-mcq-1",
       "type": "mcq",
-      "title": "Time complexity of binary search",
+      "title": "Binary search complexity",
       "difficulty": "Easy",
       "topic": "DSA",
       "options": [
@@ -15,37 +15,742 @@
         "O(1)"
       ],
       "answer": 1,
-      "explanation": "Binary search halves the search space each step, so it runs in O(log n)."
+      "explanation": "The search interval is halved at every step."
     },
     {
       "id": "flipkart-mcq-2",
       "type": "mcq",
-      "title": "Which data structure is best for LRU cache?",
-      "difficulty": "Medium",
-      "topic": "System Design",
+      "title": "BFS shortest path",
+      "difficulty": "Easy",
+      "topic": "Graphs",
       "options": [
-        "Array + HashMap",
-        "HashMap + Doubly Linked List",
-        "Binary Heap",
-        "Stack only"
+        "DFS",
+        "BFS",
+        "Kruskal",
+        "Prim"
       ],
       "answer": 1,
-      "explanation": "An LRU cache needs O(1) get/put. HashMap plus a doubly linked list supports both."
+      "explanation": "BFS finds shortest paths by edge count in an unweighted graph."
     },
     {
       "id": "flipkart-mcq-3",
       "type": "mcq",
-      "title": "HTTP 429 typically means",
+      "title": "Average hash-map lookup",
+      "difficulty": "Easy",
+      "topic": "DSA",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 0,
+      "explanation": "Expected lookup is constant time with a suitable hash function."
+    },
+    {
+      "id": "flipkart-mcq-4",
+      "type": "mcq",
+      "title": "LRU cache implementation",
+      "difficulty": "Medium",
+      "topic": "DSA",
+      "options": [
+        "Stack",
+        "HashMap + doubly linked list",
+        "Heap",
+        "Queue only"
+      ],
+      "answer": 1,
+      "explanation": "The map locates entries and the list maintains recency in O(1)."
+    },
+    {
+      "id": "flipkart-mcq-5",
+      "type": "mcq",
+      "title": "Topological sort applies to",
+      "difficulty": "Easy",
+      "topic": "Graphs",
+      "options": [
+        "Any undirected graph",
+        "DAG",
+        "Complete graph only",
+        "Linked list"
+      ],
+      "answer": 1,
+      "explanation": "A topological order exists only for a directed acyclic graph."
+    },
+    {
+      "id": "flipkart-mcq-6",
+      "type": "mcq",
+      "title": "Cycle detection in directed graph",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "DFS recursion states",
+        "Binary search",
+        "Sliding window",
+        "Prefix sum"
+      ],
+      "answer": 0,
+      "explanation": "An edge to a node currently on the DFS path reveals a cycle."
+    },
+    {
+      "id": "flipkart-mcq-7",
+      "type": "mcq",
+      "title": "Dijkstra edge weights",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "Non-negative",
+        "All negative",
+        "Only 0 or 1",
+        "Any weights"
+      ],
+      "answer": 0,
+      "explanation": "Negative edges can invalidate Dijkstra's greedy choice."
+    },
+    {
+      "id": "flipkart-mcq-8",
+      "type": "mcq",
+      "title": "Kruskal uses which structure",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "Trie",
+        "Disjoint Set Union",
+        "Stack",
+        "Deque"
+      ],
+      "answer": 1,
+      "explanation": "DSU efficiently checks whether an edge joins separate components."
+    },
+    {
+      "id": "flipkart-mcq-9",
+      "type": "mcq",
+      "title": "LIS common approach",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "options": [
+        "Binary search + tails",
+        "BFS only",
+        "Monotonic queue only",
+        "DFS without memoization"
+      ],
+      "answer": 0,
+      "explanation": "The tails technique gives O(n log n) length computation."
+    },
+    {
+      "id": "flipkart-mcq-10",
+      "type": "mcq",
+      "title": "0/1 Knapsack pattern",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "options": [
+        "DP over item and capacity",
+        "BFS",
+        "Trie",
+        "Topological sort"
+      ],
+      "answer": 0,
+      "explanation": "Each item is either selected once or not selected."
+    },
+    {
+      "id": "flipkart-mcq-11",
+      "type": "mcq",
+      "title": "Sliding window best fits",
+      "difficulty": "Easy",
+      "topic": "DSA",
+      "options": [
+        "Contiguous range problems",
+        "MST",
+        "Tree balancing",
+        "Topological ordering"
+      ],
+      "answer": 0,
+      "explanation": "A window tracks a contiguous subarray or substring."
+    },
+    {
+      "id": "flipkart-mcq-12",
+      "type": "mcq",
+      "title": "Monotonic stack solves",
+      "difficulty": "Medium",
+      "topic": "DSA",
+      "options": [
+        "Next greater element",
+        "Shortest path with negative edges",
+        "MST",
+        "String hashing only"
+      ],
+      "answer": 0,
+      "explanation": "Each element is pushed and popped at most once."
+    },
+    {
+      "id": "flipkart-mcq-13",
+      "type": "mcq",
+      "title": "Heap insertion complexity",
+      "difficulty": "Easy",
+      "topic": "DSA",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 1,
+      "explanation": "The inserted element may move along the heap height."
+    },
+    {
+      "id": "flipkart-mcq-14",
+      "type": "mcq",
+      "title": "Median of data stream structure",
+      "difficulty": "Medium",
+      "topic": "DSA",
+      "options": [
+        "Two heaps",
+        "One stack",
+        "Trie",
+        "Adjacency matrix"
+      ],
+      "answer": 0,
+      "explanation": "A max-heap and min-heap maintain the lower and upper halves."
+    },
+    {
+      "id": "flipkart-mcq-15",
+      "type": "mcq",
+      "title": "Koko Eating Bananas technique",
+      "difficulty": "Medium",
+      "topic": "Binary Search",
+      "options": [
+        "Binary search on answer",
+        "BFS",
+        "Merge sort",
+        "Union-find"
+      ],
+      "answer": 0,
+      "explanation": "Feasibility is monotonic in the eating speed."
+    },
+    {
+      "id": "flipkart-mcq-16",
+      "type": "mcq",
+      "title": "Rotting Oranges technique",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "Multi-source BFS",
+        "DFS postorder only",
+        "Binary search",
+        "Heap sort"
+      ],
+      "answer": 0,
+      "explanation": "Start BFS from all rotten oranges simultaneously."
+    },
+    {
+      "id": "flipkart-mcq-17",
+      "type": "mcq",
+      "title": "Course Schedule model",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "Directed cycle detection",
+        "MST",
+        "Segment tree",
+        "Two pointers"
+      ],
+      "answer": 0,
+      "explanation": "Prerequisites form directed edges; a cycle prevents completion."
+    },
+    {
+      "id": "flipkart-mcq-18",
+      "type": "mcq",
+      "title": "HTTP 429 means",
       "difficulty": "Easy",
       "topic": "Web",
       "options": [
         "Unauthorized",
-        "Not Found",
         "Too Many Requests",
-        "Gateway Timeout"
+        "Not Found",
+        "Bad Gateway"
       ],
-      "answer": 2,
-      "explanation": "429 Too Many Requests is returned when rate limits are exceeded."
+      "answer": 1,
+      "explanation": "429 indicates that a client exceeded a rate limit."
+    },
+    {
+      "id": "flipkart-mcq-19",
+      "type": "mcq",
+      "title": "PUT is generally",
+      "difficulty": "Medium",
+      "topic": "Web",
+      "options": [
+        "Idempotent",
+        "Never safe to retry",
+        "Only for reads",
+        "A transport protocol"
+      ],
+      "answer": 0,
+      "explanation": "Repeating the same PUT should leave the resource in the same state."
+    },
+    {
+      "id": "flipkart-mcq-20",
+      "type": "mcq",
+      "title": "REST resource identification commonly uses",
+      "difficulty": "Easy",
+      "topic": "Backend",
+      "options": [
+        "URI",
+        "CSS selector",
+        "Thread ID",
+        "Heap index"
+      ],
+      "answer": 0,
+      "explanation": "REST APIs commonly expose resources through URIs."
+    },
+    {
+      "id": "flipkart-mcq-21",
+      "type": "mcq",
+      "title": "SQL clause filtering groups",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "LIMIT",
+        "DISTINCT"
+      ],
+      "answer": 1,
+      "explanation": "HAVING filters groups after aggregation."
+    },
+    {
+      "id": "flipkart-mcq-22",
+      "type": "mcq",
+      "title": "ACID atomicity means",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "All-or-nothing transaction",
+        "Always encrypted",
+        "No indexes",
+        "Replica reads only"
+      ],
+      "answer": 0,
+      "explanation": "A transaction either commits all its effects or none."
+    },
+    {
+      "id": "flipkart-mcq-23",
+      "type": "mcq",
+      "title": "Composite index column order matters because",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "options": [
+        "Leftmost-prefix usage affects matching",
+        "It changes SQL syntax",
+        "It disables transactions",
+        "It guarantees no locks"
+      ],
+      "answer": 0,
+      "explanation": "Many B-tree indexes are most useful when predicates match leading columns."
+    },
+    {
+      "id": "flipkart-mcq-24",
+      "type": "mcq",
+      "title": "Foreign key enforces",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "Referential integrity",
+        "Compression",
+        "Sharding",
+        "Caching"
+      ],
+      "answer": 0,
+      "explanation": "It constrains references to valid rows in another table."
+    },
+    {
+      "id": "flipkart-mcq-25",
+      "type": "mcq",
+      "title": "Database deadlock is",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "options": [
+        "Cyclic lock waiting",
+        "A slow network only",
+        "Missing primary key",
+        "A full disk"
+      ],
+      "answer": 0,
+      "explanation": "Transactions can wait in a cycle for locks held by one another."
+    },
+    {
+      "id": "flipkart-mcq-26",
+      "type": "mcq",
+      "title": "Index downside",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "options": [
+        "Extra storage and write cost",
+        "Always slower reads",
+        "Removes constraints",
+        "Prevents joins"
+      ],
+      "answer": 0,
+      "explanation": "Indexes consume storage and must be maintained on writes."
+    },
+    {
+      "id": "flipkart-mcq-27",
+      "type": "mcq",
+      "title": "TCP provides",
+      "difficulty": "Easy",
+      "topic": "Networking",
+      "options": [
+        "Reliable ordered byte stream",
+        "Unreliable datagrams",
+        "Name resolution",
+        "Address resolution"
+      ],
+      "answer": 0,
+      "explanation": "TCP retransmits and orders data for a reliable stream."
+    },
+    {
+      "id": "flipkart-mcq-28",
+      "type": "mcq",
+      "title": "DNS is used to",
+      "difficulty": "Easy",
+      "topic": "Networking",
+      "options": [
+        "Resolve names to records such as IP addresses",
+        "Encrypt passwords",
+        "Route SQL",
+        "Balance threads"
+      ],
+      "answer": 0,
+      "explanation": "DNS maps domain names to resource records."
+    },
+    {
+      "id": "flipkart-mcq-29",
+      "type": "mcq",
+      "title": "TLS primarily protects",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "Data in transit",
+        "Data model design",
+        "Disk partitioning",
+        "CPU scheduling"
+      ],
+      "answer": 0,
+      "explanation": "TLS provides confidentiality, integrity and authentication."
+    },
+    {
+      "id": "flipkart-mcq-30",
+      "type": "mcq",
+      "title": "Password storage should use",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "Salted password hashing",
+        "Plaintext",
+        "Base64 only",
+        "Reversible encoding"
+      ],
+      "answer": 0,
+      "explanation": "A slow salted password hash helps resist offline guessing."
+    },
+    {
+      "id": "flipkart-mcq-31",
+      "type": "mcq",
+      "title": "CORS controls",
+      "difficulty": "Medium",
+      "topic": "Web",
+      "options": [
+        "Browser cross-origin access to responses",
+        "Database replication",
+        "CPU scheduling",
+        "File permissions"
+      ],
+      "answer": 0,
+      "explanation": "Browsers enforce CORS using server-provided response headers."
+    },
+    {
+      "id": "flipkart-mcq-32",
+      "type": "mcq",
+      "title": "JWT is typically",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "A signed claims token format",
+        "A database",
+        "A hashing algorithm",
+        "A network cable"
+      ],
+      "answer": 0,
+      "explanation": "JWT represents claims and may be integrity-protected; it is not necessarily encrypted."
+    },
+    {
+      "id": "flipkart-mcq-33",
+      "type": "mcq",
+      "title": "OAuth 2.0 is for",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "Delegated authorization",
+        "Password encryption",
+        "Sorting",
+        "Database indexing"
+      ],
+      "answer": 0,
+      "explanation": "OAuth allows clients to obtain scoped access tokens."
+    },
+    {
+      "id": "flipkart-mcq-34",
+      "type": "mcq",
+      "title": "Race condition occurs when",
+      "difficulty": "Easy",
+      "topic": "Operating Systems",
+      "options": [
+        "Outcome depends on concurrent interleaving",
+        "A query has no index",
+        "A packet is encrypted",
+        "A process exits normally"
+      ],
+      "answer": 0,
+      "explanation": "Unsynchronized shared state can produce timing-dependent results."
+    },
+    {
+      "id": "flipkart-mcq-35",
+      "type": "mcq",
+      "title": "Semaphore helps",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "options": [
+        "Control access to limited resources",
+        "Resolve DNS",
+        "Compress images",
+        "Create database indexes"
+      ],
+      "answer": 0,
+      "explanation": "A semaphore tracks permits for concurrent access."
+    },
+    {
+      "id": "flipkart-mcq-36",
+      "type": "mcq",
+      "title": "Virtual memory provides",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "options": [
+        "A virtual address space abstraction",
+        "Only physical addressing",
+        "A faster network",
+        "Database transactions"
+      ],
+      "answer": 0,
+      "explanation": "Virtual memory maps process addresses to physical memory and storage."
+    },
+    {
+      "id": "flipkart-mcq-37",
+      "type": "mcq",
+      "title": "Thread vs process",
+      "difficulty": "Easy",
+      "topic": "Operating Systems",
+      "options": [
+        "Threads share process memory; processes have separate address spaces",
+        "They are identical",
+        "Processes cannot run concurrently",
+        "Threads always have separate heaps"
+      ],
+      "answer": 0,
+      "explanation": "Threads in one process share its address space and resources."
+    },
+    {
+      "id": "flipkart-mcq-38",
+      "type": "mcq",
+      "title": "Load balancer role",
+      "difficulty": "Easy",
+      "topic": "System Design",
+      "options": [
+        "Distribute requests across backend instances",
+        "Store source code",
+        "Encrypt all databases",
+        "Replace monitoring"
+      ],
+      "answer": 0,
+      "explanation": "It routes traffic among healthy service instances."
+    },
+    {
+      "id": "flipkart-mcq-39",
+      "type": "mcq",
+      "title": "CDN benefit",
+      "difficulty": "Easy",
+      "topic": "System Design",
+      "options": [
+        "Serve cached content near users",
+        "Run database migrations",
+        "Replace authentication",
+        "Guarantee consistency"
+      ],
+      "answer": 0,
+      "explanation": "Edge caching reduces latency and origin load."
+    },
+    {
+      "id": "flipkart-mcq-40",
+      "type": "mcq",
+      "title": "Cache stampede means",
+      "difficulty": "Medium",
+      "topic": "Caching",
+      "options": [
+        "Many requests recompute an expired hot key together",
+        "Cache never expires",
+        "A database is sharded",
+        "A key is encrypted"
+      ],
+      "answer": 0,
+      "explanation": "Coalescing requests or staggered refresh can reduce simultaneous recomputation."
+    },
+    {
+      "id": "flipkart-mcq-41",
+      "type": "mcq",
+      "title": "Circuit breaker purpose",
+      "difficulty": "Medium",
+      "topic": "Reliability",
+      "options": [
+        "Stop calls to an unhealthy dependency temporarily",
+        "Retry forever",
+        "Remove all timeouts",
+        "Encrypt payloads"
+      ],
+      "answer": 0,
+      "explanation": "It limits cascading failures and allows a dependency time to recover."
+    },
+    {
+      "id": "flipkart-mcq-42",
+      "type": "mcq",
+      "title": "Idempotency key helps",
+      "difficulty": "Medium",
+      "topic": "Backend",
+      "options": [
+        "Safely handle retried requests",
+        "Increase payload size",
+        "Avoid authentication",
+        "Sort database rows"
+      ],
+      "answer": 0,
+      "explanation": "The server can return the prior result instead of repeating a side effect."
+    },
+    {
+      "id": "flipkart-mcq-43",
+      "type": "mcq",
+      "title": "Message queue provides",
+      "difficulty": "Easy",
+      "topic": "Distributed Systems",
+      "options": [
+        "Asynchronous decoupling",
+        "Synchronous UI rendering",
+        "SQL constraints",
+        "Password hashing"
+      ],
+      "answer": 0,
+      "explanation": "Queues buffer work between producers and consumers."
+    },
+    {
+      "id": "flipkart-mcq-44",
+      "type": "mcq",
+      "title": "Eventual consistency means",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Replicas may temporarily differ then converge",
+        "Every read is linearizable",
+        "No replication occurs",
+        "Writes are impossible"
+      ],
+      "answer": 0,
+      "explanation": "Replicas converge when updates stop and propagation succeeds."
+    },
+    {
+      "id": "flipkart-mcq-45",
+      "type": "mcq",
+      "title": "Sharding means",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "options": [
+        "Partitioning data across nodes",
+        "Creating a backup only",
+        "Adding one index",
+        "Encrypting rows"
+      ],
+      "answer": 0,
+      "explanation": "Sharding distributes storage and traffic horizontally."
+    },
+    {
+      "id": "flipkart-mcq-46",
+      "type": "mcq",
+      "title": "p99 latency represents",
+      "difficulty": "Easy",
+      "topic": "Observability",
+      "options": [
+        "99th percentile response time",
+        "Average response time",
+        "Minimum response time",
+        "Error percentage"
+      ],
+      "answer": 0,
+      "explanation": "99% of requests complete at or below the p99 value."
+    },
+    {
+      "id": "flipkart-mcq-47",
+      "type": "mcq",
+      "title": "Canary deployment means",
+      "difficulty": "Easy",
+      "topic": "DevOps",
+      "options": [
+        "Release to a small subset first",
+        "Deploy without monitoring",
+        "Delete old data first",
+        "Skip tests"
+      ],
+      "answer": 0,
+      "explanation": "A limited rollout reduces blast radius."
+    },
+    {
+      "id": "flipkart-mcq-48",
+      "type": "mcq",
+      "title": "Feature flag enables",
+      "difficulty": "Easy",
+      "topic": "Software Engineering",
+      "options": [
+        "Control feature exposure separately from deployment",
+        "Replace version control",
+        "Guarantee no bugs",
+        "Remove tests"
+      ],
+      "answer": 0,
+      "explanation": "Flags support gradual rollout and quick disablement."
+    },
+    {
+      "id": "flipkart-mcq-49",
+      "type": "mcq",
+      "title": "Machine-coding quality emphasizes",
+      "difficulty": "Medium",
+      "topic": "Engineering",
+      "options": [
+        "Correctness, modularity, readability and testability",
+        "Only number of classes",
+        "Shortest code possible",
+        "No error handling"
+      ],
+      "answer": 0,
+      "explanation": "Flipkart's published preparation guide explicitly emphasizes executable, modular, readable and testable code."
+    },
+    {
+      "id": "flipkart-mcq-50",
+      "type": "mcq",
+      "title": "Post-coding demo should include",
+      "difficulty": "Medium",
+      "topic": "Engineering",
+      "options": [
+        "Multiple test cases and edge cases",
+        "Only class names",
+        "No execution",
+        "Only screenshots"
+      ],
+      "answer": 0,
+      "explanation": "The published guide describes demonstrating the program with multiple inputs."
     },
     {
       "id": "flipkart-code-1",
@@ -53,56 +758,50 @@
       "title": "Two Sum",
       "difficulty": "Easy",
       "topic": "Arrays",
-      "statement": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. Assume exactly one solution exists. This is a common Flipkart screening question.",
+      "statement": "Return indices of two distinct numbers whose sum equals target.",
       "examples": [
         {
-          "input": "nums = [2,7,11,15], target = 9",
+          "input": "nums=[2,7,11,15], target=9",
           "output": "[0,1]"
         },
         {
-          "input": "nums = [3,2,4], target = 6",
+          "input": "nums=[3,2,4], target=6",
           "output": "[1,2]"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^4. You may not use the same element twice.",
+      "constraints": "Exactly one solution; do not reuse an element.",
       "starterCode": {
-        "javascript": "function twoSum(nums, target) {\n  // write your solution\n}\n",
-        "python": "def two_sum(nums, target):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Use a hashmap from value -> index.",
-        "For each number x, look up target - x."
+        "Use a hash map of value to index."
       ]
     },
     {
       "id": "flipkart-code-2",
       "type": "coding",
-      "title": "Valid Parentheses",
+      "title": "Valid Anagram",
       "difficulty": "Easy",
-      "topic": "Stack",
-      "statement": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Open brackets must be closed in the correct order.",
+      "topic": "Strings / Hashing",
+      "statement": "Determine whether two strings contain exactly the same characters with the same frequencies.",
       "examples": [
         {
-          "input": "s = \"()\"",
+          "input": "s=\"anagram\", t=\"nagaram\"",
           "output": "true"
         },
         {
-          "input": "s = \"()[]{}\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"(]\"",
+          "input": "s=\"rat\", t=\"car\"",
           "output": "false"
         }
       ],
-      "constraints": "1 <= s.length <= 10^4",
+      "constraints": "Strings contain lowercase English letters.",
       "starterCode": {
-        "javascript": "function isValid(s) {\n  // write your solution\n}\n",
-        "python": "def is_valid(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Use a stack.",
-        "Push opening brackets and pop on matching close."
+        "Count character frequencies or sort both strings."
       ]
     },
     {
@@ -111,91 +810,989 @@
       "title": "Longest Substring Without Repeating Characters",
       "difficulty": "Medium",
       "topic": "Sliding Window",
-      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
+      "statement": "Return the length of the longest substring with no repeated characters.",
       "examples": [
         {
-          "input": "s = \"abcabcbb\"",
+          "input": "s=\"abcabcbb\"",
           "output": "3"
         },
         {
-          "input": "s = \"bbbbb\"",
+          "input": "s=\"bbbbb\"",
           "output": "1"
         }
       ],
       "constraints": "0 <= s.length <= 5 * 10^4",
       "starterCode": {
-        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}\n",
-        "python": "def length_of_longest_substring(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Sliding window + set/map of last seen index."
+        "Use a sliding window and last-seen character indices."
       ]
     },
     {
       "id": "flipkart-code-4",
       "type": "coding",
-      "title": "Merge K Sorted Lists",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "You are given an array of k linked-lists, each sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.",
+      "title": "Course Schedule",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Given courses and prerequisites, determine whether all courses can be completed.",
       "examples": [
         {
-          "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
-          "output": "[1,1,2,3,4,4,5,6]"
+          "input": "n=2, prerequisites=[[1,0]]",
+          "output": "true"
+        },
+        {
+          "input": "n=2, prerequisites=[[1,0],[0,1]]",
+          "output": "false"
         }
       ],
-      "constraints": "k == lists.length, 0 <= k <= 10^4",
+      "constraints": "Prerequisites form directed edges.",
       "starterCode": {
-        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}\n",
-        "python": "def merge_k_lists(lists):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Min-heap of current heads.",
-        "Divide and conquer merge."
+        "Use DFS cycle detection or Kahn's topological sort."
+      ]
+    },
+    {
+      "id": "flipkart-code-5",
+      "type": "coding",
+      "title": "Course Schedule II",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Return a valid order in which all courses can be completed, or an empty array if impossible.",
+      "examples": [
+        {
+          "input": "n=2, prerequisites=[[1,0]]",
+          "output": "[0,1]"
+        }
+      ],
+      "constraints": "A valid order is guaranteed to be unique for the sample only.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use topological sorting with indegrees."
+      ]
+    },
+    {
+      "id": "flipkart-code-6",
+      "type": "coding",
+      "title": "Rotting Oranges",
+      "difficulty": "Medium",
+      "topic": "Graphs / BFS",
+      "statement": "Return minutes until no fresh orange remains, or -1 if impossible.",
+      "examples": [
+        {
+          "input": "grid=[[2,1,1],[1,1,0],[0,1,1]]",
+          "output": "4"
+        }
+      ],
+      "constraints": "Grid contains 0, 1 and 2 values.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use multi-source BFS from all initially rotten oranges."
+      ]
+    },
+    {
+      "id": "flipkart-code-7",
+      "type": "coding",
+      "title": "Longest Increasing Subsequence",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "statement": "Return the length of the longest strictly increasing subsequence.",
+      "examples": [
+        {
+          "input": "nums=[10,9,2,5,3,7,101,18]",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 2500",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use O(n log n) tails with binary search or O(n²) DP."
+      ]
+    },
+    {
+      "id": "flipkart-code-8",
+      "type": "coding",
+      "title": "Koko Eating Bananas",
+      "difficulty": "Medium",
+      "topic": "Binary Search",
+      "statement": "Find the minimum integer eating speed that finishes all piles within h hours.",
+      "examples": [
+        {
+          "input": "piles=[3,6,7,11], h=8",
+          "output": "4"
+        }
+      ],
+      "constraints": "Each hour Koko eats from one pile; speed is positive.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Binary search the answer and test feasibility with ceiling division."
+      ]
+    },
+    {
+      "id": "flipkart-code-9",
+      "type": "coding",
+      "title": "Median of Two Sorted Arrays",
+      "difficulty": "Hard",
+      "topic": "Binary Search",
+      "statement": "Find the median of two sorted arrays in O(log(min(m,n))) time.",
+      "examples": [
+        {
+          "input": "a=[1,3], b=[2]",
+          "output": "2.0"
+        },
+        {
+          "input": "a=[1,2], b=[3,4]",
+          "output": "2.5"
+        }
+      ],
+      "constraints": "At least one array is non-empty.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Binary search a partition in the smaller array."
+      ]
+    },
+    {
+      "id": "flipkart-code-10",
+      "type": "coding",
+      "title": "Median from Data Stream",
+      "difficulty": "Hard",
+      "topic": "Heaps",
+      "statement": "Design addNum and findMedian operations for a growing stream of integers.",
+      "examples": [
+        {
+          "input": "add 1, add 2, median, add 3, median",
+          "output": "1.5, 2.0"
+        }
+      ],
+      "constraints": "Up to 5 * 10^4 operations.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Maintain a max-heap for lower values and min-heap for upper values."
+      ]
+    },
+    {
+      "id": "flipkart-code-11",
+      "type": "coding",
+      "title": "Burn a Binary Tree from Target Node",
+      "difficulty": "Medium",
+      "topic": "Trees / BFS",
+      "statement": "Given a binary tree and a target node, find the time needed to burn the entire tree when fire spreads to adjacent parent and child nodes each unit time.",
+      "examples": [
+        {
+          "input": "tree=[1,2,3,4,5], target=2",
+          "output": "2"
+        }
+      ],
+      "constraints": "All node values are unique.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Build parent links, then BFS from the target."
+      ]
+    },
+    {
+      "id": "flipkart-code-12",
+      "type": "coding",
+      "title": "Boundary Traversal of Binary Tree",
+      "difficulty": "Medium",
+      "topic": "Trees",
+      "statement": "Return the anti-clockwise boundary: root, left boundary, leaves, then reversed right boundary without duplicates.",
+      "examples": [
+        {
+          "input": "root=[1,2,3,4,5,6,7]",
+          "output": "[1,2,4,5,6,7,3]"
+        }
+      ],
+      "constraints": "Do not include leaf nodes twice.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Handle left boundary, leaves and right boundary separately."
+      ]
+    },
+    {
+      "id": "flipkart-code-13",
+      "type": "coding",
+      "title": "Subtree Sum Queries",
+      "difficulty": "Medium",
+      "topic": "Trees / DFS",
+      "statement": "Given a rooted tree and multiple node queries, return the sum of values in each queried node's subtree.",
+      "examples": [
+        {
+          "input": "values=[1,2,3], edges=[[1,2],[1,3]], query=1",
+          "output": "6"
+        }
+      ],
+      "constraints": "Tree is connected and rooted at node 1.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Compute subtree sums with one postorder DFS."
+      ]
+    },
+    {
+      "id": "flipkart-code-14",
+      "type": "coding",
+      "title": "Maximum Subarray with at Most K Changes",
+      "difficulty": "Hard",
+      "topic": "Dynamic Programming",
+      "statement": "Given an array and a limit k, find the maximum subarray sum when up to k selected elements may be changed according to a stated replacement rule.",
+      "examples": [
+        {
+          "input": "nums=[-5,4,-2,3], k=1; replacement value is 0",
+          "output": "7"
+        }
+      ],
+      "constraints": "Clarify whether changes are replacements, sign flips or deletions before coding; this variant defines replacement as setting selected values to zero.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Define DP states by position and number of changes; confirm the operation semantics first."
+      ]
+    },
+    {
+      "id": "flipkart-code-15",
+      "type": "coding",
+      "title": "Split Array into Subarrays of Size 1 or Sum at Least K",
+      "difficulty": "Hard",
+      "topic": "Dynamic Programming",
+      "statement": "Count or determine valid partitions where every segment has length one or sum at least K; return the minimum number of segments.",
+      "examples": [
+        {
+          "input": "nums=[2,3,1], k=4",
+          "output": "2"
+        }
+      ],
+      "constraints": "Assume positive array values for the intended greedy/DP property.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use prefix sums and DP over valid segment boundaries."
+      ]
+    },
+    {
+      "id": "flipkart-code-16",
+      "type": "coding",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "topic": "Intervals",
+      "statement": "Merge all overlapping intervals.",
+      "examples": [
+        {
+          "input": "intervals=[[1,3],[2,6],[8,10],[15,18]]",
+          "output": "[[1,6],[8,10],[15,18]]"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^4",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Sort by start and merge overlapping ranges."
+      ]
+    },
+    {
+      "id": "flipkart-code-17",
+      "type": "coding",
+      "title": "Top K Frequent Elements",
+      "difficulty": "Medium",
+      "topic": "Hashing / Heap",
+      "statement": "Return the k most frequent values in an integer array.",
+      "examples": [
+        {
+          "input": "nums=[1,1,1,2,2,3], k=2",
+          "output": "[1,2]"
+        }
+      ],
+      "constraints": "Answer order may be arbitrary.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use a frequency map and heap or bucket sort."
+      ]
+    },
+    {
+      "id": "flipkart-code-18",
+      "type": "coding",
+      "title": "Sliding Window Maximum",
+      "difficulty": "Hard",
+      "topic": "Deque",
+      "statement": "Return the maximum value for every window of size k.",
+      "examples": [
+        {
+          "input": "nums=[1,3,-1,-3,5,3,6,7], k=3",
+          "output": "[3,3,5,5,6,7]"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Maintain indices in a decreasing deque."
+      ]
+    },
+    {
+      "id": "flipkart-code-19",
+      "type": "coding",
+      "title": "Subarray Sum Equals K",
+      "difficulty": "Medium",
+      "topic": "Prefix Sum",
+      "statement": "Count continuous subarrays whose sum equals k.",
+      "examples": [
+        {
+          "input": "nums=[1,1,1], k=2",
+          "output": "2"
+        }
+      ],
+      "constraints": "Array may contain negative values.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use prefix sums and a frequency map."
+      ]
+    },
+    {
+      "id": "flipkart-code-20",
+      "type": "coding",
+      "title": "Product of Array Except Self",
+      "difficulty": "Medium",
+      "topic": "Arrays",
+      "statement": "Return products of all elements except the current index without division.",
+      "examples": [
+        {
+          "input": "nums=[1,2,3,4]",
+          "output": "[24,12,8,6]"
+        }
+      ],
+      "constraints": "O(n) time expected.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use prefix and suffix products."
+      ]
+    },
+    {
+      "id": "flipkart-code-21",
+      "type": "coding",
+      "title": "3Sum",
+      "difficulty": "Medium",
+      "topic": "Two Pointers",
+      "statement": "Return unique triplets whose sum is zero.",
+      "examples": [
+        {
+          "input": "nums=[-1,0,1,2,-1,-4]",
+          "output": "[[-1,-1,2],[-1,0,1]]"
+        }
+      ],
+      "constraints": "Do not return duplicate triplets.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Sort, fix one value, and use two pointers."
+      ]
+    },
+    {
+      "id": "flipkart-code-22",
+      "type": "coding",
+      "title": "Minimum Window Substring",
+      "difficulty": "Hard",
+      "topic": "Sliding Window",
+      "statement": "Find the smallest substring of s containing every character of t including multiplicities.",
+      "examples": [
+        {
+          "input": "s=\"ADOBECODEBANC\", t=\"ABC\"",
+          "output": "\"BANC\""
+        }
+      ],
+      "constraints": "1 <= s.length,t.length <= 10^5",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use frequency counts and a shrinking/expanding window."
+      ]
+    },
+    {
+      "id": "flipkart-code-23",
+      "type": "coding",
+      "title": "Task Scheduler",
+      "difficulty": "Medium",
+      "topic": "Machine Coding / Concurrency",
+      "statement": "Implement a scheduler with a fixed number of workers; execute tasks immediately when a worker is free and queue the rest.",
+      "examples": [
+        {
+          "input": "workers=2; submit A,B,C; A completes",
+          "output": "A and B start; C waits then starts"
+        }
+      ],
+      "constraints": "Define task lifecycle, queue policy, thread safety and shutdown behavior.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Model worker pool, bounded/unbounded queue policy, task states and synchronization."
+      ]
+    },
+    {
+      "id": "flipkart-code-24",
+      "type": "coding",
+      "title": "Gym Slot Booking (Flipfit-style)",
+      "difficulty": "Medium",
+      "topic": "Machine Coding / OOP",
+      "statement": "Design APIs to list slots, book a slot, approve/cancel bookings and prevent overbooking.",
+      "examples": [
+        {
+          "input": "capacity=1; two users request same slot",
+          "output": "Only one booking succeeds"
+        }
+      ],
+      "constraints": "Handle concurrent booking requests and booking states.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use entities for Gym, Slot, User and Booking; make capacity check and reservation atomic."
+      ]
+    },
+    {
+      "id": "flipkart-code-25",
+      "type": "coding",
+      "title": "Rate Limiter API",
+      "difficulty": "Medium",
+      "topic": "System Design / Coding",
+      "statement": "Implement a per-user rate limiter allowing at most N requests in a rolling time window.",
+      "examples": [
+        {
+          "input": "limit=3 per 60 seconds; user sends 4 requests in 10 seconds",
+          "output": "First 3 accepted; fourth rejected"
+        }
+      ],
+      "constraints": "Discuss concurrent calls and distributed deployment.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use token bucket or sliding window; ensure atomic updates."
       ]
     },
     {
       "id": "flipkart-th-1",
       "type": "theory",
-      "title": "How would you design a URL shortener like those used at Flipkart?",
-      "difficulty": "Medium",
-      "topic": "System Design",
-      "prompt": "Walk through requirements, API, data model, hashing/encoding, scale (reads vs writes), and how you handle collisions and analytics.",
+      "title": "Design a task scheduler",
+      "difficulty": "Hard",
+      "topic": "Machine Coding / LLD",
+      "prompt": "Design a worker-based task scheduler that queues jobs when all workers are busy.",
       "keyPoints": [
-        "Clarify functional vs non-functional requirements",
-        "Base62 encoding of a unique id",
-        "Cache hot URLs, shard by key",
-        "301 vs 302 redirect tradeoff"
+        "Worker pool",
+        "queue policy",
+        "task states",
+        "concurrency",
+        "retries",
+        "graceful shutdown"
       ],
-      "modelAnswer": "Start with create/redirect APIs and a mapping of shortCode -> longUrl. Generate unique IDs (Snowflake or DB sequence) and encode in Base62. Put a cache in front of the DB for hot keys, replicate for read-heavy traffic, and store analytics asynchronously. Handle collisions by retrying with a new id."
+      "modelAnswer": "Use a worker pool with a thread-safe queue and explicit task lifecycle. Define scheduling and failure policies, expose metrics, and support graceful shutdown."
     },
     {
       "id": "flipkart-th-2",
       "type": "theory",
-      "title": "Explain REST vs GraphQL",
-      "difficulty": "Easy",
-      "topic": "Backend",
-      "prompt": "When would you pick REST, and when GraphQL, in a large product company?",
+      "title": "Design a gym slot booking system (Flipfit)",
+      "difficulty": "Medium",
+      "topic": "Machine Coding / LLD",
+      "prompt": "Design a gym discovery and slot booking system supporting assign, approve and cancel workflows.",
       "keyPoints": [
-        "REST is resource-oriented and cache-friendly",
-        "GraphQL reduces over/under fetching",
-        "GraphQL needs query cost limits"
+        "Gym/slot/user/booking entities",
+        "capacity",
+        "concurrency",
+        "cancellation",
+        "extensibility"
       ],
-      "modelAnswer": "REST fits public APIs, HTTP caching, and simple CRUD. GraphQL fits complex client views that need nested data without multiple round trips. At scale you still version carefully, add persisted queries, and protect the graph with depth/cost limits."
+      "modelAnswer": "Model gyms, slots, users and bookings separately. Enforce capacity atomically, define booking states and cancellation rules, and keep APIs and services modular."
     },
     {
       "id": "flipkart-th-3",
       "type": "theory",
-      "title": "CAP theorem in interviews",
+      "title": "Design an IRCTC-like reservation system",
       "difficulty": "Hard",
-      "topic": "Distributed Systems",
-      "prompt": "Explain CAP and give a real example of CP vs AP systems.",
+      "topic": "LLD / System Design",
+      "prompt": "Design train search, seat availability, booking, payment and cancellation.",
       "keyPoints": [
-        "Network partitions force a consistency vs availability choice",
-        "CP example: ZooKeeper, etcd",
-        "AP example: Dynamo-style stores with eventual consistency"
+        "Seat inventory",
+        "temporary holds",
+        "payment consistency",
+        "concurrency",
+        "waitlist"
       ],
-      "modelAnswer": "During a partition you cannot have both linearizable consistency and full availability. CP systems refuse some requests to stay consistent. AP systems keep serving and reconcile later. Most product systems mix both: strong consistency for payments, eventual for feeds."
+      "modelAnswer": "Search schedules separately from inventory. Hold seats with expiry, confirm after payment, and use idempotent workflows and compensating actions for failures."
+    },
+    {
+      "id": "flipkart-th-4",
+      "type": "theory",
+      "title": "Design an airport management system",
+      "difficulty": "Medium",
+      "topic": "LLD",
+      "prompt": "Model flights, gates, schedules, passengers and operational status updates.",
+      "keyPoints": [
+        "Entities",
+        "scheduling conflicts",
+        "gate allocation",
+        "status transitions"
+      ],
+      "modelAnswer": "Represent flights and gates as domain entities, validate overlapping allocations, and isolate scheduling rules in services."
+    },
+    {
+      "id": "flipkart-th-5",
+      "type": "theory",
+      "title": "Design a food delivery order workflow",
+      "difficulty": "Medium",
+      "topic": "LLD",
+      "prompt": "Support place, assign, pick up, deliver and cancel operations for food orders.",
+      "keyPoints": [
+        "Order states",
+        "restaurant/driver assignment",
+        "events",
+        "cancellation rules"
+      ],
+      "modelAnswer": "Use explicit order states and validated transitions. Publish events for assignment and delivery, and make state changes idempotent."
+    },
+    {
+      "id": "flipkart-th-6",
+      "type": "theory",
+      "title": "Design a distributed job scheduler",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "Schedule jobs across workers while handling retries, worker failure and duplicate execution.",
+      "keyPoints": [
+        "Durable queue",
+        "leases",
+        "retries",
+        "idempotency",
+        "partitioning"
+      ],
+      "modelAnswer": "Persist jobs and lease them to workers. Use heartbeats and expiry for recovery, bounded retries with backoff, and idempotent handlers."
+    },
+    {
+      "id": "flipkart-th-7",
+      "type": "theory",
+      "title": "Design a rate limiter",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Design a distributed API rate limiter for users and endpoints.",
+      "keyPoints": [
+        "Token bucket",
+        "sliding window",
+        "atomic counters",
+        "hot keys",
+        "failure mode"
+      ],
+      "modelAnswer": "Choose token bucket for burst tolerance or sliding windows for strict limits. Store counters atomically and define behavior when the limiter store is unavailable."
+    },
+    {
+      "id": "flipkart-th-8",
+      "type": "theory",
+      "title": "Design an e-commerce product catalogue",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Design product, category, search and inventory read APIs for a large marketplace.",
+      "keyPoints": [
+        "Catalogue schema",
+        "search index",
+        "cache",
+        "inventory freshness",
+        "pagination"
+      ],
+      "modelAnswer": "Separate catalogue metadata from inventory. Index searchable fields, cache popular product pages and use cursor pagination; avoid treating cached stock as authoritative."
+    },
+    {
+      "id": "flipkart-th-9",
+      "type": "theory",
+      "title": "Design an inventory reservation service",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "Prevent overselling when many buyers attempt to purchase the same stock.",
+      "keyPoints": [
+        "Atomic decrement",
+        "reservation expiry",
+        "idempotency",
+        "reconciliation"
+      ],
+      "modelAnswer": "Use atomic conditional updates or inventory reservations with expiry. Confirm on payment, release on timeout and reconcile reservations asynchronously."
+    },
+    {
+      "id": "flipkart-th-10",
+      "type": "theory",
+      "title": "Design a flash-sale system",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "Handle a large traffic spike for a limited-stock sale.",
+      "keyPoints": [
+        "Queueing",
+        "admission control",
+        "inventory correctness",
+        "cache",
+        "abuse controls"
+      ],
+      "modelAnswer": "Use a waiting room and rate limits, cache product details, and serialize or atomically allocate scarce inventory. Make checkout idempotent and monitor queue depth."
+    },
+    {
+      "id": "flipkart-th-11",
+      "type": "theory",
+      "title": "Design an order tracking system",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Track order lifecycle from placement to delivery with customer-facing updates.",
+      "keyPoints": [
+        "State machine",
+        "event stream",
+        "location updates",
+        "notification",
+        "eventual consistency"
+      ],
+      "modelAnswer": "Persist authoritative order state and publish lifecycle events. Consumers update tracking views and notifications; tolerate duplicate and out-of-order events."
+    },
+    {
+      "id": "flipkart-th-12",
+      "type": "theory",
+      "title": "Design a search autocomplete service",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Provide low-latency suggestions while users type product queries.",
+      "keyPoints": [
+        "Trie/prefix index",
+        "popularity",
+        "freshness",
+        "cache",
+        "typo handling"
+      ],
+      "modelAnswer": "Use a prefix index or search engine completion suggester, rank by relevance and popularity, cache hot prefixes and refresh suggestions from query logs."
+    },
+    {
+      "id": "flipkart-th-13",
+      "type": "theory",
+      "title": "Design a product recommendation service",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "Recommend products using browsing, purchase and catalogue signals.",
+      "keyPoints": [
+        "Candidate generation",
+        "ranking",
+        "feedback",
+        "cold start",
+        "evaluation"
+      ],
+      "modelAnswer": "Generate candidates from collaborative and content signals, rank them using user/context features, handle cold-start users with popular or contextual items, and evaluate offline and online."
+    },
+    {
+      "id": "flipkart-th-14",
+      "type": "theory",
+      "title": "Design a shopping cart service",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Support cart add, update, remove, merge and checkout across devices.",
+      "keyPoints": [
+        "Cart ownership",
+        "persistence",
+        "concurrency",
+        "price/stock validation",
+        "idempotency"
+      ],
+      "modelAnswer": "Persist carts by user or anonymous session, use versioning for concurrent updates, and revalidate price and stock at checkout."
+    },
+    {
+      "id": "flipkart-th-15",
+      "type": "theory",
+      "title": "Design a payment workflow",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "Process payments reliably across gateway callbacks, retries and refunds.",
+      "keyPoints": [
+        "Idempotency",
+        "payment state machine",
+        "webhook verification",
+        "reconciliation"
+      ],
+      "modelAnswer": "Use idempotency keys and a durable payment state machine. Verify gateway callbacks, handle duplicate/out-of-order webhooks and reconcile against gateway settlement reports."
+    },
+    {
+      "id": "flipkart-th-16",
+      "type": "theory",
+      "title": "Explain the Flipkart SDE interview structure",
+      "difficulty": "Medium",
+      "topic": "Interview Process",
+      "prompt": "Summarize the phases and technical rounds described in Flipkart's published SDE preparation guide.",
+      "keyPoints": [
+        "Exploratory discussion",
+        "phone screening/product thinking",
+        "machine coding",
+        "PS/DS",
+        "design",
+        "team/culture fit"
+      ],
+      "modelAnswer": "Flipkart's published guide describes exploratory and phone-screening phases followed by machine coding, problem solving/data structures, design, team fitment and culture fitment. Actual processes may vary by role and hiring cycle."
+    },
+    {
+      "id": "flipkart-th-17",
+      "type": "theory",
+      "title": "How should you approach a machine-coding round?",
+      "difficulty": "Medium",
+      "topic": "Interview Strategy",
+      "prompt": "Explain the steps you would take when given a broad machine-coding problem.",
+      "keyPoints": [
+        "Clarify requirements",
+        "identify entities",
+        "design APIs",
+        "implement core flows",
+        "test edge cases"
+      ],
+      "modelAnswer": "Clarify scope and constraints first, sketch entities and interfaces, implement the core workflow in modular code, and reserve time to run normal and edge-case tests."
+    },
+    {
+      "id": "flipkart-th-18",
+      "type": "theory",
+      "title": "How do you explain your machine-coding solution?",
+      "difficulty": "Medium",
+      "topic": "Interview Strategy",
+      "prompt": "Describe how to defend your implementation in a post-coding evaluation.",
+      "keyPoints": [
+        "Walk through flows",
+        "justify abstractions",
+        "discuss trade-offs",
+        "identify gaps"
+      ],
+      "modelAnswer": "Demonstrate key flows with test cases, explain why the classes and interfaces exist, discuss concurrency and failure handling, and acknowledge deliberate trade-offs."
+    },
+    {
+      "id": "flipkart-th-19",
+      "type": "theory",
+      "title": "Explain OOP principles with an example",
+      "difficulty": "Easy",
+      "topic": "OOP",
+      "prompt": "Explain encapsulation, abstraction, inheritance and polymorphism using a booking domain.",
+      "keyPoints": [
+        "Encapsulation",
+        "abstraction",
+        "inheritance",
+        "polymorphism"
+      ],
+      "modelAnswer": "Encapsulation protects booking state, abstraction exposes booking operations, inheritance can model specialized users where justified, and polymorphism supports interchangeable payment or notification strategies."
+    },
+    {
+      "id": "flipkart-th-20",
+      "type": "theory",
+      "title": "Explain SOLID principles",
+      "difficulty": "Medium",
+      "topic": "OOP",
+      "prompt": "Describe the five SOLID principles and how they improve maintainability.",
+      "keyPoints": [
+        "Single responsibility",
+        "open/closed",
+        "Liskov substitution",
+        "interface segregation",
+        "dependency inversion"
+      ],
+      "modelAnswer": "SOLID encourages focused classes, extension without risky modification, substitutable abstractions, small interfaces and dependencies on abstractions. Apply pragmatically rather than creating unnecessary layers."
+    },
+    {
+      "id": "flipkart-th-21",
+      "type": "theory",
+      "title": "Explain database transactions and isolation",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "prompt": "Explain ACID and common transaction isolation anomalies.",
+      "keyPoints": [
+        "Atomicity",
+        "consistency",
+        "isolation",
+        "durability",
+        "dirty/non-repeatable/phantom reads"
+      ],
+      "modelAnswer": "ACID describes transaction guarantees. Isolation levels trade concurrency against anomalies; select the required level and use constraints or locking for critical inventory operations."
+    },
+    {
+      "id": "flipkart-th-22",
+      "type": "theory",
+      "title": "How would you prevent overselling inventory?",
+      "difficulty": "Hard",
+      "topic": "Databases / System Design",
+      "prompt": "Explain how to guarantee that stock does not become negative under concurrent checkout.",
+      "keyPoints": [
+        "Atomic conditional update",
+        "reservation",
+        "transaction",
+        "idempotency"
+      ],
+      "modelAnswer": "Use an atomic update such as decrement only where available quantity is sufficient, or create expiring reservations. Make retries idempotent and reconcile abandoned holds."
+    },
+    {
+      "id": "flipkart-th-23",
+      "type": "theory",
+      "title": "Explain indexing and query optimization",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "prompt": "How would you diagnose and optimize a slow SQL query?",
+      "keyPoints": [
+        "Execution plan",
+        "selectivity",
+        "composite indexes",
+        "avoiding N+1",
+        "pagination"
+      ],
+      "modelAnswer": "Inspect the execution plan, identify scans and expensive joins, add indexes aligned with predicates and ordering, avoid N+1 access and paginate large result sets."
+    },
+    {
+      "id": "flipkart-th-24",
+      "type": "theory",
+      "title": "Explain hashing and collision handling",
+      "difficulty": "Easy",
+      "topic": "DSA Fundamentals",
+      "prompt": "Explain how hash tables map keys to buckets and handle collisions.",
+      "keyPoints": [
+        "Hash function",
+        "bucket",
+        "chaining/open addressing",
+        "load factor",
+        "resizing"
+      ],
+      "modelAnswer": "A hash function maps keys to bucket positions. Collisions can be handled by chaining or probing; resizing controls load factor and preserves expected lookup performance."
+    },
+    {
+      "id": "flipkart-th-25",
+      "type": "theory",
+      "title": "Explain heap sort",
+      "difficulty": "Medium",
+      "topic": "DSA Fundamentals",
+      "prompt": "Explain heap sort and analyze its time and space complexity.",
+      "keyPoints": [
+        "Build heap",
+        "extract max/min",
+        "O(n log n)",
+        "in-place"
+      ],
+      "modelAnswer": "Build a heap in O(n), repeatedly move the root to its final position and restore the heap in O(log n), yielding O(n log n) time and O(1) auxiliary space for in-place heap sort."
+    },
+    {
+      "id": "flipkart-th-26",
+      "type": "theory",
+      "title": "Explain event bubbling in JavaScript",
+      "difficulty": "Easy",
+      "topic": "JavaScript",
+      "prompt": "Describe event propagation and how event delegation works.",
+      "keyPoints": [
+        "Capture",
+        "target",
+        "bubble",
+        "delegation",
+        "stopPropagation"
+      ],
+      "modelAnswer": "An event can travel through capture, target and bubbling phases. Delegation attaches one handler to a parent and inspects the target, reducing per-child listeners."
+    },
+    {
+      "id": "flipkart-th-27",
+      "type": "theory",
+      "title": "Explain the JavaScript event loop",
+      "difficulty": "Medium",
+      "topic": "JavaScript",
+      "prompt": "Describe the call stack, task queue and microtask queue.",
+      "keyPoints": [
+        "Call stack",
+        "task/macrotask",
+        "microtask",
+        "promise callbacks"
+      ],
+      "modelAnswer": "Synchronous code runs on the stack; queued tasks run when it clears, with microtasks such as promise callbacks processed before the next task."
+    },
+    {
+      "id": "flipkart-th-28",
+      "type": "theory",
+      "title": "Explain promises and async/await",
+      "difficulty": "Medium",
+      "topic": "JavaScript",
+      "prompt": "How do promises represent asynchronous work, and how does async/await simplify control flow?",
+      "keyPoints": [
+        "Pending/fulfilled/rejected",
+        "then/catch",
+        "await",
+        "error handling"
+      ],
+      "modelAnswer": "A promise settles once as fulfilled or rejected. Async/await provides sequential-looking syntax; use try/catch and handle concurrent independent work with Promise.all where appropriate."
+    },
+    {
+      "id": "flipkart-th-29",
+      "type": "theory",
+      "title": "Explain closures and hoisting",
+      "difficulty": "Medium",
+      "topic": "JavaScript",
+      "prompt": "Explain lexical closures and JavaScript hoisting, including let/const temporal dead zone.",
+      "keyPoints": [
+        "Lexical environment",
+        "retained variables",
+        "var",
+        "let/const",
+        "temporal dead zone"
+      ],
+      "modelAnswer": "A closure retains access to its lexical scope after the outer function returns. Declarations are processed before execution; let and const are inaccessible before initialization due to the temporal dead zone."
+    },
+    {
+      "id": "flipkart-th-30",
+      "type": "theory",
+      "title": "How do you investigate a production latency spike?",
+      "difficulty": "Medium",
+      "topic": "Reliability / Observability",
+      "prompt": "p99 latency rises after a deployment. Describe your investigation and mitigation.",
+      "keyPoints": [
+        "Compare percentiles",
+        "traces/logs/metrics",
+        "dependency saturation",
+        "rollback",
+        "prevention"
+      ],
+      "modelAnswer": "Compare affected endpoints and regions, inspect traces and resource saturation, correlate with the deployment, mitigate through rollback or capacity, then add tests and alerts."
     }
   ]
 }

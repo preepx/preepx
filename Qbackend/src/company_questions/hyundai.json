@@ -5,7 +5,547 @@
     {
       "id": "hyundai-mcq-1",
       "type": "mcq",
-      "title": "Time complexity of binary search",
+      "title": "Which OOP concept allows one interface to represent different underlying forms?",
+      "difficulty": "Easy",
+      "topic": "Java / OOP",
+      "options": [
+        "Encapsulation",
+        "Polymorphism",
+        "Compilation",
+        "Serialization"
+      ],
+      "answer": 1,
+      "explanation": "Polymorphism lets implementations be substituted behind a common contract."
+    },
+    {
+      "id": "hyundai-mcq-2",
+      "type": "mcq",
+      "title": "Which Java keyword prevents a method from being overridden?",
+      "difficulty": "Easy",
+      "topic": "Java",
+      "options": [
+        "static",
+        "final",
+        "volatile",
+        "transient"
+      ],
+      "answer": 1,
+      "explanation": "A final method cannot be overridden by subclasses."
+    },
+    {
+      "id": "hyundai-mcq-3",
+      "type": "mcq",
+      "title": "Which collection preserves insertion order and allows duplicates?",
+      "difficulty": "Easy",
+      "topic": "Java Collections",
+      "options": [
+        "HashSet",
+        "TreeSet",
+        "ArrayList",
+        "HashMap"
+      ],
+      "answer": 2,
+      "explanation": "ArrayList preserves order and permits duplicate elements."
+    },
+    {
+      "id": "hyundai-mcq-4",
+      "type": "mcq",
+      "title": "Which Java collection is designed for unique elements?",
+      "difficulty": "Easy",
+      "topic": "Java Collections",
+      "options": [
+        "ArrayList",
+        "LinkedList",
+        "HashSet",
+        "PriorityQueue"
+      ],
+      "answer": 2,
+      "explanation": "A HashSet stores unique elements, using hashing for average constant-time operations."
+    },
+    {
+      "id": "hyundai-mcq-5",
+      "type": "mcq",
+      "title": "What is the main purpose of the Java Virtual Machine?",
+      "difficulty": "Easy",
+      "topic": "Java",
+      "options": [
+        "Compile SQL",
+        "Execute Java bytecode",
+        "Manage Git branches",
+        "Render HTML"
+      ],
+      "answer": 1,
+      "explanation": "The JVM executes bytecode and provides runtime services such as memory management."
+    },
+    {
+      "id": "hyundai-mcq-6",
+      "type": "mcq",
+      "title": "Which feature automatically reclaims unreachable objects in Java?",
+      "difficulty": "Easy",
+      "topic": "Java",
+      "options": [
+        "Garbage collection",
+        "Method overloading",
+        "Reflection",
+        "Serialization"
+      ],
+      "answer": 0,
+      "explanation": "The garbage collector reclaims heap objects that are no longer reachable."
+    },
+    {
+      "id": "hyundai-mcq-7",
+      "type": "mcq",
+      "title": "What does the synchronized keyword provide in Java?",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "options": [
+        "Database indexing",
+        "Mutual exclusion / monitor locking",
+        "Network encryption",
+        "Object serialization"
+      ],
+      "answer": 1,
+      "explanation": "Synchronized blocks or methods coordinate access using an object's monitor."
+    },
+    {
+      "id": "hyundai-mcq-8",
+      "type": "mcq",
+      "title": "Which Java type is immutable?",
+      "difficulty": "Easy",
+      "topic": "Java",
+      "options": [
+        "String",
+        "StringBuilder",
+        "ArrayList",
+        "HashMap"
+      ],
+      "answer": 0,
+      "explanation": "String objects cannot be changed after creation; operations produce new strings."
+    },
+    {
+      "id": "hyundai-mcq-9",
+      "type": "mcq",
+      "title": "What is method overloading?",
+      "difficulty": "Easy",
+      "topic": "Java / OOP",
+      "options": [
+        "Same method name with different parameter lists",
+        "Same signature in subclass",
+        "Changing a variable type at runtime",
+        "Hiding a field"
+      ],
+      "answer": 0,
+      "explanation": "Overloading resolves methods using different parameter lists at compile time."
+    },
+    {
+      "id": "hyundai-mcq-10",
+      "type": "mcq",
+      "title": "What is method overriding?",
+      "difficulty": "Easy",
+      "topic": "Java / OOP",
+      "options": [
+        "Defining same method signature in a subclass",
+        "Creating two constructors",
+        "Changing a method's local variable",
+        "Calling a static method"
+      ],
+      "answer": 0,
+      "explanation": "Overriding supplies subclass-specific behavior for an inherited method."
+    },
+    {
+      "id": "hyundai-mcq-11",
+      "type": "mcq",
+      "title": "Which Spring annotation marks a class as a REST controller?",
+      "difficulty": "Easy",
+      "topic": "Spring Boot",
+      "options": [
+        "@Service",
+        "@Repository",
+        "@RestController",
+        "@Entity"
+      ],
+      "answer": 2,
+      "explanation": "RestController combines controller semantics with response-body serialization."
+    },
+    {
+      "id": "hyundai-mcq-12",
+      "type": "mcq",
+      "title": "What is dependency injection in Spring?",
+      "difficulty": "Easy",
+      "topic": "Spring Boot",
+      "options": [
+        "A way to create database indexes",
+        "Providing an object's dependencies from outside",
+        "A Java loop construct",
+        "A logging format"
+      ],
+      "answer": 1,
+      "explanation": "The container creates and wires dependencies rather than classes constructing them directly."
+    },
+    {
+      "id": "hyundai-mcq-13",
+      "type": "mcq",
+      "title": "Which annotation maps a class to a database table in JPA?",
+      "difficulty": "Easy",
+      "topic": "Spring / JPA",
+      "options": [
+        "@Entity",
+        "@Autowired",
+        "@Bean",
+        "@Transactional"
+      ],
+      "answer": 0,
+      "explanation": "Entity marks a persistent JPA domain type."
+    },
+    {
+      "id": "hyundai-mcq-14",
+      "type": "mcq",
+      "title": "What does @Transactional typically provide?",
+      "difficulty": "Medium",
+      "topic": "Spring / JPA",
+      "options": [
+        "Transaction boundary management",
+        "HTTP compression",
+        "Thread creation",
+        "API documentation"
+      ],
+      "answer": 0,
+      "explanation": "It lets Spring manage transaction boundaries around method execution."
+    },
+    {
+      "id": "hyundai-mcq-15",
+      "type": "mcq",
+      "title": "Which Spring component is intended for business logic?",
+      "difficulty": "Easy",
+      "topic": "Spring Boot",
+      "options": [
+        "@Controller",
+        "@Service",
+        "@ConfigurationProperties",
+        "@RequestMapping"
+      ],
+      "answer": 1,
+      "explanation": "Service classes commonly hold application/business logic."
+    },
+    {
+      "id": "hyundai-mcq-16",
+      "type": "mcq",
+      "title": "What is the purpose of a DTO?",
+      "difficulty": "Easy",
+      "topic": "Backend Design",
+      "options": [
+        "Represent data crossing an application boundary",
+        "Replace the database",
+        "Start a thread",
+        "Encrypt passwords automatically"
+      ],
+      "answer": 0,
+      "explanation": "DTOs shape data exchanged between layers or APIs without exposing persistence entities directly."
+    },
+    {
+      "id": "hyundai-mcq-17",
+      "type": "mcq",
+      "title": "Which SQL command removes selected rows while retaining the table definition?",
+      "difficulty": "Easy",
+      "topic": "SQL",
+      "options": [
+        "DROP TABLE",
+        "DELETE",
+        "ALTER TABLE",
+        "CREATE INDEX"
+      ],
+      "answer": 1,
+      "explanation": "DELETE removes rows and can use a WHERE clause."
+    },
+    {
+      "id": "hyundai-mcq-18",
+      "type": "mcq",
+      "title": "Which SQL join returns only rows with matching keys in both tables?",
+      "difficulty": "Easy",
+      "topic": "SQL",
+      "options": [
+        "LEFT JOIN",
+        "RIGHT JOIN",
+        "INNER JOIN",
+        "FULL OUTER JOIN"
+      ],
+      "answer": 2,
+      "explanation": "INNER JOIN returns rows satisfying the join condition on both sides."
+    },
+    {
+      "id": "hyundai-mcq-19",
+      "type": "mcq",
+      "title": "What is a foreign key used for?",
+      "difficulty": "Easy",
+      "topic": "DBMS",
+      "options": [
+        "Enforce referential integrity",
+        "Encrypt a column",
+        "Sort a table physically",
+        "Create a stored procedure"
+      ],
+      "answer": 0,
+      "explanation": "A foreign key constrains references to a candidate/primary key in another or the same table."
+    },
+    {
+      "id": "hyundai-mcq-20",
+      "type": "mcq",
+      "title": "Which normal form primarily removes partial dependency on a composite key?",
+      "difficulty": "Medium",
+      "topic": "DBMS",
+      "options": [
+        "1NF",
+        "2NF",
+        "3NF",
+        "BCNF only"
+      ],
+      "answer": 1,
+      "explanation": "Second normal form requires 1NF and no non-key attribute depending on only part of a candidate key."
+    },
+    {
+      "id": "hyundai-mcq-21",
+      "type": "mcq",
+      "title": "What does ACID stand for?",
+      "difficulty": "Easy",
+      "topic": "DBMS",
+      "options": [
+        "Atomicity, Consistency, Isolation, Durability",
+        "Availability, Caching, Indexing, Distribution",
+        "Access, Control, Integrity, Data",
+        "Atomicity, Concurrency, Indexes, Durability"
+      ],
+      "answer": 0,
+      "explanation": "ACID describes core transaction properties."
+    },
+    {
+      "id": "hyundai-mcq-22",
+      "type": "mcq",
+      "title": "Which index structure is commonly used by relational databases for range queries?",
+      "difficulty": "Medium",
+      "topic": "DBMS",
+      "options": [
+        "B-tree / B+ tree",
+        "Stack",
+        "Queue",
+        "Bloom filter only"
+      ],
+      "answer": 0,
+      "explanation": "B-tree variants maintain sorted keys and support efficient range scans."
+    },
+    {
+      "id": "hyundai-mcq-23",
+      "type": "mcq",
+      "title": "Which HTTP status code usually indicates successful resource creation?",
+      "difficulty": "Easy",
+      "topic": "Web / API",
+      "options": [
+        "200",
+        "201",
+        "204",
+        "404"
+      ],
+      "answer": 1,
+      "explanation": "201 Created commonly signals successful creation of a resource."
+    },
+    {
+      "id": "hyundai-mcq-24",
+      "type": "mcq",
+      "title": "Which HTTP method is conventionally safe and read-only?",
+      "difficulty": "Easy",
+      "topic": "Web / API",
+      "options": [
+        "POST",
+        "DELETE",
+        "GET",
+        "PATCH"
+      ],
+      "answer": 2,
+      "explanation": "GET is defined as a safe method and should not request state changes."
+    },
+    {
+      "id": "hyundai-mcq-25",
+      "type": "mcq",
+      "title": "What is CORS used for in browsers?",
+      "difficulty": "Medium",
+      "topic": "Web / API",
+      "options": [
+        "Control cross-origin access to resources",
+        "Encrypt cookies",
+        "Compress JSON",
+        "Schedule background jobs"
+      ],
+      "answer": 0,
+      "explanation": "CORS is a browser-enforced mechanism based on server response headers for cross-origin requests."
+    },
+    {
+      "id": "hyundai-mcq-26",
+      "type": "mcq",
+      "title": "What is JWT commonly used for?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "Represent signed claims for authentication/authorization",
+        "Store relational tables",
+        "Compile Java",
+        "Replace TLS"
+      ],
+      "answer": 0,
+      "explanation": "JWTs carry claims and can be signed; secure validation and storage are still required."
+    },
+    {
+      "id": "hyundai-mcq-27",
+      "type": "mcq",
+      "title": "Why should passwords be hashed with a password-hashing algorithm?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "To make recovery easy",
+        "To slow offline guessing and avoid storing plaintext",
+        "To reduce API latency",
+        "To make passwords reversible"
+      ],
+      "answer": 1,
+      "explanation": "A salted, deliberately expensive password hash such as Argon2id or bcrypt helps resist offline cracking."
+    },
+    {
+      "id": "hyundai-mcq-28",
+      "type": "mcq",
+      "title": "Which protocol is commonly used for reliable, ordered byte-stream communication?",
+      "difficulty": "Easy",
+      "topic": "Networking",
+      "options": [
+        "UDP",
+        "TCP",
+        "ICMP",
+        "ARP"
+      ],
+      "answer": 1,
+      "explanation": "TCP provides reliable ordered delivery over a connection."
+    },
+    {
+      "id": "hyundai-mcq-29",
+      "type": "mcq",
+      "title": "What does DNS do?",
+      "difficulty": "Easy",
+      "topic": "Networking",
+      "options": [
+        "Maps domain names to records such as IP addresses",
+        "Encrypts HTTP",
+        "Allocates RAM",
+        "Schedules processes"
+      ],
+      "answer": 0,
+      "explanation": "DNS resolves names to resource records, commonly including IP addresses."
+    },
+    {
+      "id": "hyundai-mcq-30",
+      "type": "mcq",
+      "title": "Which OS concept lets multiple processes appear to run concurrently on one CPU core?",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "options": [
+        "Time slicing / scheduling",
+        "RAID",
+        "Paging only",
+        "DNS caching"
+      ],
+      "answer": 0,
+      "explanation": "The scheduler switches CPU execution among runnable tasks."
+    },
+    {
+      "id": "hyundai-mcq-31",
+      "type": "mcq",
+      "title": "What is a context switch?",
+      "difficulty": "Easy",
+      "topic": "Operating Systems",
+      "options": [
+        "Saving and restoring execution state when switching tasks",
+        "Converting source code to bytecode",
+        "Moving rows between tables",
+        "Opening a TCP port"
+      ],
+      "answer": 0,
+      "explanation": "The OS saves one task's state and restores another's so execution can switch."
+    },
+    {
+      "id": "hyundai-mcq-32",
+      "type": "mcq",
+      "title": "Which condition is required for deadlock?",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "options": [
+        "Circular wait",
+        "Cache hit",
+        "Garbage collection",
+        "DNS resolution"
+      ],
+      "answer": 0,
+      "explanation": "Circular wait is one of the four Coffman conditions."
+    },
+    {
+      "id": "hyundai-mcq-33",
+      "type": "mcq",
+      "title": "What is a race condition?",
+      "difficulty": "Easy",
+      "topic": "Concurrency",
+      "options": [
+        "Result depends on timing of concurrent operations",
+        "A slow SQL query",
+        "A compiler warning",
+        "A network address"
+      ],
+      "answer": 0,
+      "explanation": "Unsynchronized interleavings can produce timing-dependent incorrect results."
+    },
+    {
+      "id": "hyundai-mcq-34",
+      "type": "mcq",
+      "title": "Which data structure is typically used to implement a FIFO queue?",
+      "difficulty": "Easy",
+      "topic": "Data Structures",
+      "options": [
+        "Stack",
+        "Queue",
+        "Heap",
+        "Trie"
+      ],
+      "answer": 1,
+      "explanation": "A queue removes elements in first-in, first-out order."
+    },
+    {
+      "id": "hyundai-mcq-35",
+      "type": "mcq",
+      "title": "Which algorithm finds shortest paths in an unweighted graph?",
+      "difficulty": "Easy",
+      "topic": "DSA",
+      "options": [
+        "DFS",
+        "BFS",
+        "Kruskal",
+        "Quick sort"
+      ],
+      "answer": 1,
+      "explanation": "BFS explores vertices in increasing edge-distance order."
+    },
+    {
+      "id": "hyundai-mcq-36",
+      "type": "mcq",
+      "title": "What is the average lookup complexity of a hash map?",
+      "difficulty": "Easy",
+      "topic": "DSA",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "answer": 0,
+      "explanation": "Average lookup is constant time with a well-behaved hash distribution."
+    },
+    {
+      "id": "hyundai-mcq-37",
+      "type": "mcq",
+      "title": "What is the time complexity of binary search?",
       "difficulty": "Easy",
       "topic": "DSA",
       "options": [
@@ -15,37 +555,202 @@
         "O(1)"
       ],
       "answer": 1,
-      "explanation": "Binary search halves the search space each step, so it runs in O(log n)."
+      "explanation": "Binary search halves the candidate range at each step."
     },
     {
-      "id": "hyundai-mcq-2",
+      "id": "hyundai-mcq-38",
       "type": "mcq",
-      "title": "Which data structure is best for LRU cache?",
+      "title": "Which sorting algorithm guarantees O(n log n) worst-case time and is stable in its standard form?",
       "difficulty": "Medium",
-      "topic": "System Design",
+      "topic": "DSA",
       "options": [
-        "Array + HashMap",
-        "HashMap + Doubly Linked List",
-        "Binary Heap",
-        "Stack only"
-      ],
-      "answer": 1,
-      "explanation": "An LRU cache needs O(1) get/put. HashMap plus a doubly linked list supports both."
-    },
-    {
-      "id": "hyundai-mcq-3",
-      "type": "mcq",
-      "title": "HTTP 429 typically means",
-      "difficulty": "Easy",
-      "topic": "Web",
-      "options": [
-        "Unauthorized",
-        "Not Found",
-        "Too Many Requests",
-        "Gateway Timeout"
+        "Quicksort",
+        "Heapsort",
+        "Merge sort",
+        "Selection sort"
       ],
       "answer": 2,
-      "explanation": "429 Too Many Requests is returned when rate limits are exceeded."
+      "explanation": "Merge sort is stable when implemented with stable merging and has O(n log n) worst-case time."
+    },
+    {
+      "id": "hyundai-mcq-39",
+      "type": "mcq",
+      "title": "What does a primary key guarantee?",
+      "difficulty": "Easy",
+      "topic": "DBMS",
+      "options": [
+        "Unique, non-null row identity",
+        "Encrypted data",
+        "Sorted insertion order",
+        "Automatic backup"
+      ],
+      "answer": 0,
+      "explanation": "A primary key uniquely identifies each row and cannot be null."
+    },
+    {
+      "id": "hyundai-mcq-40",
+      "type": "mcq",
+      "title": "What is the purpose of an API gateway in a microservices architecture?",
+      "difficulty": "Medium",
+      "topic": "Microservices",
+      "options": [
+        "Single entry point for routing and cross-cutting concerns",
+        "Replace all services",
+        "Store all business data",
+        "Compile services"
+      ],
+      "answer": 0,
+      "explanation": "An API gateway can route requests and centralize concerns such as auth, throttling and observability."
+    },
+    {
+      "id": "hyundai-mcq-41",
+      "type": "mcq",
+      "title": "What is service discovery used for?",
+      "difficulty": "Medium",
+      "topic": "Microservices",
+      "options": [
+        "Find healthy service instances dynamically",
+        "Compress database files",
+        "Generate passwords",
+        "Replace HTTP"
+      ],
+      "answer": 0,
+      "explanation": "Service discovery lets clients or gateways locate available instances as they scale or move."
+    },
+    {
+      "id": "hyundai-mcq-42",
+      "type": "mcq",
+      "title": "What is the main benefit of a message broker?",
+      "difficulty": "Easy",
+      "topic": "Microservices",
+      "options": [
+        "Decouple producers and consumers asynchronously",
+        "Guarantee zero failures",
+        "Replace transactions everywhere",
+        "Make every request synchronous"
+      ],
+      "answer": 0,
+      "explanation": "A broker buffers messages and decouples service availability and processing rates."
+    },
+    {
+      "id": "hyundai-mcq-43",
+      "type": "mcq",
+      "title": "Which embedded C qualifier indicates a value may change outside normal program flow?",
+      "difficulty": "Medium",
+      "topic": "Embedded C",
+      "options": [
+        "const",
+        "volatile",
+        "static",
+        "register"
+      ],
+      "answer": 1,
+      "explanation": "Volatile tells the compiler not to assume the value is unchanged between accesses, often for memory-mapped registers or ISR-shared state."
+    },
+    {
+      "id": "hyundai-mcq-44",
+      "type": "mcq",
+      "title": "What is an interrupt in embedded systems?",
+      "difficulty": "Easy",
+      "topic": "Embedded Systems",
+      "options": [
+        "Event that causes the CPU to execute an interrupt handler",
+        "A database trigger",
+        "A Java exception only",
+        "A compiler optimization"
+      ],
+      "answer": 0,
+      "explanation": "An interrupt signals an event that temporarily transfers control to an interrupt service routine."
+    },
+    {
+      "id": "hyundai-mcq-45",
+      "type": "mcq",
+      "title": "Which bus is commonly used for short-distance chip-to-chip communication with clock and data lines?",
+      "difficulty": "Easy",
+      "topic": "Embedded Systems",
+      "options": [
+        "SPI",
+        "HTTP",
+        "FTP",
+        "SMTP"
+      ],
+      "answer": 0,
+      "explanation": "SPI commonly uses clock, controller-out/in data, and chip-select signals."
+    },
+    {
+      "id": "hyundai-mcq-46",
+      "type": "mcq",
+      "title": "What does CAN stand for in automotive networking?",
+      "difficulty": "Easy",
+      "topic": "Automotive Software",
+      "options": [
+        "Controller Area Network",
+        "Computer Access Node",
+        "Central Application Number",
+        "Control Address Namespace"
+      ],
+      "answer": 0,
+      "explanation": "CAN is a robust multi-master vehicle network bus used by electronic control units."
+    },
+    {
+      "id": "hyundai-mcq-47",
+      "type": "mcq",
+      "title": "What is an ECU in a vehicle?",
+      "difficulty": "Easy",
+      "topic": "Automotive Software",
+      "options": [
+        "Electronic Control Unit",
+        "Engine Cooling Utility",
+        "External Charging Unit",
+        "Ethernet Control User"
+      ],
+      "answer": 0,
+      "explanation": "An ECU is an embedded controller that manages a vehicle function or subsystem."
+    },
+    {
+      "id": "hyundai-mcq-48",
+      "type": "mcq",
+      "title": "What is the purpose of an RTOS?",
+      "difficulty": "Medium",
+      "topic": "Embedded Systems",
+      "options": [
+        "Provide predictable scheduling and timing behavior",
+        "Run SQL queries",
+        "Render web pages",
+        "Replace firmware"
+      ],
+      "answer": 0,
+      "explanation": "An RTOS provides scheduling and synchronization primitives with timing guarantees suited to real-time tasks."
+    },
+    {
+      "id": "hyundai-mcq-49",
+      "type": "mcq",
+      "title": "What is functional safety in automotive software concerned with?",
+      "difficulty": "Medium",
+      "topic": "Automotive Software",
+      "options": [
+        "Reducing unreasonable risk from hazards caused by malfunctioning behavior",
+        "Improving paint quality",
+        "Increasing infotainment screen size",
+        "Reducing source code lines only"
+      ],
+      "answer": 0,
+      "explanation": "Functional safety addresses hazards arising from malfunctioning electrical/electronic systems; ISO 26262 is a key automotive standard."
+    },
+    {
+      "id": "hyundai-mcq-50",
+      "type": "mcq",
+      "title": "Which standard is specifically associated with automotive functional safety?",
+      "difficulty": "Easy",
+      "topic": "Automotive Software",
+      "options": [
+        "ISO 26262",
+        "ISO 9001 only",
+        "IEEE 802.11",
+        "HTML5"
+      ],
+      "answer": 0,
+      "explanation": "ISO 26262 provides a functional-safety framework for road-vehicle E/E systems."
     },
     {
       "id": "hyundai-code-1",
@@ -53,149 +758,999 @@
       "title": "Two Sum",
       "difficulty": "Easy",
       "topic": "Arrays",
-      "statement": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. Assume exactly one solution exists. This is a common Hyundai screening question.",
+      "statement": "Given an integer array nums and target, return indices of two distinct elements whose sum is target.",
       "examples": [
         {
           "input": "nums = [2,7,11,15], target = 9",
           "output": "[0,1]"
-        },
-        {
-          "input": "nums = [3,2,4], target = 6",
-          "output": "[1,2]"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^4. You may not use the same element twice.",
+      "constraints": "Each input element appears once; exactly one solution exists.",
       "starterCode": {
-        "javascript": "function twoSum(nums, target) {\n  // write your solution\n}\n",
-        "python": "def two_sum(nums, target):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a hashmap from value -> index.",
-        "For each number x, look up target - x."
+        "Use a hash map from value to index."
       ]
     },
     {
       "id": "hyundai-code-2",
       "type": "coding",
-      "title": "Valid Parentheses",
-      "difficulty": "Easy",
-      "topic": "Stack",
-      "statement": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Open brackets must be closed in the correct order.",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Medium",
+      "topic": "Strings",
+      "statement": "Return the length of the longest substring containing no repeated characters.",
       "examples": [
         {
-          "input": "s = \"()\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"()[]{}\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"(]\"",
-          "output": "false"
+          "input": "s = \"abcabcbb\"",
+          "output": "3"
         }
       ],
-      "constraints": "1 <= s.length <= 10^4",
+      "constraints": "0 <= s.length <= 10^5.",
       "starterCode": {
-        "javascript": "function isValid(s) {\n  // write your solution\n}\n",
-        "python": "def is_valid(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a stack.",
-        "Push opening brackets and pop on matching close."
+        "Use a sliding window and last-seen indices."
       ]
     },
     {
       "id": "hyundai-code-3",
       "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
+      "title": "Merge Intervals",
       "difficulty": "Medium",
-      "topic": "Sliding Window",
-      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
+      "topic": "Sorting",
+      "statement": "Merge all overlapping intervals and return the resulting disjoint intervals.",
       "examples": [
         {
-          "input": "s = \"abcabcbb\"",
-          "output": "3"
-        },
-        {
-          "input": "s = \"bbbbb\"",
-          "output": "1"
+          "input": "intervals = [[1,3],[2,6],[8,10]]",
+          "output": "[[1,6],[8,10]]"
         }
       ],
-      "constraints": "0 <= s.length <= 5 * 10^4",
+      "constraints": "1 <= intervals.length <= 10^4.",
       "starterCode": {
-        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}\n",
-        "python": "def length_of_longest_substring(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Sliding window + set/map of last seen index."
+        "Sort by start time, then extend the current interval."
       ]
     },
     {
       "id": "hyundai-code-4",
       "type": "coding",
-      "title": "Merge K Sorted Lists",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "You are given an array of k linked-lists, each sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.",
+      "title": "Number of Islands",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Given a grid of '1' land and '0' water, count connected islands using four-directional adjacency.",
       "examples": [
         {
-          "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
-          "output": "[1,1,2,3,4,4,5,6]"
+          "input": "grid = [[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]",
+          "output": "3"
         }
       ],
-      "constraints": "k == lists.length, 0 <= k <= 10^4",
+      "constraints": "Grid dimensions are at most 300 by 300.",
       "starterCode": {
-        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}\n",
-        "python": "def merge_k_lists(lists):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Min-heap of current heads.",
-        "Divide and conquer merge."
+        "Start BFS/DFS from each unvisited land cell."
+      ]
+    },
+    {
+      "id": "hyundai-code-5",
+      "type": "coding",
+      "title": "Course Schedule",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Given numCourses and prerequisite pairs, determine whether all courses can be completed.",
+      "examples": [
+        {
+          "input": "numCourses = 2, prerequisites = [[1,0]]",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= numCourses <= 2000.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Model prerequisites as a directed graph and detect a cycle."
+      ]
+    },
+    {
+      "id": "hyundai-code-6",
+      "type": "coding",
+      "title": "Course Schedule II",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Return a valid ordering of courses satisfying all prerequisite pairs, or an empty array if impossible.",
+      "examples": [
+        {
+          "input": "numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]",
+          "output": "[0,1,2,3]"
+        }
+      ],
+      "constraints": "A valid answer may be any topological ordering.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use Kahn's algorithm with indegrees."
+      ]
+    },
+    {
+      "id": "hyundai-code-7",
+      "type": "coding",
+      "title": "Meeting Rooms II",
+      "difficulty": "Medium",
+      "topic": "Intervals",
+      "statement": "Given meeting start and end times, return the minimum number of rooms required.",
+      "examples": [
+        {
+          "input": "intervals = [[0,30],[5,10],[15,20]]",
+          "output": "2"
+        }
+      ],
+      "constraints": "Start time is strictly less than end time.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Sort intervals and track active end times in a min-heap."
+      ]
+    },
+    {
+      "id": "hyundai-code-8",
+      "type": "coding",
+      "title": "Kth Largest Element in an Array",
+      "difficulty": "Medium",
+      "topic": "Heaps",
+      "statement": "Return the kth largest element in an unsorted array.",
+      "examples": [
+        {
+          "input": "nums = [3,2,1,5,6,4], k = 2",
+          "output": "5"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Maintain a min-heap of size k or use quickselect."
+      ]
+    },
+    {
+      "id": "hyundai-code-9",
+      "type": "coding",
+      "title": "Top K Frequent Elements",
+      "difficulty": "Medium",
+      "topic": "Hash Maps",
+      "statement": "Return the k most frequent elements; output order may be arbitrary.",
+      "examples": [
+        {
+          "input": "nums = [1,1,1,2,2,3], k = 2",
+          "output": "[1,2]"
+        }
+      ],
+      "constraints": "k is valid and the answer is unique.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Count frequencies, then bucket or heap by frequency."
+      ]
+    },
+    {
+      "id": "hyundai-code-10",
+      "type": "coding",
+      "title": "Word Break",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "statement": "Determine whether a string can be segmented into dictionary words.",
+      "examples": [
+        {
+          "input": "s = \"leetcode\", wordDict = [\"leet\",\"code\"]",
+          "output": "true"
+        }
+      ],
+      "constraints": "Dictionary words may be reused.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Let dp[i] indicate whether the prefix ending at i is segmentable."
+      ]
+    },
+    {
+      "id": "hyundai-code-11",
+      "type": "coding",
+      "title": "Longest Increasing Subsequence",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "statement": "Return the length of the longest strictly increasing subsequence.",
+      "examples": [
+        {
+          "input": "nums = [10,9,2,5,3,7,101,18]",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 2500.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use patience sorting with binary search for O(n log n)."
+      ]
+    },
+    {
+      "id": "hyundai-code-12",
+      "type": "coding",
+      "title": "Median from Data Stream",
+      "difficulty": "Hard",
+      "topic": "Heaps",
+      "statement": "Implement a data structure supporting addNum and finding the median of all inserted numbers.",
+      "examples": [
+        {
+          "input": "addNum(1), addNum(2), findMedian(), addNum(3), findMedian()",
+          "output": "1.5, then 2.0"
+        }
+      ],
+      "constraints": "At least one number exists when median is queried.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use a max-heap for the lower half and min-heap for the upper half."
+      ]
+    },
+    {
+      "id": "hyundai-code-13",
+      "type": "coding",
+      "title": "Rotting Oranges",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "In a grid, each minute rotten oranges infect adjacent fresh oranges; return minutes until no fresh orange remains, or -1.",
+      "examples": [
+        {
+          "input": "grid = [[2,1,1],[1,1,0],[0,1,1]]",
+          "output": "-1"
+        }
+      ],
+      "constraints": "Grid values are 0, 1 or 2.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Run multi-source BFS from all initially rotten cells."
+      ]
+    },
+    {
+      "id": "hyundai-code-14",
+      "type": "coding",
+      "title": "Minimum Window Substring",
+      "difficulty": "Medium",
+      "topic": "Strings",
+      "statement": "Return the shortest substring of s containing every character of t with multiplicity, or empty string.",
+      "examples": [
+        {
+          "input": "s = \"ADOBECODEBANC\", t = \"ABC\"",
+          "output": "\"BANC\""
+        }
+      ],
+      "constraints": "s and t contain English letters.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Expand a sliding window and shrink it while all required counts are met."
+      ]
+    },
+    {
+      "id": "hyundai-code-15",
+      "type": "coding",
+      "title": "Serialize and Deserialize Binary Tree",
+      "difficulty": "Hard",
+      "topic": "Trees",
+      "statement": "Design methods to serialize a binary tree to a string and reconstruct the same tree.",
+      "examples": [
+        {
+          "input": "root = [1,2,3,null,null,4,5]",
+          "output": "serialized form restores [1,2,3,null,null,4,5]"
+        }
+      ],
+      "constraints": "The tree may be empty; values are integers.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use preorder traversal with explicit null markers."
+      ]
+    },
+    {
+      "id": "hyundai-code-16",
+      "type": "coding",
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "difficulty": "Medium",
+      "topic": "Trees",
+      "statement": "Given a binary tree and two existing nodes, return their lowest common ancestor.",
+      "examples": [
+        {
+          "input": "root = [3,5,1,6,2,0,8], p = 5, q = 1",
+          "output": "3"
+        }
+      ],
+      "constraints": "All node values are unique; both nodes exist.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Recursively return a node when it is p or q; combine left and right results."
+      ]
+    },
+    {
+      "id": "hyundai-code-17",
+      "type": "coding",
+      "title": "Word Ladder",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Find the length of the shortest transformation sequence from beginWord to endWord, changing one letter at a time using dictionary words.",
+      "examples": [
+        {
+          "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]",
+          "output": "5"
+        }
+      ],
+      "constraints": "All words have equal length.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use BFS over implicit one-character neighbors."
+      ]
+    },
+    {
+      "id": "hyundai-code-18",
+      "type": "coding",
+      "title": "Accounts Merge",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Merge accounts sharing at least one email and return each merged account with sorted emails.",
+      "examples": [
+        {
+          "input": "accounts = [[\"John\",\"a@mail.com\",\"b@mail.com\"],[\"John\",\"b@mail.com\",\"c@mail.com\"]]",
+          "output": "[[\"John\",\"a@mail.com\",\"b@mail.com\",\"c@mail.com\"]]"
+        }
+      ],
+      "constraints": "An email belongs to at most one person.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use union-find or graph connected components."
+      ]
+    },
+    {
+      "id": "hyundai-code-19",
+      "type": "coding",
+      "title": "Trapping Rain Water",
+      "difficulty": "Hard",
+      "topic": "Arrays",
+      "statement": "Given non-negative bar heights, compute how much water can be trapped after raining.",
+      "examples": [
+        {
+          "input": "height = [0,1,0,2,1,0,1,3,2,1,2,1]",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= height.length <= 2 * 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use two pointers with leftMax and rightMax."
+      ]
+    },
+    {
+      "id": "hyundai-code-20",
+      "type": "coding",
+      "title": "Median of Two Sorted Arrays",
+      "difficulty": "Hard",
+      "topic": "Binary Search",
+      "statement": "Return the median of two sorted arrays in O(log(min(m,n))).",
+      "examples": [
+        {
+          "input": "nums1 = [1,3], nums2 = [2]",
+          "output": "2.0"
+        }
+      ],
+      "constraints": "At least one array is non-empty.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Binary-search a partition in the smaller array."
+      ]
+    },
+    {
+      "id": "hyundai-code-21",
+      "type": "coding",
+      "title": "Find the Duplicate Number",
+      "difficulty": "Medium",
+      "topic": "Arrays",
+      "statement": "An array of n+1 integers contains values from 1 to n; return the duplicated value without modifying the array and using constant extra space.",
+      "examples": [
+        {
+          "input": "nums = [1,3,4,2,2]",
+          "output": "2"
+        }
+      ],
+      "constraints": "Only one distinct value is duplicated, possibly multiple times.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Interpret indices and values as a linked list and use Floyd's cycle detection."
+      ]
+    },
+    {
+      "id": "hyundai-code-22",
+      "type": "coding",
+      "title": "Design an LRU Cache",
+      "difficulty": "Medium",
+      "topic": "Design",
+      "statement": "Implement get(key) and put(key,value) in O(1) average time with least-recently-used eviction at capacity.",
+      "examples": [
+        {
+          "input": "capacity=2; put(1,1); put(2,2); get(1); put(3,3); get(2)",
+          "output": "get(1)=1; get(2)=-1"
+        }
+      ],
+      "constraints": "Capacity is positive.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Combine a hash map with a doubly linked list."
+      ]
+    },
+    {
+      "id": "hyundai-code-23",
+      "type": "coding",
+      "title": "Shortest Path in a Weighted Graph",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Given a directed weighted graph with non-negative weights, compute shortest distances from a source to every vertex.",
+      "examples": [
+        {
+          "input": "edges = [[0,1,4],[0,2,1],[2,1,2]], source = 0",
+          "output": "[0,3,1]"
+        }
+      ],
+      "constraints": "Vertices are numbered 0 through n-1; weights are non-negative.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use Dijkstra with a min-priority queue."
+      ]
+    },
+    {
+      "id": "hyundai-code-24",
+      "type": "coding",
+      "title": "Longest Palindromic Substring",
+      "difficulty": "Medium",
+      "topic": "Strings",
+      "statement": "Return any longest palindromic substring of the input string.",
+      "examples": [
+        {
+          "input": "s = \"babad\"",
+          "output": "\"bab\""
+        }
+      ],
+      "constraints": "1 <= s.length <= 1000.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Expand around each odd and even center."
+      ]
+    },
+    {
+      "id": "hyundai-code-25",
+      "type": "coding",
+      "title": "Implement Trie",
+      "difficulty": "Medium",
+      "topic": "Tries",
+      "statement": "Implement insert, search and startsWith for a trie of lowercase English words.",
+      "examples": [
+        {
+          "input": "insert(\"apple\"); search(\"apple\"); startsWith(\"app\")",
+          "output": "true; true"
+        }
+      ],
+      "constraints": "Words contain lowercase English letters.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Each node maps characters to child nodes and tracks terminal words."
       ]
     },
     {
       "id": "hyundai-th-1",
       "type": "theory",
-      "title": "How would you design a URL shortener like those used at Hyundai?",
-      "difficulty": "Medium",
-      "topic": "System Design",
-      "prompt": "Walk through requirements, API, data model, hashing/encoding, scale (reads vs writes), and how you handle collisions and analytics.",
+      "title": "Explain the four pillars of object-oriented programming with examples.",
+      "difficulty": "Easy",
+      "topic": "Java / OOP",
+      "prompt": "Explain the four pillars of object-oriented programming with examples.",
       "keyPoints": [
-        "Clarify functional vs non-functional requirements",
-        "Base62 encoding of a unique id",
-        "Cache hot URLs, shard by key",
-        "301 vs 302 redirect tradeoff"
+        "Encapsulation",
+        "Abstraction",
+        "Inheritance",
+        "Polymorphism"
       ],
-      "modelAnswer": "Start with create/redirect APIs and a mapping of shortCode -> longUrl. Generate unique IDs (Snowflake or DB sequence) and encode in Base62. Put a cache in front of the DB for hot keys, replicate for read-heavy traffic, and store analytics asynchronously. Handle collisions by retrying with a new id."
+      "modelAnswer": "Encapsulation bundles state and behavior while controlling access. Abstraction exposes essential operations and hides implementation details. Inheritance reuses or specializes behavior. Polymorphism lets callers use a common contract with different implementations."
     },
     {
       "id": "hyundai-th-2",
       "type": "theory",
-      "title": "Explain REST vs GraphQL",
+      "title": "What is the difference between an interface and an abstract class in Java?",
       "difficulty": "Easy",
-      "topic": "Backend",
-      "prompt": "When would you pick REST, and when GraphQL, in a large product company?",
+      "topic": "Java",
+      "prompt": "What is the difference between an interface and an abstract class in Java?",
       "keyPoints": [
-        "REST is resource-oriented and cache-friendly",
-        "GraphQL reduces over/under fetching",
-        "GraphQL needs query cost limits"
+        "Interfaces define contracts and can have default/static methods",
+        "Abstract classes can hold instance state and constructors",
+        "A class can implement multiple interfaces",
+        "A class extends one class"
       ],
-      "modelAnswer": "REST fits public APIs, HTTP caching, and simple CRUD. GraphQL fits complex client views that need nested data without multiple round trips. At scale you still version carefully, add persisted queries, and protect the graph with depth/cost limits."
+      "modelAnswer": "An interface primarily defines a capability contract and supports multiple implementation. An abstract class can share state, constructors and protected implementation among related classes. I choose based on whether I need a role contract or a common base implementation."
     },
     {
       "id": "hyundai-th-3",
       "type": "theory",
-      "title": "CAP theorem in interviews",
-      "difficulty": "Hard",
-      "topic": "Distributed Systems",
-      "prompt": "Explain CAP and give a real example of CP vs AP systems.",
+      "title": "Explain Java collections: List, Set and Map.",
+      "difficulty": "Easy",
+      "topic": "Java Collections",
+      "prompt": "Explain Java collections: List, Set and Map.",
       "keyPoints": [
-        "Network partitions force a consistency vs availability choice",
-        "CP example: ZooKeeper, etcd",
-        "AP example: Dynamo-style stores with eventual consistency"
+        "List is ordered and allows duplicates",
+        "Set enforces uniqueness",
+        "Map stores key-value associations",
+        "Choose implementation based on ordering and complexity"
       ],
-      "modelAnswer": "During a partition you cannot have both linearizable consistency and full availability. CP systems refuse some requests to stay consistent. AP systems keep serving and reconcile later. Most product systems mix both: strong consistency for payments, eventual for feeds."
+      "modelAnswer": "List represents an ordered sequence, Set represents unique elements, and Map associates keys with values. ArrayList, HashSet, LinkedHashSet, TreeMap and HashMap have different ordering and complexity trade-offs."
+    },
+    {
+      "id": "hyundai-th-4",
+      "type": "theory",
+      "title": "How does garbage collection work in Java?",
+      "difficulty": "Medium",
+      "topic": "Java",
+      "prompt": "How does garbage collection work in Java?",
+      "keyPoints": [
+        "Reachability from GC roots",
+        "Heap generations/regions depending on collector",
+        "Pause and throughput trade-offs",
+        "Avoid relying on finalization"
+      ],
+      "modelAnswer": "The JVM identifies objects reachable from roots such as stacks and static references; unreachable objects can be reclaimed. Collectors differ in throughput, pause-time and heap-size trade-offs. Developers should release external resources explicitly, for example with try-with-resources."
+    },
+    {
+      "id": "hyundai-th-5",
+      "type": "theory",
+      "title": "Explain checked versus unchecked exceptions.",
+      "difficulty": "Easy",
+      "topic": "Java",
+      "prompt": "Explain checked versus unchecked exceptions.",
+      "keyPoints": [
+        "Checked exceptions are compiler-enforced",
+        "Unchecked exceptions extend RuntimeException",
+        "Choose meaningful exception boundaries",
+        "Do not swallow failures"
+      ],
+      "modelAnswer": "Checked exceptions must be caught or declared, while unchecked exceptions generally represent programming errors or conditions callers are not forced to handle. I use clear domain exceptions, preserve causes, and avoid empty catch blocks."
+    },
+    {
+      "id": "hyundai-th-6",
+      "type": "theory",
+      "title": "What are Java Streams and when would you use them?",
+      "difficulty": "Medium",
+      "topic": "Java",
+      "prompt": "What are Java Streams and when would you use them?",
+      "keyPoints": [
+        "Declarative collection processing",
+        "Intermediate operations are lazy",
+        "Terminal operation triggers evaluation",
+        "Avoid streams when they reduce clarity"
+      ],
+      "modelAnswer": "Streams provide a declarative pipeline for filtering, mapping and reducing data. Intermediate operations are lazy until a terminal operation executes. I use them for readable transformations, but prefer loops when stateful logic or debugging becomes clearer."
+    },
+    {
+      "id": "hyundai-th-7",
+      "type": "theory",
+      "title": "Explain dependency injection in Spring Boot.",
+      "difficulty": "Medium",
+      "topic": "Spring Boot",
+      "prompt": "Explain dependency injection in Spring Boot.",
+      "keyPoints": [
+        "IoC container manages beans",
+        "Constructor injection makes dependencies explicit",
+        "Improves testability and loose coupling",
+        "Avoid field injection where possible"
+      ],
+      "modelAnswer": "Spring's IoC container creates and wires beans. Constructor injection makes required dependencies explicit, supports immutability, and makes unit testing straightforward. It also reduces direct construction and coupling between components."
+    },
+    {
+      "id": "hyundai-th-8",
+      "type": "theory",
+      "title": "Describe the Spring bean lifecycle at a high level.",
+      "difficulty": "Medium",
+      "topic": "Spring Boot",
+      "prompt": "Describe the Spring bean lifecycle at a high level.",
+      "keyPoints": [
+        "Instantiate bean",
+        "Inject dependencies",
+        "Initialization callbacks",
+        "Bean used then destruction callbacks"
+      ],
+      "modelAnswer": "Spring creates the bean, populates dependencies, runs aware and post-processor callbacks, invokes initialization hooks, and later runs destruction callbacks for managed scopes. Exact ordering depends on bean configuration and post-processors."
+    },
+    {
+      "id": "hyundai-th-9",
+      "type": "theory",
+      "title": "What is the difference between @Component, @Service, @Repository and @Controller?",
+      "difficulty": "Medium",
+      "topic": "Spring Boot",
+      "prompt": "What is the difference between @Component, @Service, @Repository and @Controller?",
+      "keyPoints": [
+        "@Component is a general stereotype",
+        "@Service marks service-layer intent",
+        "@Repository marks persistence layer and exception translation",
+        "@Controller handles web requests"
+      ],
+      "modelAnswer": "All are component stereotypes detected by scanning. Their semantic roles communicate architecture: general component, business service, persistence repository, and web controller. Repository also participates in persistence exception translation."
+    },
+    {
+      "id": "hyundai-th-10",
+      "type": "theory",
+      "title": "Explain JPA entity relationships and lazy versus eager loading.",
+      "difficulty": "Hard",
+      "topic": "Spring / JPA",
+      "prompt": "Explain JPA entity relationships and lazy versus eager loading.",
+      "keyPoints": [
+        "One-to-one, one-to-many, many-to-one, many-to-many",
+        "Lazy loading defers association fetch",
+        "Eager loading fetches association with entity plan",
+        "Watch for N+1 queries"
+      ],
+      "modelAnswer": "JPA models relationships with mapping annotations. Lazy loading defers fetching until access, while eager loading requests associated data as part of entity retrieval. I inspect generated SQL and use fetch joins or entity graphs where needed to avoid N+1 queries."
+    },
+    {
+      "id": "hyundai-th-11",
+      "type": "theory",
+      "title": "What is the N+1 query problem and how do you solve it?",
+      "difficulty": "Hard",
+      "topic": "Databases / JPA",
+      "prompt": "What is the N+1 query problem and how do you solve it?",
+      "keyPoints": [
+        "One query loads parent rows",
+        "Additional query per parent for related data",
+        "Use fetch join/entity graph/batching",
+        "Verify with SQL logs and query metrics"
+      ],
+      "modelAnswer": "The N+1 problem occurs when one query loads a list and each row triggers another query for an association. Fetch joins, entity graphs, batch fetching, or DTO projections can reduce round trips. I verify the fix with generated SQL and realistic data."
+    },
+    {
+      "id": "hyundai-th-12",
+      "type": "theory",
+      "title": "How do you design REST APIs in Spring Boot?",
+      "difficulty": "Medium",
+      "topic": "Backend / REST",
+      "prompt": "How do you design REST APIs in Spring Boot?",
+      "keyPoints": [
+        "Resource-oriented URLs",
+        "Correct HTTP verbs and status codes",
+        "Validation and consistent error responses",
+        "Pagination, versioning and API documentation"
+      ],
+      "modelAnswer": "I model endpoints around resources, use HTTP methods and status codes consistently, validate request DTOs, and return predictable error formats. For collection endpoints I add pagination and filtering, and document contracts with OpenAPI."
+    },
+    {
+      "id": "hyundai-th-13",
+      "type": "theory",
+      "title": "How do you secure a Spring Boot REST API?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "prompt": "How do you secure a Spring Boot REST API?",
+      "keyPoints": [
+        "Authentication versus authorization",
+        "Password hashing and token validation",
+        "Role/permission checks",
+        "HTTPS, input validation and secure configuration"
+      ],
+      "modelAnswer": "Authentication establishes identity; authorization checks what that identity may do. I validate tokens, enforce role or permission checks at the endpoint and service layers, hash passwords with an appropriate password-hashing function, use HTTPS, and keep secrets out of source control."
+    },
+    {
+      "id": "hyundai-th-14",
+      "type": "theory",
+      "title": "Explain SQL joins and when to use each.",
+      "difficulty": "Easy",
+      "topic": "SQL",
+      "prompt": "Explain SQL joins and when to use each.",
+      "keyPoints": [
+        "INNER JOIN for matching rows",
+        "LEFT JOIN preserves all left rows",
+        "FULL OUTER JOIN preserves both sides",
+        "Join keys and null behavior matter"
+      ],
+      "modelAnswer": "INNER JOIN returns matches only. LEFT JOIN preserves all left-side rows and fills unmatched right-side columns with nulls. FULL OUTER JOIN preserves unmatched rows from both sides. I choose based on the result semantics and inspect query plans."
+    },
+    {
+      "id": "hyundai-th-15",
+      "type": "theory",
+      "title": "How would you troubleshoot a slow SQL query?",
+      "difficulty": "Medium",
+      "topic": "DBMS",
+      "prompt": "How would you troubleshoot a slow SQL query?",
+      "keyPoints": [
+        "Inspect execution plan",
+        "Check indexes and selectivity",
+        "Avoid unnecessary columns and rows",
+        "Review joins, statistics and lock waits"
+      ],
+      "modelAnswer": "I capture the query and parameters, inspect EXPLAIN/actual execution plans, and look for full scans, bad join order, missing or unused indexes, and excessive row estimates. I also check lock waits and database metrics before changing indexes."
+    },
+    {
+      "id": "hyundai-th-16",
+      "type": "theory",
+      "title": "Explain normalization and denormalization.",
+      "difficulty": "Hard",
+      "topic": "DBMS",
+      "prompt": "Explain normalization and denormalization.",
+      "keyPoints": [
+        "Normalization reduces redundancy and anomalies",
+        "Denormalization can improve read performance",
+        "Trade-offs include consistency and write complexity",
+        "Choose based on workload"
+      ],
+      "modelAnswer": "Normalization separates data to reduce update anomalies and duplication. Denormalization intentionally duplicates or precomputes data to improve read performance, at the cost of more complex writes and consistency management."
+    },
+    {
+      "id": "hyundai-th-17",
+      "type": "theory",
+      "title": "What are ACID properties and isolation levels?",
+      "difficulty": "Medium",
+      "topic": "DBMS",
+      "prompt": "What are ACID properties and isolation levels?",
+      "keyPoints": [
+        "Atomicity, consistency, isolation, durability",
+        "Read uncommitted, read committed, repeatable read, serializable",
+        "Isolation levels trade concurrency and anomalies",
+        "Use transactions around business invariants"
+      ],
+      "modelAnswer": "ACID describes transaction guarantees. Isolation levels determine which anomalies can occur under concurrent work; stronger isolation can reduce anomalies but may reduce concurrency. I choose the level based on business invariants and test concurrent workflows."
+    },
+    {
+      "id": "hyundai-th-18",
+      "type": "theory",
+      "title": "Compare monolithic and microservices architectures.",
+      "difficulty": "Hard",
+      "topic": "Architecture",
+      "prompt": "Compare monolithic and microservices architectures.",
+      "keyPoints": [
+        "Monolith simplifies deployment and local transactions",
+        "Microservices enable independent deployment/scaling",
+        "Distributed systems add network and operational complexity",
+        "Split around business boundaries"
+      ],
+      "modelAnswer": "A monolith can be simpler to develop, test and deploy, especially for a small team. Microservices allow independent ownership and scaling but add network failures, observability, deployment and data-consistency challenges. I would not split services without a clear organizational or scaling need."
+    },
+    {
+      "id": "hyundai-th-19",
+      "type": "theory",
+      "title": "How do services communicate in a microservices system?",
+      "difficulty": "Medium",
+      "topic": "Microservices",
+      "prompt": "How do services communicate in a microservices system?",
+      "keyPoints": [
+        "Synchronous HTTP/gRPC",
+        "Asynchronous events/messages",
+        "Timeouts, retries and idempotency",
+        "Schema/version compatibility"
+      ],
+      "modelAnswer": "Synchronous calls are useful when an immediate response is needed; asynchronous messaging decouples producers and consumers. Both need explicit contracts, timeouts, bounded retries, idempotency, and observability. Events also need schema evolution and delivery semantics."
+    },
+    {
+      "id": "hyundai-th-20",
+      "type": "theory",
+      "title": "What is the difference between TCP and UDP?",
+      "difficulty": "Easy",
+      "topic": "Networking",
+      "prompt": "What is the difference between TCP and UDP?",
+      "keyPoints": [
+        "TCP reliable ordered stream",
+        "UDP datagrams with lower protocol overhead",
+        "Application chooses based on delivery needs",
+        "Automotive protocols may use specialized transports"
+      ],
+      "modelAnswer": "TCP provides connection-oriented reliable ordered delivery. UDP sends datagrams without built-in delivery or ordering guarantees and can be useful when low latency or application-level control matters. The protocol choice depends on the system's requirements."
+    },
+    {
+      "id": "hyundai-th-21",
+      "type": "theory",
+      "title": "Explain CAN bus and its relevance to vehicles.",
+      "difficulty": "Hard",
+      "topic": "Automotive Software",
+      "prompt": "Explain CAN bus and its relevance to vehicles.",
+      "keyPoints": [
+        "Controller Area Network",
+        "ECUs exchange messages over shared bus",
+        "Identifier-based arbitration and priority",
+        "Robust error detection and fault handling"
+      ],
+      "modelAnswer": "CAN is a multi-master vehicle communication bus that lets ECUs exchange short messages. Nodes arbitrate using message identifiers, and CAN includes error detection and fault confinement. It is widely used for control and status communication within vehicles."
+    },
+    {
+      "id": "hyundai-th-22",
+      "type": "theory",
+      "title": "What is an ECU and how do ECUs interact?",
+      "difficulty": "Easy",
+      "topic": "Automotive Software",
+      "prompt": "What is an ECU and how do ECUs interact?",
+      "keyPoints": [
+        "Electronic Control Unit",
+        "Dedicated control function",
+        "Communicate via in-vehicle networks such as CAN or Automotive Ethernet",
+        "Safety and timing constraints"
+      ],
+      "modelAnswer": "An ECU is an embedded computer responsible for a vehicle function such as powertrain, body control, braking, or infotainment. ECUs exchange signals over in-vehicle networks, with timing, reliability, diagnostics and safety requirements shaping the software."
+    },
+    {
+      "id": "hyundai-th-23",
+      "type": "theory",
+      "title": "What is the difference between a microcontroller and a microprocessor?",
+      "difficulty": "Medium",
+      "topic": "Embedded Systems",
+      "prompt": "What is the difference between a microcontroller and a microprocessor?",
+      "keyPoints": [
+        "Microcontroller integrates CPU, memory and peripherals",
+        "Microprocessor often relies on external memory/peripherals",
+        "Use case and power/cost constraints differ",
+        "Real-time requirements influence selection"
+      ],
+      "modelAnswer": "A microcontroller integrates a CPU, memory and peripherals on one chip for control-oriented embedded tasks. A microprocessor typically relies on external memory and peripherals and is used for more general-purpose computing. Cost, power, performance and real-time needs guide selection."
+    },
+    {
+      "id": "hyundai-th-24",
+      "type": "theory",
+      "title": "What is an RTOS and why is determinism important?",
+      "difficulty": "Medium",
+      "topic": "Embedded Systems",
+      "prompt": "What is an RTOS and why is determinism important?",
+      "keyPoints": [
+        "Predictable task scheduling",
+        "Priorities and deadlines",
+        "Bounded interrupt and response latency",
+        "Missed deadlines can be safety relevant"
+      ],
+      "modelAnswer": "An RTOS provides scheduling and synchronization designed for predictable timing. Determinism matters when tasks must respond within deadlines, such as sensing or control loops. Average speed is not enough; worst-case response time and jitter must be considered."
+    },
+    {
+      "id": "hyundai-th-25",
+      "type": "theory",
+      "title": "What is the role of volatile in embedded C?",
+      "difficulty": "Medium",
+      "topic": "Embedded C",
+      "prompt": "What is the role of volatile in embedded C?",
+      "keyPoints": [
+        "Prevents compiler from assuming value is unchanged",
+        "Useful for memory-mapped registers and ISR-shared flags",
+        "Does not provide atomicity or thread safety",
+        "Use synchronization where required"
+      ],
+      "modelAnswer": "Volatile tells the compiler that a value can change outside the visible flow, such as a hardware register or interrupt-updated flag. It does not make compound operations atomic or provide full synchronization, so concurrency still needs appropriate primitives."
+    },
+    {
+      "id": "hyundai-th-26",
+      "type": "theory",
+      "title": "What is ISO 26262?",
+      "difficulty": "Hard",
+      "topic": "Automotive Functional Safety",
+      "prompt": "What is ISO 26262?",
+      "keyPoints": [
+        "Road-vehicle functional safety standard",
+        "Hazard analysis and risk assessment",
+        "ASIL classification",
+        "Lifecycle processes and traceability"
+      ],
+      "modelAnswer": "ISO 26262 is a functional-safety standard for electrical and electronic systems in road vehicles. It defines lifecycle activities, hazard analysis, Automotive Safety Integrity Levels, verification, validation and traceability to reduce risk from malfunctioning behavior."
+    },
+    {
+      "id": "hyundai-th-27",
+      "type": "theory",
+      "title": "How would you test an embedded controller?",
+      "difficulty": "Medium",
+      "topic": "Testing",
+      "prompt": "How would you test an embedded controller?",
+      "keyPoints": [
+        "Unit tests for logic",
+        "Hardware-in-the-loop or simulation",
+        "Boundary, fault-injection and timing tests",
+        "Trace requirements to verification"
+      ],
+      "modelAnswer": "I would combine unit tests for deterministic logic, simulation and hardware-in-the-loop for integration with hardware behavior, and fault-injection/timing tests for edge conditions. Requirements should map to verification evidence, with repeatable test environments and logged results."
+    },
+    {
+      "id": "hyundai-th-28",
+      "type": "theory",
+      "title": "Describe a technical project from your resume in depth.",
+      "difficulty": "Medium",
+      "topic": "Project Deep Dive",
+      "prompt": "Describe a technical project from your resume in depth.",
+      "keyPoints": [
+        "Problem and user impact",
+        "Architecture and your exact contribution",
+        "Hardest bug or trade-off",
+        "Testing, measurable outcome and improvements"
+      ],
+      "modelAnswer": "I explain the problem and constraints, draw the architecture, and clearly identify what I personally implemented. I then describe one difficult technical decision, alternatives, testing and measurable results. I finish with what I learned and what I would improve."
+    },
+    {
+      "id": "hyundai-th-29",
+      "type": "theory",
+      "title": "Tell me about a time you debugged a difficult production or project issue.",
+      "difficulty": "Easy",
+      "topic": "Behavioral",
+      "prompt": "Tell me about a time you debugged a difficult production or project issue.",
+      "keyPoints": [
+        "State symptoms and impact",
+        "Explain evidence-driven investigation",
+        "Describe fix and validation",
+        "Share prevention/learning"
+      ],
+      "modelAnswer": "I use a specific example and explain the observable symptoms, how I narrowed the cause using logs or tests, the fix, and how I verified it. I also describe a preventive action such as a regression test, monitoring, or code review checklist."
+    },
+    {
+      "id": "hyundai-th-30",
+      "type": "theory",
+      "title": "Why are you interested in Hyundai and this software role?",
+      "difficulty": "Medium",
+      "topic": "HR / Motivation",
+      "prompt": "Why are you interested in Hyundai and this software role?",
+      "keyPoints": [
+        "Connect interest to automotive/software intersection",
+        "Reference the actual role and team",
+        "Show relevant technical skills",
+        "Explain contribution and learning goals"
+      ],
+      "modelAnswer": "I would connect my software skills to the role's actual domain, such as backend platforms, connected-car systems, embedded software or enterprise applications. I would explain why that problem interests me, what relevant projects I have built, and how I can contribute while learning the team's systems."
     }
   ]
 }

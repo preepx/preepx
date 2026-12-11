@@ -5,47 +5,752 @@
     {
       "id": "ibm-mcq-1",
       "type": "mcq",
-      "title": "Time complexity of binary search",
+      "title": "What is the time complexity of searching an element in a balanced binary search tree?",
       "difficulty": "Easy",
       "topic": "DSA",
       "options": [
-        "O(n)",
+        "O(1)",
         "O(log n)",
-        "O(n log n)",
-        "O(1)"
+        "O(n)",
+        "O(n²)"
       ],
       "answer": 1,
-      "explanation": "Binary search halves the search space each step, so it runs in O(log n)."
+      "explanation": "A balanced tree has logarithmic height."
     },
     {
       "id": "ibm-mcq-2",
       "type": "mcq",
-      "title": "Which data structure is best for LRU cache?",
-      "difficulty": "Medium",
-      "topic": "System Design",
+      "title": "Which data structure is used to implement recursion?",
+      "difficulty": "Easy",
+      "topic": "DSA",
       "options": [
-        "Array + HashMap",
-        "HashMap + Doubly Linked List",
-        "Binary Heap",
-        "Stack only"
+        "Queue",
+        "Stack",
+        "Heap",
+        "Trie"
       ],
       "answer": 1,
-      "explanation": "An LRU cache needs O(1) get/put. HashMap plus a doubly linked list supports both."
+      "explanation": "Function calls and local execution state are managed using a call stack."
     },
     {
       "id": "ibm-mcq-3",
       "type": "mcq",
-      "title": "HTTP 429 typically means",
+      "title": "Which algorithm is suitable for shortest paths in an unweighted graph?",
       "difficulty": "Easy",
-      "topic": "Web",
+      "topic": "DSA",
       "options": [
-        "Unauthorized",
-        "Not Found",
-        "Too Many Requests",
-        "Gateway Timeout"
+        "BFS",
+        "DFS",
+        "Kruskal",
+        "Quick sort"
+      ],
+      "answer": 0,
+      "explanation": "BFS explores nodes in increasing distance by number of edges."
+    },
+    {
+      "id": "ibm-mcq-4",
+      "type": "mcq",
+      "title": "What is the average-case lookup complexity of a hash map?",
+      "difficulty": "Easy",
+      "topic": "DSA",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 0,
+      "explanation": "Hash maps provide expected constant-time lookup with a good hash distribution."
+    },
+    {
+      "id": "ibm-mcq-5",
+      "type": "mcq",
+      "title": "Which technique is commonly used to find the maximum subarray sum in linear time?",
+      "difficulty": "Easy",
+      "topic": "DSA",
+      "options": [
+        "Kadane's algorithm",
+        "Dijkstra",
+        "KMP",
+        "Union-find"
+      ],
+      "answer": 0,
+      "explanation": "Kadane's algorithm tracks the best subarray ending at each position."
+    },
+    {
+      "id": "ibm-mcq-6",
+      "type": "mcq",
+      "title": "Which data structure is best for checking matching brackets?",
+      "difficulty": "Easy",
+      "topic": "DSA",
+      "options": [
+        "Queue",
+        "Stack",
+        "Heap",
+        "Graph"
+      ],
+      "answer": 1,
+      "explanation": "A stack matches the most recently opened bracket first."
+    },
+    {
+      "id": "ibm-mcq-7",
+      "type": "mcq",
+      "title": "What is the time complexity of reversing a singly linked list iteratively?",
+      "difficulty": "Easy",
+      "topic": "Linked Lists",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
       ],
       "answer": 2,
-      "explanation": "429 Too Many Requests is returned when rate limits are exceeded."
+      "explanation": "Each node is visited once."
+    },
+    {
+      "id": "ibm-mcq-8",
+      "type": "mcq",
+      "title": "Which algorithm detects a cycle in a linked list using O(1) extra space?",
+      "difficulty": "Medium",
+      "topic": "Linked Lists",
+      "options": [
+        "Merge sort",
+        "Floyd's tortoise and hare",
+        "Binary search",
+        "Kruskal"
+      ],
+      "answer": 1,
+      "explanation": "Two pointers moving at different speeds meet if a cycle exists."
+    },
+    {
+      "id": "ibm-mcq-9",
+      "type": "mcq",
+      "title": "Which sorting algorithm has O(n log n) worst-case time?",
+      "difficulty": "Easy",
+      "topic": "Sorting",
+      "options": [
+        "Quicksort",
+        "Merge sort",
+        "Bubble sort",
+        "Insertion sort"
+      ],
+      "answer": 1,
+      "explanation": "Merge sort guarantees O(n log n) time."
+    },
+    {
+      "id": "ibm-mcq-10",
+      "type": "mcq",
+      "title": "What is the worst-case time complexity of quicksort?",
+      "difficulty": "Medium",
+      "topic": "Sorting",
+      "options": [
+        "O(n log n)",
+        "O(n)",
+        "O(n²)",
+        "O(log n)"
+      ],
+      "answer": 2,
+      "explanation": "Repeatedly choosing highly unbalanced pivots leads to quadratic time."
+    },
+    {
+      "id": "ibm-mcq-11",
+      "type": "mcq",
+      "title": "Which SQL clause filters rows before grouping?",
+      "difficulty": "Easy",
+      "topic": "SQL",
+      "options": [
+        "HAVING",
+        "WHERE",
+        "ORDER BY",
+        "GROUP BY"
+      ],
+      "answer": 1,
+      "explanation": "WHERE filters source rows before aggregation."
+    },
+    {
+      "id": "ibm-mcq-12",
+      "type": "mcq",
+      "title": "Which SQL clause filters aggregated groups?",
+      "difficulty": "Easy",
+      "topic": "SQL",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "FROM",
+        "DISTINCT"
+      ],
+      "answer": 1,
+      "explanation": "HAVING applies conditions after GROUP BY aggregation."
+    },
+    {
+      "id": "ibm-mcq-13",
+      "type": "mcq",
+      "title": "What does an INNER JOIN return?",
+      "difficulty": "Easy",
+      "topic": "SQL",
+      "options": [
+        "All rows from left table",
+        "Only matching rows from both tables",
+        "All rows from both tables",
+        "Only unmatched rows"
+      ],
+      "answer": 1,
+      "explanation": "INNER JOIN returns rows satisfying the join condition."
+    },
+    {
+      "id": "ibm-mcq-14",
+      "type": "mcq",
+      "title": "What is a primary key?",
+      "difficulty": "Easy",
+      "topic": "DBMS",
+      "options": [
+        "A nullable non-unique column",
+        "A unique non-null row identifier",
+        "A foreign table reference only",
+        "An index that stores duplicates"
+      ],
+      "answer": 1,
+      "explanation": "A primary key uniquely identifies each row and cannot be null."
+    },
+    {
+      "id": "ibm-mcq-15",
+      "type": "mcq",
+      "title": "Which ACID property ensures committed data survives a crash?",
+      "difficulty": "Medium",
+      "topic": "DBMS",
+      "options": [
+        "Atomicity",
+        "Consistency",
+        "Isolation",
+        "Durability"
+      ],
+      "answer": 3,
+      "explanation": "Durability ensures committed changes persist."
+    },
+    {
+      "id": "ibm-mcq-16",
+      "type": "mcq",
+      "title": "Which normal form removes partial dependency on part of a composite key?",
+      "difficulty": "Medium",
+      "topic": "DBMS",
+      "options": [
+        "1NF",
+        "2NF",
+        "3NF",
+        "4NF"
+      ],
+      "answer": 1,
+      "explanation": "Second normal form eliminates partial dependency of non-key attributes on candidate keys."
+    },
+    {
+      "id": "ibm-mcq-17",
+      "type": "mcq",
+      "title": "What is a process?",
+      "difficulty": "Easy",
+      "topic": "Operating Systems",
+      "options": [
+        "A program in execution",
+        "A database row",
+        "A network packet",
+        "A compiler directive"
+      ],
+      "answer": 0,
+      "explanation": "A process is an executing program with its own address space and resources."
+    },
+    {
+      "id": "ibm-mcq-18",
+      "type": "mcq",
+      "title": "What is a thread?",
+      "difficulty": "Easy",
+      "topic": "Operating Systems",
+      "options": [
+        "A separate computer",
+        "An execution unit within a process",
+        "A database transaction",
+        "A network protocol"
+      ],
+      "answer": 1,
+      "explanation": "Threads share process resources while having their own execution state."
+    },
+    {
+      "id": "ibm-mcq-19",
+      "type": "mcq",
+      "title": "Which is one of the necessary conditions for deadlock?",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "options": [
+        "Circular wait",
+        "Cache hit",
+        "Paging",
+        "Compilation"
+      ],
+      "answer": 0,
+      "explanation": "Circular wait is one of the four Coffman conditions."
+    },
+    {
+      "id": "ibm-mcq-20",
+      "type": "mcq",
+      "title": "What is virtual memory?",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "options": [
+        "A technique providing an address-space abstraction",
+        "A CPU register",
+        "A database cache",
+        "A network tunnel"
+      ],
+      "answer": 0,
+      "explanation": "Virtual memory maps process virtual addresses to physical memory and storage-backed pages."
+    },
+    {
+      "id": "ibm-mcq-21",
+      "type": "mcq",
+      "title": "Which OSI layer is responsible for routing packets between networks?",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "options": [
+        "Physical",
+        "Data Link",
+        "Network",
+        "Application"
+      ],
+      "answer": 2,
+      "explanation": "The network layer handles logical addressing and routing."
+    },
+    {
+      "id": "ibm-mcq-22",
+      "type": "mcq",
+      "title": "What does DNS do?",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "options": [
+        "Encrypts files",
+        "Resolves domain names to records such as IP addresses",
+        "Assigns CPU time",
+        "Compresses web pages"
+      ],
+      "answer": 1,
+      "explanation": "DNS resolves names to resource records."
+    },
+    {
+      "id": "ibm-mcq-23",
+      "type": "mcq",
+      "title": "Which protocol provides reliable, ordered byte-stream delivery?",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "options": [
+        "UDP",
+        "TCP",
+        "ARP",
+        "ICMP"
+      ],
+      "answer": 1,
+      "explanation": "TCP provides reliable ordered transport."
+    },
+    {
+      "id": "ibm-mcq-24",
+      "type": "mcq",
+      "title": "What is the purpose of the TCP three-way handshake?",
+      "difficulty": "Medium",
+      "topic": "Computer Networks",
+      "options": [
+        "Encrypt application data",
+        "Establish and synchronize a TCP connection",
+        "Resolve a hostname",
+        "Close a connection"
+      ],
+      "answer": 1,
+      "explanation": "SYN, SYN-ACK and ACK establish connection state and synchronize sequence numbers."
+    },
+    {
+      "id": "ibm-mcq-25",
+      "type": "mcq",
+      "title": "What is the difference between HTTP and HTTPS?",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "options": [
+        "HTTPS uses TLS to protect HTTP communication",
+        "HTTP is always faster and encrypted",
+        "HTTPS does not use TCP",
+        "There is no difference"
+      ],
+      "answer": 0,
+      "explanation": "HTTPS is HTTP carried over TLS, providing encryption and authentication."
+    },
+    {
+      "id": "ibm-mcq-26",
+      "type": "mcq",
+      "title": "What is encapsulation in OOP?",
+      "difficulty": "Easy",
+      "topic": "OOP",
+      "options": [
+        "Bundling data and methods while controlling access",
+        "Creating many subclasses",
+        "Converting code to machine code",
+        "Executing multiple threads"
+      ],
+      "answer": 0,
+      "explanation": "Encapsulation hides internal state behind a controlled interface."
+    },
+    {
+      "id": "ibm-mcq-27",
+      "type": "mcq",
+      "title": "What is polymorphism?",
+      "difficulty": "Easy",
+      "topic": "OOP",
+      "options": [
+        "One interface with multiple implementations",
+        "Storing data in a file",
+        "Deleting an object",
+        "A type of database index"
+      ],
+      "answer": 0,
+      "explanation": "Polymorphism lets code use a common abstraction with different concrete behavior."
+    },
+    {
+      "id": "ibm-mcq-28",
+      "type": "mcq",
+      "title": "Which principle recommends that a class have one reason to change?",
+      "difficulty": "Medium",
+      "topic": "OOP",
+      "options": [
+        "Open/Closed",
+        "Single Responsibility",
+        "Liskov Substitution",
+        "Dependency Inversion"
+      ],
+      "answer": 1,
+      "explanation": "The Single Responsibility Principle promotes one cohesive responsibility."
+    },
+    {
+      "id": "ibm-mcq-29",
+      "type": "mcq",
+      "title": "What is method overloading?",
+      "difficulty": "Easy",
+      "topic": "OOP",
+      "options": [
+        "Same method name with different parameter lists",
+        "Same method signature in a subclass",
+        "Hiding all class fields",
+        "Calling a constructor twice"
+      ],
+      "answer": 0,
+      "explanation": "Overloading is resolved from differing parameter lists."
+    },
+    {
+      "id": "ibm-mcq-30",
+      "type": "mcq",
+      "title": "What is method overriding?",
+      "difficulty": "Easy",
+      "topic": "OOP",
+      "options": [
+        "Subclass provides implementation of inherited method",
+        "Two methods have different names",
+        "A method is declared static",
+        "A variable changes type"
+      ],
+      "answer": 0,
+      "explanation": "Overriding provides runtime polymorphic behavior in a subclass."
+    },
+    {
+      "id": "ibm-mcq-31",
+      "type": "mcq",
+      "title": "Which Java collection allows duplicates and preserves insertion order?",
+      "difficulty": "Easy",
+      "topic": "Java",
+      "options": [
+        "HashSet",
+        "ArrayList",
+        "TreeSet",
+        "HashMap"
+      ],
+      "answer": 1,
+      "explanation": "ArrayList is ordered and permits duplicate elements."
+    },
+    {
+      "id": "ibm-mcq-32",
+      "type": "mcq",
+      "title": "Which Java keyword prevents a class from being subclassed?",
+      "difficulty": "Easy",
+      "topic": "Java",
+      "options": [
+        "static",
+        "final",
+        "volatile",
+        "transient"
+      ],
+      "answer": 1,
+      "explanation": "A final class cannot be extended."
+    },
+    {
+      "id": "ibm-mcq-33",
+      "type": "mcq",
+      "title": "What is garbage collection in Java?",
+      "difficulty": "Easy",
+      "topic": "Java",
+      "options": [
+        "Automatic reclamation of unreachable heap objects",
+        "Manual SQL cleanup",
+        "A thread scheduling algorithm",
+        "A compiler optimization only"
+      ],
+      "answer": 0,
+      "explanation": "The JVM reclaims memory occupied by objects that are no longer reachable."
+    },
+    {
+      "id": "ibm-mcq-34",
+      "type": "mcq",
+      "title": "What does the volatile keyword provide in Java?",
+      "difficulty": "Medium",
+      "topic": "Java",
+      "options": [
+        "Visibility guarantees for reads/writes",
+        "Mutual exclusion for all operations",
+        "Database durability",
+        "Object serialization"
+      ],
+      "answer": 0,
+      "explanation": "Volatile provides visibility and ordering guarantees, but not atomicity for compound operations."
+    },
+    {
+      "id": "ibm-mcq-35",
+      "type": "mcq",
+      "title": "What is the purpose of an interface in Java?",
+      "difficulty": "Easy",
+      "topic": "Java",
+      "options": [
+        "Define a contract that classes can implement",
+        "Allocate heap memory",
+        "Start a process",
+        "Create a database table"
+      ],
+      "answer": 0,
+      "explanation": "Interfaces define behavior contracts and enable multiple inheritance of type."
+    },
+    {
+      "id": "ibm-mcq-36",
+      "type": "mcq",
+      "title": "Which HTTP status code indicates a resource was not found?",
+      "difficulty": "Easy",
+      "topic": "Web / API",
+      "options": [
+        "200",
+        "201",
+        "301",
+        "404"
+      ],
+      "answer": 3,
+      "explanation": "404 indicates that the requested resource was not found."
+    },
+    {
+      "id": "ibm-mcq-37",
+      "type": "mcq",
+      "title": "Which HTTP method is conventionally idempotent?",
+      "difficulty": "Medium",
+      "topic": "Web / API",
+      "options": [
+        "POST",
+        "PUT",
+        "CONNECT",
+        "PATCH always"
+      ],
+      "answer": 1,
+      "explanation": "Repeating a PUT request should leave the resource in the same state."
+    },
+    {
+      "id": "ibm-mcq-38",
+      "type": "mcq",
+      "title": "What is REST primarily based on?",
+      "difficulty": "Medium",
+      "topic": "Web / API",
+      "options": [
+        "Resource-oriented interactions using standard HTTP semantics",
+        "Direct database memory access",
+        "A programming language",
+        "A message broker only"
+      ],
+      "answer": 0,
+      "explanation": "REST models resources and uses a uniform interface, commonly HTTP methods and representations."
+    },
+    {
+      "id": "ibm-mcq-39",
+      "type": "mcq",
+      "title": "What is the purpose of Docker?",
+      "difficulty": "Easy",
+      "topic": "Cloud / DevOps",
+      "options": [
+        "Package applications and dependencies into containers",
+        "Replace source control",
+        "Create SQL joins",
+        "Compile every language to Java"
+      ],
+      "answer": 0,
+      "explanation": "Containers package an application with its runtime dependencies for consistent execution."
+    },
+    {
+      "id": "ibm-mcq-40",
+      "type": "mcq",
+      "title": "How is a container different from a virtual machine?",
+      "difficulty": "Medium",
+      "topic": "Cloud / DevOps",
+      "options": [
+        "Containers typically share the host kernel",
+        "Containers always include a full guest OS",
+        "VMs do not use hardware",
+        "There is no difference"
+      ],
+      "answer": 0,
+      "explanation": "Containers isolate processes while sharing the host kernel; VMs virtualize hardware and run guest OS instances."
+    },
+    {
+      "id": "ibm-mcq-41",
+      "type": "mcq",
+      "title": "What is Kubernetes used for?",
+      "difficulty": "Easy",
+      "topic": "Cloud / DevOps",
+      "options": [
+        "Orchestrating containerized workloads",
+        "Writing SQL queries",
+        "Replacing Git",
+        "Encrypting source code"
+      ],
+      "answer": 0,
+      "explanation": "Kubernetes automates deployment, scaling and management of containerized applications."
+    },
+    {
+      "id": "ibm-mcq-42",
+      "type": "mcq",
+      "title": "What is a microservice?",
+      "difficulty": "Easy",
+      "topic": "Architecture",
+      "options": [
+        "An independently deployable service around a bounded capability",
+        "A function inside every class",
+        "A database index",
+        "A browser extension"
+      ],
+      "answer": 0,
+      "explanation": "Microservices split an application into independently deployable services with explicit boundaries."
+    },
+    {
+      "id": "ibm-mcq-43",
+      "type": "mcq",
+      "title": "What is a key benefit of message queues?",
+      "difficulty": "Easy",
+      "topic": "Architecture",
+      "options": [
+        "Decoupling producers and consumers",
+        "Guaranteeing no failures",
+        "Eliminating databases",
+        "Making all work synchronous"
+      ],
+      "answer": 0,
+      "explanation": "Queues buffer messages and allow asynchronous processing."
+    },
+    {
+      "id": "ibm-mcq-44",
+      "type": "mcq",
+      "title": "What does a load balancer do?",
+      "difficulty": "Easy",
+      "topic": "Architecture",
+      "options": [
+        "Distributes requests across service instances",
+        "Compiles code",
+        "Stores passwords",
+        "Creates database schemas"
+      ],
+      "answer": 0,
+      "explanation": "A load balancer distributes incoming traffic and can perform health checks."
+    },
+    {
+      "id": "ibm-mcq-45",
+      "type": "mcq",
+      "title": "Which practice helps make retried API requests safe?",
+      "difficulty": "Medium",
+      "topic": "Backend",
+      "options": [
+        "Idempotency keys",
+        "Random response delays",
+        "Disabling validation",
+        "Larger payloads"
+      ],
+      "answer": 0,
+      "explanation": "Idempotency keys let a server recognize repeated attempts for the same logical operation."
+    },
+    {
+      "id": "ibm-mcq-46",
+      "type": "mcq",
+      "title": "What is the purpose of unit testing?",
+      "difficulty": "Easy",
+      "topic": "Testing",
+      "options": [
+        "Test a small unit in isolation",
+        "Test the whole production network only",
+        "Measure only CPU usage",
+        "Replace code review"
+      ],
+      "answer": 0,
+      "explanation": "Unit tests validate focused functions or components independently."
+    },
+    {
+      "id": "ibm-mcq-47",
+      "type": "mcq",
+      "title": "What does CI commonly stand for?",
+      "difficulty": "Easy",
+      "topic": "DevOps",
+      "options": [
+        "Continuous Integration",
+        "Centralized Internet",
+        "Code Interpretation",
+        "Container Isolation"
+      ],
+      "answer": 0,
+      "explanation": "Continuous integration automatically builds and tests changes as they are integrated."
+    },
+    {
+      "id": "ibm-mcq-48",
+      "type": "mcq",
+      "title": "Which IBM cloud platform is IBM's public cloud offering?",
+      "difficulty": "Easy",
+      "topic": "IBM Cloud",
+      "options": [
+        "IBM Cloud",
+        "Azure Stack only",
+        "Google Workspace",
+        "Amazon WorkMail"
+      ],
+      "answer": 0,
+      "explanation": "IBM Cloud is IBM's cloud platform offering infrastructure, platform and managed services."
+    },
+    {
+      "id": "ibm-mcq-49",
+      "type": "mcq",
+      "title": "What is the main purpose of an API?",
+      "difficulty": "Easy",
+      "topic": "Backend",
+      "options": [
+        "Define a contract for software components to communicate",
+        "Store only images",
+        "Replace algorithms",
+        "Schedule CPU interrupts"
+      ],
+      "answer": 0,
+      "explanation": "An API defines operations and data contracts for interacting software systems."
+    },
+    {
+      "id": "ibm-mcq-50",
+      "type": "mcq",
+      "title": "Which IBM technology is associated with enterprise messaging and application integration?",
+      "difficulty": "Medium",
+      "topic": "IBM Middleware",
+      "options": [
+        "IBM MQ",
+        "Photoshop",
+        "SQLite Browser",
+        "Vim"
+      ],
+      "answer": 0,
+      "explanation": "IBM MQ is enterprise messaging middleware for reliable message exchange."
     },
     {
       "id": "ibm-code-1",
@@ -53,149 +758,997 @@
       "title": "Two Sum",
       "difficulty": "Easy",
       "topic": "Arrays",
-      "statement": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. Assume exactly one solution exists. This is a common IBM screening question.",
+      "statement": "Given an integer array nums and target, return indices of two distinct elements whose sum is target.",
       "examples": [
         {
           "input": "nums = [2,7,11,15], target = 9",
           "output": "[0,1]"
-        },
-        {
-          "input": "nums = [3,2,4], target = 6",
-          "output": "[1,2]"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^4. You may not use the same element twice.",
+      "constraints": "Each input element appears once; exactly one solution exists.",
       "starterCode": {
-        "javascript": "function twoSum(nums, target) {\n  // write your solution\n}\n",
-        "python": "def two_sum(nums, target):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a hashmap from value -> index.",
-        "For each number x, look up target - x."
+        "Use a hash map from value to index."
       ]
     },
     {
       "id": "ibm-code-2",
       "type": "coding",
-      "title": "Valid Parentheses",
-      "difficulty": "Easy",
-      "topic": "Stack",
-      "statement": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Open brackets must be closed in the correct order.",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Medium",
+      "topic": "Strings",
+      "statement": "Return the length of the longest substring containing no repeated characters.",
       "examples": [
         {
-          "input": "s = \"()\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"()[]{}\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"(]\"",
-          "output": "false"
+          "input": "s = \"abcabcbb\"",
+          "output": "3"
         }
       ],
-      "constraints": "1 <= s.length <= 10^4",
+      "constraints": "0 <= s.length <= 10^5.",
       "starterCode": {
-        "javascript": "function isValid(s) {\n  // write your solution\n}\n",
-        "python": "def is_valid(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a stack.",
-        "Push opening brackets and pop on matching close."
+        "Use a sliding window and last-seen indices."
       ]
     },
     {
       "id": "ibm-code-3",
       "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
+      "title": "Merge Intervals",
       "difficulty": "Medium",
-      "topic": "Sliding Window",
-      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
+      "topic": "Sorting",
+      "statement": "Merge all overlapping intervals and return the resulting disjoint intervals.",
       "examples": [
         {
-          "input": "s = \"abcabcbb\"",
-          "output": "3"
-        },
-        {
-          "input": "s = \"bbbbb\"",
-          "output": "1"
+          "input": "intervals = [[1,3],[2,6],[8,10]]",
+          "output": "[[1,6],[8,10]]"
         }
       ],
-      "constraints": "0 <= s.length <= 5 * 10^4",
+      "constraints": "1 <= intervals.length <= 10^4.",
       "starterCode": {
-        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}\n",
-        "python": "def length_of_longest_substring(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Sliding window + set/map of last seen index."
+        "Sort by start time, then extend the current interval."
       ]
     },
     {
       "id": "ibm-code-4",
       "type": "coding",
-      "title": "Merge K Sorted Lists",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "You are given an array of k linked-lists, each sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.",
+      "title": "Number of Islands",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Given a grid of '1' land and '0' water, count connected islands using four-directional adjacency.",
       "examples": [
         {
-          "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
-          "output": "[1,1,2,3,4,4,5,6]"
+          "input": "grid = [[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]",
+          "output": "3"
         }
       ],
-      "constraints": "k == lists.length, 0 <= k <= 10^4",
+      "constraints": "Grid dimensions are at most 300 by 300.",
       "starterCode": {
-        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}\n",
-        "python": "def merge_k_lists(lists):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Min-heap of current heads.",
-        "Divide and conquer merge."
+        "Start BFS/DFS from each unvisited land cell."
+      ]
+    },
+    {
+      "id": "ibm-code-5",
+      "type": "coding",
+      "title": "Course Schedule",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Given numCourses and prerequisite pairs, determine whether all courses can be completed.",
+      "examples": [
+        {
+          "input": "numCourses = 2, prerequisites = [[1,0]]",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= numCourses <= 2000.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Model prerequisites as a directed graph and detect a cycle."
+      ]
+    },
+    {
+      "id": "ibm-code-6",
+      "type": "coding",
+      "title": "Course Schedule II",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Return a valid ordering of courses satisfying all prerequisite pairs, or an empty array if impossible.",
+      "examples": [
+        {
+          "input": "numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]",
+          "output": "[0,1,2,3]"
+        }
+      ],
+      "constraints": "A valid answer may be any topological ordering.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use Kahn's algorithm with indegrees."
+      ]
+    },
+    {
+      "id": "ibm-code-7",
+      "type": "coding",
+      "title": "Meeting Rooms II",
+      "difficulty": "Medium",
+      "topic": "Intervals",
+      "statement": "Given meeting start and end times, return the minimum number of rooms required.",
+      "examples": [
+        {
+          "input": "intervals = [[0,30],[5,10],[15,20]]",
+          "output": "2"
+        }
+      ],
+      "constraints": "Start time is strictly less than end time.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Sort intervals and track active end times in a min-heap."
+      ]
+    },
+    {
+      "id": "ibm-code-8",
+      "type": "coding",
+      "title": "Kth Largest Element in an Array",
+      "difficulty": "Medium",
+      "topic": "Heaps",
+      "statement": "Return the kth largest element in an unsorted array.",
+      "examples": [
+        {
+          "input": "nums = [3,2,1,5,6,4], k = 2",
+          "output": "5"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Maintain a min-heap of size k or use quickselect."
+      ]
+    },
+    {
+      "id": "ibm-code-9",
+      "type": "coding",
+      "title": "Top K Frequent Elements",
+      "difficulty": "Medium",
+      "topic": "Hash Maps",
+      "statement": "Return the k most frequent elements; output order may be arbitrary.",
+      "examples": [
+        {
+          "input": "nums = [1,1,1,2,2,3], k = 2",
+          "output": "[1,2]"
+        }
+      ],
+      "constraints": "k is valid and the answer is unique.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Count frequencies, then bucket or heap by frequency."
+      ]
+    },
+    {
+      "id": "ibm-code-10",
+      "type": "coding",
+      "title": "Word Break",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "statement": "Determine whether a string can be segmented into dictionary words.",
+      "examples": [
+        {
+          "input": "s = \"leetcode\", wordDict = [\"leet\",\"code\"]",
+          "output": "true"
+        }
+      ],
+      "constraints": "Dictionary words may be reused.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Let dp[i] indicate whether the prefix ending at i is segmentable."
+      ]
+    },
+    {
+      "id": "ibm-code-11",
+      "type": "coding",
+      "title": "Longest Increasing Subsequence",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "statement": "Return the length of the longest strictly increasing subsequence.",
+      "examples": [
+        {
+          "input": "nums = [10,9,2,5,3,7,101,18]",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 2500.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use patience sorting with binary search for O(n log n)."
+      ]
+    },
+    {
+      "id": "ibm-code-12",
+      "type": "coding",
+      "title": "Median from Data Stream",
+      "difficulty": "Hard",
+      "topic": "Heaps",
+      "statement": "Implement a data structure supporting addNum and finding the median of all inserted numbers.",
+      "examples": [
+        {
+          "input": "addNum(1), addNum(2), findMedian(), addNum(3), findMedian()",
+          "output": "1.5, then 2.0"
+        }
+      ],
+      "constraints": "At least one number exists when median is queried.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use a max-heap for the lower half and min-heap for the upper half."
+      ]
+    },
+    {
+      "id": "ibm-code-13",
+      "type": "coding",
+      "title": "Rotting Oranges",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "In a grid, each minute rotten oranges infect adjacent fresh oranges; return minutes until no fresh orange remains, or -1.",
+      "examples": [
+        {
+          "input": "grid = [[2,1,1],[1,1,0],[0,1,1]]",
+          "output": "-1"
+        }
+      ],
+      "constraints": "Grid values are 0, 1 or 2.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Run multi-source BFS from all initially rotten cells."
+      ]
+    },
+    {
+      "id": "ibm-code-14",
+      "type": "coding",
+      "title": "Minimum Window Substring",
+      "difficulty": "Medium",
+      "topic": "Strings",
+      "statement": "Return the shortest substring of s containing every character of t with multiplicity, or empty string.",
+      "examples": [
+        {
+          "input": "s = \"ADOBECODEBANC\", t = \"ABC\"",
+          "output": "\"BANC\""
+        }
+      ],
+      "constraints": "s and t contain English letters.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Expand a sliding window and shrink it while all required counts are met."
+      ]
+    },
+    {
+      "id": "ibm-code-15",
+      "type": "coding",
+      "title": "Serialize and Deserialize Binary Tree",
+      "difficulty": "Hard",
+      "topic": "Trees",
+      "statement": "Design methods to serialize a binary tree to a string and reconstruct the same tree.",
+      "examples": [
+        {
+          "input": "root = [1,2,3,null,null,4,5]",
+          "output": "serialized form restores [1,2,3,null,null,4,5]"
+        }
+      ],
+      "constraints": "The tree may be empty; values are integers.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use preorder traversal with explicit null markers."
+      ]
+    },
+    {
+      "id": "ibm-code-16",
+      "type": "coding",
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "difficulty": "Medium",
+      "topic": "Trees",
+      "statement": "Given a binary tree and two existing nodes, return their lowest common ancestor.",
+      "examples": [
+        {
+          "input": "root = [3,5,1,6,2,0,8], p = 5, q = 1",
+          "output": "3"
+        }
+      ],
+      "constraints": "All node values are unique; both nodes exist.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Recursively return a node when it is p or q; combine left and right results."
+      ]
+    },
+    {
+      "id": "ibm-code-17",
+      "type": "coding",
+      "title": "Word Ladder",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Find the length of the shortest transformation sequence from beginWord to endWord, changing one letter at a time using dictionary words.",
+      "examples": [
+        {
+          "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]",
+          "output": "5"
+        }
+      ],
+      "constraints": "All words have equal length.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use BFS over implicit one-character neighbors."
+      ]
+    },
+    {
+      "id": "ibm-code-18",
+      "type": "coding",
+      "title": "Accounts Merge",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Merge accounts sharing at least one email and return each merged account with sorted emails.",
+      "examples": [
+        {
+          "input": "accounts = [[\"John\",\"a@mail.com\",\"b@mail.com\"],[\"John\",\"b@mail.com\",\"c@mail.com\"]]",
+          "output": "[[\"John\",\"a@mail.com\",\"b@mail.com\",\"c@mail.com\"]]"
+        }
+      ],
+      "constraints": "An email belongs to at most one person.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use union-find or graph connected components."
+      ]
+    },
+    {
+      "id": "ibm-code-19",
+      "type": "coding",
+      "title": "Trapping Rain Water",
+      "difficulty": "Hard",
+      "topic": "Arrays",
+      "statement": "Given non-negative bar heights, compute how much water can be trapped after raining.",
+      "examples": [
+        {
+          "input": "height = [0,1,0,2,1,0,1,3,2,1,2,1]",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= height.length <= 2 * 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use two pointers with leftMax and rightMax."
+      ]
+    },
+    {
+      "id": "ibm-code-20",
+      "type": "coding",
+      "title": "Median of Two Sorted Arrays",
+      "difficulty": "Hard",
+      "topic": "Binary Search",
+      "statement": "Return the median of two sorted arrays in O(log(min(m,n))).",
+      "examples": [
+        {
+          "input": "nums1 = [1,3], nums2 = [2]",
+          "output": "2.0"
+        }
+      ],
+      "constraints": "At least one array is non-empty.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Binary-search a partition in the smaller array."
+      ]
+    },
+    {
+      "id": "ibm-code-21",
+      "type": "coding",
+      "title": "Find the Duplicate Number",
+      "difficulty": "Medium",
+      "topic": "Arrays",
+      "statement": "An array of n+1 integers contains values from 1 to n; return the duplicated value without modifying the array and using constant extra space.",
+      "examples": [
+        {
+          "input": "nums = [1,3,4,2,2]",
+          "output": "2"
+        }
+      ],
+      "constraints": "Only one distinct value is duplicated, possibly multiple times.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Interpret indices and values as a linked list and use Floyd's cycle detection."
+      ]
+    },
+    {
+      "id": "ibm-code-22",
+      "type": "coding",
+      "title": "Design an LRU Cache",
+      "difficulty": "Medium",
+      "topic": "Design",
+      "statement": "Implement get(key) and put(key,value) in O(1) average time with least-recently-used eviction at capacity.",
+      "examples": [
+        {
+          "input": "capacity=2; put(1,1); put(2,2); get(1); put(3,3); get(2)",
+          "output": "get(1)=1; get(2)=-1"
+        }
+      ],
+      "constraints": "Capacity is positive.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Combine a hash map with a doubly linked list."
+      ]
+    },
+    {
+      "id": "ibm-code-23",
+      "type": "coding",
+      "title": "Shortest Path in a Weighted Graph",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Given a directed weighted graph with non-negative weights, compute shortest distances from a source to every vertex.",
+      "examples": [
+        {
+          "input": "edges = [[0,1,4],[0,2,1],[2,1,2]], source = 0",
+          "output": "[0,3,1]"
+        }
+      ],
+      "constraints": "Vertices are numbered 0 through n-1; weights are non-negative.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use Dijkstra with a min-priority queue."
+      ]
+    },
+    {
+      "id": "ibm-code-24",
+      "type": "coding",
+      "title": "Longest Palindromic Substring",
+      "difficulty": "Medium",
+      "topic": "Strings",
+      "statement": "Return any longest palindromic substring of the input string.",
+      "examples": [
+        {
+          "input": "s = \"babad\"",
+          "output": "\"bab\""
+        }
+      ],
+      "constraints": "1 <= s.length <= 1000.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Expand around each odd and even center."
+      ]
+    },
+    {
+      "id": "ibm-code-25",
+      "type": "coding",
+      "title": "Implement Trie",
+      "difficulty": "Medium",
+      "topic": "Tries",
+      "statement": "Implement insert, search and startsWith for a trie of lowercase English words.",
+      "examples": [
+        {
+          "input": "insert(\"apple\"); search(\"apple\"); startsWith(\"app\")",
+          "output": "true; true"
+        }
+      ],
+      "constraints": "Words contain lowercase English letters.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Each node maps characters to child nodes and tracks terminal words."
       ]
     },
     {
       "id": "ibm-th-1",
       "type": "theory",
-      "title": "How would you design a URL shortener like those used at IBM?",
+      "title": "Explain how you approach an unfamiliar algorithmic problem in an interview.",
       "difficulty": "Medium",
-      "topic": "System Design",
-      "prompt": "Walk through requirements, API, data model, hashing/encoding, scale (reads vs writes), and how you handle collisions and analytics.",
+      "topic": "Problem Solving",
+      "prompt": "Explain how you approach an unfamiliar algorithmic problem in an interview.",
       "keyPoints": [
-        "Clarify functional vs non-functional requirements",
-        "Base62 encoding of a unique id",
-        "Cache hot URLs, shard by key",
-        "301 vs 302 redirect tradeoff"
+        "Clarify input/output and constraints",
+        "Work through examples and edge cases",
+        "State brute force before optimizing",
+        "Analyze time and space complexity"
       ],
-      "modelAnswer": "Start with create/redirect APIs and a mapping of shortCode -> longUrl. Generate unique IDs (Snowflake or DB sequence) and encode in Base62. Put a cache in front of the DB for hot keys, replicate for read-heavy traffic, and store analytics asynchronously. Handle collisions by retrying with a new id."
+      "modelAnswer": "I first clarify constraints and expected behavior, then test a small example and edge cases. I describe a straightforward solution, identify its bottleneck, and improve it using an appropriate data structure or algorithm. I explain complexity and validate the final implementation."
     },
     {
       "id": "ibm-th-2",
       "type": "theory",
-      "title": "Explain REST vs GraphQL",
-      "difficulty": "Easy",
-      "topic": "Backend",
-      "prompt": "When would you pick REST, and when GraphQL, in a large product company?",
+      "title": "How do you choose between BFS and DFS?",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "prompt": "How do you choose between BFS and DFS?",
       "keyPoints": [
-        "REST is resource-oriented and cache-friendly",
-        "GraphQL reduces over/under fetching",
-        "GraphQL needs query cost limits"
+        "BFS explores by distance in unweighted graphs",
+        "DFS is useful for reachability, components and cycle detection",
+        "Consider memory usage and recursion depth"
       ],
-      "modelAnswer": "REST fits public APIs, HTTP caching, and simple CRUD. GraphQL fits complex client views that need nested data without multiple round trips. At scale you still version carefully, add persisted queries, and protect the graph with depth/cost limits."
+      "modelAnswer": "I use BFS when shortest path by number of edges or level order matters. I use DFS for exploring components, detecting cycles, and recursive structure. I also consider graph density, memory, and recursion-depth risks."
     },
     {
       "id": "ibm-th-3",
       "type": "theory",
-      "title": "CAP theorem in interviews",
+      "title": "Explain Dijkstra's algorithm and its limitation.",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "prompt": "Explain Dijkstra's algorithm and its limitation.",
+      "keyPoints": [
+        "Greedy shortest-path algorithm",
+        "Priority queue selects smallest tentative distance",
+        "Non-negative edge weights required",
+        "Typical complexity O((V+E) log V) with heap"
+      ],
+      "modelAnswer": "Dijkstra repeatedly finalizes the unvisited vertex with the smallest tentative distance and relaxes outgoing edges. A min-heap makes selection efficient. It does not work correctly with negative-weight edges; Bellman-Ford is an alternative when negative edges are allowed."
+    },
+    {
+      "id": "ibm-th-4",
+      "type": "theory",
+      "title": "What is dynamic programming, and how do you recognize it?",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "prompt": "What is dynamic programming, and how do you recognize it?",
+      "keyPoints": [
+        "Overlapping subproblems",
+        "Optimal substructure",
+        "State definition and transition",
+        "Memoization or tabulation"
+      ],
+      "modelAnswer": "I look for repeated subproblems and a solution that can be composed from optimal smaller solutions. I define a state, recurrence, base cases, and evaluation order, then analyze state count and transition cost."
+    },
+    {
+      "id": "ibm-th-5",
+      "type": "theory",
+      "title": "Compare a hash map with a balanced binary search tree.",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "prompt": "Compare a hash map with a balanced binary search tree.",
+      "keyPoints": [
+        "Expected O(1) hash lookup",
+        "O(log n) ordered-tree operations",
+        "Hash maps do not naturally preserve sorted order",
+        "Hash collisions and adversarial inputs"
+      ],
+      "modelAnswer": "A hash map provides expected constant-time lookup and updates but does not maintain order. A balanced BST provides logarithmic operations and ordered traversal, predecessor, successor, and range queries."
+    },
+    {
+      "id": "ibm-th-6",
+      "type": "theory",
+      "title": "How would you design an LRU cache?",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "How would you design an LRU cache?",
+      "keyPoints": [
+        "Hash map for key lookup",
+        "Doubly linked list for recency order",
+        "Move accessed item to front",
+        "Evict tail when capacity exceeded"
+      ],
+      "modelAnswer": "I combine a hash map with a doubly linked list. The map locates nodes in O(1), and list operations update recency in O(1). On insertion beyond capacity, I remove the least-recently-used tail node."
+    },
+    {
+      "id": "ibm-th-7",
+      "type": "theory",
+      "title": "How do you design a URL shortening service?",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "How do you design a URL shortening service?",
+      "keyPoints": [
+        "Create unique short identifiers",
+        "Persist short-to-long mapping",
+        "Redirect and cache popular mappings",
+        "Handle collisions, abuse and analytics"
+      ],
+      "modelAnswer": "I would expose a create API and a redirect API. IDs can be generated using a sequence or collision-resistant random/base encoding. Store mappings in a durable key-value store, cache hot keys, and add expiration, abuse controls, analytics, and replication as requirements demand."
+    },
+    {
+      "id": "ibm-th-8",
+      "type": "theory",
+      "title": "Design a distributed rate limiter.",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "Design a distributed rate limiter.",
+      "keyPoints": [
+        "Choose token bucket or sliding window",
+        "Define key and quota scope",
+        "Use shared atomic state or partitioning",
+        "Handle clock, failure and burst behavior"
+      ],
+      "modelAnswer": "I would clarify whether limits are per user, API key, or IP and whether bursts are allowed. Token bucket is useful for controlled bursts. In a distributed deployment, shared state such as Redis with atomic scripts can coordinate counters; I would discuss fail-open versus fail-closed behavior."
+    },
+    {
+      "id": "ibm-th-9",
+      "type": "theory",
+      "title": "How would you design autocomplete for search?",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "How would you design autocomplete for search?",
+      "keyPoints": [
+        "Prefix index such as trie",
+        "Rank suggestions by relevance/popularity",
+        "Cache popular prefixes",
+        "Update index asynchronously"
+      ],
+      "modelAnswer": "I would normalize queries, maintain a prefix index, and rank candidates using popularity, freshness, and personalization. Cache common prefixes, update the index asynchronously, and bound response latency and result count."
+    },
+    {
+      "id": "ibm-th-10",
+      "type": "theory",
+      "title": "Explain the CAP theorem without oversimplifying it.",
       "difficulty": "Hard",
       "topic": "Distributed Systems",
-      "prompt": "Explain CAP and give a real example of CP vs AP systems.",
+      "prompt": "Explain the CAP theorem without oversimplifying it.",
       "keyPoints": [
-        "Network partitions force a consistency vs availability choice",
-        "CP example: ZooKeeper, etcd",
-        "AP example: Dynamo-style stores with eventual consistency"
+        "Partition tolerance is unavoidable in distributed systems",
+        "During a partition, consistency and availability trade off",
+        "CAP applies to operations during a partition",
+        "Latency and consistency models matter"
       ],
-      "modelAnswer": "During a partition you cannot have both linearizable consistency and full availability. CP systems refuse some requests to stay consistent. AP systems keep serving and reconcile later. Most product systems mix both: strong consistency for payments, eventual for feeds."
+      "modelAnswer": "CAP says that when a network partition occurs, a distributed system cannot guarantee both linearizable consistency and availability for every request. It is not a simple permanent choice between two properties; behavior during partitions and the consistency model must be specified."
+    },
+    {
+      "id": "ibm-th-11",
+      "type": "theory",
+      "title": "What is the difference between strong and eventual consistency?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "What is the difference between strong and eventual consistency?",
+      "keyPoints": [
+        "Strong consistency offers up-to-date reads under a defined model",
+        "Eventual consistency permits temporary replica divergence",
+        "Trade-offs include latency and availability",
+        "Use cases determine acceptable staleness"
+      ],
+      "modelAnswer": "Strong consistency, such as linearizability, makes reads respect a single real-time order. Eventual consistency allows temporary stale reads while replicas converge. The correct choice depends on correctness requirements and latency/availability goals."
+    },
+    {
+      "id": "ibm-th-12",
+      "type": "theory",
+      "title": "How would you debug a service with high p99 latency but normal average latency?",
+      "difficulty": "Hard",
+      "topic": "Observability",
+      "prompt": "How would you debug a service with high p99 latency but normal average latency?",
+      "keyPoints": [
+        "Inspect latency distributions by endpoint and dependency",
+        "Check queueing, GC, lock contention and cold starts",
+        "Correlate traces and resource metrics",
+        "Reproduce tail cases and compare percentiles"
+      ],
+      "modelAnswer": "I would segment latency by endpoint, region, instance, and dependency, then inspect distributed traces and resource metrics. Tail latency often comes from queueing, retries, GC pauses, lock contention, or a small number of slow dependencies. I would validate with load tests and p95/p99 comparisons."
+    },
+    {
+      "id": "ibm-th-13",
+      "type": "theory",
+      "title": "Explain idempotency and why payment APIs need it.",
+      "difficulty": "Medium",
+      "topic": "API Design",
+      "prompt": "Explain idempotency and why payment APIs need it.",
+      "keyPoints": [
+        "Repeated request has same logical effect",
+        "Use client-supplied idempotency key",
+        "Persist result and request association",
+        "Handle concurrent duplicate submissions"
+      ],
+      "modelAnswer": "An idempotent operation can be retried without creating duplicate effects. A payment API should accept an idempotency key, atomically associate it with the request and result, and return the stored result for retries, including concurrent retries."
+    },
+    {
+      "id": "ibm-th-14",
+      "type": "theory",
+      "title": "How do you prevent cache stampedes?",
+      "difficulty": "Medium",
+      "topic": "Caching",
+      "prompt": "How do you prevent cache stampedes?",
+      "keyPoints": [
+        "Request coalescing/single flight",
+        "Jittered TTLs",
+        "Stale-while-revalidate",
+        "Locks or probabilistic early refresh"
+      ],
+      "modelAnswer": "When a hot key expires, many callers may hit the database simultaneously. I can coalesce concurrent misses, add TTL jitter, serve stale data while refreshing, or use a short-lived distributed lock for regeneration."
+    },
+    {
+      "id": "ibm-th-15",
+      "type": "theory",
+      "title": "Explain database indexing trade-offs.",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "prompt": "Explain database indexing trade-offs.",
+      "keyPoints": [
+        "Faster selected reads",
+        "Additional storage",
+        "Slower writes and maintenance",
+        "Index order and selectivity matter"
+      ],
+      "modelAnswer": "Indexes reduce the rows scanned for suitable queries but consume disk and memory and add work to inserts, updates, and deletes. I choose indexes based on query patterns, selectivity, and execution plans rather than indexing every column."
+    },
+    {
+      "id": "ibm-th-16",
+      "type": "theory",
+      "title": "How do transactions provide ACID guarantees?",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "prompt": "How do transactions provide ACID guarantees?",
+      "keyPoints": [
+        "Atomicity",
+        "Consistency",
+        "Isolation",
+        "Durability"
+      ],
+      "modelAnswer": "Atomicity makes a transaction all-or-nothing; consistency preserves constraints; isolation controls interference among concurrent transactions; durability ensures committed changes survive failures. The database's isolation level determines which concurrency anomalies are possible."
+    },
+    {
+      "id": "ibm-th-17",
+      "type": "theory",
+      "title": "What is the difference between process and thread?",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "prompt": "What is the difference between process and thread?",
+      "keyPoints": [
+        "Processes have separate address spaces",
+        "Threads share process memory",
+        "Threads have lower creation/switching overhead in many systems",
+        "Synchronization is required for shared state"
+      ],
+      "modelAnswer": "A process is an execution environment with its own virtual address space and resources. Threads are execution paths within a process and share its memory, which makes communication efficient but requires synchronization."
+    },
+    {
+      "id": "ibm-th-18",
+      "type": "theory",
+      "title": "Describe deadlock and ways to prevent it.",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "prompt": "Describe deadlock and ways to prevent it.",
+      "keyPoints": [
+        "Mutual exclusion",
+        "Hold and wait",
+        "No preemption",
+        "Circular wait"
+      ],
+      "modelAnswer": "Deadlock occurs when processes wait indefinitely for resources held by one another. Prevention breaks at least one Coffman condition, for example by imposing a global lock order, avoiding hold-and-wait, or using timeouts and carefully designed resource acquisition."
+    },
+    {
+      "id": "ibm-th-19",
+      "type": "theory",
+      "title": "Explain the JavaScript event loop.",
+      "difficulty": "Medium",
+      "topic": "JavaScript",
+      "prompt": "Explain the JavaScript event loop.",
+      "keyPoints": [
+        "Call stack executes synchronous work",
+        "Microtasks run after current stack",
+        "Tasks include timers and I/O callbacks",
+        "Long synchronous work blocks the event loop"
+      ],
+      "modelAnswer": "JavaScript runs synchronous code on the call stack. Once the stack empties, the runtime drains microtasks such as promise reactions before processing the next task, such as a timer callback. Long synchronous work blocks progress and harms responsiveness."
+    },
+    {
+      "id": "ibm-th-20",
+      "type": "theory",
+      "title": "What is a closure, and give a practical use case.",
+      "difficulty": "Medium",
+      "topic": "JavaScript",
+      "prompt": "What is a closure, and give a practical use case.",
+      "keyPoints": [
+        "Function retains lexical bindings",
+        "Useful for encapsulation and callbacks",
+        "Beware retaining large objects unintentionally"
+      ],
+      "modelAnswer": "A closure is a function together with access to its lexical environment. It is useful for private state, factories, and callbacks that need captured values. I also watch for accidental memory retention when closures outlive their intended scope."
+    },
+    {
+      "id": "ibm-th-21",
+      "type": "theory",
+      "title": "How do you make a React component render efficiently?",
+      "difficulty": "Medium",
+      "topic": "Frontend",
+      "prompt": "How do you make a React component render efficiently?",
+      "keyPoints": [
+        "Keep state local when possible",
+        "Use stable keys",
+        "Memoize only measured expensive work",
+        "Avoid unnecessary prop identity changes"
+      ],
+      "modelAnswer": "I first profile to find avoidable renders. I keep state near its consumers, use stable keys, avoid recreating expensive values unnecessarily, and apply memoization where profiling shows a benefit rather than adding it everywhere."
+    },
+    {
+      "id": "ibm-th-22",
+      "type": "theory",
+      "title": "Explain horizontal versus vertical scaling.",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "Explain horizontal versus vertical scaling.",
+      "keyPoints": [
+        "Vertical scaling increases machine resources",
+        "Horizontal scaling adds instances",
+        "Horizontal scaling requires coordination/statelessness",
+        "Both have cost and operational trade-offs"
+      ],
+      "modelAnswer": "Vertical scaling increases CPU, memory, or storage on one machine and is simple but bounded. Horizontal scaling adds machines and improves capacity and resilience, but requires load balancing, partitioning, coordination, and careful state management."
+    },
+    {
+      "id": "ibm-th-23",
+      "type": "theory",
+      "title": "How would you design a globally available logging pipeline?",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "How would you design a globally available logging pipeline?",
+      "keyPoints": [
+        "Agents/batch ingestion",
+        "Durable message buffer",
+        "Partitioned processing and storage",
+        "Indexing, retention, backpressure and observability"
+      ],
+      "modelAnswer": "I would collect logs through regional agents or APIs, buffer them in a durable distributed queue, partition processing by tenant or time, and write to scalable storage. Search indexing can be asynchronous. I would define retention, sampling, access control, backpressure, and failure recovery."
+    },
+    {
+      "id": "ibm-th-24",
+      "type": "theory",
+      "title": "What is the difference between unit, integration and end-to-end tests?",
+      "difficulty": "Medium",
+      "topic": "Testing",
+      "prompt": "What is the difference between unit, integration and end-to-end tests?",
+      "keyPoints": [
+        "Unit tests isolate small units",
+        "Integration tests validate boundaries",
+        "E2E tests validate full user workflows",
+        "Balance speed and confidence"
+      ],
+      "modelAnswer": "Unit tests are fast and isolate functions or classes. Integration tests exercise component boundaries such as service/database interactions. End-to-end tests validate critical user journeys through the deployed stack; they are slower and should focus on high-value paths."
+    },
+    {
+      "id": "ibm-th-25",
+      "type": "theory",
+      "title": "How do you handle a disagreement with a teammate about a technical design?",
+      "difficulty": "Medium",
+      "topic": "Googleyness / Behavioral",
+      "prompt": "How do you handle a disagreement with a teammate about a technical design?",
+      "keyPoints": [
+        "Understand constraints and goals",
+        "Compare options with evidence",
+        "Run a small experiment if uncertain",
+        "Commit after decision and communicate"
+      ],
+      "modelAnswer": "I would first understand the other person's constraints, then compare options against shared goals such as reliability, latency, maintainability, and cost. If evidence is insufficient, I would propose a small experiment. Once a decision is made, I support it and document trade-offs."
+    },
+    {
+      "id": "ibm-th-26",
+      "type": "theory",
+      "title": "Tell me about a time you made a mistake and how you handled it.",
+      "difficulty": "Medium",
+      "topic": "Googleyness / Behavioral",
+      "prompt": "Tell me about a time you made a mistake and how you handled it.",
+      "keyPoints": [
+        "Own the mistake",
+        "Communicate impact early",
+        "Mitigate and restore service",
+        "Identify prevention and learning"
+      ],
+      "modelAnswer": "A strong answer uses a real example: explain the context, your specific mistake, its impact, the steps you took to communicate and mitigate it, and what changed afterward. Avoid blaming others or claiming the mistake had no consequences."
+    },
+    {
+      "id": "ibm-th-27",
+      "type": "theory",
+      "title": "How do you prioritize when multiple projects have urgent deadlines?",
+      "difficulty": "Medium",
+      "topic": "Googleyness / Behavioral",
+      "prompt": "How do you prioritize when multiple projects have urgent deadlines?",
+      "keyPoints": [
+        "Clarify impact and deadlines",
+        "Identify dependencies and risks",
+        "Align stakeholders on trade-offs",
+        "Communicate progress and changes"
+      ],
+      "modelAnswer": "I compare customer and business impact, deadlines, dependencies, and risk. I make trade-offs explicit with stakeholders, break work into deliverable milestones, and communicate early if scope or timing must change."
+    },
+    {
+      "id": "ibm-th-28",
+      "type": "theory",
+      "title": "How do you approach an ambiguous problem?",
+      "difficulty": "Medium",
+      "topic": "Googleyness / Behavioral",
+      "prompt": "How do you approach an ambiguous problem?",
+      "keyPoints": [
+        "Identify unknowns",
+        "Ask targeted questions",
+        "State assumptions explicitly",
+        "Validate assumptions early"
+      ],
+      "modelAnswer": "I identify which unknowns materially change the solution, ask focused questions, and state assumptions when answers are unavailable. I start with a small, reversible approach and validate it with stakeholders or data."
+    },
+    {
+      "id": "ibm-th-29",
+      "type": "theory",
+      "title": "Why do you want to work at Google?",
+      "difficulty": "Medium",
+      "topic": "Googleyness / Behavioral",
+      "prompt": "Why do you want to work at Google?",
+      "keyPoints": [
+        "Connect role to real product/engineering interests",
+        "Use specific evidence about team or domain",
+        "Explain contribution and learning goals",
+        "Avoid generic prestige-only answer"
+      ],
+      "modelAnswer": "A credible answer connects a specific Google product or engineering problem to my experience and interests, then explains what I can contribute. I would tailor it to the actual team and role rather than relying on generic statements."
+    },
+    {
+      "id": "ibm-th-30",
+      "type": "theory",
+      "title": "Walk through your most technically challenging project.",
+      "difficulty": "Medium",
+      "topic": "Project Deep Dive",
+      "prompt": "Walk through your most technically challenging project.",
+      "keyPoints": [
+        "Problem and users",
+        "Architecture and personal ownership",
+        "Key technical trade-offs",
+        "Measured outcome and lessons"
+      ],
+      "modelAnswer": "I would explain the problem, scale and constraints, then diagram the architecture and clearly separate my contributions from the team's. I would discuss the hardest trade-off, alternatives considered, measurable outcome, and what I would improve."
     }
   ]
 }

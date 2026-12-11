@@ -5,73 +5,774 @@
     {
       "id": "salesforce-mcq-1",
       "type": "mcq",
-      "title": "Time complexity of binary search",
+      "title": "What is Salesforce primarily known for?",
       "difficulty": "Easy",
-      "topic": "DSA",
+      "topic": "CRM Fundamentals",
       "options": [
-        "O(n)",
-        "O(log n)",
-        "O(n log n)",
-        "O(1)"
+        "Customer relationship management (CRM) platform",
+        "Operating system for mobile devices",
+        "Relational database engine only",
+        "Programming language runtime"
       ],
-      "answer": 1,
-      "explanation": "Binary search halves the search space each step, so it runs in O(log n)."
+      "answer": 0,
+      "explanation": "Salesforce is a cloud platform widely used for CRM, sales, service, marketing, analytics, and application development."
     },
     {
       "id": "salesforce-mcq-2",
       "type": "mcq",
-      "title": "Which data structure is best for LRU cache?",
-      "difficulty": "Medium",
-      "topic": "System Design",
+      "title": "What is an object in Salesforce?",
+      "difficulty": "Easy",
+      "topic": "Data Model",
       "options": [
-        "Array + HashMap",
-        "HashMap + Doubly Linked List",
-        "Binary Heap",
-        "Stack only"
+        "A database table-like structure that stores records",
+        "A user login session",
+        "A Lightning page theme",
+        "A deployment package only"
       ],
-      "answer": 1,
-      "explanation": "An LRU cache needs O(1) get/put. HashMap plus a doubly linked list supports both."
+      "answer": 0,
+      "explanation": "Objects organize records and fields, similar conceptually to tables and rows."
     },
     {
       "id": "salesforce-mcq-3",
       "type": "mcq",
-      "title": "HTTP 429 typically means",
+      "title": "What is a record in Salesforce?",
       "difficulty": "Easy",
-      "topic": "Web",
+      "topic": "Data Model",
       "options": [
-        "Unauthorized",
-        "Not Found",
-        "Too Many Requests",
-        "Gateway Timeout"
+        "An individual instance of an object",
+        "A field definition",
+        "A permission set",
+        "A workflow rule"
       ],
-      "answer": 2,
-      "explanation": "429 Too Many Requests is returned when rate limits are exceeded."
+      "answer": 0,
+      "explanation": "A record is an individual data entry stored in an object."
+    },
+    {
+      "id": "salesforce-mcq-4",
+      "type": "mcq",
+      "title": "What is a field in Salesforce?",
+      "difficulty": "Easy",
+      "topic": "Data Model",
+      "options": [
+        "An attribute on an object",
+        "A collection of dashboards",
+        "A user role",
+        "A deployment environment"
+      ],
+      "answer": 0,
+      "explanation": "Fields store individual attributes of records."
+    },
+    {
+      "id": "salesforce-mcq-5",
+      "type": "mcq",
+      "title": "What is the difference between a standard object and a custom object?",
+      "difficulty": "Easy",
+      "topic": "Data Model",
+      "options": [
+        "Standard objects are provided by Salesforce; custom objects are created for an org's needs",
+        "Custom objects cannot have fields",
+        "Standard objects cannot be customized",
+        "They are identical in every way"
+      ],
+      "answer": 0,
+      "explanation": "Standard objects such as Account and Contact are built in; custom objects extend the data model."
+    },
+    {
+      "id": "salesforce-mcq-6",
+      "type": "mcq",
+      "title": "Which object commonly stores information about companies or organizations?",
+      "difficulty": "Easy",
+      "topic": "CRM Fundamentals",
+      "options": [
+        "Account",
+        "Case",
+        "CampaignMember",
+        "Task"
+      ],
+      "answer": 0,
+      "explanation": "Account commonly represents a company or organization."
+    },
+    {
+      "id": "salesforce-mcq-7",
+      "type": "mcq",
+      "title": "Which object commonly stores information about an individual associated with an account?",
+      "difficulty": "Easy",
+      "topic": "CRM Fundamentals",
+      "options": [
+        "Contact",
+        "OpportunityLineItem",
+        "Asset",
+        "Pricebook2"
+      ],
+      "answer": 0,
+      "explanation": "Contact stores information about people associated with accounts."
+    },
+    {
+      "id": "salesforce-mcq-8",
+      "type": "mcq",
+      "title": "What does an Opportunity represent?",
+      "difficulty": "Easy",
+      "topic": "Sales Cloud",
+      "options": [
+        "A potential revenue-generating deal",
+        "A customer support request",
+        "A user permission",
+        "A product inventory location"
+      ],
+      "answer": 0,
+      "explanation": "Opportunities track sales deals and their stages, values, and expected close dates."
+    },
+    {
+      "id": "salesforce-mcq-9",
+      "type": "mcq",
+      "title": "What is a Lead in Salesforce?",
+      "difficulty": "Easy",
+      "topic": "Sales Cloud",
+      "options": [
+        "A prospective customer who has not necessarily been qualified",
+        "A completed support case",
+        "A finalized invoice",
+        "A user role"
+      ],
+      "answer": 0,
+      "explanation": "Leads represent prospects before qualification and conversion."
+    },
+    {
+      "id": "salesforce-mcq-10",
+      "type": "mcq",
+      "title": "What happens during lead conversion?",
+      "difficulty": "Easy",
+      "topic": "Sales Cloud",
+      "options": [
+        "A lead can become an account, contact, and optionally an opportunity",
+        "A lead becomes a dashboard",
+        "A lead is converted into a permission set",
+        "All lead history is necessarily deleted"
+      ],
+      "answer": 0,
+      "explanation": "Lead conversion creates or associates account and contact records and can create an opportunity."
+    },
+    {
+      "id": "salesforce-mcq-11",
+      "type": "mcq",
+      "title": "What is a Case used for?",
+      "difficulty": "Easy",
+      "topic": "Service Cloud",
+      "options": [
+        "Track a customer issue or support request",
+        "Track a sales prospect",
+        "Store a product price book",
+        "Define a custom field"
+      ],
+      "answer": 0,
+      "explanation": "Cases are central to customer service and issue management."
+    },
+    {
+      "id": "salesforce-mcq-12",
+      "type": "mcq",
+      "title": "What is a Salesforce org?",
+      "difficulty": "Easy",
+      "topic": "Platform Basics",
+      "options": [
+        "A specific Salesforce environment with its configuration and data",
+        "A single record",
+        "A type of Apex loop",
+        "A browser extension"
+      ],
+      "answer": 0,
+      "explanation": "An org is an organization's Salesforce instance, including metadata, users, and data."
+    },
+    {
+      "id": "salesforce-mcq-13",
+      "type": "mcq",
+      "title": "What is a sandbox?",
+      "difficulty": "Easy",
+      "topic": "Platform Basics",
+      "options": [
+        "A separate environment used for development, testing, or staging",
+        "A production-only database table",
+        "A user profile",
+        "A type of report chart"
+      ],
+      "answer": 0,
+      "explanation": "Sandboxes provide isolated environments for development and testing."
+    },
+    {
+      "id": "salesforce-mcq-14",
+      "type": "mcq",
+      "title": "What is metadata in Salesforce?",
+      "difficulty": "Easy",
+      "topic": "Platform Basics",
+      "options": [
+        "Configuration and structural information describing the application",
+        "Only customer transaction records",
+        "A browser cache",
+        "A user password"
+      ],
+      "answer": 0,
+      "explanation": "Metadata includes objects, fields, layouts, flows, Apex classes, permissions, and other configuration."
+    },
+    {
+      "id": "salesforce-mcq-15",
+      "type": "mcq",
+      "title": "What is the purpose of a profile?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "Define baseline user permissions and settings",
+        "Store opportunity revenue",
+        "Run scheduled Apex jobs",
+        "Create record relationships"
+      ],
+      "answer": 0,
+      "explanation": "Profiles define baseline permissions such as object access, field permissions, and system permissions."
+    },
+    {
+      "id": "salesforce-mcq-16",
+      "type": "mcq",
+      "title": "What is a permission set?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "A package of additional permissions assigned to users",
+        "A replacement for every role hierarchy",
+        "A data import format",
+        "A report folder"
+      ],
+      "answer": 0,
+      "explanation": "Permission sets grant additional access without changing the user's profile."
+    },
+    {
+      "id": "salesforce-mcq-17",
+      "type": "mcq",
+      "title": "What does the role hierarchy primarily affect?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "Record-level visibility through management hierarchy",
+        "Apex class syntax",
+        "Field data types",
+        "Lightning component styling"
+      ],
+      "answer": 0,
+      "explanation": "The role hierarchy can open record access upward to managers, subject to sharing settings and object behavior."
+    },
+    {
+      "id": "salesforce-mcq-18",
+      "type": "mcq",
+      "title": "What is Organization-Wide Default (OWD)?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "The baseline record-level access setting for an object",
+        "A global Apex variable",
+        "A page layout assignment",
+        "A deployment API"
+      ],
+      "answer": 0,
+      "explanation": "OWD establishes the default internal record access before other sharing mechanisms are applied."
+    },
+    {
+      "id": "salesforce-mcq-19",
+      "type": "mcq",
+      "title": "What is field-level security?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "Controls whether users can view or edit specific fields",
+        "Controls only report colors",
+        "Defines record ownership",
+        "Limits API request frequency"
+      ],
+      "answer": 0,
+      "explanation": "Field-level security governs field visibility and editability across supported interfaces and APIs."
+    },
+    {
+      "id": "salesforce-mcq-20",
+      "type": "mcq",
+      "title": "What is a sharing rule used for?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "Extend record access to groups of users beyond organization-wide defaults",
+        "Change a field's data type",
+        "Deploy Apex code",
+        "Create a dashboard"
+      ],
+      "answer": 0,
+      "explanation": "Sharing rules open access to records based on ownership or criteria."
+    },
+    {
+      "id": "salesforce-mcq-21",
+      "type": "mcq",
+      "title": "What is Apex?",
+      "difficulty": "Medium",
+      "topic": "Apex",
+      "options": [
+        "Salesforce's strongly typed, object-oriented server-side programming language",
+        "A client-side CSS framework",
+        "A SQL database product",
+        "A Salesforce report format"
+      ],
+      "answer": 0,
+      "explanation": "Apex runs on the Salesforce platform and supports business logic, triggers, and services."
+    },
+    {
+      "id": "salesforce-mcq-22",
+      "type": "mcq",
+      "title": "What is SOQL?",
+      "difficulty": "Medium",
+      "topic": "Apex & Data",
+      "options": [
+        "Salesforce Object Query Language for querying records",
+        "A language for styling Lightning pages",
+        "A deployment manifest format",
+        "A message queue protocol"
+      ],
+      "answer": 0,
+      "explanation": "SOQL queries Salesforce objects and fields using Salesforce-specific query syntax."
+    },
+    {
+      "id": "salesforce-mcq-23",
+      "type": "mcq",
+      "title": "What is SOSL?",
+      "difficulty": "Medium",
+      "topic": "Apex & Data",
+      "options": [
+        "Salesforce Object Search Language for text search across objects",
+        "A language for creating Apex triggers",
+        "A tool for user provisioning",
+        "A type of sharing rule"
+      ],
+      "answer": 0,
+      "explanation": "SOSL performs text-based searches across multiple objects and fields."
+    },
+    {
+      "id": "salesforce-mcq-24",
+      "type": "mcq",
+      "title": "Which statement is true about SOQL and SQL?",
+      "difficulty": "Medium",
+      "topic": "Apex & Data",
+      "options": [
+        "SOQL is designed for Salesforce data and does not support every SQL feature",
+        "SOQL supports every SQL join exactly like a relational database",
+        "SQL can only query Salesforce objects",
+        "They are identical languages"
+      ],
+      "answer": 0,
+      "explanation": "SOQL has Salesforce-specific relationship queries and platform constraints."
+    },
+    {
+      "id": "salesforce-mcq-25",
+      "type": "mcq",
+      "title": "What is an Apex trigger?",
+      "difficulty": "Medium",
+      "topic": "Apex",
+      "options": [
+        "Code that runs before or after specified database events on records",
+        "A Lightning navigation menu",
+        "A report subscription",
+        "A user permission"
+      ],
+      "answer": 0,
+      "explanation": "Triggers execute in response to events such as insert, update, delete, or undelete."
+    },
+    {
+      "id": "salesforce-mcq-26",
+      "type": "mcq",
+      "title": "What is a before trigger commonly used for?",
+      "difficulty": "Medium",
+      "topic": "Apex",
+      "options": [
+        "Validate or modify records before they are saved",
+        "Send a report email only",
+        "Render a Lightning page",
+        "Deploy metadata"
+      ],
+      "answer": 0,
+      "explanation": "Before triggers can modify Trigger.new records before the database save."
+    },
+    {
+      "id": "salesforce-mcq-27",
+      "type": "mcq",
+      "title": "What is an after trigger commonly useful for?",
+      "difficulty": "Medium",
+      "topic": "Apex",
+      "options": [
+        "Access record IDs and perform related-record or post-save logic",
+        "Modify read-only Trigger.new fields directly",
+        "Change the user's profile",
+        "Create a sandbox"
+      ],
+      "answer": 0,
+      "explanation": "After triggers are suited to logic that needs saved record IDs or related operations."
+    },
+    {
+      "id": "salesforce-mcq-28",
+      "type": "mcq",
+      "title": "What does bulkification mean in Apex?",
+      "difficulty": "Medium",
+      "topic": "Apex",
+      "options": [
+        "Writing logic to handle collections of records efficiently",
+        "Writing one trigger per record",
+        "Avoiding all collections",
+        "Using only synchronous callouts"
+      ],
+      "answer": 0,
+      "explanation": "Bulkified code handles batches and avoids SOQL or DML inside per-record loops."
+    },
+    {
+      "id": "salesforce-mcq-29",
+      "type": "mcq",
+      "title": "Why should SOQL queries generally not be placed inside loops?",
+      "difficulty": "Medium",
+      "topic": "Apex",
+      "options": [
+        "To avoid exceeding governor limits and inefficient repeated queries",
+        "Because SOQL cannot use variables",
+        "Because loops cannot access records",
+        "To prevent Lightning pages from loading"
+      ],
+      "answer": 0,
+      "explanation": "Salesforce enforces transaction limits; queries inside loops can quickly exceed them."
+    },
+    {
+      "id": "salesforce-mcq-30",
+      "type": "mcq",
+      "title": "What is a governor limit?",
+      "difficulty": "Medium",
+      "topic": "Platform Architecture",
+      "options": [
+        "A platform-enforced resource limit for a transaction",
+        "A limit on the number of Salesforce users in every org",
+        "A report filter",
+        "A field validation message"
+      ],
+      "answer": 0,
+      "explanation": "Governor limits protect the multitenant platform from one transaction consuming excessive shared resources."
+    },
+    {
+      "id": "salesforce-mcq-31",
+      "type": "mcq",
+      "title": "What does the Apex Database.Stateful interface support in Batch Apex?",
+      "difficulty": "Medium",
+      "topic": "Apex",
+      "options": [
+        "Preserving instance member state between batch execution transactions",
+        "Making all batch records one transaction",
+        "Allowing unlimited SOQL queries",
+        "Running code in the browser"
+      ],
+      "answer": 0,
+      "explanation": "Database.Stateful preserves instance member variables across execute invocations of a batch job."
+    },
+    {
+      "id": "salesforce-mcq-32",
+      "type": "mcq",
+      "title": "What are the main methods in a Batch Apex class?",
+      "difficulty": "Medium",
+      "topic": "Apex",
+      "options": [
+        "start, execute, finish",
+        "init, run, close",
+        "before, after, delete",
+        "open, query, commit"
+      ],
+      "answer": 0,
+      "explanation": "Batch Apex uses start to select scope, execute for each batch, and finish for post-processing."
+    },
+    {
+      "id": "salesforce-mcq-33",
+      "type": "mcq",
+      "title": "What is Queueable Apex?",
+      "difficulty": "Medium",
+      "topic": "Apex",
+      "options": [
+        "An asynchronous Apex mechanism that supports job chaining and complex job inputs",
+        "A replacement for all triggers",
+        "A synchronous UI framework",
+        "A report export format"
+      ],
+      "answer": 0,
+      "explanation": "Queueable Apex provides asynchronous execution with a job ID and chaining capabilities."
+    },
+    {
+      "id": "salesforce-mcq-34",
+      "type": "mcq",
+      "title": "What is a future method in Apex?",
+      "difficulty": "Medium",
+      "topic": "Apex",
+      "options": [
+        "An asynchronous method marked with @future",
+        "A method that runs before every trigger",
+        "A method that returns a Lightning page",
+        "A method for creating profiles"
+      ],
+      "answer": 0,
+      "explanation": "Future methods run asynchronously and have restrictions; Queueable is often preferred for richer use cases."
+    },
+    {
+      "id": "salesforce-mcq-35",
+      "type": "mcq",
+      "title": "What is a validation rule?",
+      "difficulty": "Medium",
+      "topic": "Automation",
+      "options": [
+        "A formula-based rule that prevents records from being saved when conditions are met",
+        "A job that runs every night",
+        "A method for querying records",
+        "A permission set group"
+      ],
+      "answer": 0,
+      "explanation": "Validation rules enforce data quality by displaying an error when a condition evaluates to true."
+    },
+    {
+      "id": "salesforce-mcq-36",
+      "type": "mcq",
+      "title": "What is Salesforce Flow?",
+      "difficulty": "Medium",
+      "topic": "Automation",
+      "options": [
+        "A declarative automation tool for building business processes",
+        "A programming language for mobile apps",
+        "A database index",
+        "A source control system"
+      ],
+      "answer": 0,
+      "explanation": "Flow automates processes with declarative elements, decisions, assignments, and actions."
+    },
+    {
+      "id": "salesforce-mcq-37",
+      "type": "mcq",
+      "title": "When might an Apex trigger be preferred over a record-triggered Flow?",
+      "difficulty": "Medium",
+      "topic": "Automation",
+      "options": [
+        "When complex logic, advanced transaction control, or reusable code is required",
+        "Whenever a field is updated",
+        "For every simple field assignment",
+        "Because Flow cannot update records"
+      ],
+      "answer": 0,
+      "explanation": "Flow handles many automation needs; Apex may be appropriate for complex logic or capabilities not well served declaratively."
+    },
+    {
+      "id": "salesforce-mcq-38",
+      "type": "mcq",
+      "title": "What is a Lightning Web Component (LWC)?",
+      "difficulty": "Medium",
+      "topic": "Lightning",
+      "options": [
+        "A modern component model for building Salesforce user interfaces",
+        "A database table",
+        "A role hierarchy setting",
+        "A SOQL query optimizer"
+      ],
+      "answer": 0,
+      "explanation": "LWC uses standard web technologies and Salesforce platform services to build reusable UI components."
+    },
+    {
+      "id": "salesforce-mcq-39",
+      "type": "mcq",
+      "title": "Which languages are central to Lightning Web Components?",
+      "difficulty": "Medium",
+      "topic": "Lightning",
+      "options": [
+        "JavaScript, HTML, and CSS",
+        "Apex only",
+        "Python and SQL",
+        "Java and XML only"
+      ],
+      "answer": 0,
+      "explanation": "LWC components use JavaScript, HTML templates, and CSS, with optional Apex integration."
+    },
+    {
+      "id": "salesforce-mcq-40",
+      "type": "mcq",
+      "title": "What is the purpose of @wire in LWC?",
+      "difficulty": "Medium",
+      "topic": "Lightning",
+      "options": [
+        "Provision data or invoke a wire adapter reactively",
+        "Create a new Salesforce org",
+        "Set record ownership",
+        "Run Batch Apex"
+      ],
+      "answer": 0,
+      "explanation": "The wire service provisions data reactively from adapters or Apex methods."
+    },
+    {
+      "id": "salesforce-mcq-41",
+      "type": "mcq",
+      "title": "What is Lightning Data Service?",
+      "difficulty": "Medium",
+      "topic": "Lightning",
+      "options": [
+        "A framework service for loading, creating, editing, and saving records with shared caching",
+        "A replacement for SOQL in Apex triggers",
+        "A data warehouse",
+        "A deployment tool"
+      ],
+      "answer": 0,
+      "explanation": "Lightning Data Service provides record data access and caching for supported UI components."
+    },
+    {
+      "id": "salesforce-mcq-42",
+      "type": "mcq",
+      "title": "What is the difference between imperative Apex and wired Apex in LWC?",
+      "difficulty": "Medium",
+      "topic": "Lightning",
+      "options": [
+        "Imperative calls are explicitly invoked; wired calls provision data reactively",
+        "Wired Apex can only delete records",
+        "Imperative Apex is always cached",
+        "There is no difference"
+      ],
+      "answer": 0,
+      "explanation": "Imperative calls are useful for user-driven actions; wire is reactive and suited to read-oriented data provisioning."
+    },
+    {
+      "id": "salesforce-mcq-43",
+      "type": "mcq",
+      "title": "What is a custom metadata type commonly used for?",
+      "difficulty": "Hard",
+      "topic": "Platform Configuration",
+      "options": [
+        "Deployable application configuration data",
+        "Storing high-volume transaction history",
+        "Replacing all custom objects",
+        "Storing user passwords"
+      ],
+      "answer": 0,
+      "explanation": "Custom metadata records are deployable and useful for configuration that should move with metadata."
+    },
+    {
+      "id": "salesforce-mcq-44",
+      "type": "mcq",
+      "title": "What is a custom setting?",
+      "difficulty": "Hard",
+      "topic": "Platform Configuration",
+      "options": [
+        "A customizable set of application data available to Apex and formulas",
+        "A type of Apex trigger",
+        "A Lightning page template",
+        "A report folder"
+      ],
+      "answer": 0,
+      "explanation": "Custom settings provide application configuration data, with hierarchy or list behavior."
+    },
+    {
+      "id": "salesforce-mcq-45",
+      "type": "mcq",
+      "title": "What is a change set?",
+      "difficulty": "Hard",
+      "topic": "Deployment",
+      "options": [
+        "A point-and-click mechanism for moving supported metadata between related orgs",
+        "A Git branching strategy",
+        "A production database backup",
+        "A report subscription"
+      ],
+      "answer": 0,
+      "explanation": "Change sets deploy supported metadata between connected orgs, with limitations compared with source-driven workflows."
+    },
+    {
+      "id": "salesforce-mcq-46",
+      "type": "mcq",
+      "title": "What is Salesforce DX commonly used for?",
+      "difficulty": "Hard",
+      "topic": "Deployment",
+      "options": [
+        "Source-driven development and lifecycle management for Salesforce projects",
+        "Creating customer invoices",
+        "Managing only user passwords",
+        "Replacing Apex"
+      ],
+      "answer": 0,
+      "explanation": "Salesforce DX supports modern development workflows with source control, CLI tooling, and scratch orgs."
+    },
+    {
+      "id": "salesforce-mcq-47",
+      "type": "mcq",
+      "title": "What is a scratch org?",
+      "difficulty": "Hard",
+      "topic": "Deployment",
+      "options": [
+        "A temporary, source-driven Salesforce org for development and testing",
+        "A permanent production org",
+        "A report type",
+        "A custom metadata record"
+      ],
+      "answer": 0,
+      "explanation": "Scratch orgs are disposable environments created from project configuration and source."
+    },
+    {
+      "id": "salesforce-mcq-48",
+      "type": "mcq",
+      "title": "What is the purpose of a package in Salesforce development?",
+      "difficulty": "Hard",
+      "topic": "Deployment",
+      "options": [
+        "Bundle metadata and components for distribution or installation",
+        "Store a single user's session",
+        "Run a SOQL query",
+        "Create a dashboard chart"
+      ],
+      "answer": 0,
+      "explanation": "Packages organize metadata for deployment or distribution, including managed and unlocked package models."
+    },
+    {
+      "id": "salesforce-mcq-49",
+      "type": "mcq",
+      "title": "What is a junction object?",
+      "difficulty": "Hard",
+      "topic": "Data Model",
+      "options": [
+        "An object used to model a many-to-many relationship through two master-detail relationships",
+        "An object with no fields",
+        "A type of report",
+        "A permission set"
+      ],
+      "answer": 0,
+      "explanation": "A junction object connects two parent objects and models many-to-many relationships."
+    },
+    {
+      "id": "salesforce-mcq-50",
+      "type": "mcq",
+      "title": "What is the key difference between lookup and master-detail relationships?",
+      "difficulty": "Hard",
+      "topic": "Data Model",
+      "options": [
+        "Master-detail has stronger ownership and lifecycle coupling, including roll-up summary support",
+        "Lookup always deletes both records",
+        "Master-detail cannot have child records",
+        "Lookup requires the same owner"
+      ],
+      "answer": 0,
+      "explanation": "Master-detail tightly couples child access and ownership to the parent and supports roll-up summary fields."
     },
     {
       "id": "salesforce-code-1",
       "type": "coding",
       "title": "Two Sum",
       "difficulty": "Easy",
-      "topic": "Arrays",
-      "statement": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. Assume exactly one solution exists. This is a common Salesforce screening question.",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an integer array and target, return the indices of two distinct values whose sum equals the target.",
       "examples": [
         {
-          "input": "nums = [2,7,11,15], target = 9",
+          "input": "{\"nums\":[2,7,11,15],\"target\":9}",
           "output": "[0,1]"
-        },
-        {
-          "input": "nums = [3,2,4], target = 6",
-          "output": "[1,2]"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^4. You may not use the same element twice.",
+      "constraints": "2 <= nums.length <= 10^5; exactly one solution.",
       "starterCode": {
-        "javascript": "function twoSum(nums, target) {\n  // write your solution\n}\n",
-        "python": "def two_sum(nums, target):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a hashmap from value -> index.",
-        "For each number x, look up target - x."
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
       ]
     },
     {
@@ -79,123 +780,912 @@
       "type": "coding",
       "title": "Valid Parentheses",
       "difficulty": "Easy",
-      "topic": "Stack",
-      "statement": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Open brackets must be closed in the correct order.",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether a string of brackets is balanced and correctly nested.",
       "examples": [
         {
-          "input": "s = \"()\"",
+          "input": "{\"s\":\"{[()]}\"}",
           "output": "true"
-        },
-        {
-          "input": "s = \"()[]{}\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"(]\"",
-          "output": "false"
         }
       ],
-      "constraints": "1 <= s.length <= 10^4",
+      "constraints": "0 <= s.length <= 10^5.",
       "starterCode": {
-        "javascript": "function isValid(s) {\n  // write your solution\n}\n",
-        "python": "def is_valid(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a stack.",
-        "Push opening brackets and pop on matching close."
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
       ]
     },
     {
       "id": "salesforce-code-3",
       "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
-      "difficulty": "Medium",
-      "topic": "Sliding Window",
-      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
+      "title": "Reverse Linked List",
+      "difficulty": "Easy",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Reverse a singly linked list and return its new head.",
       "examples": [
         {
-          "input": "s = \"abcabcbb\"",
-          "output": "3"
-        },
-        {
-          "input": "s = \"bbbbb\"",
-          "output": "1"
+          "input": "{\"head\":[1,2,3,4]}",
+          "output": "[4,3,2,1]"
         }
       ],
-      "constraints": "0 <= s.length <= 5 * 10^4",
+      "constraints": "0 <= nodes <= 10^5.",
       "starterCode": {
-        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}\n",
-        "python": "def length_of_longest_substring(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Sliding window + set/map of last seen index."
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
       ]
     },
     {
       "id": "salesforce-code-4",
       "type": "coding",
-      "title": "Merge K Sorted Lists",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "You are given an array of k linked-lists, each sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the length of the longest substring without repeated characters.",
       "examples": [
         {
-          "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
-          "output": "[1,1,2,3,4,4,5,6]"
+          "input": "{\"s\":\"abcabcbb\"}",
+          "output": "3"
         }
       ],
-      "constraints": "k == lists.length, 0 <= k <= 10^4",
+      "constraints": "0 <= s.length <= 10^5.",
       "starterCode": {
-        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}\n",
-        "python": "def merge_k_lists(lists):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Min-heap of current heads.",
-        "Divide and conquer merge."
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-5",
+      "type": "coding",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Merge all overlapping intervals.",
+      "examples": [
+        {
+          "input": "{\"intervals\":[[1,3],[2,6],[8,10]]}",
+          "output": "[[1,6],[8,10]]"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-6",
+      "type": "coding",
+      "title": "Maximum Subarray",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Find the maximum sum of a contiguous subarray.",
+      "examples": [
+        {
+          "input": "{\"nums\":[-2,1,-3,4,-1,2,1,-5,4]}",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-7",
+      "type": "coding",
+      "title": "Product of Array Except Self",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the product of all elements except the element at each index, without division.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,2,3,4]}",
+          "output": "[24,12,8,6]"
+        }
+      ],
+      "constraints": "2 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-8",
+      "type": "coding",
+      "title": "Number of Islands",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Count connected groups of land in a binary grid using four-directional adjacency.",
+      "examples": [
+        {
+          "input": "{\"grid\":[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= rows, columns <= 300.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-9",
+      "type": "coding",
+      "title": "Course Schedule",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether all courses can be completed given prerequisite pairs.",
+      "examples": [
+        {
+          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= numCourses <= 2 * 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-10",
+      "type": "coding",
+      "title": "Top K Frequent Elements",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the k most frequent values in an integer array.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,1,1,2,2,3],\"k\":2}",
+          "output": "[1,2]"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-11",
+      "type": "coding",
+      "title": "LRU Cache",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design get and put operations with O(1) average time complexity.",
+      "examples": [
+        {
+          "input": "{\"capacity\":2,\"ops\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2]]}",
+          "output": "[null,null,1,null,-1]"
+        }
+      ],
+      "constraints": "1 <= capacity <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-12",
+      "type": "coding",
+      "title": "Coin Change",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the minimum number of coins needed to make the amount, or -1 if impossible.",
+      "examples": [
+        {
+          "input": "{\"coins\":[1,2,5],\"amount\":11}",
+          "output": "3"
+        }
+      ],
+      "constraints": "0 <= amount <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-13",
+      "type": "coding",
+      "title": "Binary Tree Level Order Traversal",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return tree values grouped by depth from left to right.",
+      "examples": [
+        {
+          "input": "{\"root\":[3,9,20,null,null,15,7]}",
+          "output": "[[3],[9,20],[15,7]]"
+        }
+      ],
+      "constraints": "0 <= nodes <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-14",
+      "type": "coding",
+      "title": "Search in Rotated Sorted Array",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Find a target in a rotated sorted array of distinct integers.",
+      "examples": [
+        {
+          "input": "{\"nums\":[4,5,6,7,0,1,2],\"target\":0}",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-15",
+      "type": "coding",
+      "title": "Kth Largest Element",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the kth largest element in an unsorted array.",
+      "examples": [
+        {
+          "input": "{\"nums\":[3,2,1,5,6,4],\"k\":2}",
+          "output": "5"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-16",
+      "type": "coding",
+      "title": "Minimum Window Substring",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Find the smallest substring of s containing every character of t with multiplicity.",
+      "examples": [
+        {
+          "input": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
+          "output": "\"BANC\""
+        }
+      ],
+      "constraints": "1 <= s.length, t.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-17",
+      "type": "coding",
+      "title": "Word Break",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether s can be segmented into words from a dictionary.",
+      "examples": [
+        {
+          "input": "{\"s\":\"leetcode\",\"wordDict\":[\"leet\",\"code\"]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= s.length <= 300.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-18",
+      "type": "coding",
+      "title": "Find Median from Data Stream",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design a structure supporting insertion and median retrieval.",
+      "examples": [
+        {
+          "input": "{\"ops\":[[\"add\",1],[\"add\",2],[\"median\"],[\"add\",3],[\"median\"]]}",
+          "output": "[null,null,1.5,null,2]"
+        }
+      ],
+      "constraints": "At most 10^5 operations.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-19",
+      "type": "coding",
+      "title": "Dijkstra Shortest Path",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Find shortest distances from a source in a directed graph with non-negative edge weights.",
+      "examples": [
+        {
+          "input": "{\"n\":4,\"edges\":[[0,1,2],[0,2,5],[1,2,1],[2,3,2]],\"source\":0}",
+          "output": "[0,2,3,5]"
+        }
+      ],
+      "constraints": "1 <= n <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-20",
+      "type": "coding",
+      "title": "Bulkify an Apex Trigger",
+      "difficulty": "Hard",
+      "topic": "Salesforce / Apex / Data",
+      "statement": "Given a batch of updated Account records, identify those whose Rating changed and prepare related processing without issuing SOQL or DML inside a per-record loop.",
+      "examples": [
+        {
+          "input": "{\"old\":[{\"id\":\"a1\",\"rating\":\"Warm\"}],\"new\":[{\"id\":\"a1\",\"rating\":\"Hot\"}]}",
+          "output": "[\"a1\"]"
+        }
+      ],
+      "constraints": "Handle batches up to 200 records; avoid queries and DML in loops.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-21",
+      "type": "coding",
+      "title": "SOQL Query for Top Opportunities",
+      "difficulty": "Hard",
+      "topic": "Salesforce / Apex / Data",
+      "statement": "Given opportunity records, return the top k opportunities by Amount for a specified stage.",
+      "examples": [
+        {
+          "input": "{\"records\":[{\"name\":\"A\",\"stage\":\"Closed Won\",\"amount\":100},{\"name\":\"B\",\"stage\":\"Prospecting\",\"amount\":300},{\"name\":\"C\",\"stage\":\"Closed Won\",\"amount\":250}],\"stage\":\"Closed Won\",\"k\":1}",
+          "output": "[{\"name\":\"C\",\"amount\":250}]"
+        }
+      ],
+      "constraints": "1 <= records.length <= 10^5; amount is numeric.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-22",
+      "type": "coding",
+      "title": "Validate a Salesforce Record",
+      "difficulty": "Hard",
+      "topic": "Salesforce / Apex / Data",
+      "statement": "Implement validation that rejects a record when required fields are blank or a numeric field is outside an allowed range.",
+      "examples": [
+        {
+          "input": "{\"record\":{\"name\":\"Acme\",\"creditLimit\":-5},\"min\":0,\"max\":10000}",
+          "output": "{\"valid\":false,\"errors\":[\"creditLimit must be between min and max\"]}"
+        }
+      ],
+      "constraints": "Define deterministic validation order; do not mutate the input.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-23",
+      "type": "coding",
+      "title": "Aggregate Cases by Status",
+      "difficulty": "Hard",
+      "topic": "Salesforce / Apex / Data",
+      "statement": "Given a list of support cases, count how many cases exist for each status.",
+      "examples": [
+        {
+          "input": "{\"cases\":[{\"status\":\"New\"},{\"status\":\"Closed\"},{\"status\":\"New\"}]}",
+          "output": "{\"New\":2,\"Closed\":1}"
+        }
+      ],
+      "constraints": "0 <= cases.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-24",
+      "type": "coding",
+      "title": "Deduplicate Lead Imports",
+      "difficulty": "Hard",
+      "topic": "Salesforce / Apex / Data",
+      "statement": "Given lead rows with email addresses, keep the first occurrence of each normalized email address.",
+      "examples": [
+        {
+          "input": "{\"leads\":[{\"email\":\"A@X.com\"},{\"email\":\"a@x.com\"},{\"email\":\"b@x.com\"}]}",
+          "output": "[{\"email\":\"A@X.com\"},{\"email\":\"b@x.com\"}]"
+        }
+      ],
+      "constraints": "Normalize by trimming whitespace and case-folding email for comparison.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
+      ]
+    },
+    {
+      "id": "salesforce-code-25",
+      "type": "coding",
+      "title": "Process a Bulk Record Update Safely",
+      "difficulty": "Hard",
+      "topic": "Salesforce / Apex / Data",
+      "statement": "Given records and a set of valid IDs, return only records eligible for update and report invalid IDs without stopping the whole batch.",
+      "examples": [
+        {
+          "input": "{\"records\":[{\"id\":\"r1\",\"value\":2},{\"id\":\"r2\",\"value\":3}],\"validIds\":[\"r1\"]}",
+          "output": "{\"updates\":[{\"id\":\"r1\",\"value\":2}],\"rejected\":[\"r2\"]}"
+        }
+      ],
+      "constraints": "1 <= records.length <= 200; preserve input order.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and bulk behavior before coding.",
+        "Explain time and space complexity and include tests for boundary conditions."
       ]
     },
     {
       "id": "salesforce-th-1",
       "type": "theory",
-      "title": "How would you design a URL shortener like those used at Salesforce?",
+      "title": "Explain Salesforce's multitenant architecture.",
       "difficulty": "Medium",
-      "topic": "System Design",
-      "prompt": "Walk through requirements, API, data model, hashing/encoding, scale (reads vs writes), and how you handle collisions and analytics.",
+      "topic": "Platform Architecture",
+      "prompt": "Discuss shared infrastructure, logical data isolation, metadata-driven customization, and governor limits.",
       "keyPoints": [
-        "Clarify functional vs non-functional requirements",
-        "Base62 encoding of a unique id",
-        "Cache hot URLs, shard by key",
-        "301 vs 302 redirect tradeoff"
+        "Discuss shared infrastructure, logical data isolation, metadata-driven customization, and governor limits."
       ],
-      "modelAnswer": "Start with create/redirect APIs and a mapping of shortCode -> longUrl. Generate unique IDs (Snowflake or DB sequence) and encode in Base62. Put a cache in front of the DB for hot keys, replicate for read-heavy traffic, and store analytics asynchronously. Handle collisions by retrying with a new id."
+      "modelAnswer": "Salesforce runs many customer orgs on shared platform infrastructure while isolating their data and configuration. Metadata drives much of each org's application behavior. Governor limits protect shared resources and encourage efficient, bulk-safe code."
     },
     {
       "id": "salesforce-th-2",
       "type": "theory",
-      "title": "Explain REST vs GraphQL",
-      "difficulty": "Easy",
-      "topic": "Backend",
-      "prompt": "When would you pick REST, and when GraphQL, in a large product company?",
+      "title": "Explain the Salesforce object model.",
+      "difficulty": "Medium",
+      "topic": "Data Model",
+      "prompt": "Cover objects, records, fields, standard/custom objects, and relationships.",
       "keyPoints": [
-        "REST is resource-oriented and cache-friendly",
-        "GraphQL reduces over/under fetching",
-        "GraphQL needs query cost limits"
+        "Cover objects, records, fields, standard/custom objects, and relationships."
       ],
-      "modelAnswer": "REST fits public APIs, HTTP caching, and simple CRUD. GraphQL fits complex client views that need nested data without multiple round trips. At scale you still version carefully, add persisted queries, and protect the graph with depth/cost limits."
+      "modelAnswer": "Objects organize records, fields describe attributes, and relationships connect records. Standard objects provide common CRM concepts such as Account, Contact, Lead, Opportunity, and Case; custom objects model organization-specific data."
     },
     {
       "id": "salesforce-th-3",
       "type": "theory",
-      "title": "CAP theorem in interviews",
-      "difficulty": "Hard",
-      "topic": "Distributed Systems",
-      "prompt": "Explain CAP and give a real example of CP vs AP systems.",
+      "title": "Compare lookup and master-detail relationships.",
+      "difficulty": "Medium",
+      "topic": "Data Model",
+      "prompt": "Discuss ownership, sharing, required parent, cascade delete, and roll-up summaries.",
       "keyPoints": [
-        "Network partitions force a consistency vs availability choice",
-        "CP example: ZooKeeper, etcd",
-        "AP example: Dynamo-style stores with eventual consistency"
+        "Discuss ownership, sharing, required parent, cascade delete, and roll-up summaries."
       ],
-      "modelAnswer": "During a partition you cannot have both linearizable consistency and full availability. CP systems refuse some requests to stay consistent. AP systems keep serving and reconcile later. Most product systems mix both: strong consistency for payments, eventual for feeds."
+      "modelAnswer": "Lookup relationships are comparatively loosely coupled. Master-detail relationships tightly couple child records to a parent for ownership and sharing, typically require a parent, support cascade deletion, and enable roll-up summary fields."
+    },
+    {
+      "id": "salesforce-th-4",
+      "type": "theory",
+      "title": "Explain Salesforce security layers.",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "prompt": "Cover org, object, field, and record-level access, plus permission sets and sharing.",
+      "keyPoints": [
+        "Cover org, object, field, and record-level access, plus permission sets and sharing."
+      ],
+      "modelAnswer": "Salesforce security is layered: organization-level access, object permissions, field-level security, and record-level sharing. Profiles establish baseline permissions, permission sets add permissions, and roles, sharing rules, teams, and manual sharing can affect record visibility."
+    },
+    {
+      "id": "salesforce-th-5",
+      "type": "theory",
+      "title": "How do profiles, permission sets, and roles differ?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "prompt": "Define baseline permissions, additive permissions, and record visibility hierarchy.",
+      "keyPoints": [
+        "Define baseline permissions, additive permissions, and record visibility hierarchy."
+      ],
+      "modelAnswer": "Profiles provide baseline object, field, and system permissions. Permission sets grant additional permissions to users. Roles primarily influence record visibility through the role hierarchy and are not a substitute for object or field permissions."
+    },
+    {
+      "id": "salesforce-th-6",
+      "type": "theory",
+      "title": "What is the difference between OWD and sharing rules?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "prompt": "Explain restrictive baseline access and rule-based expansion.",
+      "keyPoints": [
+        "Explain restrictive baseline access and rule-based expansion."
+      ],
+      "modelAnswer": "Organization-Wide Defaults establish baseline record access. Sharing rules extend access to selected groups based on ownership or criteria; they generally open access rather than make the baseline more restrictive."
+    },
+    {
+      "id": "salesforce-th-7",
+      "type": "theory",
+      "title": "Explain Apex governor limits and how to write code within them.",
+      "difficulty": "Medium",
+      "topic": "Apex",
+      "prompt": "Discuss multitenancy, SOQL/DML limits, CPU, heap, bulkification, and asynchronous options.",
+      "keyPoints": [
+        "Discuss multitenancy, SOQL/DML limits, CPU, heap, bulkification, and asynchronous options."
+      ],
+      "modelAnswer": "Governor limits constrain per-transaction resource use in the multitenant platform. Bulkify triggers, query and update collections, avoid SOQL/DML inside loops, select only needed fields, and move suitable work to asynchronous processing."
+    },
+    {
+      "id": "salesforce-th-8",
+      "type": "theory",
+      "title": "What does it mean to bulkify an Apex trigger?",
+      "difficulty": "Medium",
+      "topic": "Apex",
+      "prompt": "Cover Trigger.new collections, sets/maps, one query, batched DML, and 200-record chunks.",
+      "keyPoints": [
+        "Cover Trigger.new collections, sets/maps, one query, batched DML, and 200-record chunks."
+      ],
+      "modelAnswer": "Bulkified trigger logic processes collections rather than assuming one record. Collect IDs in sets, query related data once, map results for lookup, and perform DML on collections. Test with multiple records and mixed conditions."
+    },
+    {
+      "id": "salesforce-th-9",
+      "type": "theory",
+      "title": "Explain before and after Apex triggers.",
+      "difficulty": "Medium",
+      "topic": "Apex",
+      "prompt": "Discuss when records can be modified, IDs, related records, and recursion concerns.",
+      "keyPoints": [
+        "Discuss when records can be modified, IDs, related records, and recursion concerns."
+      ],
+      "modelAnswer": "Before triggers can validate and modify Trigger.new records before save. After triggers run after persistence and are useful when saved IDs or related-record actions are needed. Trigger logic should be bulk-safe and avoid unintended recursion."
+    },
+    {
+      "id": "salesforce-th-10",
+      "type": "theory",
+      "title": "How do you prevent trigger recursion?",
+      "difficulty": "Medium",
+      "topic": "Apex",
+      "prompt": "Discuss idempotent logic, state checks, static guards with care, and avoiding unnecessary updates.",
+      "keyPoints": [
+        "Discuss idempotent logic, state checks, static guards with care, and avoiding unnecessary updates."
+      ],
+      "modelAnswer": "Prefer logic that runs only when relevant fields change and avoid updates that retrigger the same work. Static transaction-scoped guards can help in specific designs but should not replace correct state-transition checks, especially when multiple batches are involved."
+    },
+    {
+      "id": "salesforce-th-11",
+      "type": "theory",
+      "title": "Compare SOQL and SOSL.",
+      "difficulty": "Medium",
+      "topic": "Apex & Data",
+      "prompt": "Explain structured record queries versus text search across objects.",
+      "keyPoints": [
+        "Explain structured record queries versus text search across objects."
+      ],
+      "modelAnswer": "SOQL retrieves records from specified objects with filters and relationship queries. SOSL performs text searches across multiple objects and fields. Choose SOQL for structured retrieval and SOSL for broad text search."
+    },
+    {
+      "id": "salesforce-th-12",
+      "type": "theory",
+      "title": "Explain relationship queries in SOQL.",
+      "difficulty": "Medium",
+      "topic": "Apex & Data",
+      "prompt": "Cover child-to-parent dot notation and parent-to-child subqueries.",
+      "keyPoints": [
+        "Cover child-to-parent dot notation and parent-to-child subqueries."
+      ],
+      "modelAnswer": "SOQL supports child-to-parent traversal using relationship fields and parent-to-child subqueries using relationship names. Query only required fields and account for relationship cardinality and query limits."
+    },
+    {
+      "id": "salesforce-th-13",
+      "type": "theory",
+      "title": "What are Apex collections and when would you use them?",
+      "difficulty": "Medium",
+      "topic": "Apex",
+      "prompt": "Explain List, Set, and Map with practical trigger examples.",
+      "keyPoints": [
+        "Explain List, Set, and Map with practical trigger examples."
+      ],
+      "modelAnswer": "A List preserves ordered elements and allows duplicates, a Set stores unique values, and a Map associates keys with values. Trigger code commonly uses Sets for IDs and Maps to associate queried records with their keys."
+    },
+    {
+      "id": "salesforce-th-14",
+      "type": "theory",
+      "title": "Compare Queueable, Future, and Batch Apex.",
+      "difficulty": "Medium",
+      "topic": "Apex",
+      "prompt": "Discuss use cases, chaining, parameter support, volume, and transaction boundaries.",
+      "keyPoints": [
+        "Discuss use cases, chaining, parameter support, volume, and transaction boundaries."
+      ],
+      "modelAnswer": "Future methods provide basic asynchronous execution but have restrictions. Queueable Apex supports richer inputs, job IDs, and chaining. Batch Apex processes large data volumes in separate execute transactions with start, execute, and finish phases."
+    },
+    {
+      "id": "salesforce-th-15",
+      "type": "theory",
+      "title": "How does Batch Apex work?",
+      "difficulty": "Medium",
+      "topic": "Apex",
+      "prompt": "Explain start, execute, finish, batch scope, and Database.Stateful.",
+      "keyPoints": [
+        "Explain start, execute, finish, batch scope, and Database.Stateful."
+      ],
+      "modelAnswer": "The start method identifies records or a query locator, execute processes each scope in its own transaction, and finish runs after all scopes. Database.Stateful preserves instance member state between execute transactions when required."
+    },
+    {
+      "id": "salesforce-th-16",
+      "type": "theory",
+      "title": "What is Salesforce Flow and when should it be used?",
+      "difficulty": "Medium",
+      "topic": "Automation",
+      "prompt": "Discuss declarative automation, record-triggered flows, screen flows, scheduled flows, and maintainability.",
+      "keyPoints": [
+        "Discuss declarative automation, record-triggered flows, screen flows, scheduled flows, and maintainability."
+      ],
+      "modelAnswer": "Flow is Salesforce's declarative automation tool. Record-triggered flows automate record changes, screen flows guide users, and scheduled flows run on a schedule. Prefer declarative automation for maintainable standard processes and use Apex when complexity or platform requirements justify code."
+    },
+    {
+      "id": "salesforce-th-17",
+      "type": "theory",
+      "title": "How would you decide between Flow and Apex?",
+      "difficulty": "Medium",
+      "topic": "Automation",
+      "prompt": "Discuss complexity, bulk behavior, maintainability, transaction control, and team skills.",
+      "keyPoints": [
+        "Discuss complexity, bulk behavior, maintainability, transaction control, and team skills."
+      ],
+      "modelAnswer": "Use Flow for straightforward business automation that administrators can maintain. Use Apex for complex algorithms, reusable services, advanced transaction handling, or requirements Flow does not support well. Avoid implementing the same business rule in multiple competing automation layers."
+    },
+    {
+      "id": "salesforce-th-18",
+      "type": "theory",
+      "title": "Explain the order of execution for a Salesforce record save.",
+      "difficulty": "Medium",
+      "topic": "Platform Architecture",
+      "prompt": "Describe key validation, before-save automation, before triggers, save, after triggers, after-save automation, and commit at a high level.",
+      "keyPoints": [
+        "Describe key validation, before-save automation, before triggers, save, after triggers, after-save automation, and commit at a high level."
+      ],
+      "modelAnswer": "A record save passes through platform validation, before-save automation, before triggers, database save, after triggers, and later automation and commit-related processing. Exact ordering includes additional platform features, so consult the current order-of-execution reference for a specific edge case."
+    },
+    {
+      "id": "salesforce-th-19",
+      "type": "theory",
+      "title": "What is a Lightning Web Component?",
+      "difficulty": "Medium",
+      "topic": "Lightning",
+      "prompt": "Discuss component bundle, JavaScript, HTML, CSS, lifecycle, and composition.",
+      "keyPoints": [
+        "Discuss component bundle, JavaScript, HTML, CSS, lifecycle, and composition."
+      ],
+      "modelAnswer": "An LWC is a reusable UI component built with JavaScript, HTML, and CSS. Components compose into larger interfaces, use lifecycle hooks, and interact with Salesforce data through platform services or Apex."
+    },
+    {
+      "id": "salesforce-th-20",
+      "type": "theory",
+      "title": "Compare @wire and imperative Apex in LWC.",
+      "difficulty": "Medium",
+      "topic": "Lightning",
+      "prompt": "Discuss reactive provisioning, explicit invocation, parameter changes, and cacheability.",
+      "keyPoints": [
+        "Discuss reactive provisioning, explicit invocation, parameter changes, and cacheability."
+      ],
+      "modelAnswer": "The wire service provisions data reactively when its configuration changes and is commonly used for read operations. Imperative Apex is invoked explicitly, such as after a button click, and is suitable for user-driven actions or mutations."
+    },
+    {
+      "id": "salesforce-th-21",
+      "type": "theory",
+      "title": "What is Lightning Data Service?",
+      "difficulty": "Medium",
+      "topic": "Lightning",
+      "prompt": "Explain record access, shared cache, UI API, and when custom Apex may still be needed.",
+      "keyPoints": [
+        "Explain record access, shared cache, UI API, and when custom Apex may still be needed."
+      ],
+      "modelAnswer": "Lightning Data Service provides record access and shared caching for supported Salesforce UI components. It handles common CRUD needs and respects platform security. Custom Apex is appropriate when a specialized server-side operation is needed."
+    },
+    {
+      "id": "salesforce-th-22",
+      "type": "theory",
+      "title": "How should an LWC communicate with an Apex controller?",
+      "difficulty": "Medium",
+      "topic": "Lightning",
+      "prompt": "Cover @AuraEnabled, cacheable reads, imperative mutations, error handling, and security enforcement.",
+      "keyPoints": [
+        "Cover @AuraEnabled, cacheable reads, imperative mutations, error handling, and security enforcement."
+      ],
+      "modelAnswer": "Expose appropriately scoped Apex methods with @AuraEnabled. Use cacheable methods for read-only wired operations and imperative calls for mutations. Handle errors in the component and enforce sharing, CRUD, and field permissions in server-side code."
+    },
+    {
+      "id": "salesforce-th-23",
+      "type": "theory",
+      "title": "How do you secure Apex classes and queries?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "prompt": "Discuss sharing declarations, WITH USER_MODE or security enforcement, CRUD/FLS checks, and input validation.",
+      "keyPoints": [
+        "Discuss sharing declarations, WITH USER_MODE or security enforcement, CRUD/FLS checks, and input validation."
+      ],
+      "modelAnswer": "Use an explicit sharing model such as with sharing where appropriate, and enforce object and field permissions with user-mode operations or supported security checks. Validate inputs, avoid dynamic SOQL injection, and do not assume record sharing alone enforces CRUD or FLS."
+    },
+    {
+      "id": "salesforce-th-24",
+      "type": "theory",
+      "title": "What is the difference between with sharing and without sharing?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "prompt": "Explain record-level sharing behavior and note CRUD/FLS are separate.",
+      "keyPoints": [
+        "Explain record-level sharing behavior and note CRUD/FLS are separate."
+      ],
+      "modelAnswer": "With sharing enforces the current user's record-sharing rules for the class context. Without sharing bypasses that record-level sharing enforcement. Neither keyword by itself enforces object- or field-level permissions."
+    },
+    {
+      "id": "salesforce-th-25",
+      "type": "theory",
+      "title": "What is a custom metadata type and when is it useful?",
+      "difficulty": "Medium",
+      "topic": "Platform Configuration",
+      "prompt": "Discuss deployable configuration, records, Apex access, and avoiding hard-coded values.",
+      "keyPoints": [
+        "Discuss deployable configuration, records, Apex access, and avoiding hard-coded values."
+      ],
+      "modelAnswer": "Custom metadata types store deployable configuration records that move with metadata deployments. They are useful for feature settings, mappings, and business configuration that should be versioned rather than hard-coded."
+    },
+    {
+      "id": "salesforce-th-26",
+      "type": "theory",
+      "title": "Explain Salesforce deployment options.",
+      "difficulty": "Medium",
+      "topic": "Deployment",
+      "prompt": "Compare change sets, Salesforce CLI/source tracking, packages, and metadata API at a high level.",
+      "keyPoints": [
+        "Compare change sets, Salesforce CLI/source tracking, packages, and metadata API at a high level."
+      ],
+      "modelAnswer": "Change sets support point-and-click deployment between connected orgs but have limitations. Salesforce CLI and Metadata API support source-driven deployments and automation. Packages provide versioned distribution models for reusable metadata."
+    },
+    {
+      "id": "salesforce-th-27",
+      "type": "theory",
+      "title": "What are scratch orgs and how do they fit Salesforce DX?",
+      "difficulty": "Medium",
+      "topic": "Deployment",
+      "prompt": "Discuss disposable orgs, project configuration, source-driven development, and CI.",
+      "keyPoints": [
+        "Discuss disposable orgs, project configuration, source-driven development, and CI."
+      ],
+      "modelAnswer": "Scratch orgs are temporary, configurable Salesforce environments created for development and testing. Salesforce DX workflows use them with source control and CLI commands to make changes reproducible and suitable for automation."
+    },
+    {
+      "id": "salesforce-th-28",
+      "type": "theory",
+      "title": "How would you design a CI/CD pipeline for Salesforce?",
+      "difficulty": "Medium",
+      "topic": "DevOps",
+      "prompt": "Cover source control, validation, automated tests, static analysis, deployment promotion, and rollback strategy.",
+      "keyPoints": [
+        "Cover source control, validation, automated tests, static analysis, deployment promotion, and rollback strategy."
+      ],
+      "modelAnswer": "Store metadata and source in version control. On pull requests, run formatting or static checks, Apex tests, and validation deployments. Promote tested artifacts through environments with approvals and release records. Plan recovery using source-controlled releases and corrective deployments."
+    },
+    {
+      "id": "salesforce-th-29",
+      "type": "theory",
+      "title": "How do you test Apex triggers effectively?",
+      "difficulty": "Medium",
+      "topic": "Testing",
+      "prompt": "Discuss test data factories, bulk records, positive/negative cases, assertions, and isolation.",
+      "keyPoints": [
+        "Discuss test data factories, bulk records, positive/negative cases, assertions, and isolation."
+      ],
+      "modelAnswer": "Create isolated test data, exercise insert/update/delete paths, and assert the resulting records and side effects. Include bulk tests with up to 200 records, boundary cases, and negative validation cases. Avoid depending on existing org data."
+    },
+    {
+      "id": "salesforce-th-30",
+      "type": "theory",
+      "title": "What is the purpose of Test.startTest and Test.stopTest?",
+      "difficulty": "Medium",
+      "topic": "Testing",
+      "prompt": "Explain limit reset for the tested section and execution of queued asynchronous work.",
+      "keyPoints": [
+        "Explain limit reset for the tested section and execution of queued asynchronous work."
+      ],
+      "modelAnswer": "Test.startTest provides a fresh governor-limit context for the code under test, and Test.stopTest causes queued asynchronous work to execute in the test context. They help test async behavior and isolate resource usage."
     }
   ]
 }

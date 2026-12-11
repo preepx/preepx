@@ -5,73 +5,774 @@
     {
       "id": "oracle-mcq-1",
       "type": "mcq",
-      "title": "Time complexity of binary search",
+      "title": "What is the primary purpose of an Oracle database index?",
       "difficulty": "Easy",
-      "topic": "DSA",
+      "topic": "Oracle Database",
       "options": [
-        "O(n)",
-        "O(log n)",
-        "O(n log n)",
-        "O(1)"
+        "Speed up selected data retrieval",
+        "Encrypt all table rows",
+        "Replace transaction logs",
+        "Guarantee that queries never use full scans"
       ],
-      "answer": 1,
-      "explanation": "Binary search halves the search space each step, so it runs in O(log n)."
+      "answer": 0,
+      "explanation": "Indexes can accelerate suitable queries, but add storage and maintenance overhead."
     },
     {
       "id": "oracle-mcq-2",
       "type": "mcq",
-      "title": "Which data structure is best for LRU cache?",
-      "difficulty": "Medium",
-      "topic": "System Design",
+      "title": "Which Oracle object stores a named SQL query definition?",
+      "difficulty": "Easy",
+      "topic": "Oracle Database",
       "options": [
-        "Array + HashMap",
-        "HashMap + Doubly Linked List",
-        "Binary Heap",
-        "Stack only"
+        "View",
+        "Sequence",
+        "Synonym",
+        "Trigger"
       ],
-      "answer": 1,
-      "explanation": "An LRU cache needs O(1) get/put. HashMap plus a doubly linked list supports both."
+      "answer": 0,
+      "explanation": "A view is a stored query that can be queried like a table."
     },
     {
       "id": "oracle-mcq-3",
       "type": "mcq",
-      "title": "HTTP 429 typically means",
+      "title": "Which Oracle object generates numeric values, often for primary keys?",
       "difficulty": "Easy",
-      "topic": "Web",
+      "topic": "Oracle Database",
       "options": [
-        "Unauthorized",
-        "Not Found",
-        "Too Many Requests",
-        "Gateway Timeout"
+        "Sequence",
+        "Cursor",
+        "Package",
+        "Materialized view"
+      ],
+      "answer": 0,
+      "explanation": "A sequence generates values independently of table transactions."
+    },
+    {
+      "id": "oracle-mcq-4",
+      "type": "mcq",
+      "title": "Which clause filters rows before GROUP BY aggregation?",
+      "difficulty": "Easy",
+      "topic": "SQL",
+      "options": [
+        "HAVING",
+        "WHERE",
+        "ORDER BY",
+        "CONNECT BY"
+      ],
+      "answer": 1,
+      "explanation": "WHERE filters input rows before grouping."
+    },
+    {
+      "id": "oracle-mcq-5",
+      "type": "mcq",
+      "title": "Which clause filters groups after aggregation?",
+      "difficulty": "Easy",
+      "topic": "SQL",
+      "options": [
+        "WHERE",
+        "FROM",
+        "HAVING",
+        "DISTINCT"
       ],
       "answer": 2,
-      "explanation": "429 Too Many Requests is returned when rate limits are exceeded."
+      "explanation": "HAVING applies conditions to grouped results."
+    },
+    {
+      "id": "oracle-mcq-6",
+      "type": "mcq",
+      "title": "Which Oracle SQL function returns the first non-NULL expression?",
+      "difficulty": "Easy",
+      "topic": "SQL",
+      "options": [
+        "NVL2",
+        "COALESCE",
+        "DECODE",
+        "ROWNUM"
+      ],
+      "answer": 1,
+      "explanation": "COALESCE returns the first non-NULL expression in its argument list."
+    },
+    {
+      "id": "oracle-mcq-7",
+      "type": "mcq",
+      "title": "What does NVL(expr1, expr2) do?",
+      "difficulty": "Easy",
+      "topic": "Oracle SQL",
+      "options": [
+        "Returns expr2 when expr1 is NULL",
+        "Counts NULL values",
+        "Converts a date to text",
+        "Creates a new sequence"
+      ],
+      "answer": 0,
+      "explanation": "NVL substitutes expr2 when expr1 is NULL."
+    },
+    {
+      "id": "oracle-mcq-8",
+      "type": "mcq",
+      "title": "Which statement makes the current transaction's changes permanent?",
+      "difficulty": "Easy",
+      "topic": "Transactions",
+      "options": [
+        "ROLLBACK",
+        "SAVEPOINT",
+        "COMMIT",
+        "GRANT"
+      ],
+      "answer": 2,
+      "explanation": "COMMIT makes the transaction's changes durable."
+    },
+    {
+      "id": "oracle-mcq-9",
+      "type": "mcq",
+      "title": "Which statement undoes uncommitted changes?",
+      "difficulty": "Easy",
+      "topic": "Transactions",
+      "options": [
+        "COMMIT",
+        "ROLLBACK",
+        "TRUNCATE",
+        "ANALYZE"
+      ],
+      "answer": 1,
+      "explanation": "ROLLBACK reverses uncommitted transaction work."
+    },
+    {
+      "id": "oracle-mcq-10",
+      "type": "mcq",
+      "title": "What is a savepoint used for?",
+      "difficulty": "Easy",
+      "topic": "Transactions",
+      "options": [
+        "Marking a point for partial rollback",
+        "Creating a database user",
+        "Refreshing a materialized view",
+        "Generating a unique index"
+      ],
+      "answer": 0,
+      "explanation": "ROLLBACK TO SAVEPOINT can undo part of a transaction."
+    },
+    {
+      "id": "oracle-mcq-11",
+      "type": "mcq",
+      "title": "What is the purpose of a primary key?",
+      "difficulty": "Easy",
+      "topic": "Database Design",
+      "options": [
+        "Uniquely identify each row and disallow NULL key values",
+        "Allow duplicate rows",
+        "Encrypt a column",
+        "Sort a table permanently"
+      ],
+      "answer": 0,
+      "explanation": "A primary key enforces uniqueness and non-nullability for its key columns."
+    },
+    {
+      "id": "oracle-mcq-12",
+      "type": "mcq",
+      "title": "What does a foreign key enforce?",
+      "difficulty": "Easy",
+      "topic": "Database Design",
+      "options": [
+        "Referential integrity between related tables",
+        "Unique values in every column",
+        "Automatic encryption",
+        "A fixed row order"
+      ],
+      "answer": 0,
+      "explanation": "A foreign key constrains values to match referenced key values, subject to constraint rules."
+    },
+    {
+      "id": "oracle-mcq-13",
+      "type": "mcq",
+      "title": "What is normalization intended to reduce?",
+      "difficulty": "Easy",
+      "topic": "Database Design",
+      "options": [
+        "Data redundancy and update anomalies",
+        "Query parsing time in every case",
+        "Network latency",
+        "Index storage"
+      ],
+      "answer": 0,
+      "explanation": "Normalization organizes data to reduce duplication and modification anomalies."
+    },
+    {
+      "id": "oracle-mcq-14",
+      "type": "mcq",
+      "title": "What is a materialized view?",
+      "difficulty": "Easy",
+      "topic": "Oracle Database",
+      "options": [
+        "A stored result of a query that can be refreshed",
+        "A synonym for a table",
+        "A temporary PL/SQL variable",
+        "A database user role"
+      ],
+      "answer": 0,
+      "explanation": "A materialized view persists query results and can improve read performance for suitable workloads."
+    },
+    {
+      "id": "oracle-mcq-15",
+      "type": "mcq",
+      "title": "What is a synonym in Oracle?",
+      "difficulty": "Easy",
+      "topic": "Oracle Database",
+      "options": [
+        "An alternate name for a schema object",
+        "A copy of table data",
+        "A transaction checkpoint",
+        "A type of index partition"
+      ],
+      "answer": 0,
+      "explanation": "A synonym provides another name for an object; it does not itself grant privileges."
+    },
+    {
+      "id": "oracle-mcq-16",
+      "type": "mcq",
+      "title": "What is a PL/SQL package?",
+      "difficulty": "Easy",
+      "topic": "PL/SQL",
+      "options": [
+        "A schema object grouping related procedures, functions, variables, and types",
+        "A physical database file",
+        "A SQL execution plan",
+        "A network listener"
+      ],
+      "answer": 0,
+      "explanation": "Packages organize related PL/SQL declarations and implementations."
+    },
+    {
+      "id": "oracle-mcq-17",
+      "type": "mcq",
+      "title": "What is the difference between a procedure and a function in PL/SQL?",
+      "difficulty": "Easy",
+      "topic": "PL/SQL",
+      "options": [
+        "A function returns a value; a procedure does not require a return value",
+        "A procedure can never accept parameters",
+        "A function cannot be called from PL/SQL",
+        "They are identical in all contexts"
+      ],
+      "answer": 0,
+      "explanation": "Functions return a value; procedures are primarily used to perform actions and may use OUT parameters."
+    },
+    {
+      "id": "oracle-mcq-18",
+      "type": "mcq",
+      "title": "What is an explicit cursor used for?",
+      "difficulty": "Easy",
+      "topic": "PL/SQL",
+      "options": [
+        "Controlling processing of a query result set row by row",
+        "Creating a database link",
+        "Generating sequence values",
+        "Encrypting a column"
+      ],
+      "answer": 0,
+      "explanation": "An explicit cursor gives PL/SQL control over opening, fetching, and closing a query result."
+    },
+    {
+      "id": "oracle-mcq-19",
+      "type": "mcq",
+      "title": "What is a trigger?",
+      "difficulty": "Medium",
+      "topic": "PL/SQL",
+      "options": [
+        "A stored program unit that runs in response to a specified event",
+        "A backup file",
+        "A query optimizer hint",
+        "A database connection pool"
+      ],
+      "answer": 0,
+      "explanation": "Triggers execute automatically for configured DML, DDL, or database events."
+    },
+    {
+      "id": "oracle-mcq-20",
+      "type": "mcq",
+      "title": "What does the EXPLAIN PLAN statement help inspect?",
+      "difficulty": "Medium",
+      "topic": "Performance",
+      "options": [
+        "The optimizer's planned execution steps",
+        "The contents of the redo log",
+        "User passwords",
+        "All active network connections"
+      ],
+      "answer": 0,
+      "explanation": "EXPLAIN PLAN displays an estimated execution plan for a SQL statement."
+    },
+    {
+      "id": "oracle-mcq-21",
+      "type": "mcq",
+      "title": "What is the role of the Oracle cost-based optimizer?",
+      "difficulty": "Medium",
+      "topic": "Performance",
+      "options": [
+        "Choose an execution plan using statistics and cost estimates",
+        "Compile Java source code",
+        "Manage application sessions",
+        "Encrypt database backups"
+      ],
+      "answer": 0,
+      "explanation": "The optimizer evaluates candidate plans using statistics and cost estimates."
+    },
+    {
+      "id": "oracle-mcq-22",
+      "type": "mcq",
+      "title": "What is a tablespace?",
+      "difficulty": "Medium",
+      "topic": "Oracle Storage",
+      "options": [
+        "A logical storage unit in an Oracle database",
+        "A PL/SQL loop",
+        "A database password policy",
+        "A network protocol"
+      ],
+      "answer": 0,
+      "explanation": "Tablespaces are logical storage containers associated with data files."
+    },
+    {
+      "id": "oracle-mcq-23",
+      "type": "mcq",
+      "title": "What is a datafile?",
+      "difficulty": "Medium",
+      "topic": "Oracle Storage",
+      "options": [
+        "An operating-system file that stores database data for a tablespace",
+        "A SQL script",
+        "A listener configuration",
+        "A redo record"
+      ],
+      "answer": 0,
+      "explanation": "Datafiles physically store database data associated with tablespaces."
+    },
+    {
+      "id": "oracle-mcq-24",
+      "type": "mcq",
+      "title": "What is the purpose of redo logs?",
+      "difficulty": "Medium",
+      "topic": "Oracle Recovery",
+      "options": [
+        "Record changes needed for recovery",
+        "Store only query results",
+        "Hold temporary sort data permanently",
+        "Store database user profiles"
+      ],
+      "answer": 0,
+      "explanation": "Redo records support instance and media recovery by recording database changes."
+    },
+    {
+      "id": "oracle-mcq-25",
+      "type": "mcq",
+      "title": "What is the purpose of undo data?",
+      "difficulty": "Medium",
+      "topic": "Oracle Recovery",
+      "options": [
+        "Support rollback and consistent reads",
+        "Store archived redo logs",
+        "Replace indexes",
+        "Manage network routing"
+      ],
+      "answer": 0,
+      "explanation": "Undo supports transaction rollback and read consistency."
+    },
+    {
+      "id": "oracle-mcq-26",
+      "type": "mcq",
+      "title": "What does Oracle Flashback technology help with?",
+      "difficulty": "Medium",
+      "topic": "Oracle Recovery",
+      "options": [
+        "View or recover data from a prior point in time in supported scenarios",
+        "Increase CPU clock speed",
+        "Automatically normalize schemas",
+        "Replace all backups"
+      ],
+      "answer": 0,
+      "explanation": "Flashback features provide ways to inspect or restore earlier database states, depending on configuration."
+    },
+    {
+      "id": "oracle-mcq-27",
+      "type": "mcq",
+      "title": "What is an Oracle RAC environment designed to provide?",
+      "difficulty": "Medium",
+      "topic": "High Availability",
+      "options": [
+        "Database clustering across multiple instances",
+        "A JavaScript runtime",
+        "A document database only",
+        "A client-side cache"
+      ],
+      "answer": 0,
+      "explanation": "Real Application Clusters allow multiple instances to access one database for scalability and availability."
+    },
+    {
+      "id": "oracle-mcq-28",
+      "type": "mcq",
+      "title": "What is Data Guard primarily used for?",
+      "difficulty": "Medium",
+      "topic": "High Availability",
+      "options": [
+        "Disaster recovery and standby database availability",
+        "Generating primary keys",
+        "Compiling PL/SQL",
+        "Creating REST endpoints"
+      ],
+      "answer": 0,
+      "explanation": "Data Guard maintains standby databases for protection and recovery."
+    },
+    {
+      "id": "oracle-mcq-29",
+      "type": "mcq",
+      "title": "What is partitioning used for?",
+      "difficulty": "Medium",
+      "topic": "Oracle Database",
+      "options": [
+        "Dividing large tables or indexes into manageable pieces",
+        "Encrypting every row",
+        "Removing the need for indexes",
+        "Replacing SQL joins"
+      ],
+      "answer": 0,
+      "explanation": "Partitioning can improve manageability and performance for appropriate access patterns."
+    },
+    {
+      "id": "oracle-mcq-30",
+      "type": "mcq",
+      "title": "Which join returns matching rows from both tables?",
+      "difficulty": "Medium",
+      "topic": "SQL",
+      "options": [
+        "INNER JOIN",
+        "LEFT JOIN",
+        "FULL OUTER JOIN",
+        "CROSS JOIN"
+      ],
+      "answer": 0,
+      "explanation": "INNER JOIN returns rows satisfying the join condition."
+    },
+    {
+      "id": "oracle-mcq-31",
+      "type": "mcq",
+      "title": "Which join preserves every row from the left table?",
+      "difficulty": "Medium",
+      "topic": "SQL",
+      "options": [
+        "INNER JOIN",
+        "LEFT OUTER JOIN",
+        "RIGHT OUTER JOIN",
+        "CROSS JOIN"
+      ],
+      "answer": 1,
+      "explanation": "LEFT OUTER JOIN includes unmatched left-side rows with NULLs for right-side columns."
+    },
+    {
+      "id": "oracle-mcq-32",
+      "type": "mcq",
+      "title": "What is a correlated subquery?",
+      "difficulty": "Medium",
+      "topic": "SQL",
+      "options": [
+        "A subquery that references columns from its outer query",
+        "A query with no FROM clause",
+        "A query that always returns one row",
+        "A query stored as a view"
+      ],
+      "answer": 0,
+      "explanation": "A correlated subquery refers to values from the outer query."
+    },
+    {
+      "id": "oracle-mcq-33",
+      "type": "mcq",
+      "title": "What does ROW_NUMBER() do?",
+      "difficulty": "Medium",
+      "topic": "SQL Analytics",
+      "options": [
+        "Assigns a unique sequential number within an analytic ordering",
+        "Counts only NULL values",
+        "Returns the physical row address",
+        "Creates a sequence object"
+      ],
+      "answer": 0,
+      "explanation": "ROW_NUMBER assigns unique numbers according to the analytic ORDER BY within each partition."
+    },
+    {
+      "id": "oracle-mcq-34",
+      "type": "mcq",
+      "title": "What is the purpose of PARTITION BY in an analytic function?",
+      "difficulty": "Medium",
+      "topic": "SQL Analytics",
+      "options": [
+        "Divide rows into groups for independent analytic calculations",
+        "Partition a physical disk",
+        "Create a database user",
+        "Filter rows before joins"
+      ],
+      "answer": 0,
+      "explanation": "PARTITION BY defines groups over which the analytic function operates."
+    },
+    {
+      "id": "oracle-mcq-35",
+      "type": "mcq",
+      "title": "What is a common use of the MERGE statement?",
+      "difficulty": "Medium",
+      "topic": "SQL",
+      "options": [
+        "Perform conditional insert, update, or delete based on matching rows",
+        "Create a tablespace",
+        "Grant system privileges",
+        "Start a listener"
+      ],
+      "answer": 0,
+      "explanation": "MERGE combines source and target data with conditional actions."
+    },
+    {
+      "id": "oracle-mcq-36",
+      "type": "mcq",
+      "title": "What does ACID stand for?",
+      "difficulty": "Medium",
+      "topic": "Transactions",
+      "options": [
+        "Atomicity, Consistency, Isolation, Durability",
+        "Availability, Caching, Indexing, Durability",
+        "Atomicity, Caching, Isolation, Distribution",
+        "Access, Consistency, Integrity, Deployment"
+      ],
+      "answer": 0,
+      "explanation": "ACID describes key transaction properties."
+    },
+    {
+      "id": "oracle-mcq-37",
+      "type": "mcq",
+      "title": "Which isolation concept prevents a transaction from seeing another transaction's uncommitted changes?",
+      "difficulty": "Medium",
+      "topic": "Transactions",
+      "options": [
+        "Dirty read prevention",
+        "Phantom write",
+        "Lost index",
+        "Table partitioning"
+      ],
+      "answer": 0,
+      "explanation": "Oracle's read consistency prevents dirty reads; its isolation behavior is based on multiversion concurrency control."
+    },
+    {
+      "id": "oracle-mcq-38",
+      "type": "mcq",
+      "title": "What is a deadlock?",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "options": [
+        "Transactions wait on resources held by each other in a cycle",
+        "A query returns zero rows",
+        "An index becomes fragmented",
+        "A database is read-only"
+      ],
+      "answer": 0,
+      "explanation": "A deadlock occurs when transactions form a cyclic wait; Oracle detects and resolves one side by rolling back a statement."
+    },
+    {
+      "id": "oracle-mcq-39",
+      "type": "mcq",
+      "title": "What is the average lookup complexity of a hash table?",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 0,
+      "explanation": "Average lookup is constant time with a suitable hash distribution."
+    },
+    {
+      "id": "oracle-mcq-40",
+      "type": "mcq",
+      "title": "Which traversal finds shortest paths in an unweighted graph?",
+      "difficulty": "Medium",
+      "topic": "Algorithms",
+      "options": [
+        "DFS",
+        "BFS",
+        "Preorder",
+        "Postorder"
+      ],
+      "answer": 1,
+      "explanation": "BFS explores vertices in increasing edge distance."
+    },
+    {
+      "id": "oracle-mcq-41",
+      "type": "mcq",
+      "title": "What is the time complexity of binary search on a sorted array?",
+      "difficulty": "Medium",
+      "topic": "Algorithms",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 1,
+      "explanation": "Each comparison halves the remaining search interval."
+    },
+    {
+      "id": "oracle-mcq-42",
+      "type": "mcq",
+      "title": "Which data structure is commonly used for an LRU cache?",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "options": [
+        "Hash map and doubly linked list",
+        "Stack only",
+        "Queue only",
+        "Binary search tree only"
+      ],
+      "answer": 0,
+      "explanation": "A map supports lookup and a doubly linked list supports constant-time recency updates."
+    },
+    {
+      "id": "oracle-mcq-43",
+      "type": "mcq",
+      "title": "What does horizontal scaling mean?",
+      "difficulty": "Medium",
+      "topic": "Cloud & Architecture",
+      "options": [
+        "Adding more service instances",
+        "Increasing RAM in one server only",
+        "Reducing replicas",
+        "Removing a load balancer"
+      ],
+      "answer": 0,
+      "explanation": "Horizontal scaling adds instances to increase capacity."
+    },
+    {
+      "id": "oracle-mcq-44",
+      "type": "mcq",
+      "title": "What is the purpose of a load balancer?",
+      "difficulty": "Hard",
+      "topic": "Cloud & Architecture",
+      "options": [
+        "Distribute incoming requests across service instances",
+        "Store database backups",
+        "Compile SQL",
+        "Manage user passwords"
+      ],
+      "answer": 0,
+      "explanation": "A load balancer distributes traffic and can improve availability."
+    },
+    {
+      "id": "oracle-mcq-45",
+      "type": "mcq",
+      "title": "What is a circuit breaker pattern used for?",
+      "difficulty": "Hard",
+      "topic": "Distributed Systems",
+      "options": [
+        "Temporarily stop calls to an unhealthy dependency",
+        "Encrypt database columns",
+        "Sort incoming requests",
+        "Create database indexes"
+      ],
+      "answer": 0,
+      "explanation": "A circuit breaker can prevent repeated calls from amplifying dependency failures."
+    },
+    {
+      "id": "oracle-mcq-46",
+      "type": "mcq",
+      "title": "What is eventual consistency?",
+      "difficulty": "Hard",
+      "topic": "Distributed Systems",
+      "options": [
+        "Replicas converge if updates stop and propagation succeeds",
+        "Every read always returns the latest value",
+        "All operations are serializable",
+        "Writes are never delayed"
+      ],
+      "answer": 0,
+      "explanation": "Eventual consistency allows temporary divergence before replicas converge."
+    },
+    {
+      "id": "oracle-mcq-47",
+      "type": "mcq",
+      "title": "What is the purpose of a REST API?",
+      "difficulty": "Hard",
+      "topic": "Backend",
+      "options": [
+        "Expose resources and operations through a network interface",
+        "Replace database transactions",
+        "Compile application code",
+        "Store only binary files"
+      ],
+      "answer": 0,
+      "explanation": "REST-style APIs expose resources through standard HTTP semantics."
+    },
+    {
+      "id": "oracle-mcq-48",
+      "type": "mcq",
+      "title": "Which HTTP status code commonly represents a successful resource creation?",
+      "difficulty": "Hard",
+      "topic": "Backend",
+      "options": [
+        "200",
+        "201",
+        "204",
+        "404"
+      ],
+      "answer": 1,
+      "explanation": "201 Created indicates that a resource was created successfully."
+    },
+    {
+      "id": "oracle-mcq-49",
+      "type": "mcq",
+      "title": "What is connection pooling?",
+      "difficulty": "Hard",
+      "topic": "Backend",
+      "options": [
+        "Reusing established database connections across requests",
+        "Creating a new database for each request",
+        "Caching SQL source files",
+        "Encrypting network packets"
+      ],
+      "answer": 0,
+      "explanation": "Connection pools reduce connection setup overhead and control concurrent database usage."
+    },
+    {
+      "id": "oracle-mcq-50",
+      "type": "mcq",
+      "title": "What is the purpose of Oracle Cloud Infrastructure (OCI) compartments?",
+      "difficulty": "Hard",
+      "topic": "Oracle Cloud",
+      "options": [
+        "Organize and control access to cloud resources",
+        "Store SQL query plans only",
+        "Replace virtual networks",
+        "Compile container images"
+      ],
+      "answer": 0,
+      "explanation": "Compartments organize resources and support policy-based access control."
     },
     {
       "id": "oracle-code-1",
       "type": "coding",
       "title": "Two Sum",
       "difficulty": "Easy",
-      "topic": "Arrays",
-      "statement": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. Assume exactly one solution exists. This is a common Oracle screening question.",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an integer array and a target, return the indices of two distinct values that add to the target.",
       "examples": [
         {
-          "input": "nums = [2,7,11,15], target = 9",
+          "input": "{\"nums\":[2,7,11,15],\"target\":9}",
           "output": "[0,1]"
-        },
-        {
-          "input": "nums = [3,2,4], target = 6",
-          "output": "[1,2]"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^4. You may not use the same element twice.",
+      "constraints": "2 <= nums.length <= 10^5; exactly one solution.",
       "starterCode": {
-        "javascript": "function twoSum(nums, target) {\n  // write your solution\n}\n",
-        "python": "def two_sum(nums, target):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a hashmap from value -> index.",
-        "For each number x, look up target - x."
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
       ]
     },
     {
@@ -79,123 +780,913 @@
       "type": "coding",
       "title": "Valid Parentheses",
       "difficulty": "Easy",
-      "topic": "Stack",
-      "statement": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Open brackets must be closed in the correct order.",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether a string containing (), {}, and [] is balanced and correctly nested.",
       "examples": [
         {
-          "input": "s = \"()\"",
+          "input": "{\"s\":\"{[()]}\"}",
           "output": "true"
-        },
-        {
-          "input": "s = \"()[]{}\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"(]\"",
-          "output": "false"
         }
       ],
-      "constraints": "1 <= s.length <= 10^4",
+      "constraints": "0 <= s.length <= 10^5.",
       "starterCode": {
-        "javascript": "function isValid(s) {\n  // write your solution\n}\n",
-        "python": "def is_valid(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a stack.",
-        "Push opening brackets and pop on matching close."
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
       ]
     },
     {
       "id": "oracle-code-3",
       "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
-      "difficulty": "Medium",
-      "topic": "Sliding Window",
-      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
+      "title": "Reverse Linked List",
+      "difficulty": "Easy",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Reverse a singly linked list and return its new head.",
       "examples": [
         {
-          "input": "s = \"abcabcbb\"",
-          "output": "3"
-        },
-        {
-          "input": "s = \"bbbbb\"",
-          "output": "1"
+          "input": "{\"head\":[1,2,3,4]}",
+          "output": "[4,3,2,1]"
         }
       ],
-      "constraints": "0 <= s.length <= 5 * 10^4",
+      "constraints": "0 <= nodes <= 10^5.",
       "starterCode": {
-        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}\n",
-        "python": "def length_of_longest_substring(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Sliding window + set/map of last seen index."
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
       ]
     },
     {
       "id": "oracle-code-4",
       "type": "coding",
-      "title": "Merge K Sorted Lists",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "You are given an array of k linked-lists, each sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the length of the longest substring with no repeated characters.",
       "examples": [
         {
-          "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
+          "input": "{\"s\":\"abcabcbb\"}",
+          "output": "3"
+        }
+      ],
+      "constraints": "0 <= s.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-5",
+      "type": "coding",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Merge all overlapping intervals.",
+      "examples": [
+        {
+          "input": "{\"intervals\":[[1,3],[2,6],[8,10],[15,18]]}",
+          "output": "[[1,6],[8,10],[15,18]]"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-6",
+      "type": "coding",
+      "title": "Maximum Subarray",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the largest sum among all contiguous subarrays.",
+      "examples": [
+        {
+          "input": "{\"nums\":[-2,1,-3,4,-1,2,1,-5,4]}",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-7",
+      "type": "coding",
+      "title": "Product of Array Except Self",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return an array where each position is the product of all other elements, without division.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,2,3,4]}",
+          "output": "[24,12,8,6]"
+        }
+      ],
+      "constraints": "2 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-8",
+      "type": "coding",
+      "title": "Number of Islands",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Count connected groups of land in a grid using four-directional adjacency.",
+      "examples": [
+        {
+          "input": "{\"grid\":[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= rows, columns <= 300.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-9",
+      "type": "coding",
+      "title": "Course Schedule",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether all courses can be completed given prerequisite pairs.",
+      "examples": [
+        {
+          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= numCourses <= 2 * 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-10",
+      "type": "coding",
+      "title": "Top K Frequent Elements",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the k most frequent integers in an array.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,1,1,2,2,3],\"k\":2}",
+          "output": "[1,2]"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-11",
+      "type": "coding",
+      "title": "LRU Cache",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design get and put operations for an LRU cache with O(1) average time complexity.",
+      "examples": [
+        {
+          "input": "{\"capacity\":2,\"ops\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2]]}",
+          "output": "[null,null,1,null,-1]"
+        }
+      ],
+      "constraints": "1 <= capacity <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-12",
+      "type": "coding",
+      "title": "Coin Change",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the minimum number of coins needed to make amount, or -1 if impossible.",
+      "examples": [
+        {
+          "input": "{\"coins\":[1,2,5],\"amount\":11}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= coins.length <= 12; 0 <= amount <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-13",
+      "type": "coding",
+      "title": "Binary Tree Level Order Traversal",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the values of a binary tree grouped by depth.",
+      "examples": [
+        {
+          "input": "{\"root\":[3,9,20,null,null,15,7]}",
+          "output": "[[3],[9,20],[15,7]]"
+        }
+      ],
+      "constraints": "0 <= nodes <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-14",
+      "type": "coding",
+      "title": "Search in Rotated Sorted Array",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Search for target in a rotated sorted array of distinct values and return its index or -1.",
+      "examples": [
+        {
+          "input": "{\"nums\":[4,5,6,7,0,1,2],\"target\":0}",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-15",
+      "type": "coding",
+      "title": "Kth Largest Element in an Array",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the kth largest element in an unsorted array.",
+      "examples": [
+        {
+          "input": "{\"nums\":[3,2,1,5,6,4],\"k\":2}",
+          "output": "5"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-16",
+      "type": "coding",
+      "title": "Minimum Window Substring",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the shortest substring of s containing all characters of t with multiplicity.",
+      "examples": [
+        {
+          "input": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
+          "output": "\"BANC\""
+        }
+      ],
+      "constraints": "1 <= s.length, t.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-17",
+      "type": "coding",
+      "title": "Word Break",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether s can be segmented into words from a supplied dictionary.",
+      "examples": [
+        {
+          "input": "{\"s\":\"leetcode\",\"wordDict\":[\"leet\",\"code\"]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= s.length <= 300.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-18",
+      "type": "coding",
+      "title": "Find Median from Data Stream",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design a structure supporting addNum and median retrieval.",
+      "examples": [
+        {
+          "input": "{\"ops\":[[\"add\",1],[\"add\",2],[\"median\"],[\"add\",3],[\"median\"]]}",
+          "output": "[null,null,1.5,null,2]"
+        }
+      ],
+      "constraints": "At most 10^5 operations.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-19",
+      "type": "coding",
+      "title": "Dijkstra Shortest Path",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given a weighted directed graph with non-negative weights, return shortest distances from a source.",
+      "examples": [
+        {
+          "input": "{\"n\":4,\"edges\":[[0,1,2],[0,2,5],[1,2,1],[2,3,2]],\"source\":0}",
+          "output": "[0,2,3,5]"
+        }
+      ],
+      "constraints": "1 <= n <= 10^5; weights are non-negative.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-20",
+      "type": "coding",
+      "title": "Design a Rate Limiter",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Implement a per-client sliding-window limiter allowing at most limit requests in a time window.",
+      "examples": [
+        {
+          "input": "{\"events\":[[\"u1\",0],[\"u1\",10],[\"u1\",100]],\"limit\":2,\"windowMs\":100}",
+          "output": "[true,true,false]"
+        }
+      ],
+      "constraints": "Events arrive in non-decreasing timestamp order.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-21",
+      "type": "coding",
+      "title": "Find the Second Highest Salary",
+      "difficulty": "Medium",
+      "topic": "SQL / Database / Backend",
+      "statement": "Given employee records, return the second-highest distinct salary or null if it does not exist.",
+      "examples": [
+        {
+          "input": "{\"employees\":[{\"salary\":100},{\"salary\":200},{\"salary\":200},{\"salary\":150}]}",
+          "output": "150"
+        }
+      ],
+      "constraints": "0 <= employees.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-22",
+      "type": "coding",
+      "title": "Aggregate Orders by Customer",
+      "difficulty": "Medium",
+      "topic": "SQL / Database / Backend",
+      "statement": "Given order records, return each customer’s order count and total amount.",
+      "examples": [
+        {
+          "input": "{\"orders\":[[\"c1\",100],[\"c2\",50],[\"c1\",25]]}",
+          "output": "{\"c1\":{\"count\":2,\"total\":125},\"c2\":{\"count\":1,\"total\":50}}"
+        }
+      ],
+      "constraints": "0 <= orders.length <= 10^5; amounts are integer minor units.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-23",
+      "type": "coding",
+      "title": "Implement an In-Memory TTL Cache",
+      "difficulty": "Hard",
+      "topic": "SQL / Database / Backend",
+      "statement": "Support set(key,value,ttl) and get(key,now), returning null after expiry.",
+      "examples": [
+        {
+          "input": "{\"ops\":[[\"set\",\"x\",7,10],[\"get\",\"x\",5],[\"get\",\"x\",11]]}",
+          "output": "[null,7,null]"
+        }
+      ],
+      "constraints": "At most 10^5 operations; timestamps are non-decreasing.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-24",
+      "type": "coding",
+      "title": "Topological Sort",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return any valid topological ordering of a directed acyclic graph.",
+      "examples": [
+        {
+          "input": "{\"n\":4,\"edges\":[[0,1],[0,2],[1,3],[2,3]]}",
+          "output": "[0,1,2,3]"
+        }
+      ],
+      "constraints": "0 <= n <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
+      ]
+    },
+    {
+      "id": "oracle-code-25",
+      "type": "coding",
+      "title": "Merge K Sorted Lists",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Merge k sorted linked lists into one sorted linked list.",
+      "examples": [
+        {
+          "input": "{\"lists\":[[1,4,5],[1,3,4],[2,6]]}",
           "output": "[1,1,2,3,4,4,5,6]"
         }
       ],
-      "constraints": "k == lists.length, 0 <= k <= 10^4",
+      "constraints": "0 <= total nodes <= 10^5.",
       "starterCode": {
-        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}\n",
-        "python": "def merge_k_lists(lists):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Min-heap of current heads.",
-        "Divide and conquer merge."
+        "Clarify input constraints and edge cases before choosing an approach.",
+        "Explain the time and space complexity of your solution."
       ]
     },
     {
       "id": "oracle-th-1",
       "type": "theory",
-      "title": "How would you design a URL shortener like those used at Oracle?",
+      "title": "Explain Oracle Database architecture at a high level.",
       "difficulty": "Medium",
-      "topic": "System Design",
-      "prompt": "Walk through requirements, API, data model, hashing/encoding, scale (reads vs writes), and how you handle collisions and analytics.",
+      "topic": "Oracle Database",
+      "prompt": "Describe the instance, memory structures, background processes, and database files.",
       "keyPoints": [
-        "Clarify functional vs non-functional requirements",
-        "Base62 encoding of a unique id",
-        "Cache hot URLs, shard by key",
-        "301 vs 302 redirect tradeoff"
+        "Describe the instance, memory structures, background processes, and database files."
       ],
-      "modelAnswer": "Start with create/redirect APIs and a mapping of shortCode -> longUrl. Generate unique IDs (Snowflake or DB sequence) and encode in Base62. Put a cache in front of the DB for hot keys, replicate for read-heavy traffic, and store analytics asynchronously. Handle collisions by retrying with a new id."
+      "modelAnswer": "An Oracle database instance consists of memory structures such as the SGA and background processes. The database comprises physical files such as datafiles, control files, and online redo logs. The instance manages access to those files."
     },
     {
       "id": "oracle-th-2",
       "type": "theory",
-      "title": "Explain REST vs GraphQL",
-      "difficulty": "Easy",
-      "topic": "Backend",
-      "prompt": "When would you pick REST, and when GraphQL, in a large product company?",
+      "title": "What is the difference between an Oracle instance and a database?",
+      "difficulty": "Medium",
+      "topic": "Oracle Database",
+      "prompt": "Define the running memory/process environment versus the persistent set of database files.",
       "keyPoints": [
-        "REST is resource-oriented and cache-friendly",
-        "GraphQL reduces over/under fetching",
-        "GraphQL needs query cost limits"
+        "Define the running memory/process environment versus the persistent set of database files."
       ],
-      "modelAnswer": "REST fits public APIs, HTTP caching, and simple CRUD. GraphQL fits complex client views that need nested data without multiple round trips. At scale you still version carefully, add persisted queries, and protect the graph with depth/cost limits."
+      "modelAnswer": "An instance is the memory structures and background processes that manage database access. The database is the collection of physical files storing data and metadata. An instance opens and manages a database."
     },
     {
       "id": "oracle-th-3",
       "type": "theory",
-      "title": "CAP theorem in interviews",
-      "difficulty": "Hard",
-      "topic": "Distributed Systems",
-      "prompt": "Explain CAP and give a real example of CP vs AP systems.",
+      "title": "Explain the System Global Area (SGA).",
+      "difficulty": "Medium",
+      "topic": "Oracle Memory",
+      "prompt": "Discuss shared memory areas such as the database buffer cache, shared pool, and redo log buffer.",
       "keyPoints": [
-        "Network partitions force a consistency vs availability choice",
-        "CP example: ZooKeeper, etcd",
-        "AP example: Dynamo-style stores with eventual consistency"
+        "Discuss shared memory areas such as the database buffer cache, shared pool, and redo log buffer."
       ],
-      "modelAnswer": "During a partition you cannot have both linearizable consistency and full availability. CP systems refuse some requests to stay consistent. AP systems keep serving and reconcile later. Most product systems mix both: strong consistency for payments, eventual for feeds."
+      "modelAnswer": "The SGA is shared memory allocated to an Oracle instance. Common components include the database buffer cache, shared pool, and redo log buffer, which support SQL execution, caching, and recovery."
+    },
+    {
+      "id": "oracle-th-4",
+      "type": "theory",
+      "title": "What is the Program Global Area (PGA)?",
+      "difficulty": "Medium",
+      "topic": "Oracle Memory",
+      "prompt": "Explain process-private memory and typical work areas.",
+      "keyPoints": [
+        "Explain process-private memory and typical work areas."
+      ],
+      "modelAnswer": "The PGA is memory private to a server or background process. It contains session/process state and work areas used for operations such as sorting and hashing."
+    },
+    {
+      "id": "oracle-th-5",
+      "type": "theory",
+      "title": "Explain the SQL execution lifecycle in Oracle.",
+      "difficulty": "Medium",
+      "topic": "SQL & Performance",
+      "prompt": "Cover parsing, optimization, execution, fetching, and cursor reuse.",
+      "keyPoints": [
+        "Cover parsing, optimization, execution, fetching, and cursor reuse."
+      ],
+      "modelAnswer": "Oracle parses the statement, checks syntax and privileges, optimizes an execution plan, executes it, and returns rows through fetches. Shared SQL and cursor reuse can reduce repeated parsing overhead."
+    },
+    {
+      "id": "oracle-th-6",
+      "type": "theory",
+      "title": "What is the difference between hard parsing and soft parsing?",
+      "difficulty": "Medium",
+      "topic": "SQL & Performance",
+      "prompt": "Explain creation of a new cursor/plan versus reuse of an existing compatible cursor.",
+      "keyPoints": [
+        "Explain creation of a new cursor/plan versus reuse of an existing compatible cursor."
+      ],
+      "modelAnswer": "A hard parse creates a new cursor and execution plan after checking metadata and optimizing. A soft parse reuses a compatible cursor, reducing CPU and library-cache work."
+    },
+    {
+      "id": "oracle-th-7",
+      "type": "theory",
+      "title": "How does the Oracle cost-based optimizer choose an execution plan?",
+      "difficulty": "Medium",
+      "topic": "SQL & Performance",
+      "prompt": "Discuss statistics, cardinality estimates, access paths, join order, and plan inspection.",
+      "keyPoints": [
+        "Discuss statistics, cardinality estimates, access paths, join order, and plan inspection."
+      ],
+      "modelAnswer": "The optimizer estimates row counts and operation costs using object and system statistics, then chooses among access paths and join strategies. Inspect actual execution behavior and plan estimates when diagnosing performance."
+    },
+    {
+      "id": "oracle-th-8",
+      "type": "theory",
+      "title": "How would you troubleshoot a slow Oracle SQL query?",
+      "difficulty": "Medium",
+      "topic": "Performance",
+      "prompt": "Discuss execution plans, statistics, bind variables, indexes, cardinality, waits, and measurement.",
+      "keyPoints": [
+        "Discuss execution plans, statistics, bind variables, indexes, cardinality, waits, and measurement."
+      ],
+      "modelAnswer": "Capture the execution plan and runtime metrics, compare estimated and actual row counts, inspect expensive operations and waits, verify statistics and bind behavior, and test targeted indexing or query changes against representative data."
+    },
+    {
+      "id": "oracle-th-9",
+      "type": "theory",
+      "title": "What is the difference between a B-tree index and a bitmap index?",
+      "difficulty": "Medium",
+      "topic": "Oracle Indexing",
+      "prompt": "Compare update patterns, cardinality, and typical workload suitability.",
+      "keyPoints": [
+        "Compare update patterns, cardinality, and typical workload suitability."
+      ],
+      "modelAnswer": "B-tree indexes are broadly suitable for OLTP and selective lookups with frequent updates. Bitmap indexes can be effective for low-cardinality columns in read-heavy analytic workloads, but concurrent DML can make them unsuitable."
+    },
+    {
+      "id": "oracle-th-10",
+      "type": "theory",
+      "title": "When might an index make a query slower overall?",
+      "difficulty": "Medium",
+      "topic": "Performance",
+      "prompt": "Discuss write overhead, maintenance, selectivity, storage, and optimizer choices.",
+      "keyPoints": [
+        "Discuss write overhead, maintenance, selectivity, storage, and optimizer choices."
+      ],
+      "modelAnswer": "Indexes add work to inserts, updates, and deletes and consume storage. An index may not help when many rows are needed or the predicate is not selective, so the optimizer may correctly choose a full scan."
+    },
+    {
+      "id": "oracle-th-11",
+      "type": "theory",
+      "title": "Explain Oracle undo and redo.",
+      "difficulty": "Medium",
+      "topic": "Oracle Recovery",
+      "prompt": "Distinguish rollback/read consistency data from change records used for recovery.",
+      "keyPoints": [
+        "Distinguish rollback/read consistency data from change records used for recovery."
+      ],
+      "modelAnswer": "Undo stores prior data needed for rollback and consistent reads. Redo records changes so Oracle can recover committed work after failures. They serve different recovery purposes."
+    },
+    {
+      "id": "oracle-th-12",
+      "type": "theory",
+      "title": "What happens during COMMIT in Oracle?",
+      "difficulty": "Medium",
+      "topic": "Transactions",
+      "prompt": "Discuss transaction completion, redo durability, locks, and visibility.",
+      "keyPoints": [
+        "Discuss transaction completion, redo durability, locks, and visibility."
+      ],
+      "modelAnswer": "COMMIT ends the transaction, makes its changes visible to other transactions under Oracle's consistency rules, releases transaction locks, and ensures commit redo is durable according to configured protection."
+    },
+    {
+      "id": "oracle-th-13",
+      "type": "theory",
+      "title": "Explain Oracle read consistency.",
+      "difficulty": "Medium",
+      "topic": "Transactions",
+      "prompt": "Discuss multiversion concurrency control and consistent snapshots.",
+      "keyPoints": [
+        "Discuss multiversion concurrency control and consistent snapshots."
+      ],
+      "modelAnswer": "Oracle uses undo information to provide a consistent view of data as of a point in time. Readers generally do not block writers, and readers do not see uncommitted changes."
+    },
+    {
+      "id": "oracle-th-14",
+      "type": "theory",
+      "title": "What is the difference between DELETE, TRUNCATE, and DROP?",
+      "difficulty": "Medium",
+      "topic": "SQL",
+      "prompt": "Compare row removal, DDL behavior, object retention, and transaction implications.",
+      "keyPoints": [
+        "Compare row removal, DDL behavior, object retention, and transaction implications."
+      ],
+      "modelAnswer": "DELETE removes selected rows and is DML that can be rolled back before commit. TRUNCATE removes all rows as DDL and has different transaction semantics. DROP removes the database object itself."
+    },
+    {
+      "id": "oracle-th-15",
+      "type": "theory",
+      "title": "Explain joins and when you would use INNER, LEFT, and FULL OUTER JOIN.",
+      "difficulty": "Medium",
+      "topic": "SQL",
+      "prompt": "Define matched rows and preservation of unmatched rows from either side.",
+      "keyPoints": [
+        "Define matched rows and preservation of unmatched rows from either side."
+      ],
+      "modelAnswer": "INNER JOIN returns matching rows. LEFT JOIN preserves all left rows and fills missing right-side values with NULL. FULL OUTER JOIN preserves unmatched rows from both sides."
+    },
+    {
+      "id": "oracle-th-16",
+      "type": "theory",
+      "title": "What are analytic functions in Oracle SQL?",
+      "difficulty": "Medium",
+      "topic": "SQL Analytics",
+      "prompt": "Discuss calculations over windows without collapsing rows and examples such as ROW_NUMBER, RANK, and SUM OVER.",
+      "keyPoints": [
+        "Discuss calculations over windows without collapsing rows and examples such as ROW_NUMBER, RANK, and SUM OVER."
+      ],
+      "modelAnswer": "Analytic functions calculate values across a defined window while retaining individual rows. ROW_NUMBER and RANK support ranking, while SUM OVER can calculate running or partition totals."
+    },
+    {
+      "id": "oracle-th-17",
+      "type": "theory",
+      "title": "Explain the difference between RANK, DENSE_RANK, and ROW_NUMBER.",
+      "difficulty": "Medium",
+      "topic": "SQL Analytics",
+      "prompt": "Describe tie handling and numbering gaps.",
+      "keyPoints": [
+        "Describe tie handling and numbering gaps."
+      ],
+      "modelAnswer": "ROW_NUMBER assigns a unique sequence. RANK gives ties the same rank and leaves gaps afterward. DENSE_RANK gives ties the same rank without gaps."
+    },
+    {
+      "id": "oracle-th-18",
+      "type": "theory",
+      "title": "What is PL/SQL and why use it?",
+      "difficulty": "Medium",
+      "topic": "PL/SQL",
+      "prompt": "Discuss procedural constructs, exception handling, stored program units, and reducing round trips.",
+      "keyPoints": [
+        "Discuss procedural constructs, exception handling, stored program units, and reducing round trips."
+      ],
+      "modelAnswer": "PL/SQL extends SQL with variables, control flow, exceptions, and stored program units. It can encapsulate database logic and reduce application-to-database round trips for suitable workloads."
+    },
+    {
+      "id": "oracle-th-19",
+      "type": "theory",
+      "title": "Explain exception handling in PL/SQL.",
+      "difficulty": "Medium",
+      "topic": "PL/SQL",
+      "prompt": "Discuss predefined, user-defined, and WHEN OTHERS handlers; avoid swallowing errors.",
+      "keyPoints": [
+        "Discuss predefined, user-defined, and WHEN OTHERS handlers",
+        "avoid swallowing errors."
+      ],
+      "modelAnswer": "PL/SQL uses EXCEPTION blocks to handle predefined and user-defined exceptions. WHEN OTHERS can provide a final handler, but errors should be logged and re-raised or handled deliberately rather than silently ignored."
+    },
+    {
+      "id": "oracle-th-20",
+      "type": "theory",
+      "title": "What is the difference between a package specification and package body?",
+      "difficulty": "Medium",
+      "topic": "PL/SQL",
+      "prompt": "Describe public declarations versus implementation details.",
+      "keyPoints": [
+        "Describe public declarations versus implementation details."
+      ],
+      "modelAnswer": "The package specification declares public procedures, functions, variables, and types available to callers. The package body implements those declarations and can contain private helpers."
+    },
+    {
+      "id": "oracle-th-21",
+      "type": "theory",
+      "title": "What are mutating table errors and how can they be avoided?",
+      "difficulty": "Medium",
+      "topic": "PL/SQL",
+      "prompt": "Explain row-level triggers querying or modifying the triggering table and alternatives.",
+      "keyPoints": [
+        "Explain row-level triggers querying or modifying the triggering table and alternatives."
+      ],
+      "modelAnswer": "A row-level trigger that queries or modifies its own mutating table can raise an error because the statement is in progress. Use compound triggers, statement-level logic, or move the logic into a controlled application procedure."
+    },
+    {
+      "id": "oracle-th-22",
+      "type": "theory",
+      "title": "What is a database deadlock and how does Oracle respond?",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "prompt": "Explain cyclic lock waits, statement rollback, and application retry considerations.",
+      "keyPoints": [
+        "Explain cyclic lock waits, statement rollback, and application retry considerations."
+      ],
+      "modelAnswer": "A deadlock occurs when transactions wait on each other's resources in a cycle. Oracle detects it and rolls back one statement to break the cycle; applications should handle the error and retry safely when appropriate."
+    },
+    {
+      "id": "oracle-th-23",
+      "type": "theory",
+      "title": "Explain partitioning strategies in Oracle.",
+      "difficulty": "Medium",
+      "topic": "Oracle Database",
+      "prompt": "Discuss range, list, hash, and composite partitioning and partition pruning.",
+      "keyPoints": [
+        "Discuss range, list, hash, and composite partitioning and partition pruning."
+      ],
+      "modelAnswer": "Range partitioning is useful for ordered values such as dates, list partitioning for categories, and hash partitioning for even distribution. Composite strategies combine methods. Partition pruning can reduce scanned data when predicates align with the partition key."
+    },
+    {
+      "id": "oracle-th-24",
+      "type": "theory",
+      "title": "What is Oracle Real Application Clusters (RAC)?",
+      "difficulty": "Medium",
+      "topic": "High Availability",
+      "prompt": "Discuss multiple instances, shared database, service placement, and availability/scaling trade-offs.",
+      "keyPoints": [
+        "Discuss multiple instances, shared database, service placement, and availability/scaling trade-offs."
+      ],
+      "modelAnswer": "RAC allows multiple instances on different nodes to access a shared database. It can improve availability and scale certain workloads, but requires careful cluster, storage, and application design."
+    },
+    {
+      "id": "oracle-th-25",
+      "type": "theory",
+      "title": "What is Oracle Data Guard?",
+      "difficulty": "Medium",
+      "topic": "High Availability",
+      "prompt": "Discuss primary and standby databases, redo transport/apply, switchover, and failover.",
+      "keyPoints": [
+        "Discuss primary and standby databases, redo transport/apply, switchover, and failover."
+      ],
+      "modelAnswer": "Data Guard maintains standby databases by transporting and applying redo from a primary. It supports planned switchover and disaster-recovery failover depending on configuration and operational procedures."
+    },
+    {
+      "id": "oracle-th-26",
+      "type": "theory",
+      "title": "How would you plan backup and recovery for an Oracle database?",
+      "difficulty": "Hard",
+      "topic": "Oracle Recovery",
+      "prompt": "Discuss recovery objectives, RMAN, archived redo, restore validation, and regular drills.",
+      "keyPoints": [
+        "Discuss recovery objectives, RMAN, archived redo, restore validation, and regular drills."
+      ],
+      "modelAnswer": "Define RPO and RTO, use RMAN backups and archived redo appropriate to the recovery objectives, protect backup copies, and regularly test restores and recovery procedures. A backup is not proven until recovery is tested."
+    },
+    {
+      "id": "oracle-th-27",
+      "type": "theory",
+      "title": "What is Oracle Automatic Workload Repository (AWR)?",
+      "difficulty": "Hard",
+      "topic": "Performance",
+      "prompt": "Explain workload snapshots and diagnostic use, with licensing/access caveats.",
+      "keyPoints": [
+        "Explain workload snapshots and diagnostic use, with licensing/access caveats."
+      ],
+      "modelAnswer": "AWR collects workload and performance statistics over time to support database diagnosis. Use it in accordance with the applicable Oracle licensing and access requirements, and correlate reports with application symptoms."
+    },
+    {
+      "id": "oracle-th-28",
+      "type": "theory",
+      "title": "How do bind variables improve SQL performance and security?",
+      "difficulty": "Hard",
+      "topic": "SQL & Performance",
+      "prompt": "Discuss cursor sharing, reduced hard parsing, and SQL injection prevention when bound correctly.",
+      "keyPoints": [
+        "Discuss cursor sharing, reduced hard parsing, and SQL injection prevention when bound correctly."
+      ],
+      "modelAnswer": "Bind variables separate values from SQL text, which can improve cursor reuse and reduce hard parsing. Parameter binding also helps prevent SQL injection; it does not replace authorization or validation."
+    },
+    {
+      "id": "oracle-th-29",
+      "type": "theory",
+      "title": "How would you design a schema for an order management system?",
+      "difficulty": "Hard",
+      "topic": "Database Design",
+      "prompt": "Cover customers, orders, order items, products, keys, constraints, indexes, and transaction boundaries.",
+      "keyPoints": [
+        "Cover customers, orders, order items, products, keys, constraints, indexes, and transaction boundaries."
+      ],
+      "modelAnswer": "Use normalized customer, order, order-item, and product tables with primary and foreign keys. Store monetary amounts with explicit currency and suitable numeric precision. Index common access paths and keep order creation transactionally consistent."
+    },
+    {
+      "id": "oracle-th-30",
+      "type": "theory",
+      "title": "How do you choose between normalization and denormalization?",
+      "difficulty": "Hard",
+      "topic": "Database Design",
+      "prompt": "Discuss integrity and update anomalies versus read performance and duplicated data.",
+      "keyPoints": [
+        "Discuss integrity and update anomalies versus read performance and duplicated data."
+      ],
+      "modelAnswer": "Normalize core transactional data to protect integrity and reduce update anomalies. Denormalize selectively for measured read bottlenecks, with clear ownership and mechanisms to keep derived data synchronized."
     }
   ]
 }

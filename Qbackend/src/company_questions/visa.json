@@ -5,73 +5,774 @@
     {
       "id": "visa-mcq-1",
       "type": "mcq",
-      "title": "Time complexity of binary search",
+      "title": "What is Visa primarily known for?",
       "difficulty": "Easy",
-      "topic": "DSA",
+      "topic": "Payments",
       "options": [
-        "O(n)",
-        "O(log n)",
-        "O(n log n)",
-        "O(1)"
+        "Operating a global payments network",
+        "Issuing every Visa-branded card directly",
+        "Providing only consumer loans",
+        "Operating a cryptocurrency exchange"
       ],
-      "answer": 1,
-      "explanation": "Binary search halves the search space each step, so it runs in O(log n)."
+      "answer": 0,
+      "explanation": "Visa operates a global payments network connecting consumers, merchants, financial institutions, and payment partners; issuing banks typically issue Visa cards."
     },
     {
       "id": "visa-mcq-2",
       "type": "mcq",
-      "title": "Which data structure is best for LRU cache?",
-      "difficulty": "Medium",
-      "topic": "System Design",
+      "title": "Is Visa generally the card issuer for every Visa-branded card?",
+      "difficulty": "Easy",
+      "topic": "Payments",
       "options": [
-        "Array + HashMap",
-        "HashMap + Doubly Linked List",
-        "Binary Heap",
-        "Stack only"
+        "Yes, Visa issues every card",
+        "No, financial institutions generally issue the cards",
+        "Only merchants issue the cards",
+        "Only central banks issue the cards"
       ],
       "answer": 1,
-      "explanation": "An LRU cache needs O(1) get/put. HashMap plus a doubly linked list supports both."
+      "explanation": "Visa's network connects participants; financial institutions generally issue Visa-branded cards."
     },
     {
       "id": "visa-mcq-3",
       "type": "mcq",
-      "title": "HTTP 429 typically means",
+      "title": "What does an acquirer do in a card payment?",
       "difficulty": "Easy",
-      "topic": "Web",
+      "topic": "Payments",
       "options": [
-        "Unauthorized",
-        "Not Found",
-        "Too Many Requests",
-        "Gateway Timeout"
+        "Provides merchant acceptance services and routes transactions into the card network",
+        "Approves every cardholder's credit limit",
+        "Creates the customer's bank account",
+        "Sets the merchant's product prices"
+      ],
+      "answer": 0,
+      "explanation": "An acquirer provides merchant services and connects the merchant's transactions to the payment ecosystem."
+    },
+    {
+      "id": "visa-mcq-4",
+      "type": "mcq",
+      "title": "What does an issuer do?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "Provides the payment card or account to the cardholder and makes authorization decisions",
+        "Operates the merchant's shopping cart",
+        "Hosts the merchant's website",
+        "Creates the payment network's source code"
+      ],
+      "answer": 0,
+      "explanation": "The issuer is the financial institution that provides the card or account and responds to authorization requests."
+    },
+    {
+      "id": "visa-mcq-5",
+      "type": "mcq",
+      "title": "What is an authorization in a card transaction?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "A request and response to approve or decline a transaction",
+        "The final transfer of funds between banks",
+        "A customer refund",
+        "A merchant's daily sales report"
+      ],
+      "answer": 0,
+      "explanation": "Authorization checks whether the transaction can be approved; it is distinct from clearing and settlement."
+    },
+    {
+      "id": "visa-mcq-6",
+      "type": "mcq",
+      "title": "What is clearing in card payments?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "Exchanging transaction details and calculating obligations between participants",
+        "Creating a customer password",
+        "Issuing a replacement card",
+        "Encrypting a merchant's database"
+      ],
+      "answer": 0,
+      "explanation": "Clearing exchanges transaction information and calculates amounts owed among payment participants."
+    },
+    {
+      "id": "visa-mcq-7",
+      "type": "mcq",
+      "title": "What is settlement?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "The movement of funds to discharge payment obligations",
+        "The initial checkout button click",
+        "A cardholder identity check only",
+        "The creation of a merchant account"
+      ],
+      "answer": 0,
+      "explanation": "Settlement moves funds between participants based on cleared transactions."
+    },
+    {
+      "id": "visa-mcq-8",
+      "type": "mcq",
+      "title": "What is a card authorization reversal?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "A message that cancels or releases an earlier authorization, when supported",
+        "A refund after every settled transaction",
+        "A new card issuance",
+        "A chargeback decision"
+      ],
+      "answer": 0,
+      "explanation": "An authorization reversal can release a hold when a transaction is cancelled or its amount changes."
+    },
+    {
+      "id": "visa-mcq-9",
+      "type": "mcq",
+      "title": "What is a chargeback?",
+      "difficulty": "Easy",
+      "topic": "Disputes",
+      "options": [
+        "A cardholder dispute processed through the issuer and payment ecosystem",
+        "A normal authorization approval",
+        "A merchant's scheduled payout",
+        "A card network's annual fee"
+      ],
+      "answer": 0,
+      "explanation": "A chargeback is a formal dispute that may result in funds being returned to the cardholder."
+    },
+    {
+      "id": "visa-mcq-10",
+      "type": "mcq",
+      "title": "What is a merchant category code (MCC)?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "A code that classifies a merchant's business type",
+        "A unique identifier for every cardholder",
+        "A one-time password",
+        "A transaction encryption key"
+      ],
+      "answer": 0,
+      "explanation": "MCCs classify merchant business categories and can affect reporting, risk, and program rules."
+    },
+    {
+      "id": "visa-mcq-11",
+      "type": "mcq",
+      "title": "What is tokenization in digital payments?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "Replacing sensitive account data with a substitute token",
+        "Compressing a payment message",
+        "Converting every payment into cash",
+        "Removing the need for authentication"
+      ],
+      "answer": 0,
+      "explanation": "Tokenization substitutes a token for sensitive payment credentials, reducing exposure of the underlying account number."
+    },
+    {
+      "id": "visa-mcq-12",
+      "type": "mcq",
+      "title": "What is EMV chip technology designed to improve?",
+      "difficulty": "Easy",
+      "topic": "Card Security",
+      "options": [
+        "Security of card-present transactions through chip-based authentication data",
+        "Merchant website search ranking",
+        "Database replication speed",
+        "Online advertising attribution"
+      ],
+      "answer": 0,
+      "explanation": "EMV chip technology helps reduce counterfeit card fraud in card-present environments."
+    },
+    {
+      "id": "visa-mcq-13",
+      "type": "mcq",
+      "title": "What is 3-D Secure commonly used for?",
+      "difficulty": "Easy",
+      "topic": "Authentication",
+      "options": [
+        "Additional authentication for card-not-present e-commerce transactions",
+        "Settlement between banks",
+        "Merchant inventory management",
+        "Generating card statements"
+      ],
+      "answer": 0,
+      "explanation": "3-D Secure supports cardholder authentication in online card transactions."
+    },
+    {
+      "id": "visa-mcq-14",
+      "type": "mcq",
+      "title": "What is contactless payment?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "A payment initiated by tapping a compatible card or device near a reader",
+        "A payment that never contacts a bank",
+        "A transaction without authorization",
+        "A cash withdrawal by cheque"
+      ],
+      "answer": 0,
+      "explanation": "Contactless payments use proximity communication such as NFC to exchange payment data with a terminal."
+    },
+    {
+      "id": "visa-mcq-15",
+      "type": "mcq",
+      "title": "What is NFC?",
+      "difficulty": "Easy",
+      "topic": "Technology",
+      "options": [
+        "Near Field Communication, a short-range wireless communication technology",
+        "Network File Cache",
+        "New Financial Currency",
+        "National Fraud Code"
+      ],
+      "answer": 0,
+      "explanation": "NFC enables short-range communication commonly used in contactless payments."
+    },
+    {
+      "id": "visa-mcq-16",
+      "type": "mcq",
+      "title": "What is a CVV/CVC used for?",
+      "difficulty": "Easy",
+      "topic": "Card Security",
+      "options": [
+        "A card security code used as an additional verification element in some card-not-present transactions",
+        "A bank account routing number",
+        "A card's settlement reference",
+        "A merchant category code"
+      ],
+      "answer": 0,
+      "explanation": "The card security code can provide an additional verification signal; it must be protected and not stored after authorization where prohibited."
+    },
+    {
+      "id": "visa-mcq-17",
+      "type": "mcq",
+      "title": "Why should sensitive authentication data not be stored after authorization?",
+      "difficulty": "Easy",
+      "topic": "Compliance",
+      "options": [
+        "It increases exposure and is restricted by payment security requirements",
+        "It makes the payment settle too quickly",
+        "It prevents transaction reconciliation",
+        "It stops all recurring payments"
+      ],
+      "answer": 0,
+      "explanation": "Sensitive authentication data such as card verification codes must not be retained after authorization under PCI DSS requirements."
+    },
+    {
+      "id": "visa-mcq-18",
+      "type": "mcq",
+      "title": "What is PCI DSS?",
+      "difficulty": "Easy",
+      "topic": "Compliance",
+      "options": [
+        "A security standard for environments that store, process, or transmit payment card account data",
+        "A card network routing algorithm",
+        "A JavaScript framework",
+        "A bank interest-rate policy"
+      ],
+      "answer": 0,
+      "explanation": "PCI DSS defines security requirements for protecting payment card account data."
+    },
+    {
+      "id": "visa-mcq-19",
+      "type": "mcq",
+      "title": "What does end-to-end encryption aim to protect?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "Data confidentiality between communicating endpoints",
+        "Database query performance",
+        "Merchant pricing accuracy",
+        "The availability of every external service"
+      ],
+      "answer": 0,
+      "explanation": "End-to-end encryption aims to prevent intermediaries from reading protected data, depending on the implementation and endpoints."
+    },
+    {
+      "id": "visa-mcq-20",
+      "type": "mcq",
+      "title": "What is a payment gateway?",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "options": [
+        "A service that securely captures and routes payment information for processing",
+        "A financial institution that always issues the card",
+        "A physical point-of-sale terminal only",
+        "A ledger used only for settlement"
+      ],
+      "answer": 0,
+      "explanation": "A gateway securely handles payment data and routes requests into the processing flow."
+    },
+    {
+      "id": "visa-mcq-21",
+      "type": "mcq",
+      "title": "What is an idempotency key useful for in a payment API?",
+      "difficulty": "Medium",
+      "topic": "API Design",
+      "options": [
+        "Preventing duplicate effects when the same logical request is retried",
+        "Encrypting a card number",
+        "Generating a new merchant ID",
+        "Replacing TLS certificates"
+      ],
+      "answer": 0,
+      "explanation": "Idempotency keys allow a server to recognize retries and avoid creating duplicate payments."
+    },
+    {
+      "id": "visa-mcq-22",
+      "type": "mcq",
+      "title": "What should an API do if an idempotency key is reused with different request parameters?",
+      "difficulty": "Medium",
+      "topic": "API Design",
+      "options": [
+        "Reject the conflicting reuse",
+        "Create another payment automatically",
+        "Overwrite the original payment",
+        "Ignore the new parameters silently"
+      ],
+      "answer": 0,
+      "explanation": "One idempotency key should represent one logical request; changed parameters should be treated as a conflict."
+    },
+    {
+      "id": "visa-mcq-23",
+      "type": "mcq",
+      "title": "Which HTTP status commonly indicates too many requests?",
+      "difficulty": "Medium",
+      "topic": "API Design",
+      "options": [
+        "200",
+        "301",
+        "429",
+        "503"
       ],
       "answer": 2,
-      "explanation": "429 Too Many Requests is returned when rate limits are exceeded."
+      "explanation": "429 Too Many Requests indicates that the client has exceeded a rate limit."
+    },
+    {
+      "id": "visa-mcq-24",
+      "type": "mcq",
+      "title": "What is OAuth 2.0 primarily an authorization framework for?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "Delegated access to protected resources",
+        "Database normalization",
+        "Card settlement",
+        "Message compression"
+      ],
+      "answer": 0,
+      "explanation": "OAuth 2.0 enables a client to obtain delegated access to protected resources."
+    },
+    {
+      "id": "visa-mcq-25",
+      "type": "mcq",
+      "title": "What does TLS provide for a payment API connection?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "Encryption in transit and server authentication",
+        "Guaranteed fraud prevention",
+        "Database backup encryption only",
+        "Automatic authorization approval"
+      ],
+      "answer": 0,
+      "explanation": "TLS protects data in transit and authenticates the server; mutual TLS can also authenticate clients."
+    },
+    {
+      "id": "visa-mcq-26",
+      "type": "mcq",
+      "title": "Why should payment API credentials be stored in a secrets manager?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "To control access, rotation, and exposure of sensitive credentials",
+        "To make public API documentation easier",
+        "To avoid using HTTPS",
+        "To increase database row counts"
+      ],
+      "answer": 0,
+      "explanation": "Secrets managers centralize secure storage, access control, and rotation of credentials."
+    },
+    {
+      "id": "visa-mcq-27",
+      "type": "mcq",
+      "title": "What is a webhook?",
+      "difficulty": "Medium",
+      "topic": "API Design",
+      "options": [
+        "An HTTP notification sent when an event occurs",
+        "A database index",
+        "A card chip",
+        "A synchronous SQL join"
+      ],
+      "answer": 0,
+      "explanation": "Webhooks allow systems to notify subscribers about events without continuous polling."
+    },
+    {
+      "id": "visa-mcq-28",
+      "type": "mcq",
+      "title": "Why should a webhook receiver verify a signature?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "To verify message authenticity and integrity",
+        "To sort events alphabetically",
+        "To compress the request",
+        "To prevent all duplicate deliveries"
+      ],
+      "answer": 0,
+      "explanation": "Signature verification helps ensure the event came from the expected sender and was not modified."
+    },
+    {
+      "id": "visa-mcq-29",
+      "type": "mcq",
+      "title": "How should a webhook consumer handle duplicate deliveries?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Deduplicate by event ID and make processing idempotent",
+        "Assume every event is delivered once",
+        "Ignore all events after the first hour",
+        "Retry every event indefinitely"
+      ],
+      "answer": 0,
+      "explanation": "Webhook deliveries can be repeated, so consumers should persist event IDs and make side effects idempotent."
+    },
+    {
+      "id": "visa-mcq-30",
+      "type": "mcq",
+      "title": "What is eventual consistency?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Replicas may temporarily differ but converge as updates propagate",
+        "Every read always returns the latest write",
+        "All operations execute in one global transaction",
+        "A database has no replication"
+      ],
+      "answer": 0,
+      "explanation": "Eventual consistency permits temporary divergence while replicas converge."
+    },
+    {
+      "id": "visa-mcq-31",
+      "type": "mcq",
+      "title": "What is a circuit breaker pattern used for?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Prevent repeated calls to an unhealthy dependency for a period",
+        "Encrypt all API requests",
+        "Replace database transactions",
+        "Guarantee external service uptime"
+      ],
+      "answer": 0,
+      "explanation": "A circuit breaker can fail fast when a dependency is unhealthy and reduce cascading failures."
+    },
+    {
+      "id": "visa-mcq-32",
+      "type": "mcq",
+      "title": "What is the purpose of a message queue?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Decouple services and buffer asynchronous work",
+        "Guarantee messages can never be duplicated",
+        "Replace payment authorization",
+        "Store passwords"
+      ],
+      "answer": 0,
+      "explanation": "Queues let producers and consumers operate independently and absorb bursts of work."
+    },
+    {
+      "id": "visa-mcq-33",
+      "type": "mcq",
+      "title": "What is a dead-letter queue?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "A place for messages that repeatedly fail processing",
+        "A queue of completed transactions only",
+        "A database primary key",
+        "A cache eviction algorithm"
+      ],
+      "answer": 0,
+      "explanation": "Dead-letter queues isolate messages that cannot be processed after configured retries."
+    },
+    {
+      "id": "visa-mcq-34",
+      "type": "mcq",
+      "title": "What is horizontal scaling?",
+      "difficulty": "Medium",
+      "topic": "Cloud Architecture",
+      "options": [
+        "Adding more service instances or nodes",
+        "Adding memory to one machine only",
+        "Reducing the number of replicas",
+        "Moving all data to one server"
+      ],
+      "answer": 0,
+      "explanation": "Horizontal scaling adds nodes or instances to increase capacity."
+    },
+    {
+      "id": "visa-mcq-35",
+      "type": "mcq",
+      "title": "What does a load balancer do?",
+      "difficulty": "Medium",
+      "topic": "Cloud Architecture",
+      "options": [
+        "Distributes requests across available service instances",
+        "Stores card security codes",
+        "Executes database migrations",
+        "Creates merchant settlement files"
+      ],
+      "answer": 0,
+      "explanation": "A load balancer distributes traffic and can route around unhealthy instances."
+    },
+    {
+      "id": "visa-mcq-36",
+      "type": "mcq",
+      "title": "What is a database transaction?",
+      "difficulty": "Medium",
+      "topic": "Database",
+      "options": [
+        "A group of operations treated as a logical unit",
+        "A report export",
+        "A card network identifier",
+        "A load balancer rule"
+      ],
+      "answer": 0,
+      "explanation": "Transactions provide a controlled boundary for related database operations."
+    },
+    {
+      "id": "visa-mcq-37",
+      "type": "mcq",
+      "title": "What does ACID stand for?",
+      "difficulty": "Medium",
+      "topic": "Database",
+      "options": [
+        "Atomicity, Consistency, Isolation, Durability",
+        "Availability, Caching, Indexing, Distribution",
+        "Atomicity, Compression, Isolation, Deployment",
+        "Access, Consistency, Integrity, Durability"
+      ],
+      "answer": 0,
+      "explanation": "ACID describes key properties of reliable database transactions."
+    },
+    {
+      "id": "visa-mcq-38",
+      "type": "mcq",
+      "title": "What is a database index primarily used for?",
+      "difficulty": "Medium",
+      "topic": "Database",
+      "options": [
+        "Improving the speed of selected data retrieval operations",
+        "Guaranteeing no deadlocks",
+        "Encrypting every row",
+        "Replacing foreign keys"
+      ],
+      "answer": 0,
+      "explanation": "Indexes can improve reads but require storage and maintenance during writes."
+    },
+    {
+      "id": "visa-mcq-39",
+      "type": "mcq",
+      "title": "What is the average lookup time of a hash map?",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 0,
+      "explanation": "Hash maps provide average constant-time lookup with a suitable hash distribution."
+    },
+    {
+      "id": "visa-mcq-40",
+      "type": "mcq",
+      "title": "What is the time complexity of binary search on a sorted array?",
+      "difficulty": "Medium",
+      "topic": "Algorithms",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 1,
+      "explanation": "Binary search halves the remaining search interval at each step."
+    },
+    {
+      "id": "visa-mcq-41",
+      "type": "mcq",
+      "title": "Which algorithm finds shortest paths in an unweighted graph?",
+      "difficulty": "Medium",
+      "topic": "Algorithms",
+      "options": [
+        "DFS",
+        "BFS",
+        "Inorder traversal",
+        "Heap sort"
+      ],
+      "answer": 1,
+      "explanation": "BFS explores vertices in increasing edge distance from the source."
+    },
+    {
+      "id": "visa-mcq-42",
+      "type": "mcq",
+      "title": "What data structure is commonly used for an LRU cache implementation?",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "options": [
+        "Hash map plus doubly linked list",
+        "Stack only",
+        "Queue only",
+        "Binary search tree only"
+      ],
+      "answer": 0,
+      "explanation": "A map provides lookup while a doubly linked list supports constant-time recency updates and eviction."
+    },
+    {
+      "id": "visa-mcq-43",
+      "type": "mcq",
+      "title": "What is a race condition?",
+      "difficulty": "Hard",
+      "topic": "Concurrency",
+      "options": [
+        "Behavior depends on the timing or interleaving of concurrent operations",
+        "A query has no index",
+        "A service has multiple replicas",
+        "A database uses a primary key"
+      ],
+      "answer": 0,
+      "explanation": "Race conditions occur when concurrent operations access shared state without sufficient coordination."
+    },
+    {
+      "id": "visa-mcq-44",
+      "type": "mcq",
+      "title": "What is optimistic locking often based on?",
+      "difficulty": "Hard",
+      "topic": "Concurrency",
+      "options": [
+        "A version field checked during update",
+        "Holding one global lock forever",
+        "Disabling concurrent writes",
+        "Using a larger cache"
+      ],
+      "answer": 0,
+      "explanation": "Optimistic locking detects conflicting updates by comparing a version or timestamp."
+    },
+    {
+      "id": "visa-mcq-45",
+      "type": "mcq",
+      "title": "What is a distributed trace used for?",
+      "difficulty": "Hard",
+      "topic": "Observability",
+      "options": [
+        "Following a request across multiple services",
+        "Creating a database backup",
+        "Replacing all metrics",
+        "Encrypting a card token"
+      ],
+      "answer": 0,
+      "explanation": "Distributed tracing links spans across service boundaries to reveal latency and failures."
+    },
+    {
+      "id": "visa-mcq-46",
+      "type": "mcq",
+      "title": "What is a service-level objective (SLO)?",
+      "difficulty": "Hard",
+      "topic": "Reliability",
+      "options": [
+        "A target for a measurable reliability or performance indicator",
+        "A cardholder agreement",
+        "A database schema",
+        "A payment token"
+      ],
+      "answer": 0,
+      "explanation": "An SLO defines a target for a service-level indicator such as availability or latency."
+    },
+    {
+      "id": "visa-mcq-47",
+      "type": "mcq",
+      "title": "What is payment reconciliation?",
+      "difficulty": "Hard",
+      "topic": "Payments",
+      "options": [
+        "Matching internal transaction records against processor, bank, or settlement records",
+        "Encrypting customer data",
+        "Creating a checkout page",
+        "Deleting declined transactions"
+      ],
+      "answer": 0,
+      "explanation": "Reconciliation identifies missing, duplicated, delayed, or mismatched financial records."
+    },
+    {
+      "id": "visa-mcq-48",
+      "type": "mcq",
+      "title": "What is a false positive in fraud detection?",
+      "difficulty": "Hard",
+      "topic": "Risk & Fraud",
+      "options": [
+        "A legitimate transaction incorrectly flagged as suspicious",
+        "A fraudulent transaction approved",
+        "A duplicate webhook",
+        "A declined API key"
+      ],
+      "answer": 0,
+      "explanation": "False positives create unnecessary friction for legitimate customers and can reduce conversion."
+    },
+    {
+      "id": "visa-mcq-49",
+      "type": "mcq",
+      "title": "Why are transaction velocity checks useful for fraud detection?",
+      "difficulty": "Hard",
+      "topic": "Risk & Fraud",
+      "options": [
+        "They identify unusually frequent activity over a time window",
+        "They guarantee the cardholder's identity",
+        "They replace all authentication",
+        "They settle transactions faster"
+      ],
+      "answer": 0,
+      "explanation": "Velocity features can identify abnormal bursts of transactions or attempts and contribute to risk scoring."
+    },
+    {
+      "id": "visa-mcq-50",
+      "type": "mcq",
+      "title": "What is the purpose of a payment network's authorization message?",
+      "difficulty": "Hard",
+      "topic": "Payments",
+      "options": [
+        "Communicate transaction details and request an approval decision",
+        "Transfer final settlement funds immediately",
+        "Create a customer profile",
+        "Issue a new physical card"
+      ],
+      "answer": 0,
+      "explanation": "Authorization messages carry transaction information through the network to the issuer for a decision."
     },
     {
       "id": "visa-code-1",
       "type": "coding",
       "title": "Two Sum",
       "difficulty": "Easy",
-      "topic": "Arrays",
-      "statement": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. Assume exactly one solution exists. This is a common Visa screening question.",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an integer array and a target, return the indices of two distinct elements that sum to the target.",
       "examples": [
         {
-          "input": "nums = [2,7,11,15], target = 9",
+          "input": "{\"nums\":[2,7,11,15],\"target\":9}",
           "output": "[0,1]"
-        },
-        {
-          "input": "nums = [3,2,4], target = 6",
-          "output": "[1,2]"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^4. You may not use the same element twice.",
+      "constraints": "2 <= nums.length <= 10^5; exactly one solution.",
       "starterCode": {
-        "javascript": "function twoSum(nums, target) {\n  // write your solution\n}\n",
-        "python": "def two_sum(nums, target):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a hashmap from value -> index.",
-        "For each number x, look up target - x."
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
       ]
     },
     {
@@ -79,123 +780,912 @@
       "type": "coding",
       "title": "Valid Parentheses",
       "difficulty": "Easy",
-      "topic": "Stack",
-      "statement": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Open brackets must be closed in the correct order.",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether a string of brackets is balanced and correctly nested.",
       "examples": [
         {
-          "input": "s = \"()\"",
+          "input": "{\"s\":\"{[()]}\"}",
           "output": "true"
-        },
-        {
-          "input": "s = \"()[]{}\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"(]\"",
-          "output": "false"
         }
       ],
-      "constraints": "1 <= s.length <= 10^4",
+      "constraints": "0 <= s.length <= 10^5.",
       "starterCode": {
-        "javascript": "function isValid(s) {\n  // write your solution\n}\n",
-        "python": "def is_valid(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a stack.",
-        "Push opening brackets and pop on matching close."
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
       ]
     },
     {
       "id": "visa-code-3",
       "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
-      "difficulty": "Medium",
-      "topic": "Sliding Window",
-      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
+      "title": "Reverse Linked List",
+      "difficulty": "Easy",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Reverse a singly linked list and return its new head.",
       "examples": [
         {
-          "input": "s = \"abcabcbb\"",
-          "output": "3"
-        },
-        {
-          "input": "s = \"bbbbb\"",
-          "output": "1"
+          "input": "{\"head\":[1,2,3,4]}",
+          "output": "[4,3,2,1]"
         }
       ],
-      "constraints": "0 <= s.length <= 5 * 10^4",
+      "constraints": "0 <= nodes <= 10^5.",
       "starterCode": {
-        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}\n",
-        "python": "def length_of_longest_substring(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Sliding window + set/map of last seen index."
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
       ]
     },
     {
       "id": "visa-code-4",
       "type": "coding",
-      "title": "Merge K Sorted Lists",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "You are given an array of k linked-lists, each sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the length of the longest substring without repeated characters.",
       "examples": [
         {
-          "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
-          "output": "[1,1,2,3,4,4,5,6]"
+          "input": "{\"s\":\"abcabcbb\"}",
+          "output": "3"
         }
       ],
-      "constraints": "k == lists.length, 0 <= k <= 10^4",
+      "constraints": "0 <= s.length <= 10^5.",
       "starterCode": {
-        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}\n",
-        "python": "def merge_k_lists(lists):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Min-heap of current heads.",
-        "Divide and conquer merge."
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-5",
+      "type": "coding",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Merge all overlapping intervals.",
+      "examples": [
+        {
+          "input": "{\"intervals\":[[1,3],[2,6],[8,10]]}",
+          "output": "[[1,6],[8,10]]"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-6",
+      "type": "coding",
+      "title": "Maximum Subarray",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Find the maximum sum of a contiguous subarray.",
+      "examples": [
+        {
+          "input": "{\"nums\":[-2,1,-3,4,-1,2,1,-5,4]}",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-7",
+      "type": "coding",
+      "title": "Product of Array Except Self",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return products excluding the current element at every index, without division.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,2,3,4]}",
+          "output": "[24,12,8,6]"
+        }
+      ],
+      "constraints": "2 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-8",
+      "type": "coding",
+      "title": "Number of Islands",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Count connected components of land in a binary grid using four-directional adjacency.",
+      "examples": [
+        {
+          "input": "{\"grid\":[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= rows, columns <= 300.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-9",
+      "type": "coding",
+      "title": "Course Schedule",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether all courses can be completed given prerequisite pairs.",
+      "examples": [
+        {
+          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= numCourses <= 2 * 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-10",
+      "type": "coding",
+      "title": "Top K Frequent Elements",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the k most frequent values in an integer array.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,1,1,2,2,3],\"k\":2}",
+          "output": "[1,2]"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-11",
+      "type": "coding",
+      "title": "LRU Cache",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design get and put operations with O(1) average time complexity.",
+      "examples": [
+        {
+          "input": "{\"capacity\":2,\"ops\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2]]}",
+          "output": "[null,null,1,null,-1]"
+        }
+      ],
+      "constraints": "1 <= capacity <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-12",
+      "type": "coding",
+      "title": "Coin Change",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the minimum number of coins needed to make an amount, or -1 if impossible.",
+      "examples": [
+        {
+          "input": "{\"coins\":[1,2,5],\"amount\":11}",
+          "output": "3"
+        }
+      ],
+      "constraints": "0 <= amount <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-13",
+      "type": "coding",
+      "title": "Binary Tree Level Order Traversal",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return tree values grouped by depth.",
+      "examples": [
+        {
+          "input": "{\"root\":[3,9,20,null,null,15,7]}",
+          "output": "[[3],[9,20],[15,7]]"
+        }
+      ],
+      "constraints": "0 <= nodes <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-14",
+      "type": "coding",
+      "title": "Search in Rotated Sorted Array",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Find a target in a rotated sorted array of distinct integers.",
+      "examples": [
+        {
+          "input": "{\"nums\":[4,5,6,7,0,1,2],\"target\":0}",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-15",
+      "type": "coding",
+      "title": "Kth Largest Element",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the kth largest element in an unsorted array.",
+      "examples": [
+        {
+          "input": "{\"nums\":[3,2,1,5,6,4],\"k\":2}",
+          "output": "5"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-16",
+      "type": "coding",
+      "title": "Minimum Window Substring",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Find the smallest substring containing all characters of t with multiplicity.",
+      "examples": [
+        {
+          "input": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
+          "output": "\"BANC\""
+        }
+      ],
+      "constraints": "1 <= s.length, t.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-17",
+      "type": "coding",
+      "title": "Word Break",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether a string can be segmented into dictionary words.",
+      "examples": [
+        {
+          "input": "{\"s\":\"leetcode\",\"wordDict\":[\"leet\",\"code\"]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= s.length <= 300.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-18",
+      "type": "coding",
+      "title": "Find Median from Data Stream",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design a structure supporting insertion and median retrieval.",
+      "examples": [
+        {
+          "input": "{\"ops\":[[\"add\",1],[\"add\",2],[\"median\"],[\"add\",3],[\"median\"]]}",
+          "output": "[null,null,1.5,null,2]"
+        }
+      ],
+      "constraints": "At most 10^5 operations.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-19",
+      "type": "coding",
+      "title": "Dijkstra Shortest Path",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Find shortest distances from a source in a directed graph with non-negative edge weights.",
+      "examples": [
+        {
+          "input": "{\"n\":4,\"edges\":[[0,1,2],[0,2,5],[1,2,1],[2,3,2]],\"source\":0}",
+          "output": "[0,2,3,5]"
+        }
+      ],
+      "constraints": "1 <= n <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-20",
+      "type": "coding",
+      "title": "Deduplicate Payment Events",
+      "difficulty": "Hard",
+      "topic": "Payments / Backend / Distributed Systems",
+      "statement": "Given transaction event IDs, return only the first occurrence of each ID while preserving order.",
+      "examples": [
+        {
+          "input": "{\"ids\":[\"t1\",\"t2\",\"t1\",\"t3\",\"t2\"]}",
+          "output": "[\"t1\",\"t2\",\"t3\"]"
+        }
+      ],
+      "constraints": "0 <= ids.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-21",
+      "type": "coding",
+      "title": "Idempotent Authorization Requests",
+      "difficulty": "Hard",
+      "topic": "Payments / Backend / Distributed Systems",
+      "statement": "Given requests with an idempotency key and payload, return the original result for identical retries and flag conflicting key reuse.",
+      "examples": [
+        {
+          "input": "{\"requests\":[[\"k1\",\"amount-100\"],[\"k1\",\"amount-100\"],[\"k1\",\"amount-200\"]]}",
+          "output": "[\"created\",\"replayed\",\"conflict\"]"
+        }
+      ],
+      "constraints": "At most 10^5 requests; keys and payloads are strings.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-22",
+      "type": "coding",
+      "title": "Reconcile Settlement Records",
+      "difficulty": "Hard",
+      "topic": "Payments / Backend / Distributed Systems",
+      "statement": "Compare internal and external transaction references and amounts; report matches, mismatches, and missing records.",
+      "examples": [
+        {
+          "input": "{\"internal\":[[\"a\",100],[\"b\",200]],\"external\":[[\"a\",100],[\"b\",190],[\"c\",50]]}",
+          "output": "{\"matched\":[\"a\"],\"mismatched\":[\"b\"],\"missingInternal\":[\"c\"]}"
+        }
+      ],
+      "constraints": "References are unique within each input list.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-23",
+      "type": "coding",
+      "title": "Sliding Window Transaction Velocity",
+      "difficulty": "Hard",
+      "topic": "Payments / Backend / Distributed Systems",
+      "statement": "For each transaction timestamp, determine whether the count in the previous window including the current transaction exceeds a configured limit.",
+      "examples": [
+        {
+          "input": "{\"timestamps\":[0,10,20,120],\"windowMs\":100,\"limit\":2}",
+          "output": "[false,false,true,false]"
+        }
+      ],
+      "constraints": "Timestamps are non-decreasing; 1 <= timestamps.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-24",
+      "type": "coding",
+      "title": "Payment Ledger Balance",
+      "difficulty": "Hard",
+      "topic": "Payments / Backend / Distributed Systems",
+      "statement": "Given an opening balance and signed integer minor-unit entries, calculate final balance, credits, and debits.",
+      "examples": [
+        {
+          "input": "{\"openingBalance\":1000,\"entries\":[100,-50,25,-10]}",
+          "output": "{\"balance\":1065,\"credits\":125,\"debits\":60}"
+        }
+      ],
+      "constraints": "0 <= entries.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
+      ]
+    },
+    {
+      "id": "visa-code-25",
+      "type": "coding",
+      "title": "Retry with Exponential Backoff",
+      "difficulty": "Hard",
+      "topic": "Payments / Backend / Distributed Systems",
+      "statement": "Generate retry delays from a base delay, maximum delay, and retry count.",
+      "examples": [
+        {
+          "input": "{\"baseMs\":100,\"maxMs\":500,\"retries\":4}",
+          "output": "[100,200,400,500]"
+        }
+      ],
+      "constraints": "0 <= retries <= 30; values are non-negative integers.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify edge cases and transaction semantics before implementation.",
+        "Explain time and space complexity and test failure/retry scenarios."
       ]
     },
     {
       "id": "visa-th-1",
       "type": "theory",
-      "title": "How would you design a URL shortener like those used at Visa?",
+      "title": "Explain Visa's role in the global payments ecosystem.",
       "difficulty": "Medium",
-      "topic": "System Design",
-      "prompt": "Walk through requirements, API, data model, hashing/encoding, scale (reads vs writes), and how you handle collisions and analytics.",
+      "topic": "Payments",
+      "prompt": "Distinguish the network from issuers, acquirers, merchants, and cardholders.",
       "keyPoints": [
-        "Clarify functional vs non-functional requirements",
-        "Base62 encoding of a unique id",
-        "Cache hot URLs, shard by key",
-        "301 vs 302 redirect tradeoff"
+        "Distinguish the network from issuers, acquirers, merchants, and cardholders."
       ],
-      "modelAnswer": "Start with create/redirect APIs and a mapping of shortCode -> longUrl. Generate unique IDs (Snowflake or DB sequence) and encode in Base62. Put a cache in front of the DB for hot keys, replicate for read-heavy traffic, and store analytics asynchronously. Handle collisions by retrying with a new id."
+      "modelAnswer": "Visa operates a global payments network that helps connect cardholders, merchants, financial institutions, and payment partners. Issuers generally provide cards and make authorization decisions, while acquirers provide merchant acceptance services. The network routes messages and supports clearing and settlement processes."
     },
     {
       "id": "visa-th-2",
       "type": "theory",
-      "title": "Explain REST vs GraphQL",
-      "difficulty": "Easy",
-      "topic": "Backend",
-      "prompt": "When would you pick REST, and when GraphQL, in a large product company?",
+      "title": "Describe the main stages of a card payment.",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "prompt": "Cover initiation, authorization, clearing, settlement, and reconciliation.",
       "keyPoints": [
-        "REST is resource-oriented and cache-friendly",
-        "GraphQL reduces over/under fetching",
-        "GraphQL needs query cost limits"
+        "Cover initiation, authorization, clearing, settlement, and reconciliation."
       ],
-      "modelAnswer": "REST fits public APIs, HTTP caching, and simple CRUD. GraphQL fits complex client views that need nested data without multiple round trips. At scale you still version carefully, add persisted queries, and protect the graph with depth/cost limits."
+      "modelAnswer": "A card payment begins when a customer presents card credentials or a token. The merchant and acquirer route an authorization request through the network to the issuer. After approval, transaction details are cleared and obligations calculated, settlement moves funds, and reconciliation checks the resulting records."
     },
     {
       "id": "visa-th-3",
       "type": "theory",
-      "title": "CAP theorem in interviews",
+      "title": "What is the difference between an issuer and an acquirer?",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "prompt": "Explain their relationships with cardholders and merchants.",
+      "keyPoints": [
+        "Explain their relationships with cardholders and merchants."
+      ],
+      "modelAnswer": "The issuer provides the card or payment account to the cardholder and responds to authorization requests. The acquirer provides payment acceptance services to the merchant and routes transactions into the card network. They have distinct roles even when a financial group operates in both areas."
+    },
+    {
+      "id": "visa-th-4",
+      "type": "theory",
+      "title": "Explain authorization, clearing, and settlement.",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "prompt": "Define each stage and explain why they should not be treated as one event.",
+      "keyPoints": [
+        "Define each stage and explain why they should not be treated as one event."
+      ],
+      "modelAnswer": "Authorization is the approval or decline decision for a transaction. Clearing exchanges transaction details and calculates obligations among participants. Settlement moves funds to discharge those obligations. These steps can occur at different times and should be represented separately in transaction systems."
+    },
+    {
+      "id": "visa-th-5",
+      "type": "theory",
+      "title": "How do card-present and card-not-present transactions differ?",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "prompt": "Discuss physical terminal interactions versus remote commerce and differing fraud/authentication signals.",
+      "keyPoints": [
+        "Discuss physical terminal interactions versus remote commerce and differing fraud/authentication signals."
+      ],
+      "modelAnswer": "Card-present transactions occur when a payment credential is presented at a physical acceptance device, often using chip or contactless technology. Card-not-present transactions occur remotely, such as online checkout, and rely on different authentication and risk signals because the physical card or device is not read by a merchant terminal."
+    },
+    {
+      "id": "visa-th-6",
+      "type": "theory",
+      "title": "Explain EMV chip technology at a high level.",
+      "difficulty": "Medium",
+      "topic": "Card Security",
+      "prompt": "Discuss dynamic transaction data and its role in reducing counterfeit fraud.",
+      "keyPoints": [
+        "Discuss dynamic transaction data and its role in reducing counterfeit fraud."
+      ],
+      "modelAnswer": "EMV chip technology supports secure card-present transactions by generating transaction-specific data and performing cryptographic checks. This makes simple copying of static magnetic-stripe data less useful for counterfeit transactions. It does not eliminate all fraud types."
+    },
+    {
+      "id": "visa-th-7",
+      "type": "theory",
+      "title": "What is 3-D Secure and where does it fit?",
+      "difficulty": "Medium",
+      "topic": "Authentication",
+      "prompt": "Explain its role in e-commerce cardholder authentication and risk-based flows.",
+      "keyPoints": [
+        "Explain its role in e-commerce cardholder authentication and risk-based flows."
+      ],
+      "modelAnswer": "3-D Secure is a protocol framework for authenticating cardholders in card-not-present transactions. Depending on risk and issuer policy, a transaction may proceed frictionlessly or require an additional challenge. It complements rather than replaces authorization and fraud controls."
+    },
+    {
+      "id": "visa-th-8",
+      "type": "theory",
+      "title": "Explain payment tokenization and its benefits.",
+      "difficulty": "Medium",
+      "topic": "Tokenization",
+      "prompt": "Cover substitute values, token domain or usage controls, lifecycle, and reduced exposure.",
+      "keyPoints": [
+        "Cover substitute values, token domain or usage controls, lifecycle, and reduced exposure."
+      ],
+      "modelAnswer": "Tokenization replaces a sensitive primary account number with a substitute value. Tokens can be restricted to a device, merchant, or use case, depending on the implementation. This reduces exposure of the underlying account data, although token lifecycle, security, and compliance controls remain important."
+    },
+    {
+      "id": "visa-th-9",
+      "type": "theory",
+      "title": "How do digital wallets use payment tokens?",
+      "difficulty": "Medium",
+      "topic": "Tokenization",
+      "prompt": "Discuss provisioning, device or wallet binding, token usage, and lifecycle management.",
+      "keyPoints": [
+        "Discuss provisioning, device or wallet binding, token usage, and lifecycle management."
+      ],
+      "modelAnswer": "A wallet may request a payment token through a tokenization service after appropriate identity and risk checks. The token is provisioned to a device or wallet context and used for subsequent transactions. Lifecycle events such as device changes or suspected compromise may require token suspension or replacement."
+    },
+    {
+      "id": "visa-th-10",
+      "type": "theory",
+      "title": "What is PCI DSS and how should it influence system design?",
+      "difficulty": "Medium",
+      "topic": "Compliance",
+      "prompt": "Discuss scope minimization, segmentation, access controls, encryption, logging, and provider responsibilities.",
+      "keyPoints": [
+        "Discuss scope minimization, segmentation, access controls, encryption, logging, and provider responsibilities."
+      ],
+      "modelAnswer": "PCI DSS sets security requirements for environments that store, process, or transmit payment card account data. Systems should minimize card-data exposure, use tokenization or hosted payment components where appropriate, segment sensitive environments, restrict access, and protect logs and secrets."
+    },
+    {
+      "id": "visa-th-11",
+      "type": "theory",
+      "title": "How would you design a secure payment API?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "prompt": "Cover TLS, authentication, authorization, validation, tokenization, idempotency, rate limits, and auditability.",
+      "keyPoints": [
+        "Cover TLS, authentication, authorization, validation, tokenization, idempotency, rate limits, and auditability."
+      ],
+      "modelAnswer": "Use TLS, strong authentication, scoped authorization, strict input validation, and secrets management. Prefer tokens over raw card data, enforce idempotency for transaction creation, apply rate limits, and create audit records that exclude sensitive authentication data."
+    },
+    {
+      "id": "visa-th-12",
+      "type": "theory",
+      "title": "How would you prevent duplicate authorizations when clients retry requests?",
+      "difficulty": "Medium",
+      "topic": "API Design",
+      "prompt": "Discuss idempotency keys, unique constraints, request fingerprints, and ambiguous timeouts.",
+      "keyPoints": [
+        "Discuss idempotency keys, unique constraints, request fingerprints, and ambiguous timeouts."
+      ],
+      "modelAnswer": "Require an idempotency key for transaction-creation operations and persist it with a request fingerprint and result. Enforce uniqueness at the database level and handle concurrent retries safely. If a request times out, query the original operation rather than blindly creating another authorization."
+    },
+    {
+      "id": "visa-th-13",
+      "type": "theory",
+      "title": "How would you design webhook processing for payment events?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Cover signature verification, durable intake, deduplication, retries, ordering, and dead-letter handling.",
+      "keyPoints": [
+        "Cover signature verification, durable intake, deduplication, retries, ordering, and dead-letter handling."
+      ],
+      "modelAnswer": "Verify the webhook signature and timestamp, persist the event ID and payload durably, and acknowledge according to the provider's contract. Process asynchronously with idempotent handlers, bounded retries, and dead-letter handling. Do not assume events arrive exactly once or in order."
+    },
+    {
+      "id": "visa-th-14",
+      "type": "theory",
+      "title": "What is the difference between a refund and a chargeback?",
+      "difficulty": "Medium",
+      "topic": "Disputes",
+      "prompt": "Explain merchant-initiated refund versus issuer-led cardholder dispute.",
+      "keyPoints": [
+        "Explain merchant-initiated refund versus issuer-led cardholder dispute."
+      ],
+      "modelAnswer": "A refund is generally initiated by the merchant to return all or part of a payment. A chargeback is a formal dispute initiated through the cardholder's issuer and processed through the payment ecosystem. They have different workflows, evidence requirements, and financial implications."
+    },
+    {
+      "id": "visa-th-15",
+      "type": "theory",
+      "title": "How would you build a chargeback management workflow?",
+      "difficulty": "Medium",
+      "topic": "Disputes",
+      "prompt": "Discuss dispute intake, reason codes, deadlines, evidence, state tracking, and reconciliation.",
+      "keyPoints": [
+        "Discuss dispute intake, reason codes, deadlines, evidence, state tracking, and reconciliation."
+      ],
+      "modelAnswer": "Create a dispute record linked to the original transaction, store reason codes and response deadlines, and collect relevant evidence from order, delivery, and customer-service systems. Track each state and outcome, notify stakeholders, and reconcile any resulting debit or credit."
+    },
+    {
+      "id": "visa-th-16",
+      "type": "theory",
+      "title": "How can transaction velocity help detect fraud?",
+      "difficulty": "Medium",
+      "topic": "Risk & Fraud",
+      "prompt": "Discuss time windows, per-account/device/card aggregation, thresholds, and false positives.",
+      "keyPoints": [
+        "Discuss time windows, per-account/device/card aggregation, thresholds, and false positives."
+      ],
+      "modelAnswer": "Velocity features count transaction attempts or values over a time window across identifiers such as account, device, merchant, or payment credential. Unusual bursts can indicate abuse. Thresholds should be risk-based and monitored for false positives and changing customer behavior."
+    },
+    {
+      "id": "visa-th-17",
+      "type": "theory",
+      "title": "How would you balance fraud controls and customer experience?",
+      "difficulty": "Medium",
+      "topic": "Risk & Fraud",
+      "prompt": "Discuss risk-based authentication, step-up checks, review, conversion metrics, and feedback loops.",
+      "keyPoints": [
+        "Discuss risk-based authentication, step-up checks, review, conversion metrics, and feedback loops."
+      ],
+      "modelAnswer": "Apply friction according to transaction risk rather than challenging every customer. Use step-up authentication or review for suspicious cases, monitor fraud loss alongside approval and conversion rates, and continuously tune policies using outcome data."
+    },
+    {
+      "id": "visa-th-18",
+      "type": "theory",
+      "title": "Explain the Saga pattern for a cross-service payment workflow.",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Use order creation, authorization, inventory reservation, compensation, and idempotency.",
+      "keyPoints": [
+        "Use order creation, authorization, inventory reservation, compensation, and idempotency."
+      ],
+      "modelAnswer": "A saga coordinates a business workflow as a sequence of local transactions. If a later step fails, compensating actions such as voiding an authorization or releasing inventory help restore business consistency. Each step must be idempotent and observable because there is no single global transaction."
+    },
+    {
+      "id": "visa-th-19",
+      "type": "theory",
+      "title": "How would you make a payment service resilient to an external network outage?",
+      "difficulty": "Medium",
+      "topic": "Reliability",
+      "prompt": "Discuss timeouts, circuit breakers, bounded retries, queues, status checks, and recovery reconciliation.",
+      "keyPoints": [
+        "Discuss timeouts, circuit breakers, bounded retries, queues, status checks, and recovery reconciliation."
+      ],
+      "modelAnswer": "Use strict timeouts, circuit breakers, and bounded retries with jitter. Queue work only when the operation can be safely deferred, and preserve a pending state for ambiguous outcomes. After recovery, query transaction status and reconcile rather than blindly replaying uncertain operations."
+    },
+    {
+      "id": "visa-th-20",
+      "type": "theory",
+      "title": "Explain the purpose of a payment ledger.",
+      "difficulty": "Medium",
+      "topic": "Payments & Accounting",
+      "prompt": "Discuss immutable entries, balanced postings, currency precision, and auditability.",
+      "keyPoints": [
+        "Discuss immutable entries, balanced postings, currency precision, and auditability."
+      ],
+      "modelAnswer": "A ledger records financial movements in a durable, auditable form. A double-entry design records equal debits and credits across accounts, while immutable entries and compensating corrections preserve history. Use integer minor units or exact decimal precision and record currency explicitly."
+    },
+    {
+      "id": "visa-th-21",
+      "type": "theory",
+      "title": "How would you reconcile internal transaction records with settlement files?",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "prompt": "Discuss matching references, amounts, currency, dates, fees, exceptions, and operational queues.",
+      "keyPoints": [
+        "Discuss matching references, amounts, currency, dates, fees, exceptions, and operational queues."
+      ],
+      "modelAnswer": "Match records using stable transaction references and compare amount, currency, and relevant dates or fees. Classify missing, duplicated, and mismatched entries, then route exceptions for investigation. Reconciliation should be repeatable and produce an auditable record of resolution."
+    },
+    {
+      "id": "visa-th-22",
+      "type": "theory",
+      "title": "What is eventual consistency and how can it affect payment status displays?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Discuss delayed events, pending states, read models, and status refresh.",
+      "keyPoints": [
+        "Discuss delayed events, pending states, read models, and status refresh."
+      ],
+      "modelAnswer": "In an eventually consistent system, different replicas or services may temporarily show different states while updates propagate. A customer-facing payment view should represent uncertain states as pending, use authoritative status checks when needed, and avoid claiming completion before confirmation."
+    },
+    {
+      "id": "visa-th-23",
+      "type": "theory",
+      "title": "How would you design rate limiting for a transaction API?",
+      "difficulty": "Medium",
+      "topic": "API Design",
+      "prompt": "Discuss per-client and per-endpoint quotas, burst handling, shared counters, and HTTP 429 behavior.",
+      "keyPoints": [
+        "Discuss per-client and per-endpoint quotas, burst handling, shared counters, and HTTP 429 behavior."
+      ],
+      "modelAnswer": "Authenticate clients and apply limits by client, operation, and risk. A token bucket can allow controlled bursts, while a shared store or gateway coordinates limits across service instances. Return 429 with useful retry guidance and monitor rejected traffic."
+    },
+    {
+      "id": "visa-th-24",
+      "type": "theory",
+      "title": "How would you investigate a sudden drop in authorization approvals?",
+      "difficulty": "Medium",
+      "topic": "Incident Response",
+      "prompt": "Discuss segmentation by issuer, acquirer, region, merchant category, response codes, deployments, and provider health.",
+      "keyPoints": [
+        "Discuss segmentation by issuer, acquirer, region, merchant category, response codes, deployments, and provider health."
+      ],
+      "modelAnswer": "Validate the metric, then segment by issuer, acquirer, region, merchant, channel, and response code. Compare the change with deployments, routing changes, and external participant health. Mitigate only when evidence supports the action, communicate impact, and verify recovery with approval and latency metrics."
+    },
+    {
+      "id": "visa-th-25",
+      "type": "theory",
+      "title": "What observability would you build for a payment network integration?",
+      "difficulty": "Medium",
+      "topic": "Observability",
+      "prompt": "Include authorization rate, latency percentiles, timeouts, decline codes, retries, duplicate rate, queue lag, and reconciliation breaks.",
+      "keyPoints": [
+        "Include authorization rate, latency percentiles, timeouts, decline codes, retries, duplicate rate, queue lag, and reconciliation breaks."
+      ],
+      "modelAnswer": "Track authorization success and decline rates, latency percentiles, timeouts, error categories, retry volume, duplicate attempts, pending transaction age, and reconciliation exceptions. Use correlation IDs and distributed traces to follow a transaction across services while keeping sensitive data out of telemetry."
+    },
+    {
+      "id": "visa-th-26",
+      "type": "theory",
+      "title": "Explain circuit breakers, retries, and timeouts and how they work together.",
+      "difficulty": "Hard",
+      "topic": "Reliability",
+      "prompt": "Discuss bounded timeouts, retryable failures, exponential backoff with jitter, and circuit states.",
+      "keyPoints": [
+        "Discuss bounded timeouts, retryable failures, exponential backoff with jitter, and circuit states."
+      ],
+      "modelAnswer": "Timeouts bound how long a caller waits. Retries can recover from transient errors but must be bounded, use backoff and jitter, and respect idempotency. Circuit breakers stop repeated calls to an unhealthy dependency so failures do not cascade."
+    },
+    {
+      "id": "visa-th-27",
+      "type": "theory",
+      "title": "How would you design a highly available transaction processing service?",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "Cover stateless services, multi-zone deployment, durable storage, replication, queues, failover, and recovery objectives.",
+      "keyPoints": [
+        "Cover stateless services, multi-zone deployment, durable storage, replication, queues, failover, and recovery objectives."
+      ],
+      "modelAnswer": "Run stateless service instances across failure zones behind health-aware load balancing. Use durable storage, carefully designed replication, queues for asynchronous tasks, and tested failover procedures. Define recovery objectives and validate them through realistic failure exercises."
+    },
+    {
+      "id": "visa-th-28",
+      "type": "theory",
+      "title": "What is the transactional outbox pattern?",
       "difficulty": "Hard",
       "topic": "Distributed Systems",
-      "prompt": "Explain CAP and give a real example of CP vs AP systems.",
+      "prompt": "Explain atomic database update plus outbox record, relay, duplicate publishing, and idempotent consumers.",
       "keyPoints": [
-        "Network partitions force a consistency vs availability choice",
-        "CP example: ZooKeeper, etcd",
-        "AP example: Dynamo-style stores with eventual consistency"
+        "Explain atomic database update plus outbox record, relay, duplicate publishing, and idempotent consumers."
       ],
-      "modelAnswer": "During a partition you cannot have both linearizable consistency and full availability. CP systems refuse some requests to stay consistent. AP systems keep serving and reconcile later. Most product systems mix both: strong consistency for payments, eventual for feeds."
+      "modelAnswer": "The service writes its business update and an event record in the same database transaction. A relay publishes pending outbox events. Since a crash can cause duplicate publication, consumers deduplicate by event ID and process idempotently."
+    },
+    {
+      "id": "visa-th-29",
+      "type": "theory",
+      "title": "How would you secure sensitive payment data in logs?",
+      "difficulty": "Hard",
+      "topic": "Security",
+      "prompt": "Discuss allowlisted fields, redaction, tokenized references, access control, retention, and test coverage.",
+      "keyPoints": [
+        "Discuss allowlisted fields, redaction, tokenized references, access control, retention, and test coverage."
+      ],
+      "modelAnswer": "Use structured logs with an allowlist of safe fields. Redact credentials and sensitive payment information, use non-sensitive references for correlation, restrict access, and set retention policies. Test logging paths so exceptions and debug statements do not leak secrets."
+    },
+    {
+      "id": "visa-th-30",
+      "type": "theory",
+      "title": "Explain the difference between authentication and authorization.",
+      "difficulty": "Hard",
+      "topic": "Security",
+      "prompt": "Define identity verification and permission checking with payment API examples.",
+      "keyPoints": [
+        "Define identity verification and permission checking with payment API examples."
+      ],
+      "modelAnswer": "Authentication establishes who a caller is, while authorization determines what that caller may do. A payment API needs both, including resource-level checks so a customer cannot access another customer's transactions."
     }
   ]
 }

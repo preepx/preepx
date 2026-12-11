@@ -5,73 +5,774 @@
     {
       "id": "mastercard-mcq-1",
       "type": "mcq",
-      "title": "Time complexity of binary search",
+      "title": "What does the Luhn algorithm validate?",
       "difficulty": "Easy",
-      "topic": "DSA",
+      "topic": "Payments",
       "options": [
-        "O(n)",
-        "O(log n)",
-        "O(n log n)",
-        "O(1)"
+        "A card number's checksum structure",
+        "A user's identity",
+        "An encryption key",
+        "A bank's routing number"
       ],
-      "answer": 1,
-      "explanation": "Binary search halves the search space each step, so it runs in O(log n)."
+      "answer": 0,
+      "explanation": "Luhn detects many accidental card-number entry errors; it does not prove that a card is valid or active."
     },
     {
       "id": "mastercard-mcq-2",
       "type": "mcq",
-      "title": "Which data structure is best for LRU cache?",
-      "difficulty": "Medium",
-      "topic": "System Design",
+      "title": "What is tokenization in payment processing?",
+      "difficulty": "Easy",
+      "topic": "Payments",
       "options": [
-        "Array + HashMap",
-        "HashMap + Doubly Linked List",
-        "Binary Heap",
-        "Stack only"
+        "Replacing sensitive card data with a surrogate token",
+        "Compressing transaction logs",
+        "Hashing a merchant name",
+        "Converting currency"
       ],
-      "answer": 1,
-      "explanation": "An LRU cache needs O(1) get/put. HashMap plus a doubly linked list supports both."
+      "answer": 0,
+      "explanation": "A payment token can be used in place of the underlying primary account number in supported flows."
     },
     {
       "id": "mastercard-mcq-3",
       "type": "mcq",
-      "title": "HTTP 429 typically means",
+      "title": "What is the purpose of 3-D Secure?",
       "difficulty": "Easy",
-      "topic": "Web",
+      "topic": "Payments",
       "options": [
-        "Unauthorized",
-        "Not Found",
-        "Too Many Requests",
-        "Gateway Timeout"
+        "Additional cardholder authentication for online payments",
+        "Batch settlement between banks",
+        "Card-number checksum validation",
+        "Merchant inventory management"
+      ],
+      "answer": 0,
+      "explanation": "3-D Secure adds an authentication layer to card-not-present transactions."
+    },
+    {
+      "id": "mastercard-mcq-4",
+      "type": "mcq",
+      "title": "What does PCI DSS primarily protect?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "Payment account data",
+        "Public website images",
+        "Employee attendance records",
+        "Open-source licenses"
+      ],
+      "answer": 0,
+      "explanation": "PCI DSS establishes security requirements for environments that store, process, or transmit payment account data."
+    },
+    {
+      "id": "mastercard-mcq-5",
+      "type": "mcq",
+      "title": "Which property does a cryptographic hash aim to provide?",
+      "difficulty": "Easy",
+      "topic": "Cryptography",
+      "options": [
+        "One-way transformation with collision resistance",
+        "Reversible encryption",
+        "Guaranteed secrecy of the input length",
+        "Network routing"
+      ],
+      "answer": 0,
+      "explanation": "A secure hash is designed to be computationally difficult to reverse and to find collisions for."
+    },
+    {
+      "id": "mastercard-mcq-6",
+      "type": "mcq",
+      "title": "What is the main purpose of TLS in a payment API?",
+      "difficulty": "Easy",
+      "topic": "Networking",
+      "options": [
+        "Protect data in transit and authenticate endpoints",
+        "Store card numbers",
+        "Schedule settlements",
+        "Compress database tables"
+      ],
+      "answer": 0,
+      "explanation": "TLS provides confidentiality and integrity in transit and authenticates the server."
+    },
+    {
+      "id": "mastercard-mcq-7",
+      "type": "mcq",
+      "title": "Which HTTP status code indicates a request was accepted for asynchronous processing?",
+      "difficulty": "Easy",
+      "topic": "Backend",
+      "options": [
+        "200",
+        "201",
+        "202",
+        "404"
       ],
       "answer": 2,
-      "explanation": "429 Too Many Requests is returned when rate limits are exceeded."
+      "explanation": "202 Accepted indicates that processing has been accepted but may not be complete."
+    },
+    {
+      "id": "mastercard-mcq-8",
+      "type": "mcq",
+      "title": "Which HTTP method is designed to be idempotent?",
+      "difficulty": "Easy",
+      "topic": "Backend",
+      "options": [
+        "POST",
+        "PUT",
+        "PATCH",
+        "CONNECT"
+      ],
+      "answer": 1,
+      "explanation": "PUT is intended to be idempotent when repeated with the same representation."
+    },
+    {
+      "id": "mastercard-mcq-9",
+      "type": "mcq",
+      "title": "Why should a payment API support idempotency keys?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "To prevent duplicate effects when clients retry requests",
+        "To make passwords reversible",
+        "To increase transaction amounts",
+        "To bypass authorization"
+      ],
+      "answer": 0,
+      "explanation": "A stable idempotency key lets the server recognize retries and avoid creating duplicate transactions."
+    },
+    {
+      "id": "mastercard-mcq-10",
+      "type": "mcq",
+      "title": "What is a chargeback?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "A cardholder-disputed transaction reversed through the issuer process",
+        "A merchant discount",
+        "A currency conversion fee",
+        "A recurring payment schedule"
+      ],
+      "answer": 0,
+      "explanation": "A chargeback is a dispute process in which a transaction may be reversed under applicable rules."
+    },
+    {
+      "id": "mastercard-mcq-11",
+      "type": "mcq",
+      "title": "What is authorization in a card transaction?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "The issuer's decision to approve or decline a transaction request",
+        "The final movement of funds between banks",
+        "The merchant's daily reconciliation",
+        "The cardholder's monthly statement"
+      ],
+      "answer": 0,
+      "explanation": "Authorization checks whether the transaction can be approved; clearing and settlement occur in later stages."
+    },
+    {
+      "id": "mastercard-mcq-12",
+      "type": "mcq",
+      "title": "What is clearing in card payment processing?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "Exchanging transaction details and calculating obligations",
+        "Authenticating a cardholder's password",
+        "Issuing a new card",
+        "Generating a merchant website"
+      ],
+      "answer": 0,
+      "explanation": "Clearing exchanges transaction data and calculates amounts owed among participants."
+    },
+    {
+      "id": "mastercard-mcq-13",
+      "type": "mcq",
+      "title": "What is settlement?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "The transfer of funds to discharge payment obligations",
+        "The card-number validation step",
+        "The first API request from a checkout page",
+        "The encryption of a transaction"
+      ],
+      "answer": 0,
+      "explanation": "Settlement is the movement of funds between financial institutions or participants."
+    },
+    {
+      "id": "mastercard-mcq-14",
+      "type": "mcq",
+      "title": "What does a payment gateway commonly do?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "Securely routes payment information between merchant systems and payment networks/processors",
+        "Issues all cards directly",
+        "Guarantees every authorization",
+        "Sets central bank interest rates"
+      ],
+      "answer": 0,
+      "explanation": "A gateway securely captures and routes payment data to downstream payment services."
+    },
+    {
+      "id": "mastercard-mcq-15",
+      "type": "mcq",
+      "title": "What is a BIN/IIN used for?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "Identifying the issuer or card range from the beginning of a card number",
+        "Verifying a cardholder's CVV",
+        "Encrypting a PAN",
+        "Calculating an exchange rate"
+      ],
+      "answer": 0,
+      "explanation": "The issuer identification number helps identify the institution or product range associated with a card."
+    },
+    {
+      "id": "mastercard-mcq-16",
+      "type": "mcq",
+      "title": "What is a card-not-present transaction?",
+      "difficulty": "Easy",
+      "topic": "Payments",
+      "options": [
+        "A transaction where the physical card is not presented to the merchant",
+        "A cash withdrawal",
+        "A chip-and-PIN in-store transaction",
+        "A bank-to-bank wire only"
+      ],
+      "answer": 0,
+      "explanation": "E-commerce and phone orders are common card-not-present examples."
+    },
+    {
+      "id": "mastercard-mcq-17",
+      "type": "mcq",
+      "title": "What is the purpose of a CVV/CVC?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "An additional card security code used in certain card-not-present flows",
+        "A public encryption key",
+        "A bank account number",
+        "A transaction identifier"
+      ],
+      "answer": 0,
+      "explanation": "The security code can help verify possession of card details, but must not be stored after authorization where prohibited by PCI rules."
+    },
+    {
+      "id": "mastercard-mcq-18",
+      "type": "mcq",
+      "title": "Which control helps reduce brute-force login attempts?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "Rate limiting and progressive throttling",
+        "Disabling audit logs",
+        "Using predictable session IDs",
+        "Allowing unlimited retries"
+      ],
+      "answer": 0,
+      "explanation": "Rate limits, monitoring, and adaptive controls reduce automated guessing attempts."
+    },
+    {
+      "id": "mastercard-mcq-19",
+      "type": "mcq",
+      "title": "What is the principle of least privilege?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "Grant only the access needed to perform a task",
+        "Give all users administrator access",
+        "Share one service account",
+        "Disable authorization checks"
+      ],
+      "answer": 0,
+      "explanation": "Least privilege limits the damage from compromised accounts and mistakes."
+    },
+    {
+      "id": "mastercard-mcq-20",
+      "type": "mcq",
+      "title": "Which practice is safest for storing passwords?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "Use a salted, purpose-built password hash",
+        "Store plaintext",
+        "Use Base64 encoding",
+        "Encrypt with a hard-coded key"
+      ],
+      "answer": 0,
+      "explanation": "Use a modern password hashing function with unique salts and appropriate work factors."
+    },
+    {
+      "id": "mastercard-mcq-21",
+      "type": "mcq",
+      "title": "What is a message queue useful for in payment systems?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Decoupling asynchronous work such as notifications and reconciliation",
+        "Replacing authorization rules",
+        "Making all operations synchronous",
+        "Storing private keys"
+      ],
+      "answer": 0,
+      "explanation": "Queues buffer work and decouple producers from consumers, but consumers must handle retries and duplicates."
+    },
+    {
+      "id": "mastercard-mcq-22",
+      "type": "mcq",
+      "title": "What is eventual consistency?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Replicas converge if updates stop and propagation succeeds",
+        "Every read is guaranteed to be latest",
+        "All transactions are serializable",
+        "Writes are never delayed"
+      ],
+      "answer": 0,
+      "explanation": "Eventual consistency permits temporary divergence while replicas converge over time."
+    },
+    {
+      "id": "mastercard-mcq-23",
+      "type": "mcq",
+      "title": "What is a circuit breaker pattern used for?",
+      "difficulty": "Medium",
+      "topic": "Resilience",
+      "options": [
+        "Stopping repeated calls to an unhealthy dependency temporarily",
+        "Encrypting database backups",
+        "Sorting transactions",
+        "Creating user sessions"
+      ],
+      "answer": 0,
+      "explanation": "A circuit breaker fails fast during dependency failures and later permits recovery checks."
+    },
+    {
+      "id": "mastercard-mcq-24",
+      "type": "mcq",
+      "title": "What is a dead-letter queue?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "A place for messages that could not be processed successfully",
+        "A queue for completed payments only",
+        "A database index",
+        "A cache eviction policy"
+      ],
+      "answer": 0,
+      "explanation": "Dead-letter queues isolate repeatedly failing messages for investigation or controlled reprocessing."
+    },
+    {
+      "id": "mastercard-mcq-25",
+      "type": "mcq",
+      "title": "Which database property ensures committed data survives a crash?",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "options": [
+        "Durability",
+        "Atomicity",
+        "Isolation",
+        "Availability"
+      ],
+      "answer": 0,
+      "explanation": "Durability is the D in ACID and concerns persistence after commit."
+    },
+    {
+      "id": "mastercard-mcq-26",
+      "type": "mcq",
+      "title": "Which SQL clause filters rows before grouping?",
+      "difficulty": "Medium",
+      "topic": "SQL",
+      "options": [
+        "HAVING",
+        "WHERE",
+        "ORDER BY",
+        "LIMIT"
+      ],
+      "answer": 1,
+      "explanation": "WHERE filters source rows before aggregation; HAVING filters groups after aggregation."
+    },
+    {
+      "id": "mastercard-mcq-27",
+      "type": "mcq",
+      "title": "Which SQL clause filters aggregate groups?",
+      "difficulty": "Medium",
+      "topic": "SQL",
+      "options": [
+        "WHERE",
+        "JOIN",
+        "HAVING",
+        "DISTINCT"
+      ],
+      "answer": 2,
+      "explanation": "HAVING applies conditions after GROUP BY aggregation."
+    },
+    {
+      "id": "mastercard-mcq-28",
+      "type": "mcq",
+      "title": "What is a composite index?",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "options": [
+        "An index built from multiple columns",
+        "An index containing only nulls",
+        "A backup of a table",
+        "A database transaction"
+      ],
+      "answer": 0,
+      "explanation": "Composite indexes can support queries that filter or sort on their indexed column sequence."
+    },
+    {
+      "id": "mastercard-mcq-29",
+      "type": "mcq",
+      "title": "What is a database transaction?",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "options": [
+        "A logical unit of work that commits or rolls back",
+        "A browser session",
+        "A network packet",
+        "A cache entry"
+      ],
+      "answer": 0,
+      "explanation": "A transaction groups operations under database consistency and atomicity rules."
+    },
+    {
+      "id": "mastercard-mcq-30",
+      "type": "mcq",
+      "title": "What is the average lookup complexity of a hash table?",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 0,
+      "explanation": "Average lookup is constant time under a suitable hash distribution; worst-case behavior can be linear."
+    },
+    {
+      "id": "mastercard-mcq-31",
+      "type": "mcq",
+      "title": "Which data structure is commonly used for an LRU cache?",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "options": [
+        "Hash map and doubly linked list",
+        "Queue only",
+        "Binary search tree only",
+        "Trie only"
+      ],
+      "answer": 0,
+      "explanation": "A map provides direct lookup and a doubly linked list supports constant-time recency updates and eviction."
+    },
+    {
+      "id": "mastercard-mcq-32",
+      "type": "mcq",
+      "title": "Which traversal finds shortest paths in an unweighted graph?",
+      "difficulty": "Medium",
+      "topic": "Algorithms",
+      "options": [
+        "DFS",
+        "BFS",
+        "Preorder",
+        "Postorder"
+      ],
+      "answer": 1,
+      "explanation": "Breadth-first search explores nodes in increasing number of edges from the source."
+    },
+    {
+      "id": "mastercard-mcq-33",
+      "type": "mcq",
+      "title": "What is the time complexity of binary search on a sorted array?",
+      "difficulty": "Medium",
+      "topic": "Algorithms",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 1,
+      "explanation": "Each comparison halves the remaining search interval."
+    },
+    {
+      "id": "mastercard-mcq-34",
+      "type": "mcq",
+      "title": "Which technique detects a cycle in a linked list with O(1) extra space?",
+      "difficulty": "Medium",
+      "topic": "Algorithms",
+      "options": [
+        "Floyd's slow and fast pointers",
+        "Merge sort",
+        "Binary search",
+        "Prefix sum"
+      ],
+      "answer": 0,
+      "explanation": "Two pointers moving at different speeds meet if a cycle exists."
+    },
+    {
+      "id": "mastercard-mcq-35",
+      "type": "mcq",
+      "title": "What is memoization?",
+      "difficulty": "Medium",
+      "topic": "Algorithms",
+      "options": [
+        "Caching results of repeated subproblems",
+        "Sorting data in place",
+        "Removing recursion",
+        "Encrypting function arguments"
+      ],
+      "answer": 0,
+      "explanation": "Memoization avoids recomputing subproblems by storing their results."
+    },
+    {
+      "id": "mastercard-mcq-36",
+      "type": "mcq",
+      "title": "Which algorithm finds shortest paths with non-negative edge weights?",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "Dijkstra",
+        "Kruskal",
+        "KMP",
+        "Floyd cycle detection"
+      ],
+      "answer": 0,
+      "explanation": "Dijkstra's algorithm is appropriate when edge weights are non-negative."
+    },
+    {
+      "id": "mastercard-mcq-37",
+      "type": "mcq",
+      "title": "What is a topological ordering?",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "An ordering of vertices respecting every directed edge in a DAG",
+        "A cycle in an undirected graph",
+        "A minimum spanning tree",
+        "A sorted adjacency matrix"
+      ],
+      "answer": 0,
+      "explanation": "For each edge u to v, u appears before v in a valid topological ordering."
+    },
+    {
+      "id": "mastercard-mcq-38",
+      "type": "mcq",
+      "title": "What does horizontal scaling mean?",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "options": [
+        "Adding more instances",
+        "Increasing RAM in one machine only",
+        "Reducing replicas",
+        "Moving a database column"
+      ],
+      "answer": 0,
+      "explanation": "Horizontal scaling adds nodes or instances to increase capacity."
+    },
+    {
+      "id": "mastercard-mcq-39",
+      "type": "mcq",
+      "title": "What is the role of a load balancer?",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "options": [
+        "Distributing incoming requests across service instances",
+        "Persisting passwords",
+        "Compiling source code",
+        "Encrypting database pages"
+      ],
+      "answer": 0,
+      "explanation": "Load balancing spreads traffic and can improve availability and capacity."
+    },
+    {
+      "id": "mastercard-mcq-40",
+      "type": "mcq",
+      "title": "What is a cache stampede?",
+      "difficulty": "Medium",
+      "topic": "Caching",
+      "options": [
+        "Many requests recompute the same expired cache entry simultaneously",
+        "A cache stores a sorted list",
+        "A cache never expires",
+        "A database index is duplicated"
+      ],
+      "answer": 0,
+      "explanation": "A popular key expiring can cause many requests to hit the backing store at once."
+    },
+    {
+      "id": "mastercard-mcq-41",
+      "type": "mcq",
+      "title": "Which approach can mitigate a cache stampede?",
+      "difficulty": "Medium",
+      "topic": "Caching",
+      "options": [
+        "Request coalescing and TTL jitter",
+        "Deleting all database indexes",
+        "Disabling cache expiration forever",
+        "Retrying every request immediately"
+      ],
+      "answer": 0,
+      "explanation": "Coalescing work and staggering expirations reduce synchronized recomputation."
+    },
+    {
+      "id": "mastercard-mcq-42",
+      "type": "mcq",
+      "title": "What does p99 latency measure?",
+      "difficulty": "Medium",
+      "topic": "Observability",
+      "options": [
+        "The latency below which 99% of requests complete",
+        "Average CPU utilization",
+        "The number of successful deployments",
+        "The median response size"
+      ],
+      "answer": 0,
+      "explanation": "The 99th percentile exposes tail latency affecting the slowest portion of requests."
+    },
+    {
+      "id": "mastercard-mcq-43",
+      "type": "mcq",
+      "title": "What is a race condition?",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "options": [
+        "A result depends on timing of concurrent operations",
+        "A database query with sorting",
+        "A successful cache hit",
+        "A compile-time type error"
+      ],
+      "answer": 0,
+      "explanation": "Unsynchronized access to shared state can make outcomes timing-dependent."
+    },
+    {
+      "id": "mastercard-mcq-44",
+      "type": "mcq",
+      "title": "What does a mutex provide?",
+      "difficulty": "Hard",
+      "topic": "Concurrency",
+      "options": [
+        "Mutual exclusion around a critical section",
+        "Automatic database replication",
+        "Network encryption",
+        "Load balancing"
+      ],
+      "answer": 0,
+      "explanation": "A mutex allows only one owner at a time for a protected critical section."
+    },
+    {
+      "id": "mastercard-mcq-45",
+      "type": "mcq",
+      "title": "What is a common benefit of containerization?",
+      "difficulty": "Hard",
+      "topic": "Cloud & DevOps",
+      "options": [
+        "Packaging an application with its runtime dependencies",
+        "Guaranteeing zero vulnerabilities",
+        "Replacing all orchestration",
+        "Eliminating monitoring"
+      ],
+      "answer": 0,
+      "explanation": "Containers improve packaging consistency and portability, but do not eliminate security or operational work."
+    },
+    {
+      "id": "mastercard-mcq-46",
+      "type": "mcq",
+      "title": "What does Kubernetes primarily orchestrate?",
+      "difficulty": "Hard",
+      "topic": "Cloud & DevOps",
+      "options": [
+        "Containerized workloads",
+        "Relational schemas",
+        "Payment card issuance",
+        "TLS certificates only"
+      ],
+      "answer": 0,
+      "explanation": "Kubernetes automates deployment, scaling, and management of containerized applications."
+    },
+    {
+      "id": "mastercard-mcq-47",
+      "type": "mcq",
+      "title": "What is the purpose of CI/CD?",
+      "difficulty": "Hard",
+      "topic": "Cloud & DevOps",
+      "options": [
+        "Automating build, test, and delivery workflows",
+        "Replacing code review",
+        "Guaranteeing bug-free software",
+        "Removing production monitoring"
+      ],
+      "answer": 0,
+      "explanation": "CI/CD automates repeatable validation and delivery, while quality still depends on tests and controls."
+    },
+    {
+      "id": "mastercard-mcq-48",
+      "type": "mcq",
+      "title": "What is the purpose of an API version?",
+      "difficulty": "Hard",
+      "topic": "Backend",
+      "options": [
+        "Managing compatible evolution of an API contract",
+        "Encrypting request bodies",
+        "Assigning server CPU cores",
+        "Replacing authentication"
+      ],
+      "answer": 0,
+      "explanation": "Versioning helps clients and services evolve contracts with controlled compatibility."
+    },
+    {
+      "id": "mastercard-mcq-49",
+      "type": "mcq",
+      "title": "Which technique helps prevent duplicate payment creation after a network timeout?",
+      "difficulty": "Hard",
+      "topic": "Payments",
+      "options": [
+        "Idempotency key checked by the server",
+        "Randomly changing the amount",
+        "Retrying with a new request ID every time",
+        "Disabling transaction records"
+      ],
+      "answer": 0,
+      "explanation": "The client retries with the same key so the server can return the original result rather than create a second payment."
+    },
+    {
+      "id": "mastercard-mcq-50",
+      "type": "mcq",
+      "title": "What is reconciliation in payment operations?",
+      "difficulty": "Hard",
+      "topic": "Payments",
+      "options": [
+        "Comparing records across systems to identify mismatches",
+        "Encrypting cardholder data",
+        "Authorizing a card in real time",
+        "Issuing a replacement card"
+      ],
+      "answer": 0,
+      "explanation": "Reconciliation compares internal and external records to find missing, duplicate, or mismatched transactions."
     },
     {
       "id": "mastercard-code-1",
       "type": "coding",
       "title": "Two Sum",
       "difficulty": "Easy",
-      "topic": "Arrays",
-      "statement": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. Assume exactly one solution exists. This is a common Mastercard screening question.",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an integer array nums and target, return the indices of two distinct elements whose values add to target.",
       "examples": [
         {
-          "input": "nums = [2,7,11,15], target = 9",
+          "input": "{\"nums\":[2,7,11,15],\"target\":9}",
           "output": "[0,1]"
-        },
-        {
-          "input": "nums = [3,2,4], target = 6",
-          "output": "[1,2]"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^4. You may not use the same element twice.",
+      "constraints": "2 <= nums.length <= 10^5; exactly one solution; do not reuse an element.",
       "starterCode": {
-        "javascript": "function twoSum(nums, target) {\n  // write your solution\n}\n",
-        "python": "def two_sum(nums, target):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a hashmap from value -> index.",
-        "For each number x, look up target - x."
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
       ]
     },
     {
@@ -79,123 +780,913 @@
       "type": "coding",
       "title": "Valid Parentheses",
       "difficulty": "Easy",
-      "topic": "Stack",
-      "statement": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Open brackets must be closed in the correct order.",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether a string containing (), {}, and [] is balanced and correctly nested.",
       "examples": [
         {
-          "input": "s = \"()\"",
+          "input": "{\"s\":\"{[()]}\"}",
           "output": "true"
-        },
-        {
-          "input": "s = \"()[]{}\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"(]\"",
-          "output": "false"
         }
       ],
-      "constraints": "1 <= s.length <= 10^4",
+      "constraints": "0 <= s.length <= 10^5.",
       "starterCode": {
-        "javascript": "function isValid(s) {\n  // write your solution\n}\n",
-        "python": "def is_valid(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a stack.",
-        "Push opening brackets and pop on matching close."
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
       ]
     },
     {
       "id": "mastercard-code-3",
       "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
-      "difficulty": "Medium",
-      "topic": "Sliding Window",
-      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
+      "title": "Reverse Linked List",
+      "difficulty": "Easy",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Reverse a singly linked list and return the new head.",
       "examples": [
         {
-          "input": "s = \"abcabcbb\"",
-          "output": "3"
-        },
-        {
-          "input": "s = \"bbbbb\"",
-          "output": "1"
+          "input": "{\"head\":[1,2,3,4]}",
+          "output": "[4,3,2,1]"
         }
       ],
-      "constraints": "0 <= s.length <= 5 * 10^4",
+      "constraints": "0 <= nodes <= 10^5.",
       "starterCode": {
-        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}\n",
-        "python": "def length_of_longest_substring(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Sliding window + set/map of last seen index."
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
       ]
     },
     {
       "id": "mastercard-code-4",
       "type": "coding",
-      "title": "Merge K Sorted Lists",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "You are given an array of k linked-lists, each sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the length of the longest substring with no repeated characters.",
       "examples": [
         {
-          "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
+          "input": "{\"s\":\"abcabcbb\"}",
+          "output": "3"
+        }
+      ],
+      "constraints": "0 <= s.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-5",
+      "type": "coding",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Merge all overlapping intervals and return the merged intervals.",
+      "examples": [
+        {
+          "input": "{\"intervals\":[[1,3],[2,6],[8,10],[15,18]]}",
+          "output": "[[1,6],[8,10],[15,18]]"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-6",
+      "type": "coding",
+      "title": "Maximum Subarray",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Find the contiguous subarray with the largest sum and return that sum.",
+      "examples": [
+        {
+          "input": "{\"nums\":[-2,1,-3,4,-1,2,1,-5,4]}",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-7",
+      "type": "coding",
+      "title": "Product of Array Except Self",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return an array where each position is the product of all other elements, without division.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,2,3,4]}",
+          "output": "[24,12,8,6]"
+        }
+      ],
+      "constraints": "2 <= nums.length <= 10^5; output fits signed 32-bit integer.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-8",
+      "type": "coding",
+      "title": "Number of Islands",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Count connected components of land in a grid using four-directional adjacency.",
+      "examples": [
+        {
+          "input": "{\"grid\":[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= rows, columns <= 300.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-9",
+      "type": "coding",
+      "title": "Course Schedule",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given course prerequisites, determine whether all courses can be completed.",
+      "examples": [
+        {
+          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= numCourses <= 2 * 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-10",
+      "type": "coding",
+      "title": "Top K Frequent Elements",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the k most frequent values in an integer array.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,1,1,2,2,3],\"k\":2}",
+          "output": "[1,2]"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-11",
+      "type": "coding",
+      "title": "LRU Cache",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design get and put operations for an LRU cache with O(1) average time complexity.",
+      "examples": [
+        {
+          "input": "{\"capacity\":2,\"ops\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2]]}",
+          "output": "[null,null,1,null,-1]"
+        }
+      ],
+      "constraints": "1 <= capacity <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-12",
+      "type": "coding",
+      "title": "Coin Change",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the minimum number of coins needed to make amount, or -1 if impossible.",
+      "examples": [
+        {
+          "input": "{\"coins\":[1,2,5],\"amount\":11}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= coins.length <= 12; 0 <= amount <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-13",
+      "type": "coding",
+      "title": "Binary Tree Level Order Traversal",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the values of a binary tree grouped by depth from top to bottom.",
+      "examples": [
+        {
+          "input": "{\"root\":[3,9,20,null,null,15,7]}",
+          "output": "[[3],[9,20],[15,7]]"
+        }
+      ],
+      "constraints": "0 <= nodes <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-14",
+      "type": "coding",
+      "title": "Search in Rotated Sorted Array",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Search for target in a rotated sorted array of distinct integers and return its index or -1.",
+      "examples": [
+        {
+          "input": "{\"nums\":[4,5,6,7,0,1,2],\"target\":0}",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5; all values are distinct.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-15",
+      "type": "coding",
+      "title": "Kth Largest Element in an Array",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the kth largest element in an unsorted array.",
+      "examples": [
+        {
+          "input": "{\"nums\":[3,2,1,5,6,4],\"k\":2}",
+          "output": "5"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-16",
+      "type": "coding",
+      "title": "Minimum Window Substring",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the shortest substring of s containing every character of t with multiplicity.",
+      "examples": [
+        {
+          "input": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
+          "output": "\"BANC\""
+        }
+      ],
+      "constraints": "1 <= s.length, t.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-17",
+      "type": "coding",
+      "title": "Word Break",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether s can be segmented into words from the supplied dictionary.",
+      "examples": [
+        {
+          "input": "{\"s\":\"leetcode\",\"wordDict\":[\"leet\",\"code\"]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= s.length <= 300; dictionary words are non-empty.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-18",
+      "type": "coding",
+      "title": "Find Median from Data Stream",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design a structure supporting addNum and median retrieval.",
+      "examples": [
+        {
+          "input": "{\"ops\":[[\"add\",1],[\"add\",2],[\"median\"],[\"add\",3],[\"median\"]]}",
+          "output": "[null,null,1.5,null,2]"
+        }
+      ],
+      "constraints": "At most 10^5 operations.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-19",
+      "type": "coding",
+      "title": "Dijkstra Shortest Path",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given a weighted directed graph with non-negative weights, return shortest distances from a source vertex.",
+      "examples": [
+        {
+          "input": "{\"n\":4,\"edges\":[[0,1,2],[0,2,5],[1,2,1],[2,3,2]],\"source\":0}",
+          "output": "[0,2,3,5]"
+        }
+      ],
+      "constraints": "1 <= n <= 10^5; weights are non-negative.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-20",
+      "type": "coding",
+      "title": "Design a Rate Limiter",
+      "difficulty": "Hard",
+      "topic": "Payments & Backend",
+      "statement": "Implement a per-client sliding-window limiter allowing at most limit requests in a window.",
+      "examples": [
+        {
+          "input": "{\"events\":[[\"u1\",0],[\"u1\",10],[\"u1\",100]],\"limit\":2,\"windowMs\":100}",
+          "output": "[true,true,false]"
+        }
+      ],
+      "constraints": "Events arrive in non-decreasing timestamp order; up to 10^5 events.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-21",
+      "type": "coding",
+      "title": "Idempotent Payment Request Handler",
+      "difficulty": "Medium",
+      "topic": "Payments & Backend",
+      "statement": "Implement a handler that processes a request once per idempotency key and returns the stored result for repeated keys.",
+      "examples": [
+        {
+          "input": "{\"requests\":[[\"k1\",100],[\"k1\",100],[\"k2\",50]]}",
+          "output": "[100,100,50]"
+        }
+      ],
+      "constraints": "Keys are non-empty strings; repeated keys must not apply side effects twice.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-22",
+      "type": "coding",
+      "title": "Transaction Volume by Merchant",
+      "difficulty": "Medium",
+      "topic": "Payments & Backend",
+      "statement": "Given transaction records, aggregate total amount and count for each merchant.",
+      "examples": [
+        {
+          "input": "{\"tx\":[[\"m1\",100],[\"m2\",50],[\"m1\",25]]}",
+          "output": "{\"m1\":{\"count\":2,\"total\":125},\"m2\":{\"count\":1,\"total\":50}}"
+        }
+      ],
+      "constraints": "0 <= transactions.length <= 10^5; amounts are integer minor units.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-23",
+      "type": "coding",
+      "title": "Detect Duplicate Transactions",
+      "difficulty": "Medium",
+      "topic": "Payments & Backend",
+      "statement": "Given transaction records with transaction ID, report IDs that occur more than once.",
+      "examples": [
+        {
+          "input": "{\"ids\":[\"t1\",\"t2\",\"t1\",\"t3\",\"t2\"]}",
+          "output": "[\"t1\",\"t2\"]"
+        }
+      ],
+      "constraints": "0 <= ids.length <= 10^5; return each duplicate ID once in first-duplicate order.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-24",
+      "type": "coding",
+      "title": "Topological Sort",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return any valid topological ordering of a directed acyclic graph.",
+      "examples": [
+        {
+          "input": "{\"n\":4,\"edges\":[[0,1],[0,2],[1,3],[2,3]]}",
+          "output": "[0,1,2,3]"
+        }
+      ],
+      "constraints": "0 <= n <= 10^5; any valid order is accepted.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
+      ]
+    },
+    {
+      "id": "mastercard-code-25",
+      "type": "coding",
+      "title": "Merge K Sorted Lists",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Merge k sorted linked lists into one sorted linked list.",
+      "examples": [
+        {
+          "input": "{\"lists\":[[1,4,5],[1,3,4],[2,6]]}",
           "output": "[1,1,2,3,4,4,5,6]"
         }
       ],
-      "constraints": "k == lists.length, 0 <= k <= 10^4",
+      "constraints": "0 <= total nodes <= 10^5.",
       "starterCode": {
-        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}\n",
-        "python": "def merge_k_lists(lists):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Min-heap of current heads.",
-        "Divide and conquer merge."
+        "Identify the key invariant and relevant edge cases before coding.",
+        "Choose a data structure that meets the expected time and space constraints."
       ]
     },
     {
       "id": "mastercard-th-1",
       "type": "theory",
-      "title": "How would you design a URL shortener like those used at Mastercard?",
+      "title": "Explain the lifecycle of a card payment transaction.",
       "difficulty": "Medium",
-      "topic": "System Design",
-      "prompt": "Walk through requirements, API, data model, hashing/encoding, scale (reads vs writes), and how you handle collisions and analytics.",
+      "topic": "Payments",
+      "prompt": "Describe authorization, clearing, and settlement; identify the roles of cardholder, merchant, acquirer, network, and issuer.",
       "keyPoints": [
-        "Clarify functional vs non-functional requirements",
-        "Base62 encoding of a unique id",
-        "Cache hot URLs, shard by key",
-        "301 vs 302 redirect tradeoff"
+        "Describe authorization, clearing, and settlement",
+        "identify the roles of cardholder, merchant, acquirer, network, and issuer."
       ],
-      "modelAnswer": "Start with create/redirect APIs and a mapping of shortCode -> longUrl. Generate unique IDs (Snowflake or DB sequence) and encode in Base62. Put a cache in front of the DB for hot keys, replicate for read-heavy traffic, and store analytics asynchronously. Handle collisions by retrying with a new id."
+      "modelAnswer": "A merchant submits an authorization request through its acquirer and the payment network to the issuer. The issuer approves or declines. Later, clearing exchanges transaction details and calculates obligations; settlement moves funds among participants. Distinguish authorization from final settlement."
     },
     {
       "id": "mastercard-th-2",
       "type": "theory",
-      "title": "Explain REST vs GraphQL",
-      "difficulty": "Easy",
-      "topic": "Backend",
-      "prompt": "When would you pick REST, and when GraphQL, in a large product company?",
+      "title": "What is the difference between authorization, clearing, and settlement?",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "prompt": "Define each stage and explain why they are separate.",
       "keyPoints": [
-        "REST is resource-oriented and cache-friendly",
-        "GraphQL reduces over/under fetching",
-        "GraphQL needs query cost limits"
+        "Define each stage and explain why they are separate."
       ],
-      "modelAnswer": "REST fits public APIs, HTTP caching, and simple CRUD. GraphQL fits complex client views that need nested data without multiple round trips. At scale you still version carefully, add persisted queries, and protect the graph with depth/cost limits."
+      "modelAnswer": "Authorization is the issuer's approve/decline decision. Clearing exchanges transaction records and calculates amounts owed. Settlement transfers funds to discharge those obligations."
     },
     {
       "id": "mastercard-th-3",
       "type": "theory",
-      "title": "CAP theorem in interviews",
-      "difficulty": "Hard",
-      "topic": "Distributed Systems",
-      "prompt": "Explain CAP and give a real example of CP vs AP systems.",
+      "title": "Explain tokenization and how it reduces payment-data exposure.",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "prompt": "Discuss surrogate values, token vault or token service, domain controls, and token lifecycle.",
       "keyPoints": [
-        "Network partitions force a consistency vs availability choice",
-        "CP example: ZooKeeper, etcd",
-        "AP example: Dynamo-style stores with eventual consistency"
+        "Discuss surrogate values, token vault or token service, domain controls, and token lifecycle."
       ],
-      "modelAnswer": "During a partition you cannot have both linearizable consistency and full availability. CP systems refuse some requests to stay consistent. AP systems keep serving and reconcile later. Most product systems mix both: strong consistency for payments, eventual for feeds."
+      "modelAnswer": "Tokenization substitutes a token for the underlying card number. A token service controls mapping and permitted usage, reducing exposure of the primary account number in merchant systems. Tokens still require protection and lifecycle management."
+    },
+    {
+      "id": "mastercard-th-4",
+      "type": "theory",
+      "title": "What is PCI DSS and when does it apply?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "prompt": "Explain its purpose, scope, and the importance of reducing the cardholder-data environment.",
+      "keyPoints": [
+        "Explain its purpose, scope, and the importance of reducing the cardholder-data environment."
+      ],
+      "modelAnswer": "PCI DSS is a security standard for entities that store, process, or transmit payment account data, and relevant service providers. Scope depends on data flows and system connectivity; minimize stored data and validate scope carefully."
+    },
+    {
+      "id": "mastercard-th-5",
+      "type": "theory",
+      "title": "Explain 3-D Secure and its role in e-commerce payments.",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "prompt": "Discuss issuer authentication, challenge and frictionless flows, and liability considerations at a high level.",
+      "keyPoints": [
+        "Discuss issuer authentication, challenge and frictionless flows, and liability considerations at a high level."
+      ],
+      "modelAnswer": "3-D Secure provides a protocol for exchanging transaction and device context so the issuer can authenticate a cardholder. Depending on risk, the flow may be frictionless or require a challenge. It is distinct from authorization."
+    },
+    {
+      "id": "mastercard-th-6",
+      "type": "theory",
+      "title": "How would you design a highly available payment authorization API?",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Cover stateless services, regional resilience, dependencies, timeouts, idempotency, observability, and graceful degradation.",
+      "keyPoints": [
+        "Cover stateless services, regional resilience, dependencies, timeouts, idempotency, observability, and graceful degradation."
+      ],
+      "modelAnswer": "Run stateless instances across failure domains, use bounded timeouts and circuit breakers for dependencies, persist transaction state safely, support idempotent retries, and monitor approval latency and error rates. Define failover behavior without creating duplicate authorizations."
+    },
+    {
+      "id": "mastercard-th-7",
+      "type": "theory",
+      "title": "How would you prevent duplicate charges when a client retries after a timeout?",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "prompt": "Discuss idempotency keys, durable request state, concurrency control, and response replay.",
+      "keyPoints": [
+        "Discuss idempotency keys, durable request state, concurrency control, and response replay."
+      ],
+      "modelAnswer": "Require a stable idempotency key per logical payment. Persist the key and request fingerprint atomically with processing state, serialize concurrent duplicates, and return the original result for retries. Reject reuse with a different payload."
+    },
+    {
+      "id": "mastercard-th-8",
+      "type": "theory",
+      "title": "Design a payment reconciliation service.",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Discuss source files/events, matching keys, timing differences, unmatched records, adjustments, auditability, and reruns.",
+      "keyPoints": [
+        "Discuss source files/events, matching keys, timing differences, unmatched records, adjustments, auditability, and reruns."
+      ],
+      "modelAnswer": "Ingest internal ledger and external processor or bank records, normalize them, match by stable identifiers and amount/currency/date rules, classify unmatched items, and expose controlled adjustments. Make runs repeatable and preserve an audit trail."
+    },
+    {
+      "id": "mastercard-th-9",
+      "type": "theory",
+      "title": "How would you design a fraud detection pipeline?",
+      "difficulty": "Medium",
+      "topic": "Risk & Fraud",
+      "prompt": "Cover synchronous and asynchronous signals, feature freshness, decision latency, model versioning, explainability, and feedback loops.",
+      "keyPoints": [
+        "Cover synchronous and asynchronous signals, feature freshness, decision latency, model versioning, explainability, and feedback loops."
+      ],
+      "modelAnswer": "Use low-latency features for real-time decisions and richer asynchronous analysis for monitoring. Version models and rules, record decision inputs, provide safe fallbacks, and feed confirmed fraud and false positives into evaluation."
+    },
+    {
+      "id": "mastercard-th-10",
+      "type": "theory",
+      "title": "What is the difference between a false positive and a false negative in fraud detection?",
+      "difficulty": "Medium",
+      "topic": "Risk & Fraud",
+      "prompt": "Define each and explain business and customer impact.",
+      "keyPoints": [
+        "Define each and explain business and customer impact."
+      ],
+      "modelAnswer": "A false positive blocks a legitimate transaction, harming customer experience and revenue. A false negative allows fraud through, causing financial loss and risk. Thresholds balance both costs and should be monitored by segment."
+    },
+    {
+      "id": "mastercard-th-11",
+      "type": "theory",
+      "title": "Explain the role of an acquirer and an issuer.",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "prompt": "Describe the merchant-facing acquiring institution and cardholder-facing issuing institution.",
+      "keyPoints": [
+        "Describe the merchant-facing acquiring institution and cardholder-facing issuing institution."
+      ],
+      "modelAnswer": "The acquirer provides merchant acceptance and routes transactions into the network. The issuer provides the card/account to the cardholder and makes authorization decisions."
+    },
+    {
+      "id": "mastercard-th-12",
+      "type": "theory",
+      "title": "What is the difference between a card network and a payment processor?",
+      "difficulty": "Medium",
+      "topic": "Payments",
+      "prompt": "Explain network rules and routing versus processing services, while noting that companies can provide multiple roles.",
+      "keyPoints": [
+        "Explain network rules and routing versus processing services, while noting that companies can provide multiple roles."
+      ],
+      "modelAnswer": "A card network connects participants and defines network rules and message standards. A processor provides technology and operational services to route or manage transactions. Actual company roles can overlap."
+    },
+    {
+      "id": "mastercard-th-13",
+      "type": "theory",
+      "title": "How would you model payment, refund, and chargeback records?",
+      "difficulty": "Medium",
+      "topic": "Data Modeling",
+      "prompt": "Discuss immutable transaction events, references, amounts, currencies, statuses, and audit history.",
+      "keyPoints": [
+        "Discuss immutable transaction events, references, amounts, currencies, statuses, and audit history."
+      ],
+      "modelAnswer": "Keep an immutable transaction or ledger history, link refunds and disputes to the original payment, store amounts in minor currency units with currency codes, and represent state transitions explicitly. Avoid overwriting financial history."
+    },
+    {
+      "id": "mastercard-th-14",
+      "type": "theory",
+      "title": "Why should monetary values avoid floating-point arithmetic?",
+      "difficulty": "Medium",
+      "topic": "Programming",
+      "prompt": "Explain binary floating-point representation and integer minor units or decimal types.",
+      "keyPoints": [
+        "Explain binary floating-point representation and integer minor units or decimal types."
+      ],
+      "modelAnswer": "Binary floating-point cannot exactly represent many decimal fractions. Store minor units as integers or use a decimal type with explicit currency precision and rounding rules."
+    },
+    {
+      "id": "mastercard-th-15",
+      "type": "theory",
+      "title": "How would you design a ledger that preserves financial correctness?",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "Discuss double-entry accounting, immutable entries, balancing, idempotency, and reconciliation.",
+      "keyPoints": [
+        "Discuss double-entry accounting, immutable entries, balancing, idempotency, and reconciliation."
+      ],
+      "modelAnswer": "Use balanced double-entry postings, immutable journal entries, stable references, and atomic posting. Corrections should be compensating entries rather than destructive edits; reconcile against external records."
+    },
+    {
+      "id": "mastercard-th-16",
+      "type": "theory",
+      "title": "Explain eventual consistency and when it may be acceptable in payments.",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Distinguish authoritative financial state from derived views, notifications, and analytics.",
+      "keyPoints": [
+        "Distinguish authoritative financial state from derived views, notifications, and analytics."
+      ],
+      "modelAnswer": "Some derived views, reporting, and notifications can be eventually consistent. Financial posting and duplicate prevention need stronger correctness guarantees. Make the source of truth and consistency boundary explicit."
+    },
+    {
+      "id": "mastercard-th-17",
+      "type": "theory",
+      "title": "How would you handle a downstream issuer or processor outage?",
+      "difficulty": "Medium",
+      "topic": "Reliability",
+      "prompt": "Discuss timeouts, circuit breakers, bounded retries, queueing where appropriate, status tracking, and customer messaging.",
+      "keyPoints": [
+        "Discuss timeouts, circuit breakers, bounded retries, queueing where appropriate, status tracking, and customer messaging."
+      ],
+      "modelAnswer": "Fail fast on unhealthy dependencies, avoid unbounded retries, preserve transaction state as pending or unknown when the outcome is ambiguous, and reconcile before retrying a potentially completed operation. Communicate a safe status to clients."
+    },
+    {
+      "id": "mastercard-th-18",
+      "type": "theory",
+      "title": "What is the transactional outbox pattern?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Explain atomic database update plus outbox record, asynchronous publishing, and idempotent consumers.",
+      "keyPoints": [
+        "Explain atomic database update plus outbox record, asynchronous publishing, and idempotent consumers."
+      ],
+      "modelAnswer": "Write business state and an outbox event in the same database transaction. A publisher delivers outbox records asynchronously; consumers must be idempotent because delivery may repeat."
+    },
+    {
+      "id": "mastercard-th-19",
+      "type": "theory",
+      "title": "How do you design idempotent event consumers?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "Discuss event IDs, deduplication state, atomic state transitions, replay, and retention.",
+      "keyPoints": [
+        "Discuss event IDs, deduplication state, atomic state transitions, replay, and retention."
+      ],
+      "modelAnswer": "Use stable event IDs and atomically record processing with the business update. Handle duplicate deliveries safely, define deduplication retention, and make replay behavior explicit."
+    },
+    {
+      "id": "mastercard-th-20",
+      "type": "theory",
+      "title": "Explain ACID properties with a payment example.",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "prompt": "Define atomicity, consistency, isolation, and durability and connect them to a ledger update.",
+      "keyPoints": [
+        "Define atomicity, consistency, isolation, and durability and connect them to a ledger update."
+      ],
+      "modelAnswer": "A payment posting should either fully commit or roll back (atomicity), preserve ledger invariants (consistency), isolate concurrent updates (isolation), and survive a crash after commit (durability)."
+    },
+    {
+      "id": "mastercard-th-21",
+      "type": "theory",
+      "title": "How would you optimize a slow SQL query on a transaction table?",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "prompt": "Discuss query plans, selectivity, composite indexes, partitioning, pagination, and measurement.",
+      "keyPoints": [
+        "Discuss query plans, selectivity, composite indexes, partitioning, pagination, and measurement."
+      ],
+      "modelAnswer": "Capture the actual query plan, inspect scans and joins, add indexes matching predicates and ordering, avoid fetching unused columns, and consider partitioning for large time-based tables. Validate with representative data and latency metrics."
+    },
+    {
+      "id": "mastercard-th-22",
+      "type": "theory",
+      "title": "What is the difference between optimistic and pessimistic locking?",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "prompt": "Compare version checks with locks, contention, retry behavior, and suitable workloads.",
+      "keyPoints": [
+        "Compare version checks with locks, contention, retry behavior, and suitable workloads."
+      ],
+      "modelAnswer": "Optimistic locking checks a version at update time and retries conflicts; pessimistic locking acquires locks before changes and can block. Choose based on contention and transaction duration."
+    },
+    {
+      "id": "mastercard-th-23",
+      "type": "theory",
+      "title": "How do you prevent race conditions when two requests update the same payment?",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "prompt": "Discuss atomic state transitions, row/version locks, compare-and-set, and idempotency.",
+      "keyPoints": [
+        "Discuss atomic state transitions, row/version locks, compare-and-set, and idempotency."
+      ],
+      "modelAnswer": "Use conditional state transitions or database transactions with optimistic or pessimistic locking. Ensure only valid transitions succeed, and make retries idempotent."
+    },
+    {
+      "id": "mastercard-th-24",
+      "type": "theory",
+      "title": "Explain REST API design for a refund endpoint.",
+      "difficulty": "Medium",
+      "topic": "Backend",
+      "prompt": "Cover resource naming, authorization, idempotency, validation, status codes, and asynchronous completion.",
+      "keyPoints": [
+        "Cover resource naming, authorization, idempotency, validation, status codes, and asynchronous completion."
+      ],
+      "modelAnswer": "Expose a refund resource tied to a payment, authorize the merchant and permitted amount, validate currency and remaining refundable balance, require idempotency, and return a clear status such as pending or completed."
+    },
+    {
+      "id": "mastercard-th-25",
+      "type": "theory",
+      "title": "How would you secure sensitive payment APIs?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "prompt": "Discuss authentication, object-level authorization, secrets, TLS, input validation, logging, and least privilege.",
+      "keyPoints": [
+        "Discuss authentication, object-level authorization, secrets, TLS, input validation, logging, and least privilege."
+      ],
+      "modelAnswer": "Use strong authentication and per-resource authorization, validate all inputs, protect secrets, enforce TLS, restrict service permissions, and redact account data from logs. Add rate limits and security monitoring."
+    },
+    {
+      "id": "mastercard-th-26",
+      "type": "theory",
+      "title": "Explain the difference between encryption, hashing, and tokenization.",
+      "difficulty": "Hard",
+      "topic": "Security",
+      "prompt": "Define reversibility, key dependence, and common payment-data uses.",
+      "keyPoints": [
+        "Define reversibility, key dependence, and common payment-data uses."
+      ],
+      "modelAnswer": "Encryption is reversible with a key; hashing is designed to be one-way; tokenization substitutes a controlled surrogate for sensitive data. They solve different problems and are not interchangeable."
+    },
+    {
+      "id": "mastercard-th-27",
+      "type": "theory",
+      "title": "What is key rotation and how would you implement it safely?",
+      "difficulty": "Hard",
+      "topic": "Cryptography",
+      "prompt": "Discuss key versions, envelope encryption, staged rollout, re-encryption, and rollback planning.",
+      "keyPoints": [
+        "Discuss key versions, envelope encryption, staged rollout, re-encryption, and rollback planning."
+      ],
+      "modelAnswer": "Use a key management service, version keys, encrypt new data with the active key, support decrypting old versions during migration, re-encrypt gradually where needed, and audit access and rotation."
+    },
+    {
+      "id": "mastercard-th-28",
+      "type": "theory",
+      "title": "How would you investigate a spike in payment authorization latency?",
+      "difficulty": "Hard",
+      "topic": "Observability",
+      "prompt": "Discuss percentiles, tracing, issuer/processor segmentation, saturation, deploy correlation, and mitigation.",
+      "keyPoints": [
+        "Discuss percentiles, tracing, issuer/processor segmentation, saturation, deploy correlation, and mitigation."
+      ],
+      "modelAnswer": "Compare p50/p95/p99, break down latency by dependency and region, inspect distributed traces and resource saturation, correlate deployments and traffic, then apply safe mitigation such as rollback or traffic shifting."
+    },
+    {
+      "id": "mastercard-th-29",
+      "type": "theory",
+      "title": "Which metrics would you monitor for a payment platform?",
+      "difficulty": "Hard",
+      "topic": "Observability",
+      "prompt": "Include authorization rate, decline reasons, latency percentiles, error rates, duplicate attempts, queue age, reconciliation gaps, and availability.",
+      "keyPoints": [
+        "Include authorization rate, decline reasons, latency percentiles, error rates, duplicate attempts, queue age, reconciliation gaps, and availability."
+      ],
+      "modelAnswer": "Monitor approval and decline rates by segment, end-to-end and dependency latency, error and timeout rates, duplicate/idempotency conflicts, queue lag, settlement and reconciliation exceptions, and service availability."
+    },
+    {
+      "id": "mastercard-th-30",
+      "type": "theory",
+      "title": "Explain how rate limiting protects a public API.",
+      "difficulty": "Hard",
+      "topic": "Security",
+      "prompt": "Discuss per-client quotas, burst control, token bucket or sliding window, fairness, and response behavior.",
+      "keyPoints": [
+        "Discuss per-client quotas, burst control, token bucket or sliding window, fairness, and response behavior."
+      ],
+      "modelAnswer": "Rate limiting bounds request volume per identity or resource, protects dependencies, and improves fairness. Choose a policy such as token bucket, return a clear throttling response, and monitor legitimate-user impact."
     }
   ]
 }

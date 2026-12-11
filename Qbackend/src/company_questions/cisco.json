@@ -5,113 +5,760 @@
     {
       "id": "cisco-mcq-1",
       "type": "mcq",
-      "title": "Time complexity of binary search",
+      "title": "Which layer of the OSI model is responsible for routing packets between networks?",
       "difficulty": "Easy",
-      "topic": "DSA",
+      "topic": "Computer Networks",
       "options": [
-        "O(n)",
-        "O(log n)",
-        "O(n log n)",
-        "O(1)"
+        "Physical",
+        "Data Link",
+        "Network",
+        "Transport"
       ],
-      "answer": 1,
-      "explanation": "Binary search halves the search space each step, so it runs in O(log n)."
+      "answer": 2,
+      "explanation": "The Network layer handles logical addressing and routing between networks."
     },
     {
       "id": "cisco-mcq-2",
       "type": "mcq",
-      "title": "Which data structure is best for LRU cache?",
-      "difficulty": "Medium",
-      "topic": "System Design",
+      "title": "Which protocol maps an IPv4 address to a MAC address on a local network?",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
       "options": [
-        "Array + HashMap",
-        "HashMap + Doubly Linked List",
-        "Binary Heap",
-        "Stack only"
+        "DNS",
+        "ARP",
+        "DHCP",
+        "ICMP"
       ],
       "answer": 1,
-      "explanation": "An LRU cache needs O(1) get/put. HashMap plus a doubly linked list supports both."
+      "explanation": "ARP resolves a local IPv4 address to a link-layer hardware address."
     },
     {
       "id": "cisco-mcq-3",
       "type": "mcq",
-      "title": "HTTP 429 typically means",
+      "title": "Which protocol automatically assigns IP configuration to hosts?",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "options": [
+        "FTP",
+        "DHCP",
+        "SSH",
+        "SNMP"
+      ],
+      "answer": 1,
+      "explanation": "DHCP leases IP addresses and can provide gateway and DNS settings."
+    },
+    {
+      "id": "cisco-mcq-4",
+      "type": "mcq",
+      "title": "Which transport protocol provides reliable, ordered byte-stream delivery?",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "options": [
+        "UDP",
+        "TCP",
+        "IP",
+        "ARP"
+      ],
+      "answer": 1,
+      "explanation": "TCP provides sequencing, acknowledgements, retransmission, and ordered delivery."
+    },
+    {
+      "id": "cisco-mcq-5",
+      "type": "mcq",
+      "title": "What is the correct order of the TCP three-way handshake?",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "options": [
+        "ACK, SYN, SYN-ACK",
+        "SYN, SYN-ACK, ACK",
+        "SYN-ACK, ACK, SYN",
+        "FIN, ACK, SYN"
+      ],
+      "answer": 1,
+      "explanation": "The client sends SYN, the server responds SYN-ACK, and the client completes with ACK."
+    },
+    {
+      "id": "cisco-mcq-6",
+      "type": "mcq",
+      "title": "Which device primarily forwards Ethernet frames using MAC addresses?",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "options": [
+        "Router",
+        "Layer 2 switch",
+        "Repeater",
+        "Modem"
+      ],
+      "answer": 1,
+      "explanation": "A Layer 2 switch learns MAC addresses and forwards frames within a LAN."
+    },
+    {
+      "id": "cisco-mcq-7",
+      "type": "mcq",
+      "title": "What is the main purpose of a default gateway?",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "options": [
+        "Resolve hostnames",
+        "Forward traffic to destinations outside the local subnet",
+        "Assign MAC addresses",
+        "Encrypt packets"
+      ],
+      "answer": 1,
+      "explanation": "Hosts send off-subnet traffic to their configured default gateway."
+    },
+    {
+      "id": "cisco-mcq-8",
+      "type": "mcq",
+      "title": "Which protocol is commonly used by the ping utility?",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "options": [
+        "HTTP",
+        "ICMP",
+        "SMTP",
+        "FTP"
+      ],
+      "answer": 1,
+      "explanation": "Ping commonly uses ICMP Echo Request and Echo Reply messages."
+    },
+    {
+      "id": "cisco-mcq-9",
+      "type": "mcq",
+      "title": "What does DNS primarily do?",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "options": [
+        "Maps domain names to records such as IP addresses",
+        "Assigns MAC addresses",
+        "Encrypts TCP sessions",
+        "Routes packets between autonomous systems"
+      ],
+      "answer": 0,
+      "explanation": "DNS resolves names into records used to locate network services."
+    },
+    {
+      "id": "cisco-mcq-10",
+      "type": "mcq",
+      "title": "Which subnet mask corresponds to a /24 IPv4 prefix?",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "options": [
+        "255.0.0.0",
+        "255.255.0.0",
+        "255.255.255.0",
+        "255.255.255.252"
+      ],
+      "answer": 2,
+      "explanation": "A /24 prefix has 24 leading one bits: 255.255.255.0."
+    },
+    {
+      "id": "cisco-mcq-11",
+      "type": "mcq",
+      "title": "How many usable host addresses are traditionally available in an IPv4 /26 subnet?",
+      "difficulty": "Medium",
+      "topic": "Computer Networks",
+      "options": [
+        "30",
+        "62",
+        "64",
+        "126"
+      ],
+      "answer": 1,
+      "explanation": "A /26 has 64 total addresses; traditionally 2 are reserved, leaving 62 usable host addresses."
+    },
+    {
+      "id": "cisco-mcq-12",
+      "type": "mcq",
+      "title": "Which routing protocol is a link-state interior gateway protocol?",
+      "difficulty": "Medium",
+      "topic": "Routing",
+      "options": [
+        "RIP",
+        "OSPF",
+        "BGP",
+        "EIGRP only"
+      ],
+      "answer": 1,
+      "explanation": "OSPF is a link-state IGP that calculates shortest paths within an autonomous system."
+    },
+    {
+      "id": "cisco-mcq-13",
+      "type": "mcq",
+      "title": "BGP is primarily used for which purpose?",
+      "difficulty": "Medium",
+      "topic": "Routing",
+      "options": [
+        "Switching frames inside a LAN",
+        "Routing between autonomous systems",
+        "Assigning IP addresses",
+        "Encrypting application traffic"
+      ],
+      "answer": 1,
+      "explanation": "BGP exchanges reachability information between autonomous systems."
+    },
+    {
+      "id": "cisco-mcq-14",
+      "type": "mcq",
+      "title": "What is the purpose of a VLAN?",
+      "difficulty": "Easy",
+      "topic": "Switching",
+      "options": [
+        "Create logical Layer 2 network segments",
+        "Increase CPU clock speed",
+        "Replace IP addressing",
+        "Encrypt wireless traffic"
+      ],
+      "answer": 0,
+      "explanation": "VLANs separate broadcast domains logically on switching infrastructure."
+    },
+    {
+      "id": "cisco-mcq-15",
+      "type": "mcq",
+      "title": "Which address is used for communication within the same Ethernet LAN?",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "options": [
+        "MAC address",
+        "URL",
+        "Port number only",
+        "DNS name"
+      ],
+      "answer": 0,
+      "explanation": "Ethernet frames use MAC addresses for local link delivery."
+    },
+    {
+      "id": "cisco-mcq-16",
+      "type": "mcq",
+      "title": "Which OSI layer is associated with TCP and UDP?",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "options": [
+        "Session",
+        "Transport",
+        "Network",
+        "Presentation"
+      ],
+      "answer": 1,
+      "explanation": "TCP and UDP are transport-layer protocols."
+    },
+    {
+      "id": "cisco-mcq-17",
+      "type": "mcq",
+      "title": "Which protocol securely provides remote command-line access?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "Telnet",
+        "SSH",
+        "HTTP",
+        "TFTP"
+      ],
+      "answer": 1,
+      "explanation": "SSH provides encrypted remote login and command execution."
+    },
+    {
+      "id": "cisco-mcq-18",
+      "type": "mcq",
+      "title": "What is the main difference between HTTP and HTTPS?",
       "difficulty": "Easy",
       "topic": "Web",
       "options": [
-        "Unauthorized",
-        "Not Found",
-        "Too Many Requests",
-        "Gateway Timeout"
+        "HTTPS uses TLS to protect HTTP communication",
+        "HTTP is stateful and HTTPS is not",
+        "HTTPS cannot use TCP",
+        "HTTP always uses port 443"
+      ],
+      "answer": 0,
+      "explanation": "HTTPS is HTTP carried over a TLS-protected connection."
+    },
+    {
+      "id": "cisco-mcq-19",
+      "type": "mcq",
+      "title": "Which port is the default for HTTPS?",
+      "difficulty": "Easy",
+      "topic": "Networking",
+      "options": [
+        "21",
+        "22",
+        "80",
+        "443"
+      ],
+      "answer": 3,
+      "explanation": "HTTPS commonly uses TCP port 443."
+    },
+    {
+      "id": "cisco-mcq-20",
+      "type": "mcq",
+      "title": "Which command-line tool is commonly used to inspect the route packets take?",
+      "difficulty": "Easy",
+      "topic": "Networking",
+      "options": [
+        "traceroute/tracert",
+        "mkdir",
+        "grep",
+        "chmod"
+      ],
+      "answer": 0,
+      "explanation": "Traceroute-style tools infer hops along a path using TTL or hop-limit behavior."
+    },
+    {
+      "id": "cisco-mcq-21",
+      "type": "mcq",
+      "title": "Which C storage class gives a local variable static storage duration?",
+      "difficulty": "Medium",
+      "topic": "C Programming",
+      "options": [
+        "auto",
+        "register",
+        "static",
+        "volatile"
       ],
       "answer": 2,
-      "explanation": "429 Too Many Requests is returned when rate limits are exceeded."
+      "explanation": "A local static variable retains its value between function calls."
+    },
+    {
+      "id": "cisco-mcq-22",
+      "type": "mcq",
+      "title": "What does the volatile keyword communicate in C?",
+      "difficulty": "Medium",
+      "topic": "C Programming",
+      "options": [
+        "The value cannot change",
+        "The object may change in ways not obvious to the compiler",
+        "The object is thread-safe",
+        "The object is stored only in a CPU register"
+      ],
+      "answer": 1,
+      "explanation": "Volatile tells the compiler that accesses are observable and should not be optimized away as ordinary unchanging accesses; it does not provide thread synchronization."
+    },
+    {
+      "id": "cisco-mcq-23",
+      "type": "mcq",
+      "title": "What is a memory leak?",
+      "difficulty": "Easy",
+      "topic": "Operating Systems",
+      "options": [
+        "Allocated memory is no longer reachable for release",
+        "A page fault",
+        "A CPU scheduling event",
+        "A cache miss"
+      ],
+      "answer": 0,
+      "explanation": "A leak occurs when allocated memory is no longer properly tracked and freed."
+    },
+    {
+      "id": "cisco-mcq-24",
+      "type": "mcq",
+      "title": "Which memory area typically stores dynamically allocated objects in C?",
+      "difficulty": "Easy",
+      "topic": "C Programming",
+      "options": [
+        "Stack",
+        "Heap",
+        "Text segment",
+        "Register file"
+      ],
+      "answer": 1,
+      "explanation": "Dynamic allocation functions such as malloc allocate memory from the heap."
+    },
+    {
+      "id": "cisco-mcq-25",
+      "type": "mcq",
+      "title": "What is a process context switch?",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "options": [
+        "Changing the active process while saving and restoring execution state",
+        "Changing a variable's type",
+        "Moving a file between folders",
+        "Flushing DNS cache"
+      ],
+      "answer": 0,
+      "explanation": "The OS saves the outgoing process state and restores the incoming process state."
+    },
+    {
+      "id": "cisco-mcq-26",
+      "type": "mcq",
+      "title": "Which condition is necessary for deadlock?",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "options": [
+        "Circular wait",
+        "High CPU utilization",
+        "A cache hit",
+        "A page being clean"
+      ],
+      "answer": 0,
+      "explanation": "Circular wait is one of the four Coffman conditions required for deadlock."
+    },
+    {
+      "id": "cisco-mcq-27",
+      "type": "mcq",
+      "title": "Which synchronization primitive is commonly used to protect a critical section?",
+      "difficulty": "Easy",
+      "topic": "Operating Systems",
+      "options": [
+        "Mutex",
+        "DNS",
+        "Socket",
+        "Page table"
+      ],
+      "answer": 0,
+      "explanation": "A mutex provides mutual exclusion for a shared critical section."
+    },
+    {
+      "id": "cisco-mcq-28",
+      "type": "mcq",
+      "title": "What is virtual memory?",
+      "difficulty": "Easy",
+      "topic": "Operating Systems",
+      "options": [
+        "An abstraction that gives processes virtual address spaces",
+        "A type of CPU cache",
+        "A network file format",
+        "A compiler optimization"
+      ],
+      "answer": 0,
+      "explanation": "Virtual memory maps process virtual addresses to physical memory and can provide isolation and paging."
+    },
+    {
+      "id": "cisco-mcq-29",
+      "type": "mcq",
+      "title": "What is a page fault?",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "options": [
+        "An access requiring OS handling because a page is not currently mapped/present as needed",
+        "A failed DNS lookup",
+        "A TCP checksum error",
+        "A deadlock"
+      ],
+      "answer": 0,
+      "explanation": "A page fault traps to the OS to resolve an invalid or nonresident page access."
+    },
+    {
+      "id": "cisco-mcq-30",
+      "type": "mcq",
+      "title": "Which scheduling algorithm gives each process a fixed time slice?",
+      "difficulty": "Easy",
+      "topic": "Operating Systems",
+      "options": [
+        "Round Robin",
+        "FCFS only",
+        "Shortest Job First",
+        "Priority inheritance"
+      ],
+      "answer": 0,
+      "explanation": "Round Robin rotates runnable processes after a time quantum."
+    },
+    {
+      "id": "cisco-mcq-31",
+      "type": "mcq",
+      "title": "What is the average time complexity of searching in a well-distributed hash table?",
+      "difficulty": "Easy",
+      "topic": "Data Structures",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 0,
+      "explanation": "Hash tables provide average constant-time lookup, though worst-case behavior can be linear."
+    },
+    {
+      "id": "cisco-mcq-32",
+      "type": "mcq",
+      "title": "Which data structure is most suitable for checking balanced parentheses?",
+      "difficulty": "Easy",
+      "topic": "Data Structures",
+      "options": [
+        "Queue",
+        "Stack",
+        "Heap",
+        "Graph"
+      ],
+      "answer": 1,
+      "explanation": "A stack matches each closing bracket with the most recent unmatched opening bracket."
+    },
+    {
+      "id": "cisco-mcq-33",
+      "type": "mcq",
+      "title": "What is the time complexity of reversing a singly linked list iteratively?",
+      "difficulty": "Easy",
+      "topic": "Data Structures",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n^2)"
+      ],
+      "answer": 2,
+      "explanation": "Each node is visited once, so time is O(n) and auxiliary space is O(1)."
+    },
+    {
+      "id": "cisco-mcq-34",
+      "type": "mcq",
+      "title": "Which technique can find the middle node of a singly linked list in one traversal?",
+      "difficulty": "Easy",
+      "topic": "Data Structures",
+      "options": [
+        "Two nested loops",
+        "Slow and fast pointers",
+        "Binary search",
+        "Heap sort"
+      ],
+      "answer": 1,
+      "explanation": "The fast pointer moves twice as quickly as the slow pointer."
+    },
+    {
+      "id": "cisco-mcq-35",
+      "type": "mcq",
+      "title": "Which traversal of a binary search tree returns keys in sorted order?",
+      "difficulty": "Easy",
+      "topic": "Trees",
+      "options": [
+        "Preorder",
+        "Inorder",
+        "Postorder",
+        "Level order"
+      ],
+      "answer": 1,
+      "explanation": "Inorder traversal visits left subtree, node, then right subtree."
+    },
+    {
+      "id": "cisco-mcq-36",
+      "type": "mcq",
+      "title": "Which algorithm is commonly used to detect a cycle in a linked list with O(1) extra space?",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "options": [
+        "Floyd's tortoise and hare",
+        "Merge sort",
+        "Dijkstra",
+        "Prim"
+      ],
+      "answer": 0,
+      "explanation": "A slow and a fast pointer meet if a cycle exists."
+    },
+    {
+      "id": "cisco-mcq-37",
+      "type": "mcq",
+      "title": "Which data structure is used by breadth-first search?",
+      "difficulty": "Easy",
+      "topic": "Graphs",
+      "options": [
+        "Stack",
+        "Queue",
+        "Min-heap",
+        "Trie"
+      ],
+      "answer": 1,
+      "explanation": "BFS uses a FIFO queue to explore vertices level by level."
+    },
+    {
+      "id": "cisco-mcq-38",
+      "type": "mcq",
+      "title": "What is the worst-case time complexity of binary search on a sorted array?",
+      "difficulty": "Easy",
+      "topic": "Algorithms",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 1,
+      "explanation": "Each comparison halves the remaining search interval."
+    },
+    {
+      "id": "cisco-mcq-39",
+      "type": "mcq",
+      "title": "Which sorting algorithm has guaranteed O(n log n) worst-case time and is stable in its standard form?",
+      "difficulty": "Medium",
+      "topic": "Algorithms",
+      "options": [
+        "Quicksort",
+        "Merge sort",
+        "Selection sort",
+        "Bubble sort"
+      ],
+      "answer": 1,
+      "explanation": "Merge sort has O(n log n) time and can preserve the order of equal elements."
+    },
+    {
+      "id": "cisco-mcq-40",
+      "type": "mcq",
+      "title": "Which bitwise operator can test whether the least significant bit is set?",
+      "difficulty": "Easy",
+      "topic": "C Programming",
+      "options": [
+        "x & 1",
+        "x | 1",
+        "x ^ 0",
+        "~x"
+      ],
+      "answer": 0,
+      "explanation": "AND with 1 isolates the least significant bit."
+    },
+    {
+      "id": "cisco-mcq-41",
+      "type": "mcq",
+      "title": "What does the expression x & (x - 1) do for a positive integer x?",
+      "difficulty": "Medium",
+      "topic": "C Programming",
+      "options": [
+        "Sets all bits",
+        "Clears the lowest set bit",
+        "Shifts x left",
+        "Returns x modulo 2"
+      ],
+      "answer": 1,
+      "explanation": "Subtracting one and ANDing clears the least significant set bit."
+    },
+    {
+      "id": "cisco-mcq-42",
+      "type": "mcq",
+      "title": "Which SQL clause filters rows before grouping?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "HAVING",
+        "WHERE",
+        "ORDER BY",
+        "GROUP BY"
+      ],
+      "answer": 1,
+      "explanation": "WHERE filters input rows before aggregation."
+    },
+    {
+      "id": "cisco-mcq-43",
+      "type": "mcq",
+      "title": "Which SQL join returns only rows with matching keys in both tables?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "LEFT JOIN",
+        "FULL OUTER JOIN",
+        "INNER JOIN",
+        "CROSS JOIN"
+      ],
+      "answer": 2,
+      "explanation": "INNER JOIN returns rows that satisfy the join condition in both tables."
+    },
+    {
+      "id": "cisco-mcq-44",
+      "type": "mcq",
+      "title": "What does a primary key guarantee?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "Unique and non-null row identification",
+        "Rows are automatically encrypted",
+        "The table is sorted physically",
+        "Every column is indexed"
+      ],
+      "answer": 0,
+      "explanation": "A primary key uniquely identifies each row and cannot be NULL."
+    },
+    {
+      "id": "cisco-mcq-45",
+      "type": "mcq",
+      "title": "Which OOP concept allows a class to expose a simplified interface while hiding implementation details?",
+      "difficulty": "Easy",
+      "topic": "OOP",
+      "options": [
+        "Encapsulation",
+        "Recursion",
+        "Iteration",
+        "Normalization"
+      ],
+      "answer": 0,
+      "explanation": "Encapsulation groups data and behavior while controlling access to internal state."
+    },
+    {
+      "id": "cisco-mcq-46",
+      "type": "mcq",
+      "title": "What is polymorphism in OOP?",
+      "difficulty": "Easy",
+      "topic": "OOP",
+      "options": [
+        "One interface with multiple implementations or behaviors",
+        "Copying a database",
+        "Allocating stack memory",
+        "Sorting objects"
+      ],
+      "answer": 0,
+      "explanation": "Polymorphism allows the same interface or operation to behave differently for different types."
+    },
+    {
+      "id": "cisco-mcq-47",
+      "type": "mcq",
+      "title": "Which electronic component is commonly used to implement a basic logic gate circuit?",
+      "difficulty": "Easy",
+      "topic": "Electronics",
+      "options": [
+        "Transistor",
+        "Inductor only",
+        "Antenna only",
+        "Fuse only"
+      ],
+      "answer": 0,
+      "explanation": "Transistors act as controllable switches and are fundamental building blocks of digital logic."
+    },
+    {
+      "id": "cisco-mcq-48",
+      "type": "mcq",
+      "title": "What is the output of an AND gate when inputs are 1 and 0?",
+      "difficulty": "Easy",
+      "topic": "Electronics",
+      "options": [
+        "0",
+        "1",
+        "Undefined",
+        "High impedance"
+      ],
+      "answer": 0,
+      "explanation": "An AND gate outputs 1 only when all inputs are 1."
+    },
+    {
+      "id": "cisco-mcq-49",
+      "type": "mcq",
+      "title": "Which number system is directly represented by four binary bits per digit?",
+      "difficulty": "Easy",
+      "topic": "Digital Logic",
+      "options": [
+        "Decimal",
+        "Octal",
+        "Hexadecimal",
+        "Roman"
+      ],
+      "answer": 2,
+      "explanation": "Each hexadecimal digit represents 4 bits."
+    },
+    {
+      "id": "cisco-mcq-50",
+      "type": "mcq",
+      "title": "Which test is important for a function that reverses a linked list?",
+      "difficulty": "Easy",
+      "topic": "Testing",
+      "options": [
+        "Empty list and one-node list",
+        "Only a list of even length",
+        "Only sorted input",
+        "Only duplicate values"
+      ],
+      "answer": 0,
+      "explanation": "Boundary tests such as empty and single-node lists catch common pointer edge cases."
     },
     {
       "id": "cisco-code-1",
       "type": "coding",
-      "title": "Two Sum",
-      "difficulty": "Easy",
-      "topic": "Arrays",
-      "statement": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. Assume exactly one solution exists. This is a common Cisco screening question.",
-      "examples": [
-        {
-          "input": "nums = [2,7,11,15], target = 9",
-          "output": "[0,1]"
-        },
-        {
-          "input": "nums = [3,2,4], target = 6",
-          "output": "[1,2]"
-        }
-      ],
-      "constraints": "2 <= nums.length <= 10^4. You may not use the same element twice.",
-      "starterCode": {
-        "javascript": "function twoSum(nums, target) {\n  // write your solution\n}\n",
-        "python": "def two_sum(nums, target):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Use a hashmap from value -> index.",
-        "For each number x, look up target - x."
-      ]
-    },
-    {
-      "id": "cisco-code-2",
-      "type": "coding",
-      "title": "Valid Parentheses",
-      "difficulty": "Easy",
-      "topic": "Stack",
-      "statement": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Open brackets must be closed in the correct order.",
-      "examples": [
-        {
-          "input": "s = \"()\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"()[]{}\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"(]\"",
-          "output": "false"
-        }
-      ],
-      "constraints": "1 <= s.length <= 10^4",
-      "starterCode": {
-        "javascript": "function isValid(s) {\n  // write your solution\n}\n",
-        "python": "def is_valid(s):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Use a stack.",
-        "Push opening brackets and pop on matching close."
-      ]
-    },
-    {
-      "id": "cisco-code-3",
-      "type": "coding",
       "title": "Longest Substring Without Repeating Characters",
       "difficulty": "Medium",
       "topic": "Sliding Window",
-      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
+      "statement": "Given a string s, return the length of its longest substring without repeating characters.",
       "examples": [
         {
           "input": "s = \"abcabcbb\"",
@@ -124,78 +771,1056 @@
       ],
       "constraints": "0 <= s.length <= 5 * 10^4",
       "starterCode": {
-        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}\n",
-        "python": "def length_of_longest_substring(s):\n    # write your solution\n    pass\n"
+        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}",
+        "python": "def length_of_longest_substring(s):\n    pass"
       },
       "hints": [
-        "Sliding window + set/map of last seen index."
+        "Use a sliding window and last-seen index map.",
+        "Move the left boundary past a repeated character."
+      ]
+    },
+    {
+      "id": "cisco-code-2",
+      "type": "coding",
+      "title": "Maximum Value by Parenthesizing an Expression",
+      "difficulty": "Hard",
+      "topic": "Dynamic Programming",
+      "statement": "Given a digit expression containing non-negative single-digit operands and +, -, * operators, insert parentheses to maximize the expression value while preserving operand and operator order. Define how negative intermediate values are handled and use interval DP.",
+      "examples": [
+        {
+          "input": "expression = \"1+2*3\"",
+          "output": "9 (one optimal grouping: (1+2)*3)"
+        }
+      ],
+      "constraints": "Expression has n operands; preserve their order.",
+      "starterCode": {
+        "javascript": "function maximizeExpression(expression) {\n  // write your solution\n}",
+        "python": "def maximize_expression(expression):\n    pass"
+      },
+      "hints": [
+        "Use interval DP over operand ranges.",
+        "For each split, combine possible minimum and maximum values because subtraction and multiplication can reverse extrema."
+      ]
+    },
+    {
+      "id": "cisco-code-3",
+      "type": "coding",
+      "title": "Find the Middle of a Linked List",
+      "difficulty": "Easy",
+      "topic": "Linked Lists",
+      "statement": "Given the head of a singly linked list, return its middle node. If there are two middle nodes, return the second one.",
+      "examples": [
+        {
+          "input": "head = [1,2,3,4,5]",
+          "output": "[3,4,5]"
+        }
+      ],
+      "constraints": "1 <= number of nodes <= 10^5",
+      "starterCode": {
+        "javascript": "function middleNode(head) {\n  // write your solution\n}",
+        "python": "def middle_node(head):\n    pass"
+      },
+      "hints": [
+        "Use slow and fast pointers.",
+        "Move fast by two nodes and slow by one."
       ]
     },
     {
       "id": "cisco-code-4",
       "type": "coding",
-      "title": "Merge K Sorted Lists",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "You are given an array of k linked-lists, each sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.",
+      "title": "Find Two Missing Numbers",
+      "difficulty": "Medium",
+      "topic": "Arrays",
+      "statement": "An array contains distinct numbers from 1 through n with exactly two values missing. Return the two missing values in any order.",
       "examples": [
         {
-          "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
-          "output": "[1,1,2,3,4,4,5,6]"
+          "input": "n = 6, nums = [1,2,4,6]",
+          "output": "[3,5]"
         }
       ],
-      "constraints": "k == lists.length, 0 <= k <= 10^4",
+      "constraints": "1 <= n <= 10^6",
       "starterCode": {
-        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}\n",
-        "python": "def merge_k_lists(lists):\n    # write your solution\n    pass\n"
+        "javascript": "function findTwoMissing(nums, n) {\n  // write your solution\n}",
+        "python": "def find_two_missing(nums, n):\n    pass"
       },
       "hints": [
-        "Min-heap of current heads.",
-        "Divide and conquer merge."
+        "Use XOR partitioning or arithmetic sums carefully.",
+        "Partition by a differing set bit for an O(n) XOR solution."
+      ]
+    },
+    {
+      "id": "cisco-code-5",
+      "type": "coding",
+      "title": "Reverse a Singly Linked List",
+      "difficulty": "Easy",
+      "topic": "Linked Lists",
+      "statement": "Reverse a singly linked list and return the new head.",
+      "examples": [
+        {
+          "input": "head = [1,2,3,4,5]",
+          "output": "[5,4,3,2,1]"
+        }
+      ],
+      "constraints": "0 <= number of nodes <= 10^5",
+      "starterCode": {
+        "javascript": "function reverseList(head) {\n  // write your solution\n}",
+        "python": "def reverse_list(head):\n    pass"
+      },
+      "hints": [
+        "Track previous, current, and next pointers.",
+        "Reverse each next link once."
+      ]
+    },
+    {
+      "id": "cisco-code-6",
+      "type": "coding",
+      "title": "Check Whether an Array Represents a Max Heap",
+      "difficulty": "Medium",
+      "topic": "Heaps",
+      "statement": "Given an array representing a complete binary tree in level order, determine whether it satisfies the max-heap property.",
+      "examples": [
+        {
+          "input": "arr = [90,15,10,7,12,2]",
+          "output": "true"
+        },
+        {
+          "input": "arr = [10,20,5]",
+          "output": "false"
+        }
+      ],
+      "constraints": "1 <= arr.length <= 10^5",
+      "starterCode": {
+        "javascript": "function isMaxHeap(arr) {\n  // write your solution\n}",
+        "python": "def is_max_heap(arr):\n    pass"
+      },
+      "hints": [
+        "For each internal node, compare it with its children.",
+        "An array heap has children at 2*i+1 and 2*i+2."
+      ]
+    },
+    {
+      "id": "cisco-code-7",
+      "type": "coding",
+      "title": "Find the Nth Node from the End",
+      "difficulty": "Easy",
+      "topic": "Linked Lists",
+      "statement": "Return the value of the nth node from the end of a singly linked list. Return null if n is invalid.",
+      "examples": [
+        {
+          "input": "head=[1,2,3,4,5], n=2",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= number of nodes <= 10^5",
+      "starterCode": {
+        "javascript": "function nthFromEnd(head, n) {\n  // write your solution\n}",
+        "python": "def nth_from_end(head, n):\n    pass"
+      },
+      "hints": [
+        "Advance a lead pointer n nodes.",
+        "Then move lead and follow together."
+      ]
+    },
+    {
+      "id": "cisco-code-8",
+      "type": "coding",
+      "title": "Detect a Cycle in a Linked List",
+      "difficulty": "Easy",
+      "topic": "Linked Lists",
+      "statement": "Determine whether a singly linked list contains a cycle.",
+      "examples": [
+        {
+          "input": "head = [3,2,0,-4], pos = 1",
+          "output": "true"
+        }
+      ],
+      "constraints": "0 <= number of nodes <= 10^5",
+      "starterCode": {
+        "javascript": "function hasCycle(head) {\n  // write your solution\n}",
+        "python": "def has_cycle(head):\n    pass"
+      },
+      "hints": [
+        "Use Floyd's slow and fast pointers.",
+        "If they meet, a cycle exists."
+      ]
+    },
+    {
+      "id": "cisco-code-9",
+      "type": "coding",
+      "title": "Check Whether a Linked List Is Circular",
+      "difficulty": "Easy",
+      "topic": "Linked Lists",
+      "statement": "Determine whether repeatedly following next pointers from the head eventually returns to the head. An empty list is not circular.",
+      "examples": [
+        {
+          "input": "1 -> 2 -> 3 -> back to 1",
+          "output": "true"
+        }
+      ],
+      "constraints": "0 <= number of nodes <= 10^5",
+      "starterCode": {
+        "javascript": "function isCircular(head) {\n  // write your solution\n}",
+        "python": "def is_circular(head):\n    pass"
+      },
+      "hints": [
+        "Track visited nodes or use cycle detection and verify the meeting cycle includes the head.",
+        "Clarify whether the requirement means any cycle or specifically a loop to head."
+      ]
+    },
+    {
+      "id": "cisco-code-10",
+      "type": "coding",
+      "title": "Check Whether Two Strings Are Equal Using Bitwise Operations",
+      "difficulty": "Medium",
+      "topic": "Bit Manipulation",
+      "statement": "Given two equal-length strings containing ASCII characters, determine whether they are equal by comparing corresponding character codes using bitwise operations rather than direct string equality.",
+      "examples": [
+        {
+          "input": "a = \"Cisco\", b = \"Cisco\"",
+          "output": "true"
+        },
+        {
+          "input": "a = \"Cisco\", b = \"cisco\"",
+          "output": "false"
+        }
+      ],
+      "constraints": "0 <= string length <= 10^5; strings have equal length",
+      "starterCode": {
+        "javascript": "function equalUsingBits(a, b) {\n  // write your solution\n}",
+        "python": "def equal_using_bits(a, b):\n    pass"
+      },
+      "hints": [
+        "Compare corresponding character codes using XOR.",
+        "A pair is equal when its XOR is zero."
+      ]
+    },
+    {
+      "id": "cisco-code-11",
+      "type": "coding",
+      "title": "Reverse a Doubly Linked List",
+      "difficulty": "Easy",
+      "topic": "Linked Lists",
+      "statement": "Reverse a doubly linked list and return the new head, updating both next and previous pointers.",
+      "examples": [
+        {
+          "input": "head = [1,2,3]",
+          "output": "[3,2,1]"
+        }
+      ],
+      "constraints": "0 <= number of nodes <= 10^5",
+      "starterCode": {
+        "javascript": "function reverseDoublyList(head) {\n  // write your solution\n}",
+        "python": "def reverse_doubly_list(head):\n    pass"
+      },
+      "hints": [
+        "Swap next and prev for each node.",
+        "Return the former tail."
+      ]
+    },
+    {
+      "id": "cisco-code-12",
+      "type": "coding",
+      "title": "Find the First Non-Repeating Character",
+      "difficulty": "Easy",
+      "topic": "Strings",
+      "statement": "Return the index of the first character that occurs exactly once in a string, or -1 if none exists.",
+      "examples": [
+        {
+          "input": "s = \"leetcode\"",
+          "output": "0"
+        },
+        {
+          "input": "s = \"aabb\"",
+          "output": "-1"
+        }
+      ],
+      "constraints": "1 <= s.length <= 10^5",
+      "starterCode": {
+        "javascript": "function firstUniqChar(s) {\n  // write your solution\n}",
+        "python": "def first_uniq_char(s):\n    pass"
+      },
+      "hints": [
+        "Count character frequencies.",
+        "Scan the string again to find the first count of one."
+      ]
+    },
+    {
+      "id": "cisco-code-13",
+      "type": "coding",
+      "title": "Rotate an Array by K Positions",
+      "difficulty": "Medium",
+      "topic": "Arrays",
+      "statement": "Rotate an array to the right by k positions in-place.",
+      "examples": [
+        {
+          "input": "nums=[1,2,3,4,5,6,7], k=3",
+          "output": "[5,6,7,1,2,3,4]"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5",
+      "starterCode": {
+        "javascript": "function rotate(nums, k) {\n  // write your solution\n}",
+        "python": "def rotate(nums, k):\n    pass"
+      },
+      "hints": [
+        "Normalize k modulo array length.",
+        "Use three reversals for O(1) extra space."
+      ]
+    },
+    {
+      "id": "cisco-code-14",
+      "type": "coding",
+      "title": "Maximum Subarray Sum",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "statement": "Given an integer array, return the largest sum of any non-empty contiguous subarray.",
+      "examples": [
+        {
+          "input": "nums=[-2,1,-3,4,-1,2,1,-5,4]",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5",
+      "starterCode": {
+        "javascript": "function maxSubArray(nums) {\n  // write your solution\n}",
+        "python": "def max_sub_array(nums):\n    pass"
+      },
+      "hints": [
+        "Use Kadane's algorithm.",
+        "At each position decide whether to extend or restart."
+      ]
+    },
+    {
+      "id": "cisco-code-15",
+      "type": "coding",
+      "title": "Find the Missing Number",
+      "difficulty": "Easy",
+      "topic": "Arrays",
+      "statement": "An array contains distinct values from 0 through n with one value missing. Return the missing value.",
+      "examples": [
+        {
+          "input": "nums=[3,0,1]",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5",
+      "starterCode": {
+        "javascript": "function missingNumber(nums) {\n  // write your solution\n}",
+        "python": "def missing_number(nums):\n    pass"
+      },
+      "hints": [
+        "Use XOR or the expected arithmetic sum.",
+        "Avoid overflow in languages with fixed-width integers."
+      ]
+    },
+    {
+      "id": "cisco-code-16",
+      "type": "coding",
+      "title": "Merge Two Sorted Linked Lists",
+      "difficulty": "Easy",
+      "topic": "Linked Lists",
+      "statement": "Merge two sorted linked lists into one sorted list by relinking existing nodes.",
+      "examples": [
+        {
+          "input": "list1=[1,2,4], list2=[1,3,4]",
+          "output": "[1,1,2,3,4,4]"
+        }
+      ],
+      "constraints": "0 <= total nodes <= 10^5",
+      "starterCode": {
+        "javascript": "function mergeTwoLists(list1, list2) {\n  // write your solution\n}",
+        "python": "def merge_two_lists(list1, list2):\n    pass"
+      },
+      "hints": [
+        "Use a dummy head.",
+        "Append the smaller current node each time."
+      ]
+    },
+    {
+      "id": "cisco-code-17",
+      "type": "coding",
+      "title": "Implement a Stack Using Queues",
+      "difficulty": "Medium",
+      "topic": "Stacks and Queues",
+      "statement": "Implement push, pop, top, and empty operations for a stack using queue data structures.",
+      "examples": [
+        {
+          "input": "push(1); push(2); top(); pop(); empty()",
+          "output": "2; 2; false"
+        }
+      ],
+      "constraints": "At most 10^4 operations",
+      "starterCode": {
+        "javascript": "class MyStack {\n  constructor() {}\n  push(x) {}\n  pop() {}\n  top() {}\n  empty() {}\n}",
+        "python": "class MyStack:\n    def __init__(self): pass\n    def push(self, x): pass\n    def pop(self): pass\n    def top(self): pass\n    def empty(self): pass"
+      },
+      "hints": [
+        "Use one or two queues.",
+        "Reorder elements on push or pop to preserve LIFO behavior."
+      ]
+    },
+    {
+      "id": "cisco-code-18",
+      "type": "coding",
+      "title": "Number of Islands",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Given a grid of '1' land and '0' water, count connected islands using horizontal and vertical adjacency.",
+      "examples": [
+        {
+          "input": "grid=[[\"1\",\"1\",\"0\"],[\"1\",\"0\",\"0\"],[\"0\",\"0\",\"1\"]]",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= rows, columns <= 300",
+      "starterCode": {
+        "javascript": "function numIslands(grid) {\n  // write your solution\n}",
+        "python": "def num_islands(grid):\n    pass"
+      },
+      "hints": [
+        "Run DFS or BFS from each unvisited land cell.",
+        "Mark visited cells to avoid recounting."
+      ]
+    },
+    {
+      "id": "cisco-code-19",
+      "type": "coding",
+      "title": "Longest Common Prefix",
+      "difficulty": "Easy",
+      "topic": "Strings",
+      "statement": "Return the longest common prefix shared by all strings in an array, or an empty string if none exists.",
+      "examples": [
+        {
+          "input": "strs=[\"flower\",\"flow\",\"flight\"]",
+          "output": "\"fl\""
+        }
+      ],
+      "constraints": "1 <= strs.length <= 200",
+      "starterCode": {
+        "javascript": "function longestCommonPrefix(strs) {\n  // write your solution\n}",
+        "python": "def longest_common_prefix(strs):\n    pass"
+      },
+      "hints": [
+        "Compare characters across strings.",
+        "Stop at the first mismatch or shortest string end."
+      ]
+    },
+    {
+      "id": "cisco-code-20",
+      "type": "coding",
+      "title": "Evaluate Reverse Polish Notation",
+      "difficulty": "Medium",
+      "topic": "Stack",
+      "statement": "Evaluate an arithmetic expression in Reverse Polish Notation. Division truncates toward zero.",
+      "examples": [
+        {
+          "input": "tokens=[\"2\",\"1\",\"+\",\"3\",\"*\"]",
+          "output": "9"
+        }
+      ],
+      "constraints": "1 <= tokens.length <= 10^4",
+      "starterCode": {
+        "javascript": "function evalRPN(tokens) {\n  // write your solution\n}",
+        "python": "def eval_rpn(tokens):\n    pass"
+      },
+      "hints": [
+        "Push operands onto a stack.",
+        "On an operator, pop right then left operand."
+      ]
+    },
+    {
+      "id": "cisco-code-21",
+      "type": "coding",
+      "title": "Find the Maximum Depth of a Binary Tree",
+      "difficulty": "Easy",
+      "topic": "Trees",
+      "statement": "Return the maximum number of nodes along a root-to-leaf path.",
+      "examples": [
+        {
+          "input": "root=[3,9,20,null,null,15,7]",
+          "output": "3"
+        }
+      ],
+      "constraints": "0 <= number of nodes <= 10^4",
+      "starterCode": {
+        "javascript": "function maxDepth(root) {\n  // write your solution\n}",
+        "python": "def max_depth(root):\n    pass"
+      },
+      "hints": [
+        "Use recursion or level-order BFS.",
+        "Depth is one plus the larger child depth."
+      ]
+    },
+    {
+      "id": "cisco-code-22",
+      "type": "coding",
+      "title": "Climbing Stairs",
+      "difficulty": "Easy",
+      "topic": "Dynamic Programming",
+      "statement": "You can climb one or two steps at a time. Return the number of distinct ways to reach step n.",
+      "examples": [
+        {
+          "input": "n = 4",
+          "output": "5"
+        }
+      ],
+      "constraints": "1 <= n <= 45",
+      "starterCode": {
+        "javascript": "function climbStairs(n) {\n  // write your solution\n}",
+        "python": "def climb_stairs(n):\n    pass"
+      },
+      "hints": [
+        "The number of ways follows a Fibonacci recurrence.",
+        "Keep only the previous two values."
+      ]
+    },
+    {
+      "id": "cisco-code-23",
+      "type": "coding",
+      "title": "Sort an Array of 0s, 1s, and 2s",
+      "difficulty": "Medium",
+      "topic": "Arrays",
+      "statement": "Sort an array containing only 0, 1, and 2 in-place without using a general-purpose sorting function.",
+      "examples": [
+        {
+          "input": "nums=[2,0,2,1,1,0]",
+          "output": "[0,0,1,1,2,2]"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5",
+      "starterCode": {
+        "javascript": "function sortColors(nums) {\n  // write your solution\n}",
+        "python": "def sort_colors(nums):\n    pass"
+      },
+      "hints": [
+        "Use the Dutch National Flag three-pointer method.",
+        "Maintain regions for 0, 1, and 2."
+      ]
+    },
+    {
+      "id": "cisco-code-24",
+      "type": "coding",
+      "title": "Implement Binary Search",
+      "difficulty": "Easy",
+      "topic": "Binary Search",
+      "statement": "Given a sorted array of distinct integers and a target, return its index or -1 if it is absent.",
+      "examples": [
+        {
+          "input": "nums=[-1,0,3,5,9,12], target=9",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^4",
+      "starterCode": {
+        "javascript": "function search(nums, target) {\n  // write your solution\n}",
+        "python": "def search(nums, target):\n    pass"
+      },
+      "hints": [
+        "Maintain inclusive or half-open search boundaries consistently.",
+        "Use the midpoint to discard half the range."
+      ]
+    },
+    {
+      "id": "cisco-code-25",
+      "type": "coding",
+      "title": "Find the Number of Connected Components",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Given n vertices numbered 0 to n-1 and undirected edges, return the number of connected components.",
+      "examples": [
+        {
+          "input": "n=5, edges=[[0,1],[1,2],[3,4]]",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= n <= 10^5",
+      "starterCode": {
+        "javascript": "function countComponents(n, edges) {\n  // write your solution\n}",
+        "python": "def count_components(n, edges):\n    pass"
+      },
+      "hints": [
+        "Use DFS/BFS over unvisited vertices or Disjoint Set Union.",
+        "Each new traversal root identifies one component."
       ]
     },
     {
       "id": "cisco-th-1",
       "type": "theory",
-      "title": "How would you design a URL shortener like those used at Cisco?",
-      "difficulty": "Medium",
-      "topic": "System Design",
-      "prompt": "Walk through requirements, API, data model, hashing/encoding, scale (reads vs writes), and how you handle collisions and analytics.",
+      "title": "Explain the OSI model layer by layer",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "prompt": "Describe all seven OSI layers and give an example protocol or device associated with each.",
       "keyPoints": [
-        "Clarify functional vs non-functional requirements",
-        "Base62 encoding of a unique id",
-        "Cache hot URLs, shard by key",
-        "301 vs 302 redirect tradeoff"
+        "Seven layers in order",
+        "encapsulation",
+        "examples",
+        "troubleshooting relevance."
       ],
-      "modelAnswer": "Start with create/redirect APIs and a mapping of shortCode -> longUrl. Generate unique IDs (Snowflake or DB sequence) and encode in Base62. Put a cache in front of the DB for hot keys, replicate for read-heavy traffic, and store analytics asynchronously. Handle collisions by retrying with a new id."
+      "modelAnswer": "The OSI model has Physical, Data Link, Network, Transport, Session, Presentation, and Application layers. Bits move at the physical layer, frames at data link, packets at network, and segments or datagrams at transport. The upper layers support sessions, data representation, and application services. It is a conceptual model for discussing where network functions and faults occur."
     },
     {
       "id": "cisco-th-2",
       "type": "theory",
-      "title": "Explain REST vs GraphQL",
+      "title": "Compare the OSI and TCP/IP models",
       "difficulty": "Easy",
-      "topic": "Backend",
-      "prompt": "When would you pick REST, and when GraphQL, in a large product company?",
+      "topic": "Computer Networks",
+      "prompt": "Explain how the OSI model maps to the practical TCP/IP model.",
       "keyPoints": [
-        "REST is resource-oriented and cache-friendly",
-        "GraphQL reduces over/under fetching",
-        "GraphQL needs query cost limits"
+        "Layer mapping",
+        "Internet architecture",
+        "model vs implementation."
       ],
-      "modelAnswer": "REST fits public APIs, HTTP caching, and simple CRUD. GraphQL fits complex client views that need nested data without multiple round trips. At scale you still version carefully, add persisted queries, and protect the graph with depth/cost limits."
+      "modelAnswer": "TCP/IP is commonly described with Link, Internet, Transport, and Application layers. The Link layer broadly covers OSI Physical and Data Link, Internet maps to Network, Transport maps to Transport, and Application combines OSI's upper layers. OSI is a useful reference model; TCP/IP describes the protocol suite used on the Internet."
     },
     {
       "id": "cisco-th-3",
       "type": "theory",
-      "title": "CAP theorem in interviews",
-      "difficulty": "Hard",
-      "topic": "Distributed Systems",
-      "prompt": "Explain CAP and give a real example of CP vs AP systems.",
+      "title": "Explain what happens when you enter a URL in a browser",
+      "difficulty": "Medium",
+      "topic": "Computer Networks",
+      "prompt": "Walk through DNS lookup, connection establishment, TLS, HTTP request, routing, and rendering.",
       "keyPoints": [
-        "Network partitions force a consistency vs availability choice",
-        "CP example: ZooKeeper, etcd",
-        "AP example: Dynamo-style stores with eventual consistency"
+        "DNS cache and resolution",
+        "TCP or QUIC",
+        "TLS",
+        "HTTP",
+        "server",
+        "response",
+        "browser rendering."
       ],
-      "modelAnswer": "During a partition you cannot have both linearizable consistency and full availability. CP systems refuse some requests to stay consistent. AP systems keep serving and reconcile later. Most product systems mix both: strong consistency for payments, eventual for feeds."
+      "modelAnswer": "The browser parses the URL and checks caches, resolves the hostname through DNS if needed, and establishes a transport connection such as TCP or QUIC. For HTTPS it negotiates TLS, sends an HTTP request, and receives a response through network intermediaries. The browser then parses HTML and CSS, fetches dependent resources, executes scripts, and renders the page."
+    },
+    {
+      "id": "cisco-th-4",
+      "type": "theory",
+      "title": "Explain TCP three-way handshake and connection teardown",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "prompt": "Describe SYN, SYN-ACK, ACK and the general FIN-based close process.",
+      "keyPoints": [
+        "Sequence numbers",
+        "state synchronization",
+        "acknowledgements",
+        "half-close."
+      ],
+      "modelAnswer": "A client sends SYN with an initial sequence number, the server replies with SYN-ACK, and the client sends ACK. This synchronizes sequence numbers and establishes the connection. A graceful close typically uses FIN and ACK exchanges in each direction, allowing each side to close its sending stream independently."
+    },
+    {
+      "id": "cisco-th-5",
+      "type": "theory",
+      "title": "Compare TCP and UDP",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "prompt": "When would you use TCP versus UDP? Give application examples.",
+      "keyPoints": [
+        "Reliability",
+        "ordering",
+        "congestion control",
+        "overhead",
+        "use cases."
+      ],
+      "modelAnswer": "TCP is connection-oriented and provides reliable ordered delivery, flow control, and congestion control. UDP is connectionless and provides datagram delivery without built-in reliability or ordering. TCP suits web pages and file transfers; UDP is useful for latency-sensitive traffic such as real-time media and some DNS queries."
+    },
+    {
+      "id": "cisco-th-6",
+      "type": "theory",
+      "title": "Explain ARP and its role in a LAN",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "prompt": "How does a host send an Ethernet frame when it knows the destination IPv4 address but not the MAC address?",
+      "keyPoints": [
+        "ARP request broadcast",
+        "ARP reply",
+        "cache",
+        "same subnet vs remote destination."
+      ],
+      "modelAnswer": "For an on-link IPv4 destination, the host checks its ARP cache and broadcasts an ARP request if the mapping is unknown. The destination replies with its MAC address, which is cached temporarily. For an off-subnet destination, the host resolves the MAC address of its default gateway instead."
+    },
+    {
+      "id": "cisco-th-7",
+      "type": "theory",
+      "title": "Explain DHCP DORA",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "prompt": "Describe the DHCP address assignment sequence and what configuration it can provide.",
+      "keyPoints": [
+        "Discover",
+        "Offer",
+        "Request",
+        "Acknowledge",
+        "lease",
+        "options."
+      ],
+      "modelAnswer": "DORA stands for Discover, Offer, Request, and Acknowledge. A client broadcasts a discover, a DHCP server offers a lease, the client requests the offer, and the server acknowledges it. DHCP can provide an IP address, subnet mask, default gateway, DNS servers, and lease duration."
+    },
+    {
+      "id": "cisco-th-8",
+      "type": "theory",
+      "title": "Explain DNS resolution",
+      "difficulty": "Easy",
+      "topic": "Computer Networks",
+      "prompt": "How does a recursive DNS resolver obtain an answer for a hostname?",
+      "keyPoints": [
+        "Stub resolver",
+        "recursive resolver",
+        "root",
+        "TLD",
+        "authoritative server",
+        "caching",
+        "TTL."
+      ],
+      "modelAnswer": "The client asks a recursive resolver. If the answer is not cached, the resolver follows referrals from root to the relevant TLD and authoritative name servers, then returns the record. It caches the result according to its TTL. DNS can return multiple record types, not only IPv4 addresses."
+    },
+    {
+      "id": "cisco-th-9",
+      "type": "theory",
+      "title": "Compare router, switch, and hub",
+      "difficulty": "Easy",
+      "topic": "Networking Hardware",
+      "prompt": "Explain how each device forwards traffic and at which layer it generally operates.",
+      "keyPoints": [
+        "Hub repeats bits",
+        "switch forwards frames by MAC",
+        "router forwards packets by IP."
+      ],
+      "modelAnswer": "A hub repeats incoming signals to all ports and does not learn addresses. A Layer 2 switch forwards Ethernet frames based on MAC address tables within a LAN. A router forwards IP packets between networks using routing information and separates broadcast domains."
+    },
+    {
+      "id": "cisco-th-10",
+      "type": "theory",
+      "title": "What is subnetting and how do you calculate a subnet?",
+      "difficulty": "Medium",
+      "topic": "Computer Networks",
+      "prompt": "Explain CIDR notation, network address, broadcast address, and usable host range for an IPv4 subnet.",
+      "keyPoints": [
+        "Prefix length",
+        "mask",
+        "block size",
+        "network and broadcast",
+        "special cases."
+      ],
+      "modelAnswer": "A prefix such as /24 means the first 24 bits identify the network. The subnet mask is derived from those leading one bits. The network address has host bits set to zero and the broadcast has them set to one; for traditional subnets, usable hosts are between them, with exceptions such as /31 point-to-point links and /32 host routes."
+    },
+    {
+      "id": "cisco-th-11",
+      "type": "theory",
+      "title": "Compare OSPF and BGP",
+      "difficulty": "Medium",
+      "topic": "Routing",
+      "prompt": "What problems do OSPF and BGP solve, and how do their routing decisions differ?",
+      "keyPoints": [
+        "IGP vs EGP",
+        "link-state",
+        "autonomous systems",
+        "path attributes",
+        "convergence."
+      ],
+      "modelAnswer": "OSPF is a link-state interior gateway protocol used within an autonomous system and computes shortest paths using link-state information. BGP is a path-vector protocol used to exchange reachability between autonomous systems and applies policy using attributes such as AS_PATH and LOCAL_PREF. They serve different scopes and goals."
+    },
+    {
+      "id": "cisco-th-12",
+      "type": "theory",
+      "title": "Explain VLANs and trunking",
+      "difficulty": "Medium",
+      "topic": "Switching",
+      "prompt": "Why are VLANs used, and how can traffic for multiple VLANs travel over one switch link?",
+      "keyPoints": [
+        "Broadcast domain",
+        "access port",
+        "trunk port",
+        "802.1Q tagging",
+        "native VLAN caution."
+      ],
+      "modelAnswer": "A VLAN creates a logical Layer 2 broadcast domain. An access port usually carries one VLAN for an endpoint, while a trunk carries multiple VLANs using tags such as IEEE 802.1Q. VLANs improve segmentation but inter-VLAN communication requires Layer 3 routing."
+    },
+    {
+      "id": "cisco-th-13",
+      "type": "theory",
+      "title": "Explain MAC address versus IP address",
+      "difficulty": "Easy",
+      "topic": "Networking",
+      "prompt": "Compare their purpose, scope, and how they are used when a packet crosses routers.",
+      "keyPoints": [
+        "Link-layer identifier",
+        "logical address",
+        "local frame",
+        "routed packet",
+        "ARP/ND."
+      ],
+      "modelAnswer": "An IP address identifies a network-layer endpoint and is used for routing across networks. A MAC address identifies a network interface at the link layer for delivery on a local link. Routers forward IP packets but build a new link-layer frame for each outgoing link."
+    },
+    {
+      "id": "cisco-th-14",
+      "type": "theory",
+      "title": "What is NAT and why is it used?",
+      "difficulty": "Medium",
+      "topic": "Networking",
+      "prompt": "Explain network address translation and common benefits and limitations.",
+      "keyPoints": [
+        "Private/public addresses",
+        "port translation",
+        "state table",
+        "inbound connectivity",
+        "IPv6 context."
+      ],
+      "modelAnswer": "NAT rewrites address information as traffic crosses a device, commonly allowing many private IPv4 hosts to share a public address through port address translation. It conserves IPv4 space but complicates inbound connections, peer-to-peer communication, and end-to-end transparency."
+    },
+    {
+      "id": "cisco-th-15",
+      "type": "theory",
+      "title": "Explain ICMP and how ping works",
+      "difficulty": "Easy",
+      "topic": "Networking",
+      "prompt": "What messages does ping send, and what can its output tell you?",
+      "keyPoints": [
+        "Echo request/reply",
+        "reachability",
+        "RTT",
+        "packet loss",
+        "filtering caveat."
+      ],
+      "modelAnswer": "Ping commonly sends ICMP Echo Requests and measures Echo Reply responses to estimate round-trip time and packet loss. A successful reply indicates IP reachability along that path at that moment. No reply does not prove a host is down because firewalls or policies may block ICMP."
+    },
+    {
+      "id": "cisco-th-16",
+      "type": "theory",
+      "title": "Explain the difference between flow control and congestion control",
+      "difficulty": "Medium",
+      "topic": "Computer Networks",
+      "prompt": "How does TCP avoid overwhelming a receiver and the network?",
+      "keyPoints": [
+        "Receive window",
+        "congestion window",
+        "receiver capacity",
+        "network capacity."
+      ],
+      "modelAnswer": "Flow control protects the receiver using the advertised receive window. Congestion control protects the network by adjusting the congestion window based on signals such as loss or delay. TCP limits in-flight data based on both constraints."
+    },
+    {
+      "id": "cisco-th-17",
+      "type": "theory",
+      "title": "What is TLS and how does HTTPS protect communication?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "prompt": "Explain the role of certificates, key exchange, and symmetric encryption in TLS.",
+      "keyPoints": [
+        "Server authentication",
+        "certificate chain",
+        "key agreement",
+        "session keys",
+        "integrity."
+      ],
+      "modelAnswer": "TLS authenticates the server using a certificate validated against trusted certificate authorities, negotiates shared session keys, and then uses efficient symmetric cryptography to protect application data. It provides confidentiality and integrity and can support client authentication as well."
+    },
+    {
+      "id": "cisco-th-18",
+      "type": "theory",
+      "title": "Explain SSH versus Telnet",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "prompt": "Why is SSH preferred for remote administration?",
+      "keyPoints": [
+        "Encryption",
+        "authentication",
+        "integrity",
+        "Telnet plaintext",
+        "port defaults."
+      ],
+      "modelAnswer": "SSH encrypts the remote session and supports password or public-key authentication with integrity protection. Telnet sends data, including credentials, in plaintext and is unsafe on untrusted networks. SSH commonly listens on TCP port 22; Telnet traditionally uses port 23."
+    },
+    {
+      "id": "cisco-th-19",
+      "type": "theory",
+      "title": "What is a socket and how does a TCP client-server connection work?",
+      "difficulty": "Medium",
+      "topic": "Networking",
+      "prompt": "Describe socket creation, bind, listen, accept, connect, send, and receive at a high level.",
+      "keyPoints": [
+        "IP and port tuple",
+        "server lifecycle",
+        "client connect",
+        "byte stream",
+        "close."
+      ],
+      "modelAnswer": "A server creates a socket, binds it to a local address and port, listens, and accepts incoming connections. A client creates a socket and connects to the server address. Both sides exchange bytes over the established TCP stream and close the socket when finished."
+    },
+    {
+      "id": "cisco-th-20",
+      "type": "theory",
+      "title": "Explain process versus thread",
+      "difficulty": "Easy",
+      "topic": "Operating Systems",
+      "prompt": "Compare processes and threads in terms of address space, resources, and context switching.",
+      "keyPoints": [
+        "Isolation",
+        "shared process memory",
+        "per-thread stack/registers",
+        "communication."
+      ],
+      "modelAnswer": "A process is an executing program with its own virtual address space and OS resources. Threads are execution paths within a process that share its address space and many resources, but have their own stacks and CPU state. Threads can communicate efficiently but require synchronization around shared data."
+    },
+    {
+      "id": "cisco-th-21",
+      "type": "theory",
+      "title": "Explain stack versus heap memory",
+      "difficulty": "Easy",
+      "topic": "C Programming",
+      "prompt": "Compare stack and heap allocation, lifetime, and common errors.",
+      "keyPoints": [
+        "Automatic storage",
+        "dynamic allocation",
+        "scope",
+        "fragmentation",
+        "leaks",
+        "dangling pointers."
+      ],
+      "modelAnswer": "The stack commonly stores function call frames and automatic local variables with lifetimes tied to execution scopes. The heap supports dynamic allocation whose lifetime is controlled by the program or runtime. Common errors include stack overflow, memory leaks, use-after-free, and dangling pointers."
+    },
+    {
+      "id": "cisco-th-22",
+      "type": "theory",
+      "title": "Explain pointers and pointer arithmetic in C",
+      "difficulty": "Medium",
+      "topic": "C Programming",
+      "prompt": "What does a pointer store, and what happens when it is incremented?",
+      "keyPoints": [
+        "Address",
+        "type size scaling",
+        "valid object bounds",
+        "NULL",
+        "undefined behavior."
+      ],
+      "modelAnswer": "A pointer stores an address associated with an object or function. Adding one to a pointer advances by the size of its pointed-to type, not necessarily one byte. Pointer arithmetic is only defined within an array object and one position past its end; dereferencing invalid pointers is undefined behavior."
+    },
+    {
+      "id": "cisco-th-23",
+      "type": "theory",
+      "title": "Explain static, global, and volatile in C",
+      "difficulty": "Medium",
+      "topic": "C Programming",
+      "prompt": "Discuss storage duration and linkage for static/global variables and the purpose and limitations of volatile.",
+      "keyPoints": [
+        "Static storage duration",
+        "internal linkage at file scope",
+        "persistent local",
+        "volatile not atomic."
+      ],
+      "modelAnswer": "A global variable has static storage duration and typically external linkage unless declared static at file scope. A local static variable retains its value between calls. Volatile makes accesses observable to the implementation, often for memory-mapped I/O, but it does not make operations atomic or provide thread synchronization."
+    },
+    {
+      "id": "cisco-th-24",
+      "type": "theory",
+      "title": "What happens during a C program compilation?",
+      "difficulty": "Medium",
+      "topic": "C Programming",
+      "prompt": "Walk through preprocessing, compilation, assembly, and linking.",
+      "keyPoints": [
+        "Macros/includes",
+        "translation to assembly",
+        "object files",
+        "symbol resolution",
+        "executable."
+      ],
+      "modelAnswer": "The preprocessor expands directives and macros, the compiler translates source into assembly or an intermediate form, the assembler creates object files, and the linker resolves symbols and combines objects and libraries into an executable. Build systems automate these stages."
+    },
+    {
+      "id": "cisco-th-25",
+      "type": "theory",
+      "title": "Explain interrupts and context switching",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "prompt": "What happens when hardware raises an interrupt and how is it different from a process context switch?",
+      "keyPoints": [
+        "Interrupt vector",
+        "handler",
+        "save state",
+        "kernel mode",
+        "scheduler decision",
+        "restore state."
+      ],
+      "modelAnswer": "An interrupt causes the CPU to transfer control to a registered handler, saving enough state to resume interrupted execution. The handler services or acknowledges the event and may wake work. A scheduler may then choose another runnable task, causing a context switch; not every interrupt necessarily switches processes."
+    },
+    {
+      "id": "cisco-th-26",
+      "type": "theory",
+      "title": "Explain virtual memory and paging",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "prompt": "How do virtual addresses map to physical memory, and what happens on a page fault?",
+      "keyPoints": [
+        "Page tables",
+        "MMU",
+        "TLB",
+        "page fault",
+        "permissions",
+        "isolation."
+      ],
+      "modelAnswer": "Each process uses virtual addresses translated by the MMU through page tables, with the TLB caching translations. If a page is absent or access violates permissions, the CPU raises a page fault. The OS may load the page, allocate memory, or terminate the process if the access is invalid."
+    },
+    {
+      "id": "cisco-th-27",
+      "type": "theory",
+      "title": "Explain deadlock and its four necessary conditions",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "prompt": "Define deadlock and list the four Coffman conditions. How can it be prevented?",
+      "keyPoints": [
+        "Mutual exclusion",
+        "hold and wait",
+        "no preemption",
+        "circular wait",
+        "prevention/avoidance/detection."
+      ],
+      "modelAnswer": "Deadlock occurs when processes wait indefinitely for resources held by one another. The four necessary conditions are mutual exclusion, hold and wait, no preemption, and circular wait. Prevention breaks at least one condition; other strategies include avoidance, detection, and recovery."
+    },
+    {
+      "id": "cisco-th-28",
+      "type": "theory",
+      "title": "Explain mutex, semaphore, and critical section",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "prompt": "Compare these synchronization concepts and give an example use case.",
+      "keyPoints": [
+        "Mutual exclusion",
+        "counting semaphore",
+        "ownership",
+        "wait/post",
+        "race condition."
+      ],
+      "modelAnswer": "A critical section is code that accesses shared state and must be protected. A mutex provides exclusive ownership, usually allowing only its owner to unlock it. A semaphore maintains a count and can coordinate access to a limited number of resources or signal events."
+    },
+    {
+      "id": "cisco-th-29",
+      "type": "theory",
+      "title": "Explain database ACID properties",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "prompt": "What do atomicity, consistency, isolation, and durability mean?",
+      "keyPoints": [
+        "All-or-nothing",
+        "invariants",
+        "concurrent transaction behavior",
+        "committed persistence."
+      ],
+      "modelAnswer": "Atomicity means a transaction fully succeeds or rolls back. Consistency preserves defined constraints, isolation controls interference between concurrent transactions, and durability means committed changes survive failures according to the database's guarantees."
+    },
+    {
+      "id": "cisco-th-30",
+      "type": "theory",
+      "title": "Explain TCP/IP packet flow from an application to the network",
+      "difficulty": "Medium",
+      "topic": "Computer Networks",
+      "prompt": "Describe encapsulation as an application sends data to a remote host on another network.",
+      "keyPoints": [
+        "Application data",
+        "TCP/UDP segment",
+        "IP packet",
+        "Ethernet frame",
+        "gateway",
+        "routing",
+        "decapsulation."
+      ],
+      "modelAnswer": "The application passes data to a transport protocol, which adds ports and transport metadata. IP adds source and destination addresses. The local link layer encapsulates the packet in a frame addressed to the next hop, often the default gateway. Routers forward the IP packet across links, replacing link-layer headers at each hop, until the destination decapsulates it."
     }
   ]
 }

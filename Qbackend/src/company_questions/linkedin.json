@@ -5,197 +5,1687 @@
     {
       "id": "linkedin-mcq-1",
       "type": "mcq",
-      "title": "Time complexity of binary search",
+      "title": "What is the average time complexity of hash map lookup?",
       "difficulty": "Easy",
-      "topic": "DSA",
+      "topic": "Data Structures",
       "options": [
-        "O(n)",
+        "O(1)",
         "O(log n)",
-        "O(n log n)",
-        "O(1)"
+        "O(n)",
+        "O(n log n)"
       ],
-      "answer": 1,
-      "explanation": "Binary search halves the search space each step, so it runs in O(log n)."
+      "answer": 0,
+      "explanation": "A hash map provides average constant-time lookup when hashing distributes keys well; worst-case behavior can degrade."
     },
     {
       "id": "linkedin-mcq-2",
       "type": "mcq",
-      "title": "Which data structure is best for LRU cache?",
-      "difficulty": "Medium",
-      "topic": "System Design",
+      "title": "Which data structure is most suitable for implementing an LRU cache?",
+      "difficulty": "Easy",
+      "topic": "Data Structures",
       "options": [
-        "Array + HashMap",
-        "HashMap + Doubly Linked List",
-        "Binary Heap",
-        "Stack only"
+        "Queue only",
+        "Hash map + doubly linked list",
+        "Binary search tree only",
+        "Stack + array"
       ],
       "answer": 1,
-      "explanation": "An LRU cache needs O(1) get/put. HashMap plus a doubly linked list supports both."
+      "explanation": "The map provides O(1) lookup and the doubly linked list supports O(1) recency updates and eviction."
     },
     {
       "id": "linkedin-mcq-3",
       "type": "mcq",
-      "title": "HTTP 429 typically means",
+      "title": "What traversal is commonly used to find the shortest path in an unweighted graph?",
       "difficulty": "Easy",
-      "topic": "Web",
+      "topic": "Graphs",
       "options": [
-        "Unauthorized",
-        "Not Found",
-        "Too Many Requests",
-        "Gateway Timeout"
+        "DFS",
+        "BFS",
+        "Preorder",
+        "Topological sort"
+      ],
+      "answer": 1,
+      "explanation": "BFS explores vertices by distance in an unweighted graph."
+    },
+    {
+      "id": "linkedin-mcq-4",
+      "type": "mcq",
+      "title": "What is the time complexity of binary search on a sorted array?",
+      "difficulty": "Easy",
+      "topic": "Algorithms",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 1,
+      "explanation": "Each comparison halves the remaining search interval."
+    },
+    {
+      "id": "linkedin-mcq-5",
+      "type": "mcq",
+      "title": "Which technique is appropriate for detecting a cycle in a linked list?",
+      "difficulty": "Easy",
+      "topic": "Linked Lists",
+      "options": [
+        "Kadane's algorithm",
+        "Floyd's slow and fast pointers",
+        "Binary search",
+        "Merge sort"
+      ],
+      "answer": 1,
+      "explanation": "Floyd's algorithm detects a cycle using two pointers moving at different speeds."
+    },
+    {
+      "id": "linkedin-mcq-6",
+      "type": "mcq",
+      "title": "What does a topological ordering represent?",
+      "difficulty": "Easy",
+      "topic": "Graphs",
+      "options": [
+        "A cycle in every graph",
+        "A linear ordering respecting directed edges in a DAG",
+        "A minimum spanning tree",
+        "A shortest path tree"
+      ],
+      "answer": 1,
+      "explanation": "For every directed edge u to v, u appears before v in a topological ordering."
+    },
+    {
+      "id": "linkedin-mcq-7",
+      "type": "mcq",
+      "title": "Which data structure supports efficient retrieval of the minimum element?",
+      "difficulty": "Easy",
+      "topic": "Heaps",
+      "options": [
+        "Min-heap",
+        "Queue",
+        "Hash set",
+        "Trie"
+      ],
+      "answer": 0,
+      "explanation": "A min-heap keeps the smallest element at its root."
+    },
+    {
+      "id": "linkedin-mcq-8",
+      "type": "mcq",
+      "title": "What is the main purpose of memoization?",
+      "difficulty": "Easy",
+      "topic": "Dynamic Programming",
+      "options": [
+        "Increase recursion depth",
+        "Cache results of repeated subproblems",
+        "Sort input in place",
+        "Avoid all loops"
+      ],
+      "answer": 1,
+      "explanation": "Memoization stores computed subproblem results to avoid repeated work."
+    },
+    {
+      "id": "linkedin-mcq-9",
+      "type": "mcq",
+      "title": "Which SQL clause filters groups after aggregation?",
+      "difficulty": "Easy",
+      "topic": "SQL",
+      "options": [
+        "WHERE",
+        "ORDER BY",
+        "HAVING",
+        "LIMIT"
       ],
       "answer": 2,
-      "explanation": "429 Too Many Requests is returned when rate limits are exceeded."
+      "explanation": "HAVING applies conditions to aggregated groups."
+    },
+    {
+      "id": "linkedin-mcq-10",
+      "type": "mcq",
+      "title": "Which index structure is commonly used by relational databases for range queries?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "B-tree",
+        "Bloom filter only",
+        "Stack",
+        "Hash set"
+      ],
+      "answer": 0,
+      "explanation": "B-tree indexes maintain ordered keys and support efficient range scans."
+    },
+    {
+      "id": "linkedin-mcq-11",
+      "type": "mcq",
+      "title": "What does ACID's isolation property address?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "Durability after power loss",
+        "Concurrent transaction interference",
+        "Schema validation",
+        "Compression"
+      ],
+      "answer": 1,
+      "explanation": "Isolation controls how concurrent transactions interact."
+    },
+    {
+      "id": "linkedin-mcq-12",
+      "type": "mcq",
+      "title": "Which HTTP method is typically idempotent?",
+      "difficulty": "Easy",
+      "topic": "Backend",
+      "options": [
+        "POST",
+        "PATCH",
+        "PUT",
+        "CONNECT"
+      ],
+      "answer": 2,
+      "explanation": "PUT is defined as idempotent: repeating the same request has the same intended effect."
+    },
+    {
+      "id": "linkedin-mcq-13",
+      "type": "mcq",
+      "title": "What status code usually indicates a successful resource creation?",
+      "difficulty": "Easy",
+      "topic": "Backend",
+      "options": [
+        "200",
+        "201",
+        "301",
+        "404"
+      ],
+      "answer": 1,
+      "explanation": "201 Created indicates that a request created a resource."
+    },
+    {
+      "id": "linkedin-mcq-14",
+      "type": "mcq",
+      "title": "What is a common purpose of a message queue?",
+      "difficulty": "Easy",
+      "topic": "Distributed Systems",
+      "options": [
+        "Tight coupling",
+        "Asynchronous communication",
+        "Replacing all databases",
+        "Rendering UI"
+      ],
+      "answer": 1,
+      "explanation": "Queues decouple producers and consumers and buffer work."
+    },
+    {
+      "id": "linkedin-mcq-15",
+      "type": "mcq",
+      "title": "What does eventual consistency mean?",
+      "difficulty": "Easy",
+      "topic": "Distributed Systems",
+      "options": [
+        "All reads are always latest",
+        "Replicas converge if no new updates occur",
+        "Writes are rejected",
+        "Transactions are serializable"
+      ],
+      "answer": 1,
+      "explanation": "Eventually, replicas converge to the same value when updates stop."
+    },
+    {
+      "id": "linkedin-mcq-16",
+      "type": "mcq",
+      "title": "What is a cache stampede?",
+      "difficulty": "Medium",
+      "topic": "Caching",
+      "options": [
+        "Many requests recompute an expired cache entry simultaneously",
+        "A cache stores duplicate keys by design",
+        "A cache never expires",
+        "A database index corruption"
+      ],
+      "answer": 0,
+      "explanation": "A large burst of requests can hit the backing store after a popular key expires."
+    },
+    {
+      "id": "linkedin-mcq-17",
+      "type": "mcq",
+      "title": "Which strategy helps prevent cache stampedes?",
+      "difficulty": "Medium",
+      "topic": "Caching",
+      "options": [
+        "Randomly delete all keys",
+        "Request coalescing or staggered expiration",
+        "Disable database indexes",
+        "Use only synchronous calls"
+      ],
+      "answer": 1,
+      "explanation": "Coalescing duplicate work or jittering TTLs reduces simultaneous recomputation."
+    },
+    {
+      "id": "linkedin-mcq-18",
+      "type": "mcq",
+      "title": "What is the purpose of a rate limiter?",
+      "difficulty": "Medium",
+      "topic": "Backend",
+      "options": [
+        "Increase payload size",
+        "Control request frequency",
+        "Encrypt database rows",
+        "Compile code"
+      ],
+      "answer": 1,
+      "explanation": "Rate limiting protects services from overload and abusive traffic."
+    },
+    {
+      "id": "linkedin-mcq-19",
+      "type": "mcq",
+      "title": "Which algorithm finds shortest paths with non-negative edge weights?",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "Dijkstra",
+        "Kruskal",
+        "KMP",
+        "Floyd cycle detection"
+      ],
+      "answer": 0,
+      "explanation": "Dijkstra's algorithm is suitable when edge weights are non-negative."
+    },
+    {
+      "id": "linkedin-mcq-20",
+      "type": "mcq",
+      "title": "What is the role of a load balancer?",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "options": [
+        "Distribute requests across instances",
+        "Persist user passwords",
+        "Compile assets",
+        "Normalize SQL tables"
+      ],
+      "answer": 0,
+      "explanation": "A load balancer spreads traffic and can improve availability and capacity."
+    },
+    {
+      "id": "linkedin-mcq-21",
+      "type": "mcq",
+      "title": "What does horizontal scaling mean?",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "options": [
+        "Adding more CPU to one server",
+        "Adding more server instances",
+        "Reducing replicas",
+        "Moving code to a larger function"
+      ],
+      "answer": 1,
+      "explanation": "Horizontal scaling increases capacity by adding machines or instances."
+    },
+    {
+      "id": "linkedin-mcq-22",
+      "type": "mcq",
+      "title": "Which design is generally best for storing a user's connection relationships?",
+      "difficulty": "Medium",
+      "topic": "Data Modeling",
+      "options": [
+        "Adjacency list / edge table",
+        "One giant text field",
+        "A single boolean",
+        "A stack"
+      ],
+      "answer": 0,
+      "explanation": "A relationship table or adjacency representation models connections and supports graph queries."
+    },
+    {
+      "id": "linkedin-mcq-23",
+      "type": "mcq",
+      "title": "What is a primary key?",
+      "difficulty": "Medium",
+      "topic": "SQL",
+      "options": [
+        "A column that may contain duplicates",
+        "A unique row identifier",
+        "A cache key only",
+        "A foreign database"
+      ],
+      "answer": 1,
+      "explanation": "A primary key uniquely identifies each row and cannot be null."
+    },
+    {
+      "id": "linkedin-mcq-24",
+      "type": "mcq",
+      "title": "What does a database transaction provide?",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "options": [
+        "A group of operations treated as a unit",
+        "A UI component",
+        "A network route",
+        "A compression format"
+      ],
+      "answer": 0,
+      "explanation": "Transactions group operations under defined commit and rollback semantics."
+    },
+    {
+      "id": "linkedin-mcq-25",
+      "type": "mcq",
+      "title": "Which JavaScript feature allows a function to retain access to its lexical scope?",
+      "difficulty": "Medium",
+      "topic": "JavaScript",
+      "options": [
+        "Closure",
+        "Prototype pollution",
+        "Hoisting only",
+        "Event bubbling"
+      ],
+      "answer": 0,
+      "explanation": "A closure retains references to variables from its lexical environment."
+    },
+    {
+      "id": "linkedin-mcq-26",
+      "type": "mcq",
+      "title": "What is the event loop responsible for in JavaScript?",
+      "difficulty": "Medium",
+      "topic": "JavaScript",
+      "options": [
+        "Scheduling asynchronous callbacks",
+        "Creating database indexes",
+        "Allocating CPU cores",
+        "Compiling TypeScript types at runtime"
+      ],
+      "answer": 0,
+      "explanation": "The event loop coordinates queued callbacks and asynchronous task execution."
+    },
+    {
+      "id": "linkedin-mcq-27",
+      "type": "mcq",
+      "title": "What does Promise.all do when one input promise rejects?",
+      "difficulty": "Medium",
+      "topic": "JavaScript",
+      "options": [
+        "Waits forever",
+        "Rejects with the first rejection observed",
+        "Silently ignores it",
+        "Converts all results to null"
+      ],
+      "answer": 1,
+      "explanation": "Promise.all rejects when an input promise rejects."
+    },
+    {
+      "id": "linkedin-mcq-28",
+      "type": "mcq",
+      "title": "What is memoization in frontend development useful for?",
+      "difficulty": "Medium",
+      "topic": "Frontend",
+      "options": [
+        "Avoiding repeated expensive calculations",
+        "Forcing every component to rerender",
+        "Replacing HTTP",
+        "Persisting passwords"
+      ],
+      "answer": 0,
+      "explanation": "Memoization can reuse a prior result when its inputs have not changed."
+    },
+    {
+      "id": "linkedin-mcq-29",
+      "type": "mcq",
+      "title": "What is the purpose of a virtual DOM in UI libraries?",
+      "difficulty": "Medium",
+      "topic": "Frontend",
+      "options": [
+        "Represent UI changes for efficient reconciliation",
+        "Store server secrets",
+        "Replace CSS",
+        "Guarantee zero renders"
+      ],
+      "answer": 0,
+      "explanation": "A virtual representation helps compute and apply UI updates."
+    },
+    {
+      "id": "linkedin-mcq-30",
+      "type": "mcq",
+      "title": "Which browser API is commonly used for observing element visibility?",
+      "difficulty": "Medium",
+      "topic": "Frontend",
+      "options": [
+        "IntersectionObserver",
+        "MutationSQL",
+        "WebSocket",
+        "FileReader only"
+      ],
+      "answer": 0,
+      "explanation": "IntersectionObserver asynchronously reports intersection changes, useful for lazy loading and infinite scroll."
+    },
+    {
+      "id": "linkedin-mcq-31",
+      "type": "mcq",
+      "title": "What is a common risk of offset pagination at large offsets?",
+      "difficulty": "Medium",
+      "topic": "Backend",
+      "options": [
+        "It always duplicates every row",
+        "The database may scan and discard many rows",
+        "It cannot sort",
+        "It requires WebSockets"
+      ],
+      "answer": 1,
+      "explanation": "Large offsets can become expensive; cursor pagination can be more efficient."
+    },
+    {
+      "id": "linkedin-mcq-32",
+      "type": "mcq",
+      "title": "What is cursor pagination based on?",
+      "difficulty": "Medium",
+      "topic": "Backend",
+      "options": [
+        "A stable ordering key or cursor",
+        "Random row selection",
+        "Page number alone",
+        "CSS selector"
+      ],
+      "answer": 0,
+      "explanation": "A cursor marks the position in a stable ordered result set."
+    },
+    {
+      "id": "linkedin-mcq-33",
+      "type": "mcq",
+      "title": "What is a distributed system's split-brain condition?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Two partitions both act as authoritative leaders",
+        "All replicas are stopped",
+        "A cache expires",
+        "A request is compressed"
+      ],
+      "answer": 0,
+      "explanation": "Split brain occurs when multiple nodes believe they are the active authority."
+    },
+    {
+      "id": "linkedin-mcq-34",
+      "type": "mcq",
+      "title": "Why use a circuit breaker?",
+      "difficulty": "Medium",
+      "topic": "Resilience",
+      "options": [
+        "Stop repeated calls to a failing dependency temporarily",
+        "Encrypt every request",
+        "Replace a load balancer",
+        "Guarantee exactly-once delivery"
+      ],
+      "answer": 0,
+      "explanation": "Circuit breakers fail fast during dependency failures and allow recovery probes."
+    },
+    {
+      "id": "linkedin-mcq-35",
+      "type": "mcq",
+      "title": "What does idempotency key help with in APIs?",
+      "difficulty": "Medium",
+      "topic": "Backend",
+      "options": [
+        "Prevent duplicate effects on retries",
+        "Increase response size",
+        "Avoid authentication",
+        "Sort JSON"
+      ],
+      "answer": 0,
+      "explanation": "A server can recognize repeated requests and avoid applying the same operation twice."
+    },
+    {
+      "id": "linkedin-mcq-36",
+      "type": "mcq",
+      "title": "Which property is essential for a safe password storage design?",
+      "difficulty": "Medium",
+      "topic": "Security",
+      "options": [
+        "Plaintext storage",
+        "Salted slow password hashing",
+        "Base64 encoding",
+        "Reversible encryption with shared key"
+      ],
+      "answer": 1,
+      "explanation": "Passwords should be stored using a suitable salted password hashing algorithm."
+    },
+    {
+      "id": "linkedin-mcq-37",
+      "type": "mcq",
+      "title": "What is the purpose of TLS?",
+      "difficulty": "Medium",
+      "topic": "Networking",
+      "options": [
+        "Encrypt and authenticate network communication",
+        "Compress SQL queries",
+        "Schedule jobs",
+        "Balance CPU load"
+      ],
+      "answer": 0,
+      "explanation": "TLS protects data in transit and authenticates the server, with optional client authentication."
+    },
+    {
+      "id": "linkedin-mcq-38",
+      "type": "mcq",
+      "title": "What does DNS resolve?",
+      "difficulty": "Medium",
+      "topic": "Networking",
+      "options": [
+        "Domain names to records such as IP addresses",
+        "SQL to tables",
+        "HTML to CSS",
+        "Threads to processes"
+      ],
+      "answer": 0,
+      "explanation": "DNS maps domain names to resource records, commonly IP addresses."
+    },
+    {
+      "id": "linkedin-mcq-39",
+      "type": "mcq",
+      "title": "Which protocol is connection-oriented?",
+      "difficulty": "Medium",
+      "topic": "Networking",
+      "options": [
+        "UDP",
+        "TCP",
+        "IP",
+        "DNS"
+      ],
+      "answer": 1,
+      "explanation": "TCP establishes a connection and provides ordered reliable byte-stream delivery."
+    },
+    {
+      "id": "linkedin-mcq-40",
+      "type": "mcq",
+      "title": "What is a race condition?",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "options": [
+        "Outcome depends on timing of concurrent operations",
+        "A query with ORDER BY",
+        "A cache hit",
+        "A compile-time warning"
+      ],
+      "answer": 0,
+      "explanation": "Unsynchronized access to shared state can produce timing-dependent outcomes."
+    },
+    {
+      "id": "linkedin-mcq-41",
+      "type": "mcq",
+      "title": "What does a mutex provide?",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "options": [
+        "Mutual exclusion for a critical section",
+        "Automatic replication",
+        "Database normalization",
+        "Network routing"
+      ],
+      "answer": 0,
+      "explanation": "A mutex ensures only one thread owns a protected critical section at a time."
+    },
+    {
+      "id": "linkedin-mcq-42",
+      "type": "mcq",
+      "title": "What is a deadlock?",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "options": [
+        "Threads wait indefinitely on resources held by each other",
+        "A process finishes early",
+        "A cache refresh",
+        "A successful transaction"
+      ],
+      "answer": 0,
+      "explanation": "Deadlock can occur when processes form a cycle of resource waits."
+    },
+    {
+      "id": "linkedin-mcq-43",
+      "type": "mcq",
+      "title": "Which technique can reduce contention in a high-throughput counter?",
+      "difficulty": "Hard",
+      "topic": "Concurrency",
+      "options": [
+        "Sharded counters / aggregation",
+        "One global lock for every update",
+        "Polling with no backoff",
+        "Repeated full-table scans"
+      ],
+      "answer": 0,
+      "explanation": "Sharding updates across counters can reduce contention before aggregation."
+    },
+    {
+      "id": "linkedin-mcq-44",
+      "type": "mcq",
+      "title": "What is a Bloom filter designed to do?",
+      "difficulty": "Hard",
+      "topic": "Data Structures",
+      "options": [
+        "Test set membership with possible false positives",
+        "Store sorted records exactly",
+        "Find shortest paths",
+        "Encrypt files"
+      ],
+      "answer": 0,
+      "explanation": "Bloom filters are space-efficient and can report false positives but not false negatives."
+    },
+    {
+      "id": "linkedin-mcq-45",
+      "type": "mcq",
+      "title": "What is a trie especially useful for?",
+      "difficulty": "Hard",
+      "topic": "Data Structures",
+      "options": [
+        "Prefix search",
+        "Range sum only",
+        "Deadlock detection",
+        "Sorting linked lists"
+      ],
+      "answer": 0,
+      "explanation": "Tries share prefixes and support efficient prefix-oriented lookups."
+    },
+    {
+      "id": "linkedin-mcq-46",
+      "type": "mcq",
+      "title": "Which algorithm is commonly used for string pattern matching in linear time?",
+      "difficulty": "Hard",
+      "topic": "Strings",
+      "options": [
+        "KMP",
+        "Selection sort",
+        "Prim",
+        "Dijkstra"
+      ],
+      "answer": 0,
+      "explanation": "Knuth-Morris-Pratt uses prefix-function information to avoid redundant comparisons."
+    },
+    {
+      "id": "linkedin-mcq-47",
+      "type": "mcq",
+      "title": "What does a monotonic stack help solve?",
+      "difficulty": "Hard",
+      "topic": "Algorithms",
+      "options": [
+        "Next greater/smaller element problems",
+        "Database replication",
+        "HTTP retries",
+        "CSS layout"
+      ],
+      "answer": 0,
+      "explanation": "Maintaining monotonic order allows efficient next-greater or next-smaller queries."
+    },
+    {
+      "id": "linkedin-mcq-48",
+      "type": "mcq",
+      "title": "What is the purpose of a write-through cache?",
+      "difficulty": "Hard",
+      "topic": "Caching",
+      "options": [
+        "Write updates to cache and backing store",
+        "Never persist writes",
+        "Cache only failed requests",
+        "Delay all writes indefinitely"
+      ],
+      "answer": 0,
+      "explanation": "Write-through keeps cache and backing store updated as part of the write path."
+    },
+    {
+      "id": "linkedin-mcq-49",
+      "type": "mcq",
+      "title": "What is a common trade-off of denormalizing data?",
+      "difficulty": "Hard",
+      "topic": "Data Modeling",
+      "options": [
+        "Faster reads at the cost of duplicated data and update complexity",
+        "No storage cost",
+        "Automatic serializability",
+        "No need for indexes"
+      ],
+      "answer": 0,
+      "explanation": "Denormalization can improve read performance but creates consistency and update concerns."
+    },
+    {
+      "id": "linkedin-mcq-50",
+      "type": "mcq",
+      "title": "Which metric is most useful for tail latency?",
+      "difficulty": "Hard",
+      "topic": "Observability",
+      "options": [
+        "p95/p99 latency",
+        "Average payload bytes only",
+        "Total lines of code",
+        "Number of CSS files"
+      ],
+      "answer": 0,
+      "explanation": "High percentiles reveal slow requests hidden by averages."
     },
     {
       "id": "linkedin-code-1",
       "type": "coding",
-      "title": "Two Sum",
-      "difficulty": "Easy",
-      "topic": "Arrays",
-      "statement": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. Assume exactly one solution exists. This is a common LinkedIn screening question.",
+      "title": "LRU Cache",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design a data structure that supports get(key) and put(key, value) in O(1) average time. When capacity is exceeded, evict the least recently used key.",
       "examples": [
         {
-          "input": "nums = [2,7,11,15], target = 9",
-          "output": "[0,1]"
-        },
-        {
-          "input": "nums = [3,2,4], target = 6",
-          "output": "[1,2]"
+          "input": "{\"capacity\":2,\"operations\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2]]}",
+          "output": "[null,null,1,null,-1]"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^4. You may not use the same element twice.",
+      "constraints": "1 <= capacity <= 10^5; keys and values are integers.",
       "starterCode": {
-        "javascript": "function twoSum(nums, target) {\n  // write your solution\n}\n",
-        "python": "def two_sum(nums, target):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a hashmap from value -> index.",
-        "For each number x, look up target - x."
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
       ]
     },
     {
       "id": "linkedin-code-2",
       "type": "coding",
-      "title": "Valid Parentheses",
-      "difficulty": "Easy",
-      "topic": "Stack",
-      "statement": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Open brackets must be closed in the correct order.",
+      "title": "Nested List Weight Sum II",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given a nested list of integers, return the sum of each integer multiplied by its inverse depth, where the maximum depth has weight 1.",
       "examples": [
         {
-          "input": "s = \"()\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"()[]{}\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"(]\"",
-          "output": "false"
+          "input": "{\"nestedList\":[[1,1],2,[1,1]]}",
+          "output": "8"
         }
       ],
-      "constraints": "1 <= s.length <= 10^4",
+      "constraints": "Nested list elements are integers or nested lists; depth is at most 50.",
       "starterCode": {
-        "javascript": "function isValid(s) {\n  // write your solution\n}\n",
-        "python": "def is_valid(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a stack.",
-        "Push opening brackets and pop on matching close."
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
       ]
     },
     {
       "id": "linkedin-code-3",
       "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
-      "difficulty": "Medium",
-      "topic": "Sliding Window",
-      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
+      "title": "Find the Celebrity",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "There are n people and a knows(a,b) API. Find the celebrity who is known by everyone else and knows nobody, or return -1.",
       "examples": [
         {
-          "input": "s = \"abcabcbb\"",
-          "output": "3"
-        },
-        {
-          "input": "s = \"bbbbb\"",
+          "input": "{\"n\":3,\"knows\":[[false,true,false],[false,false,false],[false,true,false]]}",
           "output": "1"
         }
       ],
-      "constraints": "0 <= s.length <= 5 * 10^4",
+      "constraints": "2 <= n <= 10^4; minimize API calls.",
       "starterCode": {
-        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}\n",
-        "python": "def length_of_longest_substring(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Sliding window + set/map of last seen index."
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
       ]
     },
     {
       "id": "linkedin-code-4",
       "type": "coding",
-      "title": "Merge K Sorted Lists",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "You are given an array of k linked-lists, each sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.",
+      "title": "Max Consecutive Ones III",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given a binary array and k, return the longest subarray containing at most k zeroes.",
       "examples": [
         {
-          "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
-          "output": "[1,1,2,3,4,4,5,6]"
+          "input": "{\"nums\":[1,1,1,0,0,0,1,1,1,1,0],\"k\":2}",
+          "output": "6"
         }
       ],
-      "constraints": "k == lists.length, 0 <= k <= 10^4",
+      "constraints": "1 <= nums.length <= 10^5; nums[i] is 0 or 1.",
       "starterCode": {
-        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}\n",
-        "python": "def merge_k_lists(lists):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Min-heap of current heads.",
-        "Divide and conquer merge."
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-5",
+      "type": "coding",
+      "title": "Shortest Word Distance II",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Preprocess a list of words and answer repeated queries for the shortest distance between two distinct words.",
+      "examples": [
+        {
+          "input": "{\"words\":[\"practice\",\"makes\",\"perfect\",\"coding\",\"makes\"],\"queries\":[[\"coding\",\"practice\"],[\"makes\",\"coding\"]]}",
+          "output": "[3,1]"
+        }
+      ],
+      "constraints": "1 <= words.length <= 10^5; queries <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-6",
+      "type": "coding",
+      "title": "Max Stack",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Implement a stack supporting push, pop, top, peekMax, and popMax efficiently.",
+      "examples": [
+        {
+          "input": "{\"operations\":[[\"push\",5],[\"push\",1],[\"push\",5],[\"top\"],[\"popMax\"]]}",
+          "output": "[null,null,null,5,5]"
+        }
+      ],
+      "constraints": "At most 10^5 operations; define tie handling as removing the most recently pushed maximum.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-7",
+      "type": "coding",
+      "title": "Binary Tree Upside Down",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given a binary tree where every right node is a leaf with a left sibling, flip it upside down and return the new root.",
+      "examples": [
+        {
+          "input": "{\"root\":[1,2,3,4,5]}",
+          "output": "[4,5,2,null,3,1]"
+        }
+      ],
+      "constraints": "The tree satisfies the stated structure; 1 <= nodes <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-8",
+      "type": "coding",
+      "title": "All O(1) Data Structure",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design a data structure supporting increment, decrement, and retrieving a key with maximum or minimum count in O(1) average time.",
+      "examples": [
+        {
+          "input": "{\"operations\":[[\"inc\",\"a\"],[\"inc\",\"a\"],[\"inc\",\"b\"],[\"getMaxKey\"],[\"getMinKey\"]]}",
+          "output": "[null,null,null,\"a\",\"b\"]"
+        }
+      ],
+      "constraints": "At most 5 * 10^4 operations; decrement is called only for existing keys.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-9",
+      "type": "coding",
+      "title": "K Closest Points to Origin",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return k points closest to the origin by Euclidean distance. Any order is accepted.",
+      "examples": [
+        {
+          "input": "{\"points\":[[1,3],[-2,2],[5,8]],\"k\":2}",
+          "output": "[[-2,2],[1,3]]"
+        }
+      ],
+      "constraints": "1 <= k <= points.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-10",
+      "type": "coding",
+      "title": "Sliding Window Maximum",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an integer array and window size k, return the maximum for each contiguous window.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,3,-1,-3,5,3,6,7],\"k\":3}",
+          "output": "[3,3,5,5,6,7]"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-11",
+      "type": "coding",
+      "title": "Weighted Random Pick",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given positive weights, implement pickIndex so each index is selected with probability proportional to its weight.",
+      "examples": [
+        {
+          "input": "{\"weights\":[1,3],\"picks\":5}",
+          "output": "Each pick returns 0 or 1; index 1 has probability 3/4."
+        }
+      ],
+      "constraints": "1 <= weights.length <= 10^5; weights[i] > 0.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-12",
+      "type": "coding",
+      "title": "Serialize and Deserialize Binary Tree",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design serialization and deserialization for a binary tree so the original structure and values are restored.",
+      "examples": [
+        {
+          "input": "{\"tree\":[1,2,3,null,null,4,5]}",
+          "output": "[1,2,3,null,null,4,5]"
+        }
+      ],
+      "constraints": "0 <= nodes <= 10^4; node values fit signed 32-bit integers.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-13",
+      "type": "coding",
+      "title": "Design a Rate Limiter",
+      "difficulty": "Medium",
+      "topic": "Backend / System Design",
+      "statement": "Implement a per-user sliding-window rate limiter that allows at most limit requests in each window of duration windowMs.",
+      "examples": [
+        {
+          "input": "{\"events\":[[\"u1\",0],[\"u1\",10],[\"u1\",100]],\"limit\":2,\"windowMs\":100}",
+          "output": "[true,true,false]"
+        }
+      ],
+      "constraints": "Timestamps are non-decreasing; support at least 10^5 events.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-14",
+      "type": "coding",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Merge all overlapping intervals and return the resulting non-overlapping intervals.",
+      "examples": [
+        {
+          "input": "{\"intervals\":[[1,3],[2,6],[8,10],[15,18]]}",
+          "output": "[[1,6],[8,10],[15,18]]"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-15",
+      "type": "coding",
+      "title": "Number of Islands",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Count connected groups of land cells in a 2D grid. Cells connect vertically and horizontally.",
+      "examples": [
+        {
+          "input": "{\"grid\":[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= rows, columns <= 300.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-16",
+      "type": "coding",
+      "title": "Course Schedule",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given prerequisite pairs, determine whether all courses can be completed.",
+      "examples": [
+        {
+          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= numCourses <= 2 * 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-17",
+      "type": "coding",
+      "title": "Top K Frequent Elements",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Return the k most frequent integers in an array.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,1,1,2,2,3],\"k\":2}",
+          "output": "[1,2]"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-18",
+      "type": "coding",
+      "title": "Word Break",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Determine whether a string can be segmented into dictionary words.",
+      "examples": [
+        {
+          "input": "{\"s\":\"leetcode\",\"wordDict\":[\"leet\",\"code\"]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= s.length <= 300; dictionary words are non-empty.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-19",
+      "type": "coding",
+      "title": "Implement Trie",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Implement insert, search, and startsWith operations for lowercase English words.",
+      "examples": [
+        {
+          "input": "{\"operations\":[[\"insert\",\"apple\"],[\"search\",\"apple\"],[\"startsWith\",\"app\"],[\"search\",\"app\"]]}",
+          "output": "[null,true,true,false]"
+        }
+      ],
+      "constraints": "Words contain lowercase English letters; at most 3 * 10^4 operations.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-20",
+      "type": "coding",
+      "title": "Find Median from Data Stream",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Design a data structure that supports adding numbers and retrieving the median at any time.",
+      "examples": [
+        {
+          "input": "{\"operations\":[[\"add\",1],[\"add\",2],[\"find\"],[\"add\",3],[\"find\"]]}",
+          "output": "[null,null,1.5,null,2]"
+        }
+      ],
+      "constraints": "At most 10^5 operations; values fit signed 32-bit integers.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-21",
+      "type": "coding",
+      "title": "Topological Sort",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given a directed acyclic graph, return one valid topological ordering of its vertices.",
+      "examples": [
+        {
+          "input": "{\"n\":4,\"edges\":[[0,1],[0,2],[1,3],[2,3]]}",
+          "output": "[0,1,2,3]"
+        }
+      ],
+      "constraints": "0 <= n <= 10^5; output any valid order.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-22",
+      "type": "coding",
+      "title": "LRU with TTL",
+      "difficulty": "Hard",
+      "topic": "Backend / System Design",
+      "statement": "Extend an LRU cache so entries expire after a supplied TTL and expired values are never returned.",
+      "examples": [
+        {
+          "input": "{\"ops\":[[\"put\",\"a\",7,10],[\"get\",\"a\",5],[\"get\",\"a\",11]]}",
+          "output": "[null,7,-1]"
+        }
+      ],
+      "constraints": "Use the supplied logical time; capacity is positive.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-23",
+      "type": "coding",
+      "title": "Autocomplete System",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given historical sentences and frequencies, return the top three matching sentences for each typed prefix, ordered by frequency then lexicographically.",
+      "examples": [
+        {
+          "input": "{\"sentences\":[\"i love you\",\"island\",\"ironman\",\"i love leetcode\"],\"times\":[5,3,2,2],\"input\":\"i\"}",
+          "output": "[\"i love you\",\"island\",\"i love leetcode\"]"
+        }
+      ],
+      "constraints": "Sentence count <= 10^4; query length <= 100.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-24",
+      "type": "coding",
+      "title": "Design a News Feed",
+      "difficulty": "Medium",
+      "topic": "Backend / System Design",
+      "statement": "Implement a simplified feed that supports posting, following, unfollowing, and retrieving the 10 most recent posts from followed users including self.",
+      "examples": [
+        {
+          "input": "{\"ops\":[[\"post\",1,5],[\"follow\",2,1],[\"feed\",2]]}",
+          "output": "[null,null,[5]]"
+        }
+      ],
+      "constraints": "At most 10^5 operations; post IDs are unique.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
+      ]
+    },
+    {
+      "id": "linkedin-code-25",
+      "type": "coding",
+      "title": "Minimum Window Substring",
+      "difficulty": "Medium",
+      "topic": "Strings",
+      "statement": "Find the shortest substring of s containing all characters of t with multiplicity; return empty if none exists.",
+      "examples": [
+        {
+          "input": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
+          "output": "\"BANC\""
+        }
+      ],
+      "constraints": "1 <= s.length, t.length <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify input constraints and edge cases before choosing a data structure.",
+        "Aim for the best practical time complexity and explain the trade-offs."
       ]
     },
     {
       "id": "linkedin-th-1",
       "type": "theory",
-      "title": "How would you design a URL shortener like those used at LinkedIn?",
+      "title": "Explain how you would design LinkedIn's connection graph.",
       "difficulty": "Medium",
-      "topic": "System Design",
-      "prompt": "Walk through requirements, API, data model, hashing/encoding, scale (reads vs writes), and how you handle collisions and analytics.",
+      "topic": "Discuss member and edge models, directed versus mutual relationships, graph storage, indexing, pagination, consistency, privacy, and high-degree members.",
+      "prompt": "System Design",
       "keyPoints": [
-        "Clarify functional vs non-functional requirements",
-        "Base62 encoding of a unique id",
-        "Cache hot URLs, shard by key",
-        "301 vs 302 redirect tradeoff"
+        "Discuss member and edge models, directed versus mutual relationships, graph storage, indexing, pagination, consistency, privacy, and high-degree members."
       ],
-      "modelAnswer": "Start with create/redirect APIs and a mapping of shortCode -> longUrl. Generate unique IDs (Snowflake or DB sequence) and encode in Base62. Put a cache in front of the DB for hot keys, replicate for read-heavy traffic, and store analytics asynchronously. Handle collisions by retrying with a new id."
+      "modelAnswer": "Model connections as edges between member IDs. Choose directionality based on product semantics, index both traversal directions where needed, paginate large adjacency lists, cache hot neighborhoods, and enforce privacy/visibility checks at read time. Discuss sharding, fan-out trade-offs, and consistency expectations."
     },
     {
       "id": "linkedin-th-2",
       "type": "theory",
-      "title": "Explain REST vs GraphQL",
-      "difficulty": "Easy",
-      "topic": "Backend",
-      "prompt": "When would you pick REST, and when GraphQL, in a large product company?",
+      "title": "Design a personalized home feed for a professional network.",
+      "difficulty": "Medium",
+      "topic": "Cover candidate generation, ranking, fan-out, freshness, deduplication, abuse controls, and observability.",
+      "prompt": "System Design",
       "keyPoints": [
-        "REST is resource-oriented and cache-friendly",
-        "GraphQL reduces over/under fetching",
-        "GraphQL needs query cost limits"
+        "Cover candidate generation, ranking, fan-out, freshness, deduplication, abuse controls, and observability."
       ],
-      "modelAnswer": "REST fits public APIs, HTTP caching, and simple CRUD. GraphQL fits complex client views that need nested data without multiple round trips. At scale you still version carefully, add persisted queries, and protect the graph with depth/cost limits."
+      "modelAnswer": "Generate candidates from followed members, groups, and recommendations; rank using relevance and freshness; use hybrid fan-out for high- and low-degree publishers; deduplicate and filter visibility; paginate with cursors; measure latency, engagement quality, and integrity."
     },
     {
       "id": "linkedin-th-3",
       "type": "theory",
-      "title": "CAP theorem in interviews",
-      "difficulty": "Hard",
-      "topic": "Distributed Systems",
-      "prompt": "Explain CAP and give a real example of CP vs AP systems.",
+      "title": "How would you design a people-you-may-know recommendation service?",
+      "difficulty": "Medium",
+      "topic": "Explain graph signals, common connections, ranking, privacy constraints, offline and online computation.",
+      "prompt": "System Design",
       "keyPoints": [
-        "Network partitions force a consistency vs availability choice",
-        "CP example: ZooKeeper, etcd",
-        "AP example: Dynamo-style stores with eventual consistency"
+        "Explain graph signals, common connections, ranking, privacy constraints, offline and online computation."
       ],
-      "modelAnswer": "During a partition you cannot have both linearizable consistency and full availability. CP systems refuse some requests to stay consistent. AP systems keep serving and reconcile later. Most product systems mix both: strong consistency for payments, eventual for feeds."
+      "modelAnswer": "Generate candidates using mutual connections and shared attributes that are permitted for use; rank with relevance signals; apply privacy and block filters; precompute expensive features and refresh incrementally; monitor quality and unintended exposure."
+    },
+    {
+      "id": "linkedin-th-4",
+      "type": "theory",
+      "title": "Design a notification system for connection requests and messages.",
+      "difficulty": "Medium",
+      "topic": "Discuss event ingestion, queues, preferences, deduplication, retries, delivery channels, and rate limits.",
+      "prompt": "System Design",
+      "keyPoints": [
+        "Discuss event ingestion, queues, preferences, deduplication, retries, delivery channels, and rate limits."
+      ],
+      "modelAnswer": "Publish domain events to a durable queue, apply user preferences and quiet hours, deduplicate by event key, fan out to push/email/in-app channels, retry transient failures with backoff, and track delivery and user-visible outcomes."
+    },
+    {
+      "id": "linkedin-th-5",
+      "type": "theory",
+      "title": "How would you scale a distributed cache for member profiles?",
+      "difficulty": "Medium",
+      "topic": "Cover cache keys, TTL, invalidation, hot keys, partitioning, replication, and fallback behavior.",
+      "prompt": "System Design",
+      "keyPoints": [
+        "Cover cache keys, TTL, invalidation, hot keys, partitioning, replication, and fallback behavior."
+      ],
+      "modelAnswer": "Partition by member ID, use bounded TTLs and event-driven invalidation, protect hot keys with replication or request coalescing, monitor hit rate and tail latency, and degrade gracefully to the database."
+    },
+    {
+      "id": "linkedin-th-6",
+      "type": "theory",
+      "title": "Explain the trade-offs between push and pull feed generation.",
+      "difficulty": "Medium",
+      "topic": "Compare write-time fan-out and read-time fan-out, high-degree publishers, freshness, and storage.",
+      "prompt": "System Design",
+      "keyPoints": [
+        "Compare write-time fan-out and read-time fan-out, high-degree publishers, freshness, and storage."
+      ],
+      "modelAnswer": "Push gives fast reads but expensive writes and large fan-out; pull reduces write amplification but increases read work. A hybrid approach treats high-degree publishers differently and balances freshness, cost, and latency."
+    },
+    {
+      "id": "linkedin-th-7",
+      "type": "theory",
+      "title": "Design an API for searching members with filters and pagination.",
+      "difficulty": "Medium",
+      "topic": "Discuss query validation, indexing, cursor pagination, ranking, authorization, and abuse prevention.",
+      "prompt": "Backend Design",
+      "keyPoints": [
+        "Discuss query validation, indexing, cursor pagination, ranking, authorization, and abuse prevention."
+      ],
+      "modelAnswer": "Define stable filters and sort order, use indexed search infrastructure, return opaque cursors, validate inputs, apply visibility and authorization filters, rate-limit requests, and expose consistent error semantics."
+    },
+    {
+      "id": "linkedin-th-8",
+      "type": "theory",
+      "title": "How would you design an analytics pipeline for feed impressions and clicks?",
+      "difficulty": "Medium",
+      "topic": "Cover event schemas, ingestion, deduplication, stream processing, late events, storage, and privacy.",
+      "prompt": "Data Engineering",
+      "keyPoints": [
+        "Cover event schemas, ingestion, deduplication, stream processing, late events, storage, and privacy."
+      ],
+      "modelAnswer": "Use versioned event schemas, durable ingestion, idempotent event IDs, stream aggregation, late-event handling, and separate low-latency dashboards from offline analytics. Apply retention and privacy policies."
+    },
+    {
+      "id": "linkedin-th-9",
+      "type": "theory",
+      "title": "Explain CAP theorem with a practical example.",
+      "difficulty": "Medium",
+      "topic": "Define consistency, availability, partition tolerance and discuss behavior during a network partition.",
+      "prompt": "Distributed Systems",
+      "keyPoints": [
+        "Define consistency, availability, partition tolerance and discuss behavior during a network partition."
+      ],
+      "modelAnswer": "During a partition, a distributed service must choose which guarantees to prioritize for affected operations. For example, connection-request writes may favor consistency while some feed reads may tolerate stale data for availability."
+    },
+    {
+      "id": "linkedin-th-10",
+      "type": "theory",
+      "title": "How do you prevent duplicate processing in an event-driven service?",
+      "difficulty": "Medium",
+      "topic": "Discuss at-least-once delivery, idempotency keys, deduplication storage, transactional outbox, and replay.",
+      "prompt": "Distributed Systems",
+      "keyPoints": [
+        "Discuss at-least-once delivery, idempotency keys, deduplication storage, transactional outbox, and replay."
+      ],
+      "modelAnswer": "Assume at-least-once delivery, make handlers idempotent using stable event IDs, persist processed IDs or state transitions atomically, use an outbox for publishing, and make replay safe."
+    },
+    {
+      "id": "linkedin-th-11",
+      "type": "theory",
+      "title": "Explain how you would investigate a p99 latency regression.",
+      "difficulty": "Medium",
+      "topic": "Describe dashboards, tracing, segmentation, recent changes, saturation, and mitigation.",
+      "prompt": "Reliability",
+      "keyPoints": [
+        "Describe dashboards, tracing, segmentation, recent changes, saturation, and mitigation."
+      ],
+      "modelAnswer": "Compare p50/p95/p99, break down by endpoint and dependency, inspect traces and resource saturation, correlate deploys and traffic shifts, mitigate with rollback or load shedding, then fix the root cause and add regression alerts."
+    },
+    {
+      "id": "linkedin-th-12",
+      "type": "theory",
+      "title": "What are the differences between SQL and NoSQL databases?",
+      "difficulty": "Medium",
+      "topic": "Compare data model, query patterns, transactions, schema, scaling, and consistency.",
+      "prompt": "Databases",
+      "keyPoints": [
+        "Compare data model, query patterns, transactions, schema, scaling, and consistency."
+      ],
+      "modelAnswer": "SQL systems offer relational modeling and rich transactions; NoSQL systems offer varied models and scaling trade-offs. Choose based on access patterns, consistency needs, query flexibility, and operational constraints rather than fashion."
+    },
+    {
+      "id": "linkedin-th-13",
+      "type": "theory",
+      "title": "How would you model member, company, and employment data relationally?",
+      "difficulty": "Medium",
+      "topic": "Discuss entities, foreign keys, many-to-many relationships, temporal employment history, and indexes.",
+      "prompt": "Data Modeling",
+      "keyPoints": [
+        "Discuss entities, foreign keys, many-to-many relationships, temporal employment history, and indexes."
+      ],
+      "modelAnswer": "Use member and company entities with an employment-history relation linking them. Store role and start/end dates on the relation, index member and company lookups, and define constraints for valid history."
+    },
+    {
+      "id": "linkedin-th-14",
+      "type": "theory",
+      "title": "Explain database indexing and its trade-offs.",
+      "difficulty": "Medium",
+      "topic": "Discuss lookup speed, write overhead, storage, selectivity, composite indexes, and query plans.",
+      "prompt": "Databases",
+      "keyPoints": [
+        "Discuss lookup speed, write overhead, storage, selectivity, composite indexes, and query plans."
+      ],
+      "modelAnswer": "Indexes reduce read work for suitable predicates and ordering but consume storage and increase write costs. Design composite indexes around real query patterns and validate with query plans and production metrics."
+    },
+    {
+      "id": "linkedin-th-15",
+      "type": "theory",
+      "title": "How would you handle a hot partition in a member activity store?",
+      "difficulty": "Medium",
+      "topic": "Discuss skew detection, key design, salting, sharding, caching, and aggregation.",
+      "prompt": "Distributed Systems",
+      "keyPoints": [
+        "Discuss skew detection, key design, salting, sharding, caching, and aggregation."
+      ],
+      "modelAnswer": "Measure key skew, split hot keys with controlled sharding or salting, cache frequently accessed aggregates, and merge results at read time. Preserve ordering and correctness where required."
+    },
+    {
+      "id": "linkedin-th-16",
+      "type": "theory",
+      "title": "Explain optimistic versus pessimistic concurrency control.",
+      "difficulty": "Medium",
+      "topic": "Describe locking, version checks, conflicts, retries, and workload suitability.",
+      "prompt": "Concurrency",
+      "keyPoints": [
+        "Describe locking, version checks, conflicts, retries, and workload suitability."
+      ],
+      "modelAnswer": "Pessimistic control locks before modification and can block; optimistic control checks versions at commit and retries conflicts. Choose based on contention, transaction duration, and correctness needs."
+    },
+    {
+      "id": "linkedin-th-17",
+      "type": "theory",
+      "title": "What causes a deadlock and how can it be prevented?",
+      "difficulty": "Medium",
+      "topic": "Explain circular wait and lock ordering, timeouts, detection, and retry.",
+      "prompt": "Concurrency",
+      "keyPoints": [
+        "Explain circular wait and lock ordering, timeouts, detection, and retry."
+      ],
+      "modelAnswer": "Deadlock requires a cycle of waits. Enforce consistent lock ordering, keep critical sections short, use timeouts and detection, and retry transactions safely when appropriate."
+    },
+    {
+      "id": "linkedin-th-18",
+      "type": "theory",
+      "title": "How would you implement safe retries for a REST API client?",
+      "difficulty": "Medium",
+      "topic": "Discuss retryable errors, exponential backoff, jitter, idempotency, deadlines, and retry budgets.",
+      "prompt": "Backend",
+      "keyPoints": [
+        "Discuss retryable errors, exponential backoff, jitter, idempotency, deadlines, and retry budgets."
+      ],
+      "modelAnswer": "Retry transient failures only, use bounded exponential backoff with jitter, enforce deadlines and retry budgets, and require idempotency for operations that may otherwise create duplicate effects."
+    },
+    {
+      "id": "linkedin-th-19",
+      "type": "theory",
+      "title": "Explain REST resource design and HTTP idempotency.",
+      "difficulty": "Medium",
+      "topic": "Discuss resources, verbs, status codes, safe methods, idempotent methods, and versioning.",
+      "prompt": "Backend",
+      "keyPoints": [
+        "Discuss resources, verbs, status codes, safe methods, idempotent methods, and versioning."
+      ],
+      "modelAnswer": "Model resources with stable URIs, use methods according to semantics, return meaningful status codes, make PUT and DELETE idempotent, and evolve APIs compatibly through versioning or additive changes."
+    },
+    {
+      "id": "linkedin-th-20",
+      "type": "theory",
+      "title": "How would you secure a member-facing API?",
+      "difficulty": "Medium",
+      "topic": "Cover authentication, authorization, input validation, rate limiting, secrets, logging, and data minimization.",
+      "prompt": "Security",
+      "keyPoints": [
+        "Cover authentication, authorization, input validation, rate limiting, secrets, logging, and data minimization."
+      ],
+      "modelAnswer": "Use strong authentication, enforce object-level authorization on every request, validate inputs, rate-limit sensitive endpoints, protect secrets, encrypt transport and sensitive storage, and avoid logging private data."
+    },
+    {
+      "id": "linkedin-th-21",
+      "type": "theory",
+      "title": "Explain OAuth 2.0 at a high level.",
+      "difficulty": "Medium",
+      "topic": "Describe roles, authorization code flow, access tokens, scopes, refresh tokens, and PKCE.",
+      "prompt": "Security",
+      "keyPoints": [
+        "Describe roles, authorization code flow, access tokens, scopes, refresh tokens, and PKCE."
+      ],
+      "modelAnswer": "OAuth delegates authorization. A client obtains scoped tokens through an authorization server; authorization code with PKCE is appropriate for public clients, and tokens should be short-lived and protected."
+    },
+    {
+      "id": "linkedin-th-22",
+      "type": "theory",
+      "title": "How does TLS protect communication?",
+      "difficulty": "Medium",
+      "topic": "Explain handshake, certificates, key agreement, encryption, and integrity.",
+      "prompt": "Networking",
+      "keyPoints": [
+        "Explain handshake, certificates, key agreement, encryption, and integrity."
+      ],
+      "modelAnswer": "TLS authenticates the server using certificates, negotiates shared keys, and protects application data with encryption and integrity checks. Correct certificate validation is essential."
+    },
+    {
+      "id": "linkedin-th-23",
+      "type": "theory",
+      "title": "What is the difference between TCP and UDP?",
+      "difficulty": "Hard",
+      "topic": "Compare connection setup, reliability, ordering, congestion control, and use cases.",
+      "prompt": "Networking",
+      "keyPoints": [
+        "Compare connection setup, reliability, ordering, congestion control, and use cases."
+      ],
+      "modelAnswer": "TCP provides a reliable ordered byte stream with congestion control; UDP is datagram-based with lower protocol overhead and no built-in delivery or ordering guarantees."
+    },
+    {
+      "id": "linkedin-th-24",
+      "type": "theory",
+      "title": "Explain closures and the event loop in JavaScript.",
+      "difficulty": "Hard",
+      "topic": "Discuss lexical environment, callback queues, microtasks, macrotasks, and asynchronous execution.",
+      "prompt": "JavaScript",
+      "keyPoints": [
+        "Discuss lexical environment, callback queues, microtasks, macrotasks, and asynchronous execution."
+      ],
+      "modelAnswer": "Closures retain access to lexical variables. The event loop runs synchronous code, then drains microtasks such as promise callbacks before moving to later task-queue work, subject to runtime scheduling."
+    },
+    {
+      "id": "linkedin-th-25",
+      "type": "theory",
+      "title": "What is the difference between debounce and throttle?",
+      "difficulty": "Hard",
+      "topic": "Define behavior, typical UI use cases, and edge cases.",
+      "prompt": "JavaScript",
+      "keyPoints": [
+        "Define behavior, typical UI use cases, and edge cases."
+      ],
+      "modelAnswer": "Debounce runs after activity pauses; throttle limits execution to at most once per interval. Use debounce for search input and throttle for scroll or resize work."
+    },
+    {
+      "id": "linkedin-th-26",
+      "type": "theory",
+      "title": "How would you implement infinite scrolling accessibly and reliably?",
+      "difficulty": "Hard",
+      "topic": "Discuss IntersectionObserver, loading states, cursor pagination, duplicate prevention, keyboard access, and failure recovery.",
+      "prompt": "Frontend",
+      "keyPoints": [
+        "Discuss IntersectionObserver, loading states, cursor pagination, duplicate prevention, keyboard access, and failure recovery."
+      ],
+      "modelAnswer": "Use an observer sentinel, fetch with a cursor, guard against concurrent requests, append deduplicated results, expose loading and error states, and provide a keyboard-accessible load-more fallback."
+    },
+    {
+      "id": "linkedin-th-27",
+      "type": "theory",
+      "title": "How do you optimize a large React application?",
+      "difficulty": "Hard",
+      "topic": "Cover profiling, code splitting, memoization, list virtualization, network and bundle performance.",
+      "prompt": "Frontend",
+      "keyPoints": [
+        "Cover profiling, code splitting, memoization, list virtualization, network and bundle performance."
+      ],
+      "modelAnswer": "Profile before optimizing; split routes and heavy components, virtualize long lists, avoid unnecessary state updates, memoize only measured hot paths, and optimize network payloads and caching."
+    },
+    {
+      "id": "linkedin-th-28",
+      "type": "theory",
+      "title": "Explain the browser rendering pipeline.",
+      "difficulty": "Hard",
+      "topic": "Discuss DOM/CSSOM, style calculation, layout, paint, compositing, and costly operations.",
+      "prompt": "Frontend",
+      "keyPoints": [
+        "Discuss DOM/CSSOM, style calculation, layout, paint, compositing, and costly operations."
+      ],
+      "modelAnswer": "The browser builds DOM and CSSOM, calculates styles, performs layout, paints, and composites layers. Repeated layout-triggering reads and writes can cause expensive forced synchronous layout."
+    },
+    {
+      "id": "linkedin-th-29",
+      "type": "theory",
+      "title": "How would you test a feed-ranking service?",
+      "difficulty": "Hard",
+      "topic": "Discuss unit, integration, offline evaluation, online experiments, edge cases, and monitoring.",
+      "prompt": "Testing",
+      "keyPoints": [
+        "Discuss unit, integration, offline evaluation, online experiments, edge cases, and monitoring."
+      ],
+      "modelAnswer": "Unit-test feature and ranking logic, integration-test data contracts and filters, evaluate offline relevance metrics, run controlled experiments, and monitor latency, quality, and integrity guardrails."
+    },
+    {
+      "id": "linkedin-th-30",
+      "type": "theory",
+      "title": "Describe a difficult production incident and your response.",
+      "difficulty": "Hard",
+      "topic": "Use a structured example covering impact, ownership, diagnosis, communication, mitigation, and learning.",
+      "prompt": "Behavioral",
+      "keyPoints": [
+        "Use a structured example covering impact, ownership, diagnosis, communication, mitigation, and learning."
+      ],
+      "modelAnswer": "State the impact clearly, explain your role and evidence-driven diagnosis, describe mitigation and stakeholder communication, then quantify the outcome and identify preventive follow-up work."
     }
   ]
 }

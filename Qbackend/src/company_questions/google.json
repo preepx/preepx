@@ -5,47 +5,752 @@
     {
       "id": "google-mcq-1",
       "type": "mcq",
-      "title": "Time complexity of binary search",
+      "title": "What is the average time complexity of hash table lookup?",
       "difficulty": "Easy",
-      "topic": "DSA",
+      "topic": "Data Structures",
       "options": [
-        "O(n)",
+        "O(1)",
         "O(log n)",
-        "O(n log n)",
-        "O(1)"
+        "O(n)",
+        "O(n log n)"
       ],
-      "answer": 1,
-      "explanation": "Binary search halves the search space each step, so it runs in O(log n)."
+      "answer": 0,
+      "explanation": "Expected O(1) with a good hash function; worst case can be O(n)."
     },
     {
       "id": "google-mcq-2",
       "type": "mcq",
-      "title": "Which data structure is best for LRU cache?",
-      "difficulty": "Medium",
-      "topic": "System Design",
+      "title": "Which traversal finds the shortest path in an unweighted graph?",
+      "difficulty": "Easy",
+      "topic": "Graphs",
       "options": [
-        "Array + HashMap",
-        "HashMap + Doubly Linked List",
-        "Binary Heap",
-        "Stack only"
+        "DFS",
+        "BFS",
+        "Dijkstra",
+        "Topological sort"
       ],
       "answer": 1,
-      "explanation": "An LRU cache needs O(1) get/put. HashMap plus a doubly linked list supports both."
+      "explanation": "BFS explores vertices by distance in edges."
     },
     {
       "id": "google-mcq-3",
       "type": "mcq",
-      "title": "HTTP 429 typically means",
+      "title": "Which data structure supports efficient retrieval of the minimum element?",
       "difficulty": "Easy",
-      "topic": "Web",
+      "topic": "Heaps",
       "options": [
-        "Unauthorized",
-        "Not Found",
-        "Too Many Requests",
-        "Gateway Timeout"
+        "Stack",
+        "Queue",
+        "Min-heap",
+        "Hash set"
       ],
       "answer": 2,
-      "explanation": "429 Too Many Requests is returned when rate limits are exceeded."
+      "explanation": "A min-heap exposes its minimum at the root in O(1), with O(log n) insertion/removal."
+    },
+    {
+      "id": "google-mcq-4",
+      "type": "mcq",
+      "title": "What is the time complexity of binary search on a sorted array?",
+      "difficulty": "Easy",
+      "topic": "Searching",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 1,
+      "explanation": "Each step halves the remaining search interval."
+    },
+    {
+      "id": "google-mcq-5",
+      "type": "mcq",
+      "title": "Which algorithm computes shortest paths with non-negative edge weights?",
+      "difficulty": "Easy",
+      "topic": "Graphs",
+      "options": [
+        "Dijkstra",
+        "Kruskal",
+        "DFS",
+        "KMP"
+      ],
+      "answer": 0,
+      "explanation": "Dijkstra is valid when edge weights are non-negative."
+    },
+    {
+      "id": "google-mcq-6",
+      "type": "mcq",
+      "title": "Which technique is most suitable for overlapping subproblems and optimal substructure?",
+      "difficulty": "Easy",
+      "topic": "Dynamic Programming",
+      "options": [
+        "Backtracking only",
+        "Dynamic programming",
+        "Bubble sort",
+        "Hashing only"
+      ],
+      "answer": 1,
+      "explanation": "DP stores solutions to repeated subproblems and combines them."
+    },
+    {
+      "id": "google-mcq-7",
+      "type": "mcq",
+      "title": "What is the worst-case time complexity of quicksort?",
+      "difficulty": "Medium",
+      "topic": "Sorting",
+      "options": [
+        "O(n log n)",
+        "O(log n)",
+        "O(n²)",
+        "O(n)"
+      ],
+      "answer": 2,
+      "explanation": "Highly unbalanced partitions can produce quadratic work."
+    },
+    {
+      "id": "google-mcq-8",
+      "type": "mcq",
+      "title": "Which data structure is commonly used for an LRU cache?",
+      "difficulty": "Medium",
+      "topic": "Design",
+      "options": [
+        "Queue only",
+        "Hash map + doubly linked list",
+        "Binary search tree only",
+        "Stack + heap"
+      ],
+      "answer": 1,
+      "explanation": "The map gives O(1) lookup and the list supports O(1) recency updates/eviction."
+    },
+    {
+      "id": "google-mcq-9",
+      "type": "mcq",
+      "title": "A topological ordering exists only for which graph?",
+      "difficulty": "Easy",
+      "topic": "Graphs",
+      "options": [
+        "Undirected connected graph",
+        "Directed acyclic graph",
+        "Any directed graph",
+        "Complete graph"
+      ],
+      "answer": 1,
+      "explanation": "A directed cycle makes a topological ordering impossible."
+    },
+    {
+      "id": "google-mcq-10",
+      "type": "mcq",
+      "title": "What does a stable sorting algorithm preserve?",
+      "difficulty": "Easy",
+      "topic": "Sorting",
+      "options": [
+        "Array capacity",
+        "Relative order of equal-key elements",
+        "Worst-case complexity",
+        "In-place property"
+      ],
+      "answer": 1,
+      "explanation": "Stability preserves the input order among equal keys."
+    },
+    {
+      "id": "google-mcq-11",
+      "type": "mcq",
+      "title": "Which approach detects a cycle in a directed graph in O(V+E)?",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "DFS with recursion-stack/color states",
+        "Binary search",
+        "Union-find alone",
+        "Sliding window"
+      ],
+      "answer": 0,
+      "explanation": "DFS uses visiting/visited states to detect a back edge."
+    },
+    {
+      "id": "google-mcq-12",
+      "type": "mcq",
+      "title": "What is the amortized time complexity of appending to a dynamic array?",
+      "difficulty": "Medium",
+      "topic": "Arrays",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(1)",
+        "O(n log n)"
+      ],
+      "answer": 2,
+      "explanation": "Occasional resizing costs O(n), but geometric growth yields O(1) amortized append."
+    },
+    {
+      "id": "google-mcq-13",
+      "type": "mcq",
+      "title": "Which SQL clause filters groups after aggregation?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "ORDER BY",
+        "LIMIT"
+      ],
+      "answer": 1,
+      "explanation": "HAVING applies conditions to grouped/aggregated results."
+    },
+    {
+      "id": "google-mcq-14",
+      "type": "mcq",
+      "title": "What does an index generally improve in a relational database?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "Every write operation",
+        "Read lookup performance",
+        "Disk durability",
+        "Transaction isolation"
+      ],
+      "answer": 1,
+      "explanation": "Indexes speed selected reads but add storage and write-maintenance cost."
+    },
+    {
+      "id": "google-mcq-15",
+      "type": "mcq",
+      "title": "Which isolation anomaly allows a transaction to read uncommitted data?",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "options": [
+        "Dirty read",
+        "Phantom read",
+        "Lost update",
+        "Non-repeatable read"
+      ],
+      "answer": 0,
+      "explanation": "A dirty read observes another transaction's uncommitted write."
+    },
+    {
+      "id": "google-mcq-16",
+      "type": "mcq",
+      "title": "What is the purpose of a database transaction?",
+      "difficulty": "Easy",
+      "topic": "Databases",
+      "options": [
+        "Compress rows",
+        "Group operations under ACID guarantees",
+        "Replace indexes",
+        "Avoid all locks"
+      ],
+      "answer": 1,
+      "explanation": "Transactions provide atomicity, consistency, isolation and durability."
+    },
+    {
+      "id": "google-mcq-17",
+      "type": "mcq",
+      "title": "Which HTTP method is intended to be idempotent?",
+      "difficulty": "Medium",
+      "topic": "Networking",
+      "options": [
+        "POST generally",
+        "PUT",
+        "CONNECT",
+        "PATCH always"
+      ],
+      "answer": 1,
+      "explanation": "Repeating the same PUT request should leave the same resource state."
+    },
+    {
+      "id": "google-mcq-18",
+      "type": "mcq",
+      "title": "What does TLS primarily provide?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "Database indexing",
+        "Encrypted transport and peer authentication",
+        "Load balancing",
+        "Compression only"
+      ],
+      "answer": 1,
+      "explanation": "TLS protects data in transit and authenticates the server, with optional client authentication."
+    },
+    {
+      "id": "google-mcq-19",
+      "type": "mcq",
+      "title": "What is a race condition?",
+      "difficulty": "Easy",
+      "topic": "Concurrency",
+      "options": [
+        "A deterministic sorting bug",
+        "Outcome depends on timing/interleaving of concurrent operations",
+        "A memory leak",
+        "A network timeout"
+      ],
+      "answer": 1,
+      "explanation": "Unsynchronized access to shared state can make results timing-dependent."
+    },
+    {
+      "id": "google-mcq-20",
+      "type": "mcq",
+      "title": "Which primitive can enforce mutual exclusion around a critical section?",
+      "difficulty": "Easy",
+      "topic": "Concurrency",
+      "options": [
+        "Mutex",
+        "DNS",
+        "Cache",
+        "Socket"
+      ],
+      "answer": 0,
+      "explanation": "A mutex allows one thread at a time to enter the protected region."
+    },
+    {
+      "id": "google-mcq-21",
+      "type": "mcq",
+      "title": "What is the main role of a load balancer?",
+      "difficulty": "Easy",
+      "topic": "System Design",
+      "options": [
+        "Compile code",
+        "Distribute requests across service instances",
+        "Store source code",
+        "Encrypt database backups"
+      ],
+      "answer": 1,
+      "explanation": "Load balancers spread traffic and can support health checks and failover."
+    },
+    {
+      "id": "google-mcq-22",
+      "type": "mcq",
+      "title": "Why use a message queue between services?",
+      "difficulty": "Easy",
+      "topic": "System Design",
+      "options": [
+        "Guarantee zero latency",
+        "Decouple producers and consumers",
+        "Remove need for databases",
+        "Make all calls synchronous"
+      ],
+      "answer": 1,
+      "explanation": "Queues buffer work and allow asynchronous processing and independent scaling."
+    },
+    {
+      "id": "google-mcq-23",
+      "type": "mcq",
+      "title": "What is a common benefit of consistent hashing?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Eliminates network partitions",
+        "Limits key remapping when nodes change",
+        "Guarantees strong consistency",
+        "Sorts all keys globally"
+      ],
+      "answer": 1,
+      "explanation": "Only a portion of keys need remapping when the ring membership changes."
+    },
+    {
+      "id": "google-mcq-24",
+      "type": "mcq",
+      "title": "Which CAP property is sacrificed when a distributed system chooses availability during a partition?",
+      "difficulty": "Hard",
+      "topic": "Distributed Systems",
+      "options": [
+        "Partition tolerance",
+        "Consistency",
+        "Durability",
+        "Atomicity"
+      ],
+      "answer": 1,
+      "explanation": "During a partition, a CP choice may reject/ delay requests to preserve consistency; AP may return potentially stale results."
+    },
+    {
+      "id": "google-mcq-25",
+      "type": "mcq",
+      "title": "What is eventual consistency?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "All replicas update in the same CPU cycle",
+        "Replicas converge if no new updates occur",
+        "Every read is linearizable",
+        "Writes never conflict"
+      ],
+      "answer": 1,
+      "explanation": "Updates propagate asynchronously and replicas are expected to converge."
+    },
+    {
+      "id": "google-mcq-26",
+      "type": "mcq",
+      "title": "Which cache invalidation strategy removes an entry when its TTL expires?",
+      "difficulty": "Easy",
+      "topic": "Caching",
+      "options": [
+        "Time-to-live expiration",
+        "Write amplification",
+        "Sharding",
+        "Two-phase commit"
+      ],
+      "answer": 0,
+      "explanation": "TTL bounds how long a cached value may remain without refresh."
+    },
+    {
+      "id": "google-mcq-27",
+      "type": "mcq",
+      "title": "What is the purpose of a circuit breaker?",
+      "difficulty": "Medium",
+      "topic": "Reliability",
+      "options": [
+        "Compress payloads",
+        "Stop repeated calls to a failing dependency temporarily",
+        "Encrypt traffic",
+        "Schedule database backups"
+      ],
+      "answer": 1,
+      "explanation": "It fails fast while a dependency is unhealthy and later permits recovery probes."
+    },
+    {
+      "id": "google-mcq-28",
+      "type": "mcq",
+      "title": "Which metric measures the 99th percentile request latency?",
+      "difficulty": "Easy",
+      "topic": "Observability",
+      "options": [
+        "Average latency",
+        "p99 latency",
+        "Throughput",
+        "Error count"
+      ],
+      "answer": 1,
+      "explanation": "p99 is the latency below which 99% of measured requests complete."
+    },
+    {
+      "id": "google-mcq-29",
+      "type": "mcq",
+      "title": "What is a canary deployment?",
+      "difficulty": "Easy",
+      "topic": "DevOps",
+      "options": [
+        "Deploy to every user at once",
+        "Release to a small subset before wider rollout",
+        "Deploy only to offline machines",
+        "A database migration"
+      ],
+      "answer": 1,
+      "explanation": "A limited rollout helps detect regressions before full exposure."
+    },
+    {
+      "id": "google-mcq-30",
+      "type": "mcq",
+      "title": "Which approach helps prevent duplicate processing of retried requests?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "options": [
+        "Idempotency key",
+        "Random sleep",
+        "Larger payload",
+        "Disable logging"
+      ],
+      "answer": 0,
+      "explanation": "A stable idempotency key lets the server recognize retries of the same logical operation."
+    },
+    {
+      "id": "google-mcq-31",
+      "type": "mcq",
+      "title": "What does Big-O describe?",
+      "difficulty": "Easy",
+      "topic": "Algorithms",
+      "options": [
+        "Exact runtime in milliseconds",
+        "Asymptotic growth of resource use",
+        "Compiler version",
+        "Only memory usage"
+      ],
+      "answer": 1,
+      "explanation": "Big-O characterizes an upper-bound growth rate as input size increases."
+    },
+    {
+      "id": "google-mcq-32",
+      "type": "mcq",
+      "title": "Which data structure is best suited to prefix search?",
+      "difficulty": "Easy",
+      "topic": "Tries",
+      "options": [
+        "Trie",
+        "Stack",
+        "Disjoint set",
+        "Heap"
+      ],
+      "answer": 0,
+      "explanation": "A trie shares common prefixes and supports lookup proportional to key length."
+    },
+    {
+      "id": "google-mcq-33",
+      "type": "mcq",
+      "title": "What is the time complexity of merging two sorted arrays of lengths m and n?",
+      "difficulty": "Easy",
+      "topic": "Sorting",
+      "options": [
+        "O(log(m+n))",
+        "O(m+n)",
+        "O(mn)",
+        "O(m log n)"
+      ],
+      "answer": 1,
+      "explanation": "Each element is examined and copied at most once."
+    },
+    {
+      "id": "google-mcq-34",
+      "type": "mcq",
+      "title": "Which algorithm finds a minimum spanning tree in a connected weighted undirected graph?",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "Kruskal",
+        "Bellman-Ford",
+        "KMP",
+        "Floyd-Warshall"
+      ],
+      "answer": 0,
+      "explanation": "Kruskal sorts edges and adds those that connect different components."
+    },
+    {
+      "id": "google-mcq-35",
+      "type": "mcq",
+      "title": "What does union-find efficiently support?",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "options": [
+        "Range minimum queries",
+        "Connectivity checks and component unions",
+        "Substring matching",
+        "Shortest weighted paths"
+      ],
+      "answer": 1,
+      "explanation": "Disjoint-set union with path compression/rank handles connectivity operations efficiently."
+    },
+    {
+      "id": "google-mcq-36",
+      "type": "mcq",
+      "title": "Which technique is commonly used to find a maximum subarray sum in O(n)?",
+      "difficulty": "Easy",
+      "topic": "Arrays",
+      "options": [
+        "Kadane's algorithm",
+        "Floyd cycle detection",
+        "Kruskal",
+        "KMP"
+      ],
+      "answer": 0,
+      "explanation": "Kadane maintains the best subarray ending at the current position."
+    },
+    {
+      "id": "google-mcq-37",
+      "type": "mcq",
+      "title": "What is a deadlock necessary condition?",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "options": [
+        "Circular wait",
+        "Cache hit",
+        "Sorted input",
+        "Single process"
+      ],
+      "answer": 0,
+      "explanation": "Circular wait is one of the four Coffman conditions for deadlock."
+    },
+    {
+      "id": "google-mcq-38",
+      "type": "mcq",
+      "title": "Which memory issue occurs when allocated memory is no longer reachable but not released?",
+      "difficulty": "Easy",
+      "topic": "Memory",
+      "options": [
+        "Memory leak",
+        "Stack overflow",
+        "Race condition",
+        "Thrashing"
+      ],
+      "answer": 0,
+      "explanation": "Unreachable allocations that remain retained cause a memory leak."
+    },
+    {
+      "id": "google-mcq-39",
+      "type": "mcq",
+      "title": "What is the purpose of a virtual memory page table?",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "options": [
+        "Map virtual pages to physical frames",
+        "Schedule CPU threads",
+        "Encrypt files",
+        "Resolve domain names"
+      ],
+      "answer": 0,
+      "explanation": "Page tables translate virtual addresses to physical memory mappings."
+    },
+    {
+      "id": "google-mcq-40",
+      "type": "mcq",
+      "title": "Which JavaScript construct schedules a callback after the current call stack and microtasks?",
+      "difficulty": "Hard",
+      "topic": "JavaScript",
+      "options": [
+        "setTimeout callback task",
+        "Synchronous function call",
+        "Promise reaction",
+        "Mutation observer callback"
+      ],
+      "answer": 0,
+      "explanation": "Timer callbacks are tasks; promise reactions are microtasks processed before the next task."
+    },
+    {
+      "id": "google-mcq-41",
+      "type": "mcq",
+      "title": "What is a closure in JavaScript?",
+      "difficulty": "Easy",
+      "topic": "JavaScript",
+      "options": [
+        "A function bundled with its lexical environment",
+        "A class without methods",
+        "A JSON parser",
+        "A browser storage API"
+      ],
+      "answer": 0,
+      "explanation": "A closure retains access to variables from its lexical scope."
+    },
+    {
+      "id": "google-mcq-42",
+      "type": "mcq",
+      "title": "What does React use a key for in a rendered list?",
+      "difficulty": "Easy",
+      "topic": "Frontend",
+      "options": [
+        "Encrypt props",
+        "Identify elements across renders",
+        "Trigger network requests",
+        "Memoize API responses"
+      ],
+      "answer": 1,
+      "explanation": "Stable keys help reconciliation match list items between renders."
+    },
+    {
+      "id": "google-mcq-43",
+      "type": "mcq",
+      "title": "What is the main advantage of pagination in an API?",
+      "difficulty": "Easy",
+      "topic": "API Design",
+      "options": [
+        "Guarantees consistency",
+        "Bounds response size and supports incremental retrieval",
+        "Eliminates database queries",
+        "Removes authentication"
+      ],
+      "answer": 1,
+      "explanation": "Pagination controls payload size and lets clients fetch large collections incrementally."
+    },
+    {
+      "id": "google-mcq-44",
+      "type": "mcq",
+      "title": "Which API pagination approach is often more stable for changing large datasets?",
+      "difficulty": "Medium",
+      "topic": "API Design",
+      "options": [
+        "Offset only",
+        "Cursor-based pagination",
+        "Return all rows",
+        "Random page numbers"
+      ],
+      "answer": 1,
+      "explanation": "Cursors based on ordered keys avoid many offset-shift problems in mutable datasets."
+    },
+    {
+      "id": "google-mcq-45",
+      "type": "mcq",
+      "title": "What is a primary purpose of rate limiting?",
+      "difficulty": "Easy",
+      "topic": "Security",
+      "options": [
+        "Increase payload size",
+        "Protect services and enforce usage quotas",
+        "Replace authentication",
+        "Guarantee zero errors"
+      ],
+      "answer": 1,
+      "explanation": "Rate limits control request volume and protect shared capacity."
+    },
+    {
+      "id": "google-mcq-46",
+      "type": "mcq",
+      "title": "Which design principle says a module should have one reason to change?",
+      "difficulty": "Easy",
+      "topic": "OOP",
+      "options": [
+        "Single Responsibility Principle",
+        "Open/Closed Principle",
+        "Liskov Substitution Principle",
+        "Dependency Inversion Principle"
+      ],
+      "answer": 0,
+      "explanation": "SRP assigns one cohesive responsibility to a module."
+    },
+    {
+      "id": "google-mcq-47",
+      "type": "mcq",
+      "title": "What does the Open/Closed Principle recommend?",
+      "difficulty": "Medium",
+      "topic": "OOP",
+      "options": [
+        "Modify core code for every feature",
+        "Open for extension, closed for modification",
+        "Avoid interfaces",
+        "Use global state"
+      ],
+      "answer": 1,
+      "explanation": "New behavior should often be added through abstractions rather than modifying stable code."
+    },
+    {
+      "id": "google-mcq-48",
+      "type": "mcq",
+      "title": "What is the purpose of a health check endpoint?",
+      "difficulty": "Easy",
+      "topic": "Reliability",
+      "options": [
+        "Expose passwords",
+        "Report service health for orchestration/monitoring",
+        "Return all database rows",
+        "Replace metrics"
+      ],
+      "answer": 1,
+      "explanation": "Health checks help platforms decide whether an instance is ready or alive."
+    },
+    {
+      "id": "google-mcq-49",
+      "type": "mcq",
+      "title": "Which test verifies interactions between multiple components or services?",
+      "difficulty": "Easy",
+      "topic": "Testing",
+      "options": [
+        "Unit test",
+        "Integration test",
+        "Lint check",
+        "Static formatting"
+      ],
+      "answer": 1,
+      "explanation": "Integration tests validate component boundaries and collaboration."
+    },
+    {
+      "id": "google-mcq-50",
+      "type": "mcq",
+      "title": "What does a thread pool help control?",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "options": [
+        "Number of concurrent worker threads",
+        "Database schema versions",
+        "HTTP status codes",
+        "Cache eviction policy"
+      ],
+      "answer": 0,
+      "explanation": "A bounded pool reuses workers and limits uncontrolled thread creation."
     },
     {
       "id": "google-code-1",
@@ -53,149 +758,997 @@
       "title": "Two Sum",
       "difficulty": "Easy",
       "topic": "Arrays",
-      "statement": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. Assume exactly one solution exists. This is a common Google screening question.",
+      "statement": "Given an integer array nums and target, return indices of two distinct elements whose sum is target.",
       "examples": [
         {
           "input": "nums = [2,7,11,15], target = 9",
           "output": "[0,1]"
-        },
-        {
-          "input": "nums = [3,2,4], target = 6",
-          "output": "[1,2]"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^4. You may not use the same element twice.",
+      "constraints": "Each input element appears once; exactly one solution exists.",
       "starterCode": {
-        "javascript": "function twoSum(nums, target) {\n  // write your solution\n}\n",
-        "python": "def two_sum(nums, target):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a hashmap from value -> index.",
-        "For each number x, look up target - x."
+        "Use a hash map from value to index."
       ]
     },
     {
       "id": "google-code-2",
       "type": "coding",
-      "title": "Valid Parentheses",
-      "difficulty": "Easy",
-      "topic": "Stack",
-      "statement": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Open brackets must be closed in the correct order.",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Medium",
+      "topic": "Strings",
+      "statement": "Return the length of the longest substring containing no repeated characters.",
       "examples": [
         {
-          "input": "s = \"()\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"()[]{}\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"(]\"",
-          "output": "false"
+          "input": "s = \"abcabcbb\"",
+          "output": "3"
         }
       ],
-      "constraints": "1 <= s.length <= 10^4",
+      "constraints": "0 <= s.length <= 10^5.",
       "starterCode": {
-        "javascript": "function isValid(s) {\n  // write your solution\n}\n",
-        "python": "def is_valid(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a stack.",
-        "Push opening brackets and pop on matching close."
+        "Use a sliding window and last-seen indices."
       ]
     },
     {
       "id": "google-code-3",
       "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
+      "title": "Merge Intervals",
       "difficulty": "Medium",
-      "topic": "Sliding Window",
-      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
+      "topic": "Sorting",
+      "statement": "Merge all overlapping intervals and return the resulting disjoint intervals.",
       "examples": [
         {
-          "input": "s = \"abcabcbb\"",
-          "output": "3"
-        },
-        {
-          "input": "s = \"bbbbb\"",
-          "output": "1"
+          "input": "intervals = [[1,3],[2,6],[8,10]]",
+          "output": "[[1,6],[8,10]]"
         }
       ],
-      "constraints": "0 <= s.length <= 5 * 10^4",
+      "constraints": "1 <= intervals.length <= 10^4.",
       "starterCode": {
-        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}\n",
-        "python": "def length_of_longest_substring(s):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Sliding window + set/map of last seen index."
+        "Sort by start time, then extend the current interval."
       ]
     },
     {
       "id": "google-code-4",
       "type": "coding",
-      "title": "Merge K Sorted Lists",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "You are given an array of k linked-lists, each sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.",
+      "title": "Number of Islands",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Given a grid of '1' land and '0' water, count connected islands using four-directional adjacency.",
       "examples": [
         {
-          "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
-          "output": "[1,1,2,3,4,4,5,6]"
+          "input": "grid = [[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]",
+          "output": "3"
         }
       ],
-      "constraints": "k == lists.length, 0 <= k <= 10^4",
+      "constraints": "Grid dimensions are at most 300 by 300.",
       "starterCode": {
-        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}\n",
-        "python": "def merge_k_lists(lists):\n    # write your solution\n    pass\n"
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Min-heap of current heads.",
-        "Divide and conquer merge."
+        "Start BFS/DFS from each unvisited land cell."
+      ]
+    },
+    {
+      "id": "google-code-5",
+      "type": "coding",
+      "title": "Course Schedule",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Given numCourses and prerequisite pairs, determine whether all courses can be completed.",
+      "examples": [
+        {
+          "input": "numCourses = 2, prerequisites = [[1,0]]",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= numCourses <= 2000.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Model prerequisites as a directed graph and detect a cycle."
+      ]
+    },
+    {
+      "id": "google-code-6",
+      "type": "coding",
+      "title": "Course Schedule II",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Return a valid ordering of courses satisfying all prerequisite pairs, or an empty array if impossible.",
+      "examples": [
+        {
+          "input": "numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]",
+          "output": "[0,1,2,3]"
+        }
+      ],
+      "constraints": "A valid answer may be any topological ordering.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use Kahn's algorithm with indegrees."
+      ]
+    },
+    {
+      "id": "google-code-7",
+      "type": "coding",
+      "title": "Meeting Rooms II",
+      "difficulty": "Medium",
+      "topic": "Intervals",
+      "statement": "Given meeting start and end times, return the minimum number of rooms required.",
+      "examples": [
+        {
+          "input": "intervals = [[0,30],[5,10],[15,20]]",
+          "output": "2"
+        }
+      ],
+      "constraints": "Start time is strictly less than end time.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Sort intervals and track active end times in a min-heap."
+      ]
+    },
+    {
+      "id": "google-code-8",
+      "type": "coding",
+      "title": "Kth Largest Element in an Array",
+      "difficulty": "Medium",
+      "topic": "Heaps",
+      "statement": "Return the kth largest element in an unsorted array.",
+      "examples": [
+        {
+          "input": "nums = [3,2,1,5,6,4], k = 2",
+          "output": "5"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Maintain a min-heap of size k or use quickselect."
+      ]
+    },
+    {
+      "id": "google-code-9",
+      "type": "coding",
+      "title": "Top K Frequent Elements",
+      "difficulty": "Medium",
+      "topic": "Hash Maps",
+      "statement": "Return the k most frequent elements; output order may be arbitrary.",
+      "examples": [
+        {
+          "input": "nums = [1,1,1,2,2,3], k = 2",
+          "output": "[1,2]"
+        }
+      ],
+      "constraints": "k is valid and the answer is unique.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Count frequencies, then bucket or heap by frequency."
+      ]
+    },
+    {
+      "id": "google-code-10",
+      "type": "coding",
+      "title": "Word Break",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "statement": "Determine whether a string can be segmented into dictionary words.",
+      "examples": [
+        {
+          "input": "s = \"leetcode\", wordDict = [\"leet\",\"code\"]",
+          "output": "true"
+        }
+      ],
+      "constraints": "Dictionary words may be reused.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Let dp[i] indicate whether the prefix ending at i is segmentable."
+      ]
+    },
+    {
+      "id": "google-code-11",
+      "type": "coding",
+      "title": "Longest Increasing Subsequence",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "statement": "Return the length of the longest strictly increasing subsequence.",
+      "examples": [
+        {
+          "input": "nums = [10,9,2,5,3,7,101,18]",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 2500.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use patience sorting with binary search for O(n log n)."
+      ]
+    },
+    {
+      "id": "google-code-12",
+      "type": "coding",
+      "title": "Median from Data Stream",
+      "difficulty": "Hard",
+      "topic": "Heaps",
+      "statement": "Implement a data structure supporting addNum and finding the median of all inserted numbers.",
+      "examples": [
+        {
+          "input": "addNum(1), addNum(2), findMedian(), addNum(3), findMedian()",
+          "output": "1.5, then 2.0"
+        }
+      ],
+      "constraints": "At least one number exists when median is queried.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use a max-heap for the lower half and min-heap for the upper half."
+      ]
+    },
+    {
+      "id": "google-code-13",
+      "type": "coding",
+      "title": "Rotting Oranges",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "In a grid, each minute rotten oranges infect adjacent fresh oranges; return minutes until no fresh orange remains, or -1.",
+      "examples": [
+        {
+          "input": "grid = [[2,1,1],[1,1,0],[0,1,1]]",
+          "output": "-1"
+        }
+      ],
+      "constraints": "Grid values are 0, 1 or 2.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Run multi-source BFS from all initially rotten cells."
+      ]
+    },
+    {
+      "id": "google-code-14",
+      "type": "coding",
+      "title": "Minimum Window Substring",
+      "difficulty": "Medium",
+      "topic": "Strings",
+      "statement": "Return the shortest substring of s containing every character of t with multiplicity, or empty string.",
+      "examples": [
+        {
+          "input": "s = \"ADOBECODEBANC\", t = \"ABC\"",
+          "output": "\"BANC\""
+        }
+      ],
+      "constraints": "s and t contain English letters.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Expand a sliding window and shrink it while all required counts are met."
+      ]
+    },
+    {
+      "id": "google-code-15",
+      "type": "coding",
+      "title": "Serialize and Deserialize Binary Tree",
+      "difficulty": "Hard",
+      "topic": "Trees",
+      "statement": "Design methods to serialize a binary tree to a string and reconstruct the same tree.",
+      "examples": [
+        {
+          "input": "root = [1,2,3,null,null,4,5]",
+          "output": "serialized form restores [1,2,3,null,null,4,5]"
+        }
+      ],
+      "constraints": "The tree may be empty; values are integers.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use preorder traversal with explicit null markers."
+      ]
+    },
+    {
+      "id": "google-code-16",
+      "type": "coding",
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "difficulty": "Medium",
+      "topic": "Trees",
+      "statement": "Given a binary tree and two existing nodes, return their lowest common ancestor.",
+      "examples": [
+        {
+          "input": "root = [3,5,1,6,2,0,8], p = 5, q = 1",
+          "output": "3"
+        }
+      ],
+      "constraints": "All node values are unique; both nodes exist.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Recursively return a node when it is p or q; combine left and right results."
+      ]
+    },
+    {
+      "id": "google-code-17",
+      "type": "coding",
+      "title": "Word Ladder",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Find the length of the shortest transformation sequence from beginWord to endWord, changing one letter at a time using dictionary words.",
+      "examples": [
+        {
+          "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]",
+          "output": "5"
+        }
+      ],
+      "constraints": "All words have equal length.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use BFS over implicit one-character neighbors."
+      ]
+    },
+    {
+      "id": "google-code-18",
+      "type": "coding",
+      "title": "Accounts Merge",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Merge accounts sharing at least one email and return each merged account with sorted emails.",
+      "examples": [
+        {
+          "input": "accounts = [[\"John\",\"a@mail.com\",\"b@mail.com\"],[\"John\",\"b@mail.com\",\"c@mail.com\"]]",
+          "output": "[[\"John\",\"a@mail.com\",\"b@mail.com\",\"c@mail.com\"]]"
+        }
+      ],
+      "constraints": "An email belongs to at most one person.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use union-find or graph connected components."
+      ]
+    },
+    {
+      "id": "google-code-19",
+      "type": "coding",
+      "title": "Trapping Rain Water",
+      "difficulty": "Hard",
+      "topic": "Arrays",
+      "statement": "Given non-negative bar heights, compute how much water can be trapped after raining.",
+      "examples": [
+        {
+          "input": "height = [0,1,0,2,1,0,1,3,2,1,2,1]",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= height.length <= 2 * 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use two pointers with leftMax and rightMax."
+      ]
+    },
+    {
+      "id": "google-code-20",
+      "type": "coding",
+      "title": "Median of Two Sorted Arrays",
+      "difficulty": "Hard",
+      "topic": "Binary Search",
+      "statement": "Return the median of two sorted arrays in O(log(min(m,n))).",
+      "examples": [
+        {
+          "input": "nums1 = [1,3], nums2 = [2]",
+          "output": "2.0"
+        }
+      ],
+      "constraints": "At least one array is non-empty.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Binary-search a partition in the smaller array."
+      ]
+    },
+    {
+      "id": "google-code-21",
+      "type": "coding",
+      "title": "Find the Duplicate Number",
+      "difficulty": "Medium",
+      "topic": "Arrays",
+      "statement": "An array of n+1 integers contains values from 1 to n; return the duplicated value without modifying the array and using constant extra space.",
+      "examples": [
+        {
+          "input": "nums = [1,3,4,2,2]",
+          "output": "2"
+        }
+      ],
+      "constraints": "Only one distinct value is duplicated, possibly multiple times.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Interpret indices and values as a linked list and use Floyd's cycle detection."
+      ]
+    },
+    {
+      "id": "google-code-22",
+      "type": "coding",
+      "title": "Design an LRU Cache",
+      "difficulty": "Medium",
+      "topic": "Design",
+      "statement": "Implement get(key) and put(key,value) in O(1) average time with least-recently-used eviction at capacity.",
+      "examples": [
+        {
+          "input": "capacity=2; put(1,1); put(2,2); get(1); put(3,3); get(2)",
+          "output": "get(1)=1; get(2)=-1"
+        }
+      ],
+      "constraints": "Capacity is positive.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Combine a hash map with a doubly linked list."
+      ]
+    },
+    {
+      "id": "google-code-23",
+      "type": "coding",
+      "title": "Shortest Path in a Weighted Graph",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "statement": "Given a directed weighted graph with non-negative weights, compute shortest distances from a source to every vertex.",
+      "examples": [
+        {
+          "input": "edges = [[0,1,4],[0,2,1],[2,1,2]], source = 0",
+          "output": "[0,3,1]"
+        }
+      ],
+      "constraints": "Vertices are numbered 0 through n-1; weights are non-negative.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use Dijkstra with a min-priority queue."
+      ]
+    },
+    {
+      "id": "google-code-24",
+      "type": "coding",
+      "title": "Longest Palindromic Substring",
+      "difficulty": "Medium",
+      "topic": "Strings",
+      "statement": "Return any longest palindromic substring of the input string.",
+      "examples": [
+        {
+          "input": "s = \"babad\"",
+          "output": "\"bab\""
+        }
+      ],
+      "constraints": "1 <= s.length <= 1000.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Expand around each odd and even center."
+      ]
+    },
+    {
+      "id": "google-code-25",
+      "type": "coding",
+      "title": "Implement Trie",
+      "difficulty": "Medium",
+      "topic": "Tries",
+      "statement": "Implement insert, search and startsWith for a trie of lowercase English words.",
+      "examples": [
+        {
+          "input": "insert(\"apple\"); search(\"apple\"); startsWith(\"app\")",
+          "output": "true; true"
+        }
+      ],
+      "constraints": "Words contain lowercase English letters.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Each node maps characters to child nodes and tracks terminal words."
       ]
     },
     {
       "id": "google-th-1",
       "type": "theory",
-      "title": "How would you design a URL shortener like those used at Google?",
+      "title": "Explain how you approach an unfamiliar algorithmic problem in an interview.",
       "difficulty": "Medium",
-      "topic": "System Design",
-      "prompt": "Walk through requirements, API, data model, hashing/encoding, scale (reads vs writes), and how you handle collisions and analytics.",
+      "topic": "Problem Solving",
+      "prompt": "Explain how you approach an unfamiliar algorithmic problem in an interview.",
       "keyPoints": [
-        "Clarify functional vs non-functional requirements",
-        "Base62 encoding of a unique id",
-        "Cache hot URLs, shard by key",
-        "301 vs 302 redirect tradeoff"
+        "Clarify input/output and constraints",
+        "Work through examples and edge cases",
+        "State brute force before optimizing",
+        "Analyze time and space complexity"
       ],
-      "modelAnswer": "Start with create/redirect APIs and a mapping of shortCode -> longUrl. Generate unique IDs (Snowflake or DB sequence) and encode in Base62. Put a cache in front of the DB for hot keys, replicate for read-heavy traffic, and store analytics asynchronously. Handle collisions by retrying with a new id."
+      "modelAnswer": "I first clarify constraints and expected behavior, then test a small example and edge cases. I describe a straightforward solution, identify its bottleneck, and improve it using an appropriate data structure or algorithm. I explain complexity and validate the final implementation."
     },
     {
       "id": "google-th-2",
       "type": "theory",
-      "title": "Explain REST vs GraphQL",
-      "difficulty": "Easy",
-      "topic": "Backend",
-      "prompt": "When would you pick REST, and when GraphQL, in a large product company?",
+      "title": "How do you choose between BFS and DFS?",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "prompt": "How do you choose between BFS and DFS?",
       "keyPoints": [
-        "REST is resource-oriented and cache-friendly",
-        "GraphQL reduces over/under fetching",
-        "GraphQL needs query cost limits"
+        "BFS explores by distance in unweighted graphs",
+        "DFS is useful for reachability, components and cycle detection",
+        "Consider memory usage and recursion depth"
       ],
-      "modelAnswer": "REST fits public APIs, HTTP caching, and simple CRUD. GraphQL fits complex client views that need nested data without multiple round trips. At scale you still version carefully, add persisted queries, and protect the graph with depth/cost limits."
+      "modelAnswer": "I use BFS when shortest path by number of edges or level order matters. I use DFS for exploring components, detecting cycles, and recursive structure. I also consider graph density, memory, and recursion-depth risks."
     },
     {
       "id": "google-th-3",
       "type": "theory",
-      "title": "CAP theorem in interviews",
+      "title": "Explain Dijkstra's algorithm and its limitation.",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "prompt": "Explain Dijkstra's algorithm and its limitation.",
+      "keyPoints": [
+        "Greedy shortest-path algorithm",
+        "Priority queue selects smallest tentative distance",
+        "Non-negative edge weights required",
+        "Typical complexity O((V+E) log V) with heap"
+      ],
+      "modelAnswer": "Dijkstra repeatedly finalizes the unvisited vertex with the smallest tentative distance and relaxes outgoing edges. A min-heap makes selection efficient. It does not work correctly with negative-weight edges; Bellman-Ford is an alternative when negative edges are allowed."
+    },
+    {
+      "id": "google-th-4",
+      "type": "theory",
+      "title": "What is dynamic programming, and how do you recognize it?",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "prompt": "What is dynamic programming, and how do you recognize it?",
+      "keyPoints": [
+        "Overlapping subproblems",
+        "Optimal substructure",
+        "State definition and transition",
+        "Memoization or tabulation"
+      ],
+      "modelAnswer": "I look for repeated subproblems and a solution that can be composed from optimal smaller solutions. I define a state, recurrence, base cases, and evaluation order, then analyze state count and transition cost."
+    },
+    {
+      "id": "google-th-5",
+      "type": "theory",
+      "title": "Compare a hash map with a balanced binary search tree.",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "prompt": "Compare a hash map with a balanced binary search tree.",
+      "keyPoints": [
+        "Expected O(1) hash lookup",
+        "O(log n) ordered-tree operations",
+        "Hash maps do not naturally preserve sorted order",
+        "Hash collisions and adversarial inputs"
+      ],
+      "modelAnswer": "A hash map provides expected constant-time lookup and updates but does not maintain order. A balanced BST provides logarithmic operations and ordered traversal, predecessor, successor, and range queries."
+    },
+    {
+      "id": "google-th-6",
+      "type": "theory",
+      "title": "How would you design an LRU cache?",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "How would you design an LRU cache?",
+      "keyPoints": [
+        "Hash map for key lookup",
+        "Doubly linked list for recency order",
+        "Move accessed item to front",
+        "Evict tail when capacity exceeded"
+      ],
+      "modelAnswer": "I combine a hash map with a doubly linked list. The map locates nodes in O(1), and list operations update recency in O(1). On insertion beyond capacity, I remove the least-recently-used tail node."
+    },
+    {
+      "id": "google-th-7",
+      "type": "theory",
+      "title": "How do you design a URL shortening service?",
+      "difficulty": "Medium",
+      "topic": "System Design",
+      "prompt": "How do you design a URL shortening service?",
+      "keyPoints": [
+        "Create unique short identifiers",
+        "Persist short-to-long mapping",
+        "Redirect and cache popular mappings",
+        "Handle collisions, abuse and analytics"
+      ],
+      "modelAnswer": "I would expose a create API and a redirect API. IDs can be generated using a sequence or collision-resistant random/base encoding. Store mappings in a durable key-value store, cache hot keys, and add expiration, abuse controls, analytics, and replication as requirements demand."
+    },
+    {
+      "id": "google-th-8",
+      "type": "theory",
+      "title": "Design a distributed rate limiter.",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "Design a distributed rate limiter.",
+      "keyPoints": [
+        "Choose token bucket or sliding window",
+        "Define key and quota scope",
+        "Use shared atomic state or partitioning",
+        "Handle clock, failure and burst behavior"
+      ],
+      "modelAnswer": "I would clarify whether limits are per user, API key, or IP and whether bursts are allowed. Token bucket is useful for controlled bursts. In a distributed deployment, shared state such as Redis with atomic scripts can coordinate counters; I would discuss fail-open versus fail-closed behavior."
+    },
+    {
+      "id": "google-th-9",
+      "type": "theory",
+      "title": "How would you design autocomplete for search?",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "How would you design autocomplete for search?",
+      "keyPoints": [
+        "Prefix index such as trie",
+        "Rank suggestions by relevance/popularity",
+        "Cache popular prefixes",
+        "Update index asynchronously"
+      ],
+      "modelAnswer": "I would normalize queries, maintain a prefix index, and rank candidates using popularity, freshness, and personalization. Cache common prefixes, update the index asynchronously, and bound response latency and result count."
+    },
+    {
+      "id": "google-th-10",
+      "type": "theory",
+      "title": "Explain the CAP theorem without oversimplifying it.",
       "difficulty": "Hard",
       "topic": "Distributed Systems",
-      "prompt": "Explain CAP and give a real example of CP vs AP systems.",
+      "prompt": "Explain the CAP theorem without oversimplifying it.",
       "keyPoints": [
-        "Network partitions force a consistency vs availability choice",
-        "CP example: ZooKeeper, etcd",
-        "AP example: Dynamo-style stores with eventual consistency"
+        "Partition tolerance is unavoidable in distributed systems",
+        "During a partition, consistency and availability trade off",
+        "CAP applies to operations during a partition",
+        "Latency and consistency models matter"
       ],
-      "modelAnswer": "During a partition you cannot have both linearizable consistency and full availability. CP systems refuse some requests to stay consistent. AP systems keep serving and reconcile later. Most product systems mix both: strong consistency for payments, eventual for feeds."
+      "modelAnswer": "CAP says that when a network partition occurs, a distributed system cannot guarantee both linearizable consistency and availability for every request. It is not a simple permanent choice between two properties; behavior during partitions and the consistency model must be specified."
+    },
+    {
+      "id": "google-th-11",
+      "type": "theory",
+      "title": "What is the difference between strong and eventual consistency?",
+      "difficulty": "Medium",
+      "topic": "Distributed Systems",
+      "prompt": "What is the difference between strong and eventual consistency?",
+      "keyPoints": [
+        "Strong consistency offers up-to-date reads under a defined model",
+        "Eventual consistency permits temporary replica divergence",
+        "Trade-offs include latency and availability",
+        "Use cases determine acceptable staleness"
+      ],
+      "modelAnswer": "Strong consistency, such as linearizability, makes reads respect a single real-time order. Eventual consistency allows temporary stale reads while replicas converge. The correct choice depends on correctness requirements and latency/availability goals."
+    },
+    {
+      "id": "google-th-12",
+      "type": "theory",
+      "title": "How would you debug a service with high p99 latency but normal average latency?",
+      "difficulty": "Hard",
+      "topic": "Observability",
+      "prompt": "How would you debug a service with high p99 latency but normal average latency?",
+      "keyPoints": [
+        "Inspect latency distributions by endpoint and dependency",
+        "Check queueing, GC, lock contention and cold starts",
+        "Correlate traces and resource metrics",
+        "Reproduce tail cases and compare percentiles"
+      ],
+      "modelAnswer": "I would segment latency by endpoint, region, instance, and dependency, then inspect distributed traces and resource metrics. Tail latency often comes from queueing, retries, GC pauses, lock contention, or a small number of slow dependencies. I would validate with load tests and p95/p99 comparisons."
+    },
+    {
+      "id": "google-th-13",
+      "type": "theory",
+      "title": "Explain idempotency and why payment APIs need it.",
+      "difficulty": "Medium",
+      "topic": "API Design",
+      "prompt": "Explain idempotency and why payment APIs need it.",
+      "keyPoints": [
+        "Repeated request has same logical effect",
+        "Use client-supplied idempotency key",
+        "Persist result and request association",
+        "Handle concurrent duplicate submissions"
+      ],
+      "modelAnswer": "An idempotent operation can be retried without creating duplicate effects. A payment API should accept an idempotency key, atomically associate it with the request and result, and return the stored result for retries, including concurrent retries."
+    },
+    {
+      "id": "google-th-14",
+      "type": "theory",
+      "title": "How do you prevent cache stampedes?",
+      "difficulty": "Medium",
+      "topic": "Caching",
+      "prompt": "How do you prevent cache stampedes?",
+      "keyPoints": [
+        "Request coalescing/single flight",
+        "Jittered TTLs",
+        "Stale-while-revalidate",
+        "Locks or probabilistic early refresh"
+      ],
+      "modelAnswer": "When a hot key expires, many callers may hit the database simultaneously. I can coalesce concurrent misses, add TTL jitter, serve stale data while refreshing, or use a short-lived distributed lock for regeneration."
+    },
+    {
+      "id": "google-th-15",
+      "type": "theory",
+      "title": "Explain database indexing trade-offs.",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "prompt": "Explain database indexing trade-offs.",
+      "keyPoints": [
+        "Faster selected reads",
+        "Additional storage",
+        "Slower writes and maintenance",
+        "Index order and selectivity matter"
+      ],
+      "modelAnswer": "Indexes reduce the rows scanned for suitable queries but consume disk and memory and add work to inserts, updates, and deletes. I choose indexes based on query patterns, selectivity, and execution plans rather than indexing every column."
+    },
+    {
+      "id": "google-th-16",
+      "type": "theory",
+      "title": "How do transactions provide ACID guarantees?",
+      "difficulty": "Medium",
+      "topic": "Databases",
+      "prompt": "How do transactions provide ACID guarantees?",
+      "keyPoints": [
+        "Atomicity",
+        "Consistency",
+        "Isolation",
+        "Durability"
+      ],
+      "modelAnswer": "Atomicity makes a transaction all-or-nothing; consistency preserves constraints; isolation controls interference among concurrent transactions; durability ensures committed changes survive failures. The database's isolation level determines which concurrency anomalies are possible."
+    },
+    {
+      "id": "google-th-17",
+      "type": "theory",
+      "title": "What is the difference between process and thread?",
+      "difficulty": "Medium",
+      "topic": "Operating Systems",
+      "prompt": "What is the difference between process and thread?",
+      "keyPoints": [
+        "Processes have separate address spaces",
+        "Threads share process memory",
+        "Threads have lower creation/switching overhead in many systems",
+        "Synchronization is required for shared state"
+      ],
+      "modelAnswer": "A process is an execution environment with its own virtual address space and resources. Threads are execution paths within a process and share its memory, which makes communication efficient but requires synchronization."
+    },
+    {
+      "id": "google-th-18",
+      "type": "theory",
+      "title": "Describe deadlock and ways to prevent it.",
+      "difficulty": "Medium",
+      "topic": "Concurrency",
+      "prompt": "Describe deadlock and ways to prevent it.",
+      "keyPoints": [
+        "Mutual exclusion",
+        "Hold and wait",
+        "No preemption",
+        "Circular wait"
+      ],
+      "modelAnswer": "Deadlock occurs when processes wait indefinitely for resources held by one another. Prevention breaks at least one Coffman condition, for example by imposing a global lock order, avoiding hold-and-wait, or using timeouts and carefully designed resource acquisition."
+    },
+    {
+      "id": "google-th-19",
+      "type": "theory",
+      "title": "Explain the JavaScript event loop.",
+      "difficulty": "Medium",
+      "topic": "JavaScript",
+      "prompt": "Explain the JavaScript event loop.",
+      "keyPoints": [
+        "Call stack executes synchronous work",
+        "Microtasks run after current stack",
+        "Tasks include timers and I/O callbacks",
+        "Long synchronous work blocks the event loop"
+      ],
+      "modelAnswer": "JavaScript runs synchronous code on the call stack. Once the stack empties, the runtime drains microtasks such as promise reactions before processing the next task, such as a timer callback. Long synchronous work blocks progress and harms responsiveness."
+    },
+    {
+      "id": "google-th-20",
+      "type": "theory",
+      "title": "What is a closure, and give a practical use case.",
+      "difficulty": "Medium",
+      "topic": "JavaScript",
+      "prompt": "What is a closure, and give a practical use case.",
+      "keyPoints": [
+        "Function retains lexical bindings",
+        "Useful for encapsulation and callbacks",
+        "Beware retaining large objects unintentionally"
+      ],
+      "modelAnswer": "A closure is a function together with access to its lexical environment. It is useful for private state, factories, and callbacks that need captured values. I also watch for accidental memory retention when closures outlive their intended scope."
+    },
+    {
+      "id": "google-th-21",
+      "type": "theory",
+      "title": "How do you make a React component render efficiently?",
+      "difficulty": "Medium",
+      "topic": "Frontend",
+      "prompt": "How do you make a React component render efficiently?",
+      "keyPoints": [
+        "Keep state local when possible",
+        "Use stable keys",
+        "Memoize only measured expensive work",
+        "Avoid unnecessary prop identity changes"
+      ],
+      "modelAnswer": "I first profile to find avoidable renders. I keep state near its consumers, use stable keys, avoid recreating expensive values unnecessarily, and apply memoization where profiling shows a benefit rather than adding it everywhere."
+    },
+    {
+      "id": "google-th-22",
+      "type": "theory",
+      "title": "Explain horizontal versus vertical scaling.",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "Explain horizontal versus vertical scaling.",
+      "keyPoints": [
+        "Vertical scaling increases machine resources",
+        "Horizontal scaling adds instances",
+        "Horizontal scaling requires coordination/statelessness",
+        "Both have cost and operational trade-offs"
+      ],
+      "modelAnswer": "Vertical scaling increases CPU, memory, or storage on one machine and is simple but bounded. Horizontal scaling adds machines and improves capacity and resilience, but requires load balancing, partitioning, coordination, and careful state management."
+    },
+    {
+      "id": "google-th-23",
+      "type": "theory",
+      "title": "How would you design a globally available logging pipeline?",
+      "difficulty": "Hard",
+      "topic": "System Design",
+      "prompt": "How would you design a globally available logging pipeline?",
+      "keyPoints": [
+        "Agents/batch ingestion",
+        "Durable message buffer",
+        "Partitioned processing and storage",
+        "Indexing, retention, backpressure and observability"
+      ],
+      "modelAnswer": "I would collect logs through regional agents or APIs, buffer them in a durable distributed queue, partition processing by tenant or time, and write to scalable storage. Search indexing can be asynchronous. I would define retention, sampling, access control, backpressure, and failure recovery."
+    },
+    {
+      "id": "google-th-24",
+      "type": "theory",
+      "title": "What is the difference between unit, integration and end-to-end tests?",
+      "difficulty": "Medium",
+      "topic": "Testing",
+      "prompt": "What is the difference between unit, integration and end-to-end tests?",
+      "keyPoints": [
+        "Unit tests isolate small units",
+        "Integration tests validate boundaries",
+        "E2E tests validate full user workflows",
+        "Balance speed and confidence"
+      ],
+      "modelAnswer": "Unit tests are fast and isolate functions or classes. Integration tests exercise component boundaries such as service/database interactions. End-to-end tests validate critical user journeys through the deployed stack; they are slower and should focus on high-value paths."
+    },
+    {
+      "id": "google-th-25",
+      "type": "theory",
+      "title": "How do you handle a disagreement with a teammate about a technical design?",
+      "difficulty": "Medium",
+      "topic": "Googleyness / Behavioral",
+      "prompt": "How do you handle a disagreement with a teammate about a technical design?",
+      "keyPoints": [
+        "Understand constraints and goals",
+        "Compare options with evidence",
+        "Run a small experiment if uncertain",
+        "Commit after decision and communicate"
+      ],
+      "modelAnswer": "I would first understand the other person's constraints, then compare options against shared goals such as reliability, latency, maintainability, and cost. If evidence is insufficient, I would propose a small experiment. Once a decision is made, I support it and document trade-offs."
+    },
+    {
+      "id": "google-th-26",
+      "type": "theory",
+      "title": "Tell me about a time you made a mistake and how you handled it.",
+      "difficulty": "Medium",
+      "topic": "Googleyness / Behavioral",
+      "prompt": "Tell me about a time you made a mistake and how you handled it.",
+      "keyPoints": [
+        "Own the mistake",
+        "Communicate impact early",
+        "Mitigate and restore service",
+        "Identify prevention and learning"
+      ],
+      "modelAnswer": "A strong answer uses a real example: explain the context, your specific mistake, its impact, the steps you took to communicate and mitigate it, and what changed afterward. Avoid blaming others or claiming the mistake had no consequences."
+    },
+    {
+      "id": "google-th-27",
+      "type": "theory",
+      "title": "How do you prioritize when multiple projects have urgent deadlines?",
+      "difficulty": "Medium",
+      "topic": "Googleyness / Behavioral",
+      "prompt": "How do you prioritize when multiple projects have urgent deadlines?",
+      "keyPoints": [
+        "Clarify impact and deadlines",
+        "Identify dependencies and risks",
+        "Align stakeholders on trade-offs",
+        "Communicate progress and changes"
+      ],
+      "modelAnswer": "I compare customer and business impact, deadlines, dependencies, and risk. I make trade-offs explicit with stakeholders, break work into deliverable milestones, and communicate early if scope or timing must change."
+    },
+    {
+      "id": "google-th-28",
+      "type": "theory",
+      "title": "How do you approach an ambiguous problem?",
+      "difficulty": "Medium",
+      "topic": "Googleyness / Behavioral",
+      "prompt": "How do you approach an ambiguous problem?",
+      "keyPoints": [
+        "Identify unknowns",
+        "Ask targeted questions",
+        "State assumptions explicitly",
+        "Validate assumptions early"
+      ],
+      "modelAnswer": "I identify which unknowns materially change the solution, ask focused questions, and state assumptions when answers are unavailable. I start with a small, reversible approach and validate it with stakeholders or data."
+    },
+    {
+      "id": "google-th-29",
+      "type": "theory",
+      "title": "Why do you want to work at Google?",
+      "difficulty": "Medium",
+      "topic": "Googleyness / Behavioral",
+      "prompt": "Why do you want to work at Google?",
+      "keyPoints": [
+        "Connect role to real product/engineering interests",
+        "Use specific evidence about team or domain",
+        "Explain contribution and learning goals",
+        "Avoid generic prestige-only answer"
+      ],
+      "modelAnswer": "A credible answer connects a specific Google product or engineering problem to my experience and interests, then explains what I can contribute. I would tailor it to the actual team and role rather than relying on generic statements."
+    },
+    {
+      "id": "google-th-30",
+      "type": "theory",
+      "title": "Walk through your most technically challenging project.",
+      "difficulty": "Medium",
+      "topic": "Project Deep Dive",
+      "prompt": "Walk through your most technically challenging project.",
+      "keyPoints": [
+        "Problem and users",
+        "Architecture and personal ownership",
+        "Key technical trade-offs",
+        "Measured outcome and lessons"
+      ],
+      "modelAnswer": "I would explain the problem, scale and constraints, then diagram the architecture and clearly separate my contributions from the team's. I would discuss the hardest trade-off, alternatives considered, measurable outcome, and what I would improve."
     }
   ]
 }
