@@ -753,581 +753,6 @@
       "explanation": "Bloom filters are space-efficient and can report false positives but not false negatives."
     },
     {
-      "id": "netflix-code-1",
-      "type": "coding",
-      "title": "Two Sum",
-      "difficulty": "Easy",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Given an integer array and a target, return the indices of two distinct elements whose values add to the target.",
-      "examples": [
-        {
-          "input": "{\"nums\":[2,7,11,15],\"target\":9}",
-          "output": "[0,1]"
-        }
-      ],
-      "constraints": "2 <= nums.length <= 10^5; exactly one solution.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-2",
-      "type": "coding",
-      "title": "Valid Parentheses",
-      "difficulty": "Easy",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether a string containing (), {}, and [] is balanced and correctly nested.",
-      "examples": [
-        {
-          "input": "{\"s\":\"{[()]}\"}",
-          "output": "true"
-        }
-      ],
-      "constraints": "0 <= s.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-3",
-      "type": "coding",
-      "title": "Reverse Linked List",
-      "difficulty": "Easy",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Reverse a singly linked list and return the new head.",
-      "examples": [
-        {
-          "input": "{\"head\":[1,2,3,4]}",
-          "output": "[4,3,2,1]"
-        }
-      ],
-      "constraints": "0 <= nodes <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-4",
-      "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the length of the longest substring without repeated characters.",
-      "examples": [
-        {
-          "input": "{\"s\":\"abcabcbb\"}",
-          "output": "3"
-        }
-      ],
-      "constraints": "0 <= s.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-5",
-      "type": "coding",
-      "title": "Merge Intervals",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Merge all overlapping intervals.",
-      "examples": [
-        {
-          "input": "{\"intervals\":[[1,3],[2,6],[8,10],[15,18]]}",
-          "output": "[[1,6],[8,10],[15,18]]"
-        }
-      ],
-      "constraints": "1 <= intervals.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-6",
-      "type": "coding",
-      "title": "Maximum Subarray",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the largest sum among all contiguous subarrays.",
-      "examples": [
-        {
-          "input": "{\"nums\":[-2,1,-3,4,-1,2,1,-5,4]}",
-          "output": "6"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-7",
-      "type": "coding",
-      "title": "Product of Array Except Self",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return an array where each position is the product of all other elements, without division.",
-      "examples": [
-        {
-          "input": "{\"nums\":[1,2,3,4]}",
-          "output": "[24,12,8,6]"
-        }
-      ],
-      "constraints": "2 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-8",
-      "type": "coding",
-      "title": "Number of Islands",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Count connected groups of land in a grid using four-directional adjacency.",
-      "examples": [
-        {
-          "input": "{\"grid\":[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]}",
-          "output": "3"
-        }
-      ],
-      "constraints": "1 <= rows, columns <= 300.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-9",
-      "type": "coding",
-      "title": "Course Schedule",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether all courses can be completed given prerequisite pairs.",
-      "examples": [
-        {
-          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
-          "output": "true"
-        }
-      ],
-      "constraints": "1 <= numCourses <= 2 * 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-10",
-      "type": "coding",
-      "title": "Top K Frequent Elements",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the k most frequent integers in an array.",
-      "examples": [
-        {
-          "input": "{\"nums\":[1,1,1,2,2,3],\"k\":2}",
-          "output": "[1,2]"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-11",
-      "type": "coding",
-      "title": "LRU Cache",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Design get and put operations for an LRU cache with O(1) average time complexity.",
-      "examples": [
-        {
-          "input": "{\"capacity\":2,\"ops\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2]]}",
-          "output": "[null,null,1,null,-1]"
-        }
-      ],
-      "constraints": "1 <= capacity <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-12",
-      "type": "coding",
-      "title": "Coin Change",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the minimum number of coins needed to make amount, or -1 if impossible.",
-      "examples": [
-        {
-          "input": "{\"coins\":[1,2,5],\"amount\":11}",
-          "output": "3"
-        }
-      ],
-      "constraints": "1 <= coins.length <= 12; 0 <= amount <= 10^4.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-13",
-      "type": "coding",
-      "title": "Binary Tree Level Order Traversal",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the values of a binary tree grouped by depth.",
-      "examples": [
-        {
-          "input": "{\"root\":[3,9,20,null,null,15,7]}",
-          "output": "[[3],[9,20],[15,7]]"
-        }
-      ],
-      "constraints": "0 <= nodes <= 10^4.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-14",
-      "type": "coding",
-      "title": "Search in Rotated Sorted Array",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Search for target in a rotated sorted array of distinct values and return its index or -1.",
-      "examples": [
-        {
-          "input": "{\"nums\":[4,5,6,7,0,1,2],\"target\":0}",
-          "output": "4"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-15",
-      "type": "coding",
-      "title": "Kth Largest Element in an Array",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the kth largest element in an unsorted array.",
-      "examples": [
-        {
-          "input": "{\"nums\":[3,2,1,5,6,4],\"k\":2}",
-          "output": "5"
-        }
-      ],
-      "constraints": "1 <= k <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-16",
-      "type": "coding",
-      "title": "Minimum Window Substring",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the shortest substring of s containing all characters of t with multiplicity.",
-      "examples": [
-        {
-          "input": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
-          "output": "\"BANC\""
-        }
-      ],
-      "constraints": "1 <= s.length, t.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-17",
-      "type": "coding",
-      "title": "Word Break",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether s can be segmented into words from the supplied dictionary.",
-      "examples": [
-        {
-          "input": "{\"s\":\"leetcode\",\"wordDict\":[\"leet\",\"code\"]}",
-          "output": "true"
-        }
-      ],
-      "constraints": "1 <= s.length <= 300.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-18",
-      "type": "coding",
-      "title": "Find Median from Data Stream",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Design a structure supporting addNum and median retrieval.",
-      "examples": [
-        {
-          "input": "{\"ops\":[[\"add\",1],[\"add\",2],[\"median\"],[\"add\",3],[\"median\"]]}",
-          "output": "[null,null,1.5,null,2]"
-        }
-      ],
-      "constraints": "At most 10^5 operations.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-19",
-      "type": "coding",
-      "title": "Dijkstra Shortest Path",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Given a weighted directed graph with non-negative weights, return shortest distances from a source.",
-      "examples": [
-        {
-          "input": "{\"n\":4,\"edges\":[[0,1,2],[0,2,5],[1,2,1],[2,3,2]],\"source\":0}",
-          "output": "[0,2,3,5]"
-        }
-      ],
-      "constraints": "1 <= n <= 10^5; weights are non-negative.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-20",
-      "type": "coding",
-      "title": "Design a Rate Limiter",
-      "difficulty": "Hard",
-      "topic": "Streaming / Backend",
-      "statement": "Implement a per-client sliding-window limiter allowing at most limit requests in a window.",
-      "examples": [
-        {
-          "input": "{\"events\":[[\"u1\",0],[\"u1\",10],[\"u1\",100]],\"limit\":2,\"windowMs\":100}",
-          "output": "[true,true,false]"
-        }
-      ],
-      "constraints": "Events arrive in non-decreasing timestamp order.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-21",
-      "type": "coding",
-      "title": "Design a CDN Cache",
-      "difficulty": "Hard",
-      "topic": "Streaming / Backend",
-      "statement": "Implement a simple cache that maps content keys to values and evicts the least recently used item when capacity is exceeded.",
-      "examples": [
-        {
-          "input": "{\"capacity\":2,\"ops\":[[\"put\",\"a\",\"A\"],[\"put\",\"b\",\"B\"],[\"get\",\"a\"],[\"put\",\"c\",\"C\"],[\"get\",\"b\"]]}",
-          "output": "[null,null,\"A\",null,null]"
-        }
-      ],
-      "constraints": "1 <= capacity <= 10^5; operations <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-22",
-      "type": "coding",
-      "title": "Merge K Sorted Lists",
-      "difficulty": "Hard",
-      "topic": "Streaming / Backend",
-      "statement": "Merge k sorted linked lists into one sorted linked list.",
-      "examples": [
-        {
-          "input": "{\"lists\":[[1,4,5],[1,3,4],[2,6]]}",
-          "output": "[1,1,2,3,4,4,5,6]"
-        }
-      ],
-      "constraints": "0 <= total nodes <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-23",
-      "type": "coding",
-      "title": "Topological Sort",
-      "difficulty": "Hard",
-      "topic": "Streaming / Backend",
-      "statement": "Return any valid topological ordering of a directed acyclic graph.",
-      "examples": [
-        {
-          "input": "{\"n\":4,\"edges\":[[0,1],[0,2],[1,3],[2,3]]}",
-          "output": "[0,1,2,3]"
-        }
-      ],
-      "constraints": "0 <= n <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-24",
-      "type": "coding",
-      "title": "Design a Trending Titles Counter",
-      "difficulty": "Hard",
-      "topic": "Streaming / Backend",
-      "statement": "Process title-view events and return the top k titles by view count, with deterministic tie-breaking.",
-      "examples": [
-        {
-          "input": "{\"events\":[\"A\",\"B\",\"A\",\"C\",\"A\"],\"k\":2}",
-          "output": "[\"A\",\"B\"]"
-        }
-      ],
-      "constraints": "0 <= events.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "netflix-code-25",
-      "type": "coding",
-      "title": "Sliding Window Maximum",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the maximum value in every contiguous window of size k.",
-      "examples": [
-        {
-          "input": "{\"nums\":[1,3,-1,-3,5,3,6,7],\"k\":3}",
-          "output": "[3,3,5,5,6,7]"
-        }
-      ],
-      "constraints": "1 <= k <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify constraints and edge cases before selecting an algorithm.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
       "id": "netflix-th-1",
       "type": "theory",
       "title": "Design a video-on-demand streaming platform.",
@@ -1686,6 +1111,681 @@
         "Discuss targeting, percentage rollout, consistency, kill switches, audit, and stale flag cleanup."
       ],
       "modelAnswer": "Store versioned flag definitions, evaluate targeting consistently, roll out gradually, monitor guardrails, and support a fast kill switch. Audit changes and remove stale flags to limit complexity."
+    },
+    {
+      "id": "netflix-code-1",
+      "type": "coding",
+      "title": "Cache With Time Limit",
+      "difficulty": "Medium",
+      "topic": "JavaScript / Design",
+      "statement": "Build a function that caches the result of an asynchronous function for a specified time limit. If the same arguments are received before the time limit expires, return the cached result.",
+      "examples": [
+        {
+          "input": "{\"time\": 50, \"calls\": [{\"args\": [1, 2], \"t\": 0}, {\"args\": [1, 2], \"t\": 30}, {\"args\": [1, 2], \"t\": 60}]}",
+          "output": "The first and second calls share the cached result; the third call executes the function again."
+        }
+      ],
+      "constraints": "Implement a cache keyed by the function arguments. Expire entries after the configured duration. Consider asynchronous calls and expiration boundaries.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Clarify how arguments are serialized into a cache key.",
+        "Track both the cached value and its expiration time."
+      ],
+      "leetcode_number": 2622,
+      "leetcode_url": "https://leetcode.com/problems/cache-with-time-limit/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-2",
+      "type": "coding",
+      "title": "Time Based Key-Value Store",
+      "difficulty": "Medium",
+      "topic": "Hash Table / Binary Search",
+      "statement": "Design a time-based key-value store that supports setting a value for a key at a timestamp and retrieving the most recent value at or before a given timestamp.",
+      "examples": [
+        {
+          "input": "{\"operations\":[\"set\",\"set\",\"get\",\"get\",\"get\"],\"arguments\":[[\"foo\",\"bar\",1],[\"foo\",\"bar2\",4],[\"foo\",4],[\"foo\",5],[\"foo\",0]]}",
+          "output": "[\"null\",\"null\",\"bar2\",\"bar2\",\"\"]"
+        }
+      ],
+      "constraints": "1 <= key.length, value.length <= 100; timestamps are strictly increasing for each key.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Store timestamp-value pairs for each key.",
+        "Use binary search to find the last timestamp not greater than the query."
+      ],
+      "leetcode_number": 981,
+      "leetcode_url": "https://leetcode.com/problems/time-based-key-value-store/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-3",
+      "type": "coding",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Easy",
+      "topic": "Sliding Window",
+      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
+      "examples": [
+        {
+          "input": "{\"s\":\"abcabcbb\"}",
+          "output": "3"
+        }
+      ],
+      "constraints": "0 <= s.length <= 5 * 10^4; s consists of English letters, digits, symbols and spaces.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Maintain a sliding window with no duplicate characters.",
+        "Use a map to remember each character's most recent index."
+      ],
+      "leetcode_number": 3,
+      "leetcode_url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-4",
+      "type": "coding",
+      "title": "Course Schedule II",
+      "difficulty": "Medium",
+      "topic": "Graphs / Topological Sort",
+      "statement": "There are numCourses courses labeled from 0 to numCourses - 1. Given prerequisite pairs, return an ordering in which all courses can be completed. If impossible, return an empty array.",
+      "examples": [
+        {
+          "input": "{\"numCourses\":4,\"prerequisites\":[[1,0],[2,0],[3,1],[3,2]]}",
+          "output": "[0,1,2,3]"
+        }
+      ],
+      "constraints": "1 <= numCourses <= 2000; 0 <= prerequisites.length <= numCourses * (numCourses - 1).",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Model courses as a directed graph.",
+        "Use Kahn's algorithm or DFS and detect cycles."
+      ],
+      "leetcode_number": 210,
+      "leetcode_url": "https://leetcode.com/problems/course-schedule-ii/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-5",
+      "type": "coding",
+      "title": "Merge Intervals",
+      "difficulty": "Easy",
+      "topic": "Sorting / Intervals",
+      "statement": "Given an array of intervals, merge all overlapping intervals and return an array of the non-overlapping intervals that cover all the input intervals.",
+      "examples": [
+        {
+          "input": "{\"intervals\":[[1,3],[2,6],[8,10],[15,18]]}",
+          "output": "[[1,6],[8,10],[15,18]]"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^4; intervals[i].length == 2.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Sort intervals by start time.",
+        "Compare each interval with the end of the last merged interval."
+      ],
+      "leetcode_number": 56,
+      "leetcode_url": "https://leetcode.com/problems/merge-intervals/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-6",
+      "type": "coding",
+      "title": "Meeting Rooms II",
+      "difficulty": "Medium",
+      "topic": "Sorting / Heap",
+      "statement": "Given an array of meeting time intervals, return the minimum number of conference rooms required.",
+      "examples": [
+        {
+          "input": "{\"intervals\":[[0,30],[5,10],[15,20]]}",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^4; start[i] < end[i].",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Sort meetings by start time.",
+        "Track the earliest ending active meeting with a min-heap, or sort start and end times separately."
+      ],
+      "leetcode_number": 253,
+      "leetcode_url": "https://leetcode.com/problems/meeting-rooms-ii/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-7",
+      "type": "coding",
+      "title": "Parallel Courses",
+      "difficulty": "Hard",
+      "topic": "Graphs / Topological Sort",
+      "statement": "You are given n courses and prerequisite relations. In each semester, you can take any number of courses whose prerequisites have all been completed. Return the minimum number of semesters needed, or -1 if completion is impossible.",
+      "examples": [
+        {
+          "input": "{\"n\":3,\"relations\":[[1,3],[2,3]]}",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= n <= 5000; 1 <= relations.length <= min( n * (n - 1) / 2, 10^4 ).",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Process the graph level by level using topological sorting.",
+        "Each BFS layer corresponds to one semester; detect unvisited nodes after processing."
+      ],
+      "leetcode_number": 1136,
+      "leetcode_url": "https://leetcode.com/problems/parallel-courses/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-8",
+      "type": "coding",
+      "title": "Word Search",
+      "difficulty": "Medium",
+      "topic": "Backtracking / Matrix",
+      "statement": "Given an m x n board and a word, return true if the word exists in the grid. The word can be constructed from sequentially adjacent cells, and each cell may be used only once per word.",
+      "examples": [
+        {
+          "input": "{\"board\":[[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]],\"word\":\"ABCCED\"}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= m,n <= 6; 1 <= word.length <= 15.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Try each cell as a starting point.",
+        "Use DFS/backtracking and mark a cell while it is in the current path."
+      ],
+      "leetcode_number": 79,
+      "leetcode_url": "https://leetcode.com/problems/word-search/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-9",
+      "type": "coding",
+      "title": "Network Delay Time",
+      "difficulty": "Medium",
+      "topic": "Graphs / Dijkstra",
+      "statement": "You are given a directed weighted graph and a starting node k. Return the time it takes for all nodes to receive the signal, or -1 if some nodes are unreachable.",
+      "examples": [
+        {
+          "input": "{\"times\":[[2,1,1],[2,3,1],[3,4,1]],\"n\":4,\"k\":2}",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= k <= n <= 100; 1 <= times.length <= 6000; edge weights are positive.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use Dijkstra's algorithm because edge weights are non-negative.",
+        "The answer is the maximum shortest-path distance if every node is reachable."
+      ],
+      "leetcode_number": 743,
+      "leetcode_url": "https://leetcode.com/problems/network-delay-time/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-10",
+      "type": "coding",
+      "title": "String to Integer (atoi)",
+      "difficulty": "Easy",
+      "topic": "Strings",
+      "statement": "Implement atoi, which converts a string to a 32-bit signed integer. Ignore leading whitespace, handle an optional sign, read digits until a non-digit, and clamp overflow to the signed 32-bit range.",
+      "examples": [
+        {
+          "input": "{\"s\":\"   -42\"}",
+          "output": "-42"
+        }
+      ],
+      "constraints": "0 <= s.length <= 200; the input may contain letters, digits, spaces, signs and punctuation.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Skip leading whitespace and read the sign.",
+        "Accumulate digits while checking overflow before multiplying by 10."
+      ],
+      "leetcode_number": 8,
+      "leetcode_url": "https://leetcode.com/problems/string-to-integer-atoi/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-11",
+      "type": "coding",
+      "title": "LRU Cache",
+      "difficulty": "Medium",
+      "topic": "Hash Table / Doubly Linked List",
+      "statement": "Design a data structure that supports get and put in average O(1) time. When capacity is exceeded, evict the least recently used key.",
+      "examples": [
+        {
+          "input": "{\"capacity\":2,\"operations\":[\"put\",\"put\",\"get\",\"put\",\"get\",\"get\"],\"arguments\":[[1,1],[2,2],[1],[3,3],[2],[3]]}",
+          "output": "[null,null,1,null,-1,3]"
+        }
+      ],
+      "constraints": "1 <= capacity <= 3000; 0 <= key <= 10^4; 0 <= value <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Combine a hash map with a doubly linked list.",
+        "Move accessed or updated nodes to the most-recently-used end."
+      ],
+      "leetcode_number": 146,
+      "leetcode_url": "https://leetcode.com/problems/lru-cache/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-12",
+      "type": "coding",
+      "title": "Word Break",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "statement": "Given a string s and a dictionary of words, determine whether s can be segmented into a space-separated sequence of one or more dictionary words.",
+      "examples": [
+        {
+          "input": "{\"s\":\"leetcode\",\"wordDict\":[\"leet\",\"code\"]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= s.length <= 300; 1 <= wordDict.length <= 1000.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Define dp[i] as whether the prefix ending at i can be segmented.",
+        "For each reachable position, test dictionary words that can follow it."
+      ],
+      "leetcode_number": 139,
+      "leetcode_url": "https://leetcode.com/problems/word-break/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-13",
+      "type": "coding",
+      "title": "Top K Frequent Elements",
+      "difficulty": "Medium",
+      "topic": "Hash Table / Heap",
+      "statement": "Given an integer array nums and an integer k, return the k most frequent elements. The answer may be returned in any order.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,1,1,2,2,3],\"k\":2}",
+          "output": "[1,2]"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5; k is in the range [1, number of unique elements].",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Count frequencies with a hash map.",
+        "Use a min-heap of size k or bucket sort by frequency."
+      ],
+      "leetcode_number": 347,
+      "leetcode_url": "https://leetcode.com/problems/top-k-frequent-elements/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-14",
+      "type": "coding",
+      "title": "Koko Eating Bananas",
+      "difficulty": "Medium",
+      "topic": "Binary Search",
+      "statement": "Koko eats bananas at speed k piles per hour. Given pile sizes and h hours, return the minimum integer eating speed that allows her to finish all piles within h hours.",
+      "examples": [
+        {
+          "input": "{\"piles\":[3,6,7,11],\"h\":8}",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= piles.length <= 10^4; piles[i] <= 10^9; piles.length <= h <= 10^9.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "The feasibility of a speed is monotonic.",
+        "Binary-search the smallest speed whose total required hours is at most h."
+      ],
+      "leetcode_number": 875,
+      "leetcode_url": "https://leetcode.com/problems/koko-eating-bananas/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-15",
+      "type": "coding",
+      "title": "Fruit Into Baskets",
+      "difficulty": "Medium",
+      "topic": "Sliding Window",
+      "statement": "You are visiting trees in a row, each bearing one type of fruit. With two baskets that can each hold one fruit type, return the maximum number of fruits you can collect from a contiguous range of trees.",
+      "examples": [
+        {
+          "input": "{\"fruits\":[1,2,1]}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= fruits.length <= 10^5; 0 <= fruits[i] < fruits.length.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Maintain a window containing at most two distinct values.",
+        "Shrink the left edge whenever a third type enters the window."
+      ],
+      "leetcode_number": 904,
+      "leetcode_url": "https://leetcode.com/problems/fruit-into-baskets/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-16",
+      "type": "coding",
+      "title": "All Paths From Source to Target",
+      "difficulty": "Medium",
+      "topic": "Graphs / DFS",
+      "statement": "Given a directed acyclic graph, return all possible paths from node 0 to node n - 1.",
+      "examples": [
+        {
+          "input": "{\"graph\":[[1,2],[3],[3],[]]}",
+          "output": "[[0,1,3],[0,2,3]]"
+        }
+      ],
+      "constraints": "2 <= graph.length <= 15; the graph is a DAG.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use DFS with a path list.",
+        "Because the graph is acyclic, no cycle handling is required."
+      ],
+      "leetcode_number": 797,
+      "leetcode_url": "https://leetcode.com/problems/all-paths-from-source-to-target/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-17",
+      "type": "coding",
+      "title": "Maximum Length of Repeated Subarray",
+      "difficulty": "Hard",
+      "topic": "Dynamic Programming",
+      "statement": "Given two integer arrays nums1 and nums2, return the maximum length of a subarray that appears in both arrays.",
+      "examples": [
+        {
+          "input": "{\"nums1\":[1,2,3,2,1],\"nums2\":[3,2,1,4,7]}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= nums1.length, nums2.length <= 1000; 0 <= nums[i] <= 100.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use dynamic programming where dp[i][j] is the common suffix length ending at i and j.",
+        "A match extends the diagonal state by one; otherwise reset to zero."
+      ],
+      "leetcode_number": 718,
+      "leetcode_url": "https://leetcode.com/problems/maximum-length-of-repeated-subarray/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-18",
+      "type": "coding",
+      "title": "Snapshot Array",
+      "difficulty": "Medium",
+      "topic": "Design / Binary Search",
+      "statement": "Implement a snapshot array with set, snap and get. Each snap returns a snapshot ID, and get retrieves the value at an index for a given snapshot.",
+      "examples": [
+        {
+          "input": "{\"length\":3,\"operations\":[\"set\",\"snap\",\"set\",\"get\"],\"arguments\":[[0,5],[],[0,6],[0,0]]}",
+          "output": "[null,0,null,5]"
+        }
+      ],
+      "constraints": "1 <= length <= 5 * 10^4; up to 5 * 10^4 calls will be made.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Store only changes for each index as (snapshotId, value) pairs.",
+        "Binary-search the last change whose snapshot ID is not greater than the requested ID."
+      ],
+      "leetcode_number": 1146,
+      "leetcode_url": "https://leetcode.com/problems/snapshot-array/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-19",
+      "type": "coding",
+      "title": "Find Peak Element",
+      "difficulty": "Easy",
+      "topic": "Binary Search",
+      "statement": "A peak element is strictly greater than its neighbors. Given an integer array nums, find a peak element and return its index. You may assume nums[-1] and nums[n] are negative infinity.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,2,3,1]}",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 1000; adjacent elements are not equal.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Compare the middle element with its right neighbor.",
+        "Move toward the side that is rising; a peak is guaranteed to exist."
+      ],
+      "leetcode_number": 162,
+      "leetcode_url": "https://leetcode.com/problems/find-peak-element/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-20",
+      "type": "coding",
+      "title": "Contains Duplicate III",
+      "difficulty": "Hard",
+      "topic": "Sliding Window / Ordered Set",
+      "statement": "Given an integer array nums and integers indexDiff and valueDiff, determine whether there are two distinct indices i and j such that abs(i-j) <= indexDiff and abs(nums[i]-nums[j]) <= valueDiff.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,2,3,1],\"indexDiff\":3,\"valueDiff\":0}",
+          "output": "true"
+        }
+      ],
+      "constraints": "2 <= nums.length <= 2 * 10^4; 0 <= indexDiff <= 10^4; 0 <= valueDiff <= 10^9.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Maintain a sliding window of at most indexDiff previous values.",
+        "Use buckets or an ordered set to check nearby values efficiently."
+      ],
+      "leetcode_number": 220,
+      "leetcode_url": "https://leetcode.com/problems/contains-duplicate-iii/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-21",
+      "type": "coding",
+      "title": "Reconstruct Itinerary",
+      "difficulty": "Hard",
+      "topic": "Graphs / Eulerian Path",
+      "statement": "You are given airline tickets represented as directed edges. Reconstruct the itinerary in lexical order starting from JFK, using every ticket exactly once.",
+      "examples": [
+        {
+          "input": "{\"tickets\":[[\"MUC\",\"LHR\"],[\"JFK\",\"MUC\"],[\"SFO\",\"SJC\"],[\"LHR\",\"SFO\"]]}",
+          "output": "[\"JFK\",\"MUC\",\"LHR\",\"SFO\",\"SJC\"]"
+        }
+      ],
+      "constraints": "1 <= tickets.length <= 300; each airport code has length 3.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "This is an Eulerian path problem.",
+        "Use Hierholzer's algorithm, choosing outgoing destinations in lexical order."
+      ],
+      "leetcode_number": 332,
+      "leetcode_url": "https://leetcode.com/problems/reconstruct-itinerary/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-22",
+      "type": "coding",
+      "title": "First Missing Positive",
+      "difficulty": "Hard",
+      "topic": "Array / Index Placement",
+      "statement": "Given an unsorted integer array nums, return the smallest missing positive integer. Your algorithm must run in O(n) time and use O(1) auxiliary space.",
+      "examples": [
+        {
+          "input": "{\"nums\":[3,4,-1,1]}",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5; -2^31 <= nums[i] <= 2^31 - 1.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Place each value x in position x - 1 when x is in the range [1,n].",
+        "Scan for the first index whose value is not index + 1."
+      ],
+      "leetcode_number": 41,
+      "leetcode_url": "https://leetcode.com/problems/first-missing-positive/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-23",
+      "type": "coding",
+      "title": "LFU Cache",
+      "difficulty": "Hard",
+      "topic": "Hash Table / Frequency Lists",
+      "statement": "Design and implement an LFU cache. When capacity is reached, evict the least frequently used key; break ties by least recently used.",
+      "examples": [
+        {
+          "input": "{\"capacity\":2,\"operations\":[\"put\",\"put\",\"get\",\"put\",\"get\",\"get\"],\"arguments\":[[1,1],[2,2],[1],[3,3],[2],[3]]}",
+          "output": "[null,null,1,null,-1,3]"
+        }
+      ],
+      "constraints": "1 <= capacity <= 10^4; get and put should run in O(1) average time.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Track key-to-node mappings and frequency-to-linked-list mappings.",
+        "Maintain the minimum frequency and update recency within each frequency list."
+      ],
+      "leetcode_number": 460,
+      "leetcode_url": "https://leetcode.com/problems/lfu-cache/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-24",
+      "type": "coding",
+      "title": "Design Search Autocomplete System",
+      "difficulty": "Hard",
+      "topic": "Trie / Design",
+      "statement": "Design an autocomplete system that returns the top three historical sentences matching the current input prefix. Rank by frequency, breaking ties lexicographically.",
+      "examples": [
+        {
+          "input": "{\"sentences\":[\"i love you\",\"island\",\"ironman\",\"i love leetcode\"],\"times\":[5,3,2,2],\"inputs\":[\"i\",\" \",\"a\",\"#\"]}",
+          "output": "The system returns the top three matching sentences after each character is entered."
+        }
+      ],
+      "constraints": "1 <= sentences.length <= 100; each sentence contains lowercase letters and spaces; input includes lowercase letters, spaces and '#'.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use a trie whose nodes store or can retrieve matching sentence candidates.",
+        "Update sentence frequencies when the '#' terminator is entered."
+      ],
+      "leetcode_number": 642,
+      "leetcode_url": "https://leetcode.com/problems/design-search-autocomplete-system/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "netflix-code-25",
+      "type": "coding",
+      "title": "Find Median from Data Stream",
+      "difficulty": "Hard",
+      "topic": "Two Heaps / Design",
+      "statement": "Design a data structure that supports adding integers from a data stream and finding the median of all elements seen so far.",
+      "examples": [
+        {
+          "input": "{\"operations\":[\"addNum\",\"addNum\",\"findMedian\",\"addNum\",\"findMedian\"],\"arguments\":[[1],[2],[],[3],[]]}",
+          "output": "[null,null,1.5,null,2.0]"
+        }
+      ],
+      "constraints": "At most 5 * 10^4 calls will be made; -10^5 <= num <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Maintain a max-heap for the lower half and a min-heap for the upper half.",
+        "Keep heap sizes balanced so their tops determine the median."
+      ],
+      "leetcode_number": 295,
+      "leetcode_url": "https://leetcode.com/problems/find-median-from-data-stream/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "supplementary_practice"
     }
   ]
 }

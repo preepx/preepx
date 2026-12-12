@@ -16,8 +16,14 @@ const deleteMcqResult = catchAsync(async (req, res) => {
   res.json({ message: "Exam deleted" });
 });
 
+const submitMcqResult = catchAsync(async (req, res) => {
+  const data = await mcqService.submitMcqResult(req.user, req.body);
+  res.status(201).json(data);
+});
+
 module.exports = {
   getAllMcqResults,
   getMcqResultById,
   deleteMcqResult,
+  submitMcqResult,
 };

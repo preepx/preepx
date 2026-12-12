@@ -755,577 +755,677 @@
     {
       "id": "walmart-code-1",
       "type": "coding",
-      "title": "Two Sum",
+      "title": "Course Schedule II",
       "difficulty": "Easy",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Given an integer array and a target, return the indices of two distinct elements that sum to the target.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 210,
+      "leetcode_url": "https://leetcode.com/problems/course-schedule-ii/",
+      "topic": "Graph / Topological Sort",
+      "statement": "Given numCourses and prerequisite pairs, return an ordering of courses that allows you to finish all courses. If it is impossible, return an empty array.",
       "examples": [
         {
-          "input": "{\"nums\":[2,7,11,15],\"target\":9}",
+          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
           "output": "[0,1]"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^5; exactly one solution.",
+      "constraints": "1 <= numCourses <= 2000; 0 <= prerequisites.length <= numCourses * (numCourses - 1); prerequisites[i] has two distinct values.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-2",
       "type": "coding",
-      "title": "Valid Parentheses",
+      "title": "Delete and Earn",
       "difficulty": "Easy",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether a string of brackets is balanced and correctly nested.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 740,
+      "leetcode_url": "https://leetcode.com/problems/delete-and-earn/",
+      "topic": "Dynamic Programming",
+      "statement": "Given an integer array nums, earn points by choosing a value x and deleting every occurrence of x-1 and x+1. Return the maximum points you can earn.",
       "examples": [
         {
-          "input": "{\"s\":\"{[()]}\"}",
-          "output": "true"
+          "input": "{\"nums\":[3,4,2]}",
+          "output": "6"
         }
       ],
-      "constraints": "0 <= s.length <= 10^5.",
+      "constraints": "1 <= nums.length <= 2 * 10^4; 1 <= nums[i] <= 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-3",
       "type": "coding",
-      "title": "Reverse Linked List",
+      "title": "Advantage Shuffle",
       "difficulty": "Easy",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Reverse a singly linked list and return its new head.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 870,
+      "leetcode_url": "https://leetcode.com/problems/advantage-shuffle/",
+      "topic": "Greedy / Sorting",
+      "statement": "Given two integer arrays nums1 and nums2 of equal length, rearrange nums1 to maximize the number of indices i where nums1[i] > nums2[i]. Return any arrangement that achieves the maximum.",
       "examples": [
         {
-          "input": "{\"head\":[1,2,3,4]}",
-          "output": "[4,3,2,1]"
+          "input": "{\"nums1\":[2,7,11,15],\"nums2\":[1,10,4,11]}",
+          "output": "[2,11,7,15]"
         }
       ],
-      "constraints": "0 <= nodes <= 10^5.",
+      "constraints": "1 <= nums1.length == nums2.length <= 10^5; 0 <= nums1[i], nums2[i] <= 10^9.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-4",
       "type": "coding",
+      "title": "Group Anagrams",
+      "difficulty": "Easy",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 49,
+      "leetcode_url": "https://leetcode.com/problems/group-anagrams/",
+      "topic": "Hash Map / String",
+      "statement": "Given an array of strings strs, group the anagrams together. You may return the groups in any order.",
+      "examples": [
+        {
+          "input": "{\"strs\":[\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]}",
+          "output": "[[\"bat\"],[\"nat\",\"tan\"],[\"ate\",\"eat\",\"tea\"]]"
+        }
+      ],
+      "constraints": "1 <= strs.length <= 10^4; 0 <= strs[i].length <= 100; strs[i] consists of lowercase English letters.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
+    },
+    {
+      "id": "walmart-code-5",
+      "type": "coding",
+      "title": "Number of Islands",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 200,
+      "leetcode_url": "https://leetcode.com/problems/number-of-islands/",
+      "topic": "Graph / DFS / BFS",
+      "statement": "Given an m x n grid of 1s (land) and 0s (water), count the number of islands. Islands are connected horizontally or vertically.",
+      "examples": [
+        {
+          "input": "{\"grid\":[[\"1\",\"1\",\"0\"],[\"1\",\"0\",\"0\"],[\"0\",\"0\",\"1\"]]}",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= m, n <= 300; grid[i][j] is \"0\" or \"1\".",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
+    },
+    {
+      "id": "walmart-code-6",
+      "type": "coding",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 56,
+      "leetcode_url": "https://leetcode.com/problems/merge-intervals/",
+      "topic": "Sorting / Intervals",
+      "statement": "Given an array of intervals, merge all overlapping intervals and return an array of the non-overlapping intervals that cover all the input intervals.",
+      "examples": [
+        {
+          "input": "{\"intervals\":[[1,3],[2,6],[8,10],[15,18]]}",
+          "output": "[[1,6],[8,10],[15,18]]"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^4; intervals[i].length == 2; 0 <= start <= end <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
+    },
+    {
+      "id": "walmart-code-7",
+      "type": "coding",
       "title": "Longest Substring Without Repeating Characters",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the length of the longest substring without repeated characters.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 3,
+      "leetcode_url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "topic": "Sliding Window / Hash Map",
+      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
       "examples": [
         {
           "input": "{\"s\":\"abcabcbb\"}",
           "output": "3"
         }
       ],
-      "constraints": "0 <= s.length <= 10^5.",
+      "constraints": "0 <= s.length <= 5 * 10^4; s consists of English letters, digits, symbols, and spaces.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
-    },
-    {
-      "id": "walmart-code-5",
-      "type": "coding",
-      "title": "Merge Intervals",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Merge all overlapping intervals.",
-      "examples": [
-        {
-          "input": "{\"intervals\":[[1,3],[2,6],[8,10]]}",
-          "output": "[[1,6],[8,10]]"
-        }
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
       ],
-      "constraints": "1 <= intervals.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
-    },
-    {
-      "id": "walmart-code-6",
-      "type": "coding",
-      "title": "Maximum Subarray",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Find the maximum sum of a contiguous subarray.",
-      "examples": [
-        {
-          "input": "{\"nums\":[-2,1,-3,4,-1,2,1,-5,4]}",
-          "output": "6"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
-    },
-    {
-      "id": "walmart-code-7",
-      "type": "coding",
-      "title": "Product of Array Except Self",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the product of all elements except the current one without division.",
-      "examples": [
-        {
-          "input": "{\"nums\":[1,2,3,4]}",
-          "output": "[24,12,8,6]"
-        }
-      ],
-      "constraints": "2 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-8",
       "type": "coding",
-      "title": "Number of Islands",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Count connected components of land in a binary grid using four-directional adjacency.",
-      "examples": [
-        {
-          "input": "{\"grid\":[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]}",
-          "output": "3"
-        }
-      ],
-      "constraints": "1 <= rows, columns <= 300.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
-    },
-    {
-      "id": "walmart-code-9",
-      "type": "coding",
-      "title": "Course Schedule",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether all courses can be completed given prerequisite pairs.",
-      "examples": [
-        {
-          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
-          "output": "true"
-        }
-      ],
-      "constraints": "1 <= numCourses <= 2 * 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
-    },
-    {
-      "id": "walmart-code-10",
-      "type": "coding",
       "title": "Top K Frequent Elements",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the k most frequent values in an integer array.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 347,
+      "leetcode_url": "https://leetcode.com/problems/top-k-frequent-elements/",
+      "topic": "Hash Map / Heap",
+      "statement": "Given an integer array nums and an integer k, return the k most frequent elements. The answer may be returned in any order.",
       "examples": [
         {
           "input": "{\"nums\":[1,1,1,2,2,3],\"k\":2}",
           "output": "[1,2]"
         }
       ],
-      "constraints": "1 <= nums.length <= 10^5.",
+      "constraints": "1 <= nums.length <= 10^5; k is in the range [1, number of unique elements]; answer is unique.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
+    },
+    {
+      "id": "walmart-code-9",
+      "type": "coding",
+      "title": "3Sum",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 15,
+      "leetcode_url": "https://leetcode.com/problems/3sum/",
+      "topic": "Two Pointers / Sorting",
+      "statement": "Given an integer array nums, return all unique triplets [nums[i], nums[j], nums[k]] such that the three values sum to zero.",
+      "examples": [
+        {
+          "input": "{\"nums\":[-1,0,1,2,-1,-4]}",
+          "output": "[[-1,-1,2],[-1,0,1]]"
+        }
+      ],
+      "constraints": "3 <= nums.length <= 3000; -10^5 <= nums[i] <= 10^5; no duplicate triplets.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
+    },
+    {
+      "id": "walmart-code-10",
+      "type": "coding",
+      "title": "Container With Most Water",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 11,
+      "leetcode_url": "https://leetcode.com/problems/container-with-most-water/",
+      "topic": "Two Pointers",
+      "statement": "Given an array height where each value represents a vertical line, choose two lines that together with the x-axis form a container holding the most water. Return the maximum area.",
+      "examples": [
+        {
+          "input": "{\"height\":[1,8,6,2,5,4,8,3,7]}",
+          "output": "49"
+        }
+      ],
+      "constraints": "n == height.length; 2 <= n <= 10^5; 0 <= height[i] <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-11",
       "type": "coding",
-      "title": "LRU Cache",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Design get and put operations with O(1) average time complexity.",
+      "title": "Sort Colors",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 75,
+      "leetcode_url": "https://leetcode.com/problems/sort-colors/",
+      "topic": "Two Pointers / Sorting",
+      "statement": "Given an array nums containing only 0, 1, and 2, sort it in-place so that equal colors are adjacent in the order 0, 1, 2.",
       "examples": [
         {
-          "input": "{\"capacity\":2,\"ops\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2]]}",
-          "output": "[null,null,1,null,-1]"
+          "input": "{\"nums\":[2,0,2,1,1,0]}",
+          "output": "[0,0,1,1,2,2]"
         }
       ],
-      "constraints": "1 <= capacity <= 10^5.",
+      "constraints": "n == nums.length; 1 <= n <= 300; nums[i] is 0, 1, or 2. Do not use the library sort function.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-12",
       "type": "coding",
-      "title": "Coin Change",
+      "title": "Permutation in String",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the minimum number of coins needed to make an amount, or -1 if impossible.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 567,
+      "leetcode_url": "https://leetcode.com/problems/permutation-in-string/",
+      "topic": "Sliding Window / String",
+      "statement": "Given strings s1 and s2, return true if s2 contains a permutation of s1 as a substring, otherwise return false.",
       "examples": [
         {
-          "input": "{\"coins\":[1,2,5],\"amount\":11}",
-          "output": "3"
+          "input": "{\"s1\":\"ab\",\"s2\":\"eidbaooo\"}",
+          "output": "true"
         }
       ],
-      "constraints": "0 <= amount <= 10^4.",
+      "constraints": "1 <= s1.length, s2.length <= 10^4; strings contain lowercase English letters.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-13",
       "type": "coding",
-      "title": "Binary Tree Level Order Traversal",
+      "title": "Zigzag Conversion",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return tree values grouped by depth.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 6,
+      "leetcode_url": "https://leetcode.com/problems/zigzag-conversion/",
+      "topic": "String",
+      "statement": "Write the string s in a zigzag pattern on numRows and then read it row by row. Return the converted string.",
       "examples": [
         {
-          "input": "{\"root\":[3,9,20,null,null,15,7]}",
-          "output": "[[3],[9,20],[15,7]]"
+          "input": "{\"s\":\"PAYPALISHIRING\",\"numRows\":3}",
+          "output": "\"PAHNAPLSIIGYIR\""
         }
       ],
-      "constraints": "0 <= nodes <= 10^4.",
+      "constraints": "1 <= s.length <= 1000; 1 <= numRows <= 1000; s contains English letters, commas, and periods.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-14",
       "type": "coding",
-      "title": "Search in Rotated Sorted Array",
+      "title": "Course Schedule",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Find a target in a rotated sorted array of distinct integers.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 207,
+      "leetcode_url": "https://leetcode.com/problems/course-schedule/",
+      "topic": "Graph / Topological Sort",
+      "statement": "There are numCourses courses and prerequisite pairs. Return true if it is possible to finish all courses, otherwise return false.",
       "examples": [
         {
-          "input": "{\"nums\":[4,5,6,7,0,1,2],\"target\":0}",
-          "output": "4"
+          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0],[0,1]]}",
+          "output": "false"
         }
       ],
-      "constraints": "1 <= nums.length <= 10^5.",
+      "constraints": "1 <= numCourses <= 2000; 0 <= prerequisites.length <= 5000; prerequisites[i] contains two distinct course IDs.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-15",
       "type": "coding",
-      "title": "Kth Largest Element",
+      "title": "Kth Largest Element in an Array",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the kth largest element in an unsorted array.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 215,
+      "leetcode_url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+      "topic": "Heap / Quickselect",
+      "statement": "Given an integer array nums and an integer k, return the kth largest element in the array, counting duplicates in sorted order.",
       "examples": [
         {
           "input": "{\"nums\":[3,2,1,5,6,4],\"k\":2}",
           "output": "5"
         }
       ],
-      "constraints": "1 <= k <= nums.length <= 10^5.",
+      "constraints": "1 <= k <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-16",
       "type": "coding",
-      "title": "Minimum Window Substring",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Find the smallest substring containing all characters of t with multiplicity.",
+      "title": "Subarray Sum Equals K",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 560,
+      "leetcode_url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+      "topic": "Prefix Sum / Hash Map",
+      "statement": "Given an array of integers nums and an integer k, return the total number of continuous subarrays whose sum equals k.",
       "examples": [
         {
-          "input": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
-          "output": "\"BANC\""
+          "input": "{\"nums\":[1,1,1],\"k\":2}",
+          "output": "2"
         }
       ],
-      "constraints": "1 <= s.length, t.length <= 10^5.",
+      "constraints": "1 <= nums.length <= 2 * 10^4; -1000 <= nums[i] <= 1000; -10^7 <= k <= 10^7.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-17",
       "type": "coding",
-      "title": "Word Break",
+      "title": "Find the Duplicate Number",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether a string can be segmented into dictionary words.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 287,
+      "leetcode_url": "https://leetcode.com/problems/find-the-duplicate-number/",
+      "topic": "Binary Search / Floyd Cycle Detection",
+      "statement": "Given an array nums containing n + 1 integers where each integer is in the range [1,n], return the repeated number. Do not modify nums and use constant extra space.",
       "examples": [
         {
-          "input": "{\"s\":\"leetcode\",\"wordDict\":[\"leet\",\"code\"]}",
-          "output": "true"
+          "input": "{\"nums\":[1,3,4,2,2]}",
+          "output": "2"
         }
       ],
-      "constraints": "1 <= s.length <= 300.",
+      "constraints": "1 <= n <= 10^5; nums.length == n + 1; 1 <= nums[i] <= n; exactly one repeated value, possibly more than once.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-18",
       "type": "coding",
-      "title": "Find Median from Data Stream",
+      "title": "Subarray Product Less Than K",
       "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Design a structure supporting insertion and median retrieval.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 713,
+      "leetcode_url": "https://leetcode.com/problems/subarray-product-less-than-k/",
+      "topic": "Sliding Window",
+      "statement": "Given an array of positive integers nums and an integer k, return the number of contiguous subarrays whose product is strictly less than k.",
       "examples": [
         {
-          "input": "{\"ops\":[[\"add\",1],[\"add\",2],[\"median\"],[\"add\",3],[\"median\"]]}",
-          "output": "[null,null,1.5,null,2]"
+          "input": "{\"nums\":[10,5,2,6],\"k\":100}",
+          "output": "8"
         }
       ],
-      "constraints": "At most 10^5 operations.",
+      "constraints": "1 <= nums.length <= 3 * 10^4; 1 <= nums[i] <= 1000; 0 <= k <= 10^6.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-19",
       "type": "coding",
-      "title": "Dijkstra Shortest Path",
+      "title": "Coin Change",
       "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Find shortest distances from a source in a directed graph with non-negative edge weights.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 322,
+      "leetcode_url": "https://leetcode.com/problems/coin-change/",
+      "topic": "Dynamic Programming",
+      "statement": "Given coin denominations and an amount, return the fewest number of coins needed to make that amount. Return -1 if it cannot be made.",
       "examples": [
         {
-          "input": "{\"n\":4,\"edges\":[[0,1,2],[0,2,5],[1,2,1],[2,3,2]],\"source\":0}",
-          "output": "[0,2,3,5]"
+          "input": "{\"coins\":[1,2,5],\"amount\":11}",
+          "output": "3"
         }
       ],
-      "constraints": "1 <= n <= 10^5.",
+      "constraints": "1 <= coins.length <= 12; 1 <= coins[i] <= 2^31 - 1; 0 <= amount <= 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-20",
       "type": "coding",
-      "title": "Deduplicate Order Events",
+      "title": "House Robber II",
       "difficulty": "Hard",
-      "topic": "Retail / E-commerce / Backend",
-      "statement": "Given order event IDs, return only the first occurrence of each ID while preserving order.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 213,
+      "leetcode_url": "https://leetcode.com/problems/house-robber-ii/",
+      "topic": "Dynamic Programming",
+      "statement": "Houses are arranged in a circle, so the first and last houses are adjacent. Given the amount of money in each house, return the maximum amount that can be robbed without robbing adjacent houses.",
       "examples": [
         {
-          "input": "{\"ids\":[\"o1\",\"o2\",\"o1\",\"o3\",\"o2\"]}",
-          "output": "[\"o1\",\"o2\",\"o3\"]"
+          "input": "{\"nums\":[2,3,2]}",
+          "output": "3"
         }
       ],
-      "constraints": "0 <= ids.length <= 10^5.",
+      "constraints": "1 <= nums.length <= 100; 0 <= nums[i] <= 1000.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-21",
       "type": "coding",
-      "title": "Idempotent Order Creation",
+      "title": "Search in Rotated Sorted Array",
       "difficulty": "Hard",
-      "topic": "Retail / E-commerce / Backend",
-      "statement": "Given requests with an idempotency key and order payload, return the original result for identical retries and flag conflicting key reuse.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 33,
+      "leetcode_url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+      "topic": "Binary Search",
+      "statement": "An ascending array of distinct values has been rotated at an unknown pivot. Given nums and target, return the target index, or -1 if it is absent. Run in O(log n) time.",
       "examples": [
         {
-          "input": "{\"requests\":[[\"k1\",\"cart-A\"],[\"k1\",\"cart-A\"],[\"k1\",\"cart-B\"]]}",
-          "output": "[\"created\",\"replayed\",\"conflict\"]"
+          "input": "{\"nums\":[4,5,6,7,0,1,2],\"target\":0}",
+          "output": "4"
         }
       ],
-      "constraints": "At most 10^5 requests; keys and payloads are strings.",
+      "constraints": "1 <= nums.length <= 5000; all values are distinct; -10^4 <= nums[i], target <= 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-22",
       "type": "coding",
-      "title": "Reconcile Store Inventory",
+      "title": "Sliding Window Maximum",
       "difficulty": "Hard",
-      "topic": "Retail / E-commerce / Backend",
-      "statement": "Compare recorded and counted stock by SKU and return each SKU's variance.",
+      "leetcode_difficulty": "Hard",
+      "leetcode_number": 239,
+      "leetcode_url": "https://leetcode.com/problems/sliding-window-maximum/",
+      "topic": "Monotonic Queue / Sliding Window",
+      "statement": "Given an integer array nums and a window size k, return the maximum value in each contiguous window of size k as the window moves from left to right.",
       "examples": [
         {
-          "input": "{\"recorded\":{\"A\":10,\"B\":8},\"counted\":{\"A\":9,\"B\":10}}",
-          "output": "{\"A\":-1,\"B\":2}"
+          "input": "{\"nums\":[1,3,-1,-3,5,3,6,7],\"k\":3}",
+          "output": "[3,3,5,5,6,7]"
         }
       ],
-      "constraints": "SKU keys are unique; quantities are non-negative integers.",
+      "constraints": "1 <= nums.length <= 10^5; 1 <= k <= nums.length; -10^4 <= nums[i] <= 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-23",
       "type": "coding",
-      "title": "Top Selling Products",
+      "title": "Trapping Rain Water",
       "difficulty": "Hard",
-      "topic": "Retail / E-commerce / Backend",
-      "statement": "Given product IDs from completed orders, return the k most frequently ordered products, breaking ties by product ID ascending.",
+      "leetcode_difficulty": "Hard",
+      "leetcode_number": 42,
+      "leetcode_url": "https://leetcode.com/problems/trapping-rain-water/",
+      "topic": "Two Pointers / Stack",
+      "statement": "Given n non-negative bar heights representing an elevation map, compute how much rainwater can be trapped after raining.",
       "examples": [
         {
-          "input": "{\"products\":[\"p2\",\"p1\",\"p2\",\"p3\",\"p1\",\"p2\"],\"k\":2}",
-          "output": "[\"p2\",\"p1\"]"
+          "input": "{\"height\":[0,1,0,2,1,0,1,3,2,1,2,1]}",
+          "output": "6"
         }
       ],
-      "constraints": "1 <= products.length <= 10^5.",
+      "constraints": "n == height.length; 1 <= n <= 2 * 10^4; 0 <= height[i] <= 10^5.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-24",
       "type": "coding",
-      "title": "Delivery Slot Capacity",
+      "title": "LFU Cache",
       "difficulty": "Hard",
-      "topic": "Retail / E-commerce / Backend",
-      "statement": "For each requested delivery slot, accept the request only if its accepted count remains below capacity.",
+      "leetcode_difficulty": "Hard",
+      "leetcode_number": 460,
+      "leetcode_url": "https://leetcode.com/problems/lfu-cache/",
+      "topic": "Design / Hash Map / Doubly Linked List",
+      "statement": "Design a data structure for a Least Frequently Used cache. Implement get and put in O(1) average time. When capacity is full, evict the least frequently used key; break frequency ties by least-recently-used.",
       "examples": [
         {
-          "input": "{\"slots\":[\"10AM\",\"10AM\",\"11AM\",\"10AM\"],\"capacity\":{\"10AM\":2,\"11AM\":1}}",
-          "output": "[true,true,true,false]"
+          "input": "{\"capacity\":2,\"operations\":[\"put\",\"put\",\"get\",\"put\",\"get\",\"get\"],\"values\":[[1,1],[2,2],[1],[3,3],[2],[3]]}",
+          "output": "[null,null,1,null,-1,3]"
         }
       ],
-      "constraints": "At most 10^5 requests; capacity values are non-negative integers.",
+      "constraints": "0 <= capacity <= 10^4; 0 <= key <= 10^5; 0 <= value <= 10^9; at most 2 * 10^5 calls to get and put.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-code-25",
       "type": "coding",
-      "title": "Calculate Basket Total",
+      "title": "Max Stack",
       "difficulty": "Hard",
-      "topic": "Retail / E-commerce / Backend",
-      "statement": "Calculate a basket's subtotal after item quantities and unit prices, then apply a percentage discount and return the rounded minor-unit total.",
+      "leetcode_difficulty": "Hard",
+      "leetcode_number": 716,
+      "leetcode_url": "https://leetcode.com/problems/max-stack/",
+      "topic": "Stack / Ordered Data Structure / Design",
+      "statement": "Design a stack that supports push, pop, top, peekMax, and popMax. peekMax returns the maximum value; popMax removes the most recently pushed occurrence of the maximum value.",
       "examples": [
         {
-          "input": "{\"items\":[[100,2],[250,1]],\"discountPercent\":10}",
-          "output": "405"
+          "input": "{\"operations\":[\"push\",\"push\",\"push\",\"top\",\"popMax\",\"top\",\"peekMax\"],\"values\":[[5],[1],[5],[],[],[],[]]}",
+          "output": "[null,null,null,5,5,1,5]"
         }
       ],
-      "constraints": "Prices are integer minor units; quantities are non-negative; discount is 0 to 100.",
+      "constraints": "Methods are called at most 10^4 times; -10^7 <= x <= 10^7; at least one element exists for pop, top, peekMax, and popMax.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and expected input/output formats before coding.",
-        "Explain time and space complexity and test failure scenarios."
-      ]
+        "Identify the core pattern and explain why it applies to this problem.",
+        "Discuss time and space complexity, then test edge cases and boundary inputs."
+      ],
+      "source_note": "Walmart-tagged/company-reported or candidate-shared problem; exact question occurrence is not officially verified by Walmart."
     },
     {
       "id": "walmart-th-1",

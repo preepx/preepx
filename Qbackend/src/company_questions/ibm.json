@@ -755,551 +755,651 @@
     {
       "id": "ibm-code-1",
       "type": "coding",
-      "title": "Two Sum",
-      "difficulty": "Easy",
-      "topic": "Arrays",
-      "statement": "Given an integer array nums and target, return indices of two distinct elements whose sum is target.",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 56,
+      "leetcode_url": "https://leetcode.com/problems/merge-intervals/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Intervals",
+      "statement": "Given an array of intervals where intervals[i] = [start, end], merge all overlapping intervals and return an array of the non-overlapping intervals that cover all the intervals in the input.",
       "examples": [
         {
-          "input": "nums = [2,7,11,15], target = 9",
-          "output": "[0,1]"
+          "input": "intervals = [[1,3],[2,6],[8,10],[15,18]]",
+          "output": "[[1,6],[8,10],[15,18]]"
         }
       ],
-      "constraints": "Each input element appears once; exactly one solution exists.",
+      "constraints": "1 <= intervals.length <= 10^4; intervals[i].length == 2; 0 <= start <= end <= 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a hash map from value to index."
+        "Sort intervals by start time, then merge each interval into the last output interval when they overlap."
       ]
     },
     {
       "id": "ibm-code-2",
       "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
-      "difficulty": "Medium",
+      "title": "Integer to Roman",
+      "difficulty": "Easy",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 12,
+      "leetcode_url": "https://leetcode.com/problems/integer-to-roman/",
+      "source_type": "ibm_company_tagged_community_dataset",
       "topic": "Strings",
-      "statement": "Return the length of the longest substring containing no repeated characters.",
+      "statement": "Given an integer, convert it to a Roman numeral.",
+      "examples": [
+        {
+          "input": "num = 1994",
+          "output": "\"MCMXCIV\""
+        }
+      ],
+      "constraints": "1 <= num <= 3999.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Greedily consume values in descending order, including subtractive pairs such as IV, IX, XL, XC, CD and CM."
+      ]
+    },
+    {
+      "id": "ibm-code-3",
+      "type": "coding",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Easy",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 3,
+      "leetcode_url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Sliding Window",
+      "statement": "Given a string s, find the length of the longest substring without repeating characters.",
       "examples": [
         {
           "input": "s = \"abcabcbb\"",
           "output": "3"
         }
       ],
-      "constraints": "0 <= s.length <= 10^5.",
+      "constraints": "0 <= s.length <= 5 * 10^4; s consists of English letters, digits, symbols and spaces.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use a sliding window and last-seen indices."
-      ]
-    },
-    {
-      "id": "ibm-code-3",
-      "type": "coding",
-      "title": "Merge Intervals",
-      "difficulty": "Medium",
-      "topic": "Sorting",
-      "statement": "Merge all overlapping intervals and return the resulting disjoint intervals.",
-      "examples": [
-        {
-          "input": "intervals = [[1,3],[2,6],[8,10]]",
-          "output": "[[1,6],[8,10]]"
-        }
-      ],
-      "constraints": "1 <= intervals.length <= 10^4.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Sort by start time, then extend the current interval."
+        "Maintain a sliding window and the last-seen index of each character."
       ]
     },
     {
       "id": "ibm-code-4",
       "type": "coding",
-      "title": "Number of Islands",
+      "title": "Length of the Longest Alphabetical Continuous Substring",
       "difficulty": "Medium",
-      "topic": "Graphs",
-      "statement": "Given a grid of '1' land and '0' water, count connected islands using four-directional adjacency.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 2414,
+      "leetcode_url": "https://leetcode.com/problems/length-of-the-longest-alphabetical-continuous-substring/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Strings",
+      "statement": "Given a string s consisting of lowercase English letters, return the length of the longest substring in which every character is the next letter of the alphabet after the previous character.",
       "examples": [
         {
-          "input": "grid = [[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]",
-          "output": "3"
+          "input": "s = \"abacaba\"",
+          "output": "2"
         }
       ],
-      "constraints": "Grid dimensions are at most 300 by 300.",
+      "constraints": "1 <= s.length <= 10^5; s consists of lowercase English letters.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Start BFS/DFS from each unvisited land cell."
+        "Scan once and extend the current run when the current character is exactly one greater than the previous character."
       ]
     },
     {
       "id": "ibm-code-5",
       "type": "coding",
-      "title": "Course Schedule",
+      "title": "Subarray Sum Equals K",
       "difficulty": "Medium",
-      "topic": "Graphs",
-      "statement": "Given numCourses and prerequisite pairs, determine whether all courses can be completed.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 560,
+      "leetcode_url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Prefix Sum",
+      "statement": "Given an array of integers nums and an integer k, return the total number of continuous subarrays whose sum equals k.",
       "examples": [
         {
-          "input": "numCourses = 2, prerequisites = [[1,0]]",
-          "output": "true"
+          "input": "nums = [1,1,1], k = 2",
+          "output": "2"
         }
       ],
-      "constraints": "1 <= numCourses <= 2000.",
+      "constraints": "1 <= nums.length <= 2 * 10^4; -1000 <= nums[i] <= 1000; -10^7 <= k <= 10^7.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Model prerequisites as a directed graph and detect a cycle."
+        "Use a running prefix sum and a frequency map of previously seen prefix sums."
       ]
     },
     {
       "id": "ibm-code-6",
       "type": "coding",
-      "title": "Course Schedule II",
+      "title": "Minimum Number of Flips to Make the Binary String Alternating",
       "difficulty": "Medium",
-      "topic": "Graphs",
-      "statement": "Return a valid ordering of courses satisfying all prerequisite pairs, or an empty array if impossible.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 1888,
+      "leetcode_url": "https://leetcode.com/problems/minimum-number-of-flips-to-make-the-binary-string-alternating/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Sliding Window",
+      "statement": "You are given a binary string s. You may rotate it any number of times and flip individual bits. Return the minimum number of flips needed to make the string alternating.",
       "examples": [
         {
-          "input": "numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]",
-          "output": "[0,1,2,3]"
+          "input": "s = \"111000\"",
+          "output": "2"
         }
       ],
-      "constraints": "A valid answer may be any topological ordering.",
+      "constraints": "1 <= s.length <= 10^5; s[i] is '0' or '1'.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Use Kahn's algorithm with indegrees."
+        "Consider both alternating target patterns over a window of length n in s+s to account for rotations."
       ]
     },
     {
       "id": "ibm-code-7",
       "type": "coding",
-      "title": "Meeting Rooms II",
+      "title": "Rotate Image",
       "difficulty": "Medium",
-      "topic": "Intervals",
-      "statement": "Given meeting start and end times, return the minimum number of rooms required.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 48,
+      "leetcode_url": "https://leetcode.com/problems/rotate-image/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Matrix",
+      "statement": "Given an n x n matrix representing an image, rotate the image 90 degrees clockwise in place.",
       "examples": [
         {
-          "input": "intervals = [[0,30],[5,10],[15,20]]",
-          "output": "2"
+          "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
+          "output": "[[7,4,1],[8,5,2],[9,6,3]]"
         }
       ],
-      "constraints": "Start time is strictly less than end time.",
+      "constraints": "n == matrix.length == matrix[i].length; 1 <= n <= 20; -1000 <= matrix[i][j] <= 1000.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Sort intervals and track active end times in a min-heap."
+        "Transpose the matrix, then reverse each row."
       ]
     },
     {
       "id": "ibm-code-8",
       "type": "coding",
-      "title": "Kth Largest Element in an Array",
-      "difficulty": "Medium",
-      "topic": "Heaps",
-      "statement": "Return the kth largest element in an unsorted array.",
-      "examples": [
-        {
-          "input": "nums = [3,2,1,5,6,4], k = 2",
-          "output": "5"
-        }
-      ],
-      "constraints": "1 <= k <= nums.length.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Maintain a min-heap of size k or use quickselect."
-      ]
-    },
-    {
-      "id": "ibm-code-9",
-      "type": "coding",
-      "title": "Top K Frequent Elements",
-      "difficulty": "Medium",
-      "topic": "Hash Maps",
-      "statement": "Return the k most frequent elements; output order may be arbitrary.",
-      "examples": [
-        {
-          "input": "nums = [1,1,1,2,2,3], k = 2",
-          "output": "[1,2]"
-        }
-      ],
-      "constraints": "k is valid and the answer is unique.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Count frequencies, then bucket or heap by frequency."
-      ]
-    },
-    {
-      "id": "ibm-code-10",
-      "type": "coding",
-      "title": "Word Break",
-      "difficulty": "Medium",
-      "topic": "Dynamic Programming",
-      "statement": "Determine whether a string can be segmented into dictionary words.",
-      "examples": [
-        {
-          "input": "s = \"leetcode\", wordDict = [\"leet\",\"code\"]",
-          "output": "true"
-        }
-      ],
-      "constraints": "Dictionary words may be reused.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Let dp[i] indicate whether the prefix ending at i is segmentable."
-      ]
-    },
-    {
-      "id": "ibm-code-11",
-      "type": "coding",
-      "title": "Longest Increasing Subsequence",
-      "difficulty": "Medium",
-      "topic": "Dynamic Programming",
-      "statement": "Return the length of the longest strictly increasing subsequence.",
-      "examples": [
-        {
-          "input": "nums = [10,9,2,5,3,7,101,18]",
-          "output": "4"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 2500.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Use patience sorting with binary search for O(n log n)."
-      ]
-    },
-    {
-      "id": "ibm-code-12",
-      "type": "coding",
-      "title": "Median from Data Stream",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "Implement a data structure supporting addNum and finding the median of all inserted numbers.",
-      "examples": [
-        {
-          "input": "addNum(1), addNum(2), findMedian(), addNum(3), findMedian()",
-          "output": "1.5, then 2.0"
-        }
-      ],
-      "constraints": "At least one number exists when median is queried.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Use a max-heap for the lower half and min-heap for the upper half."
-      ]
-    },
-    {
-      "id": "ibm-code-13",
-      "type": "coding",
-      "title": "Rotting Oranges",
-      "difficulty": "Medium",
-      "topic": "Graphs",
-      "statement": "In a grid, each minute rotten oranges infect adjacent fresh oranges; return minutes until no fresh orange remains, or -1.",
-      "examples": [
-        {
-          "input": "grid = [[2,1,1],[1,1,0],[0,1,1]]",
-          "output": "-1"
-        }
-      ],
-      "constraints": "Grid values are 0, 1 or 2.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Run multi-source BFS from all initially rotten cells."
-      ]
-    },
-    {
-      "id": "ibm-code-14",
-      "type": "coding",
-      "title": "Minimum Window Substring",
-      "difficulty": "Medium",
-      "topic": "Strings",
-      "statement": "Return the shortest substring of s containing every character of t with multiplicity, or empty string.",
-      "examples": [
-        {
-          "input": "s = \"ADOBECODEBANC\", t = \"ABC\"",
-          "output": "\"BANC\""
-        }
-      ],
-      "constraints": "s and t contain English letters.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Expand a sliding window and shrink it while all required counts are met."
-      ]
-    },
-    {
-      "id": "ibm-code-15",
-      "type": "coding",
-      "title": "Serialize and Deserialize Binary Tree",
-      "difficulty": "Hard",
-      "topic": "Trees",
-      "statement": "Design methods to serialize a binary tree to a string and reconstruct the same tree.",
-      "examples": [
-        {
-          "input": "root = [1,2,3,null,null,4,5]",
-          "output": "serialized form restores [1,2,3,null,null,4,5]"
-        }
-      ],
-      "constraints": "The tree may be empty; values are integers.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Use preorder traversal with explicit null markers."
-      ]
-    },
-    {
-      "id": "ibm-code-16",
-      "type": "coding",
-      "title": "Lowest Common Ancestor of a Binary Tree",
-      "difficulty": "Medium",
-      "topic": "Trees",
-      "statement": "Given a binary tree and two existing nodes, return their lowest common ancestor.",
-      "examples": [
-        {
-          "input": "root = [3,5,1,6,2,0,8], p = 5, q = 1",
-          "output": "3"
-        }
-      ],
-      "constraints": "All node values are unique; both nodes exist.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Recursively return a node when it is p or q; combine left and right results."
-      ]
-    },
-    {
-      "id": "ibm-code-17",
-      "type": "coding",
-      "title": "Word Ladder",
-      "difficulty": "Medium",
-      "topic": "Graphs",
-      "statement": "Find the length of the shortest transformation sequence from beginWord to endWord, changing one letter at a time using dictionary words.",
-      "examples": [
-        {
-          "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]",
-          "output": "5"
-        }
-      ],
-      "constraints": "All words have equal length.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Use BFS over implicit one-character neighbors."
-      ]
-    },
-    {
-      "id": "ibm-code-18",
-      "type": "coding",
-      "title": "Accounts Merge",
-      "difficulty": "Medium",
-      "topic": "Graphs",
-      "statement": "Merge accounts sharing at least one email and return each merged account with sorted emails.",
-      "examples": [
-        {
-          "input": "accounts = [[\"John\",\"a@mail.com\",\"b@mail.com\"],[\"John\",\"b@mail.com\",\"c@mail.com\"]]",
-          "output": "[[\"John\",\"a@mail.com\",\"b@mail.com\",\"c@mail.com\"]]"
-        }
-      ],
-      "constraints": "An email belongs to at most one person.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Use union-find or graph connected components."
-      ]
-    },
-    {
-      "id": "ibm-code-19",
-      "type": "coding",
-      "title": "Trapping Rain Water",
-      "difficulty": "Hard",
-      "topic": "Arrays",
-      "statement": "Given non-negative bar heights, compute how much water can be trapped after raining.",
-      "examples": [
-        {
-          "input": "height = [0,1,0,2,1,0,1,3,2,1,2,1]",
-          "output": "6"
-        }
-      ],
-      "constraints": "1 <= height.length <= 2 * 10^4.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Use two pointers with leftMax and rightMax."
-      ]
-    },
-    {
-      "id": "ibm-code-20",
-      "type": "coding",
-      "title": "Median of Two Sorted Arrays",
-      "difficulty": "Hard",
-      "topic": "Binary Search",
-      "statement": "Return the median of two sorted arrays in O(log(min(m,n))).",
-      "examples": [
-        {
-          "input": "nums1 = [1,3], nums2 = [2]",
-          "output": "2.0"
-        }
-      ],
-      "constraints": "At least one array is non-empty.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Binary-search a partition in the smaller array."
-      ]
-    },
-    {
-      "id": "ibm-code-21",
-      "type": "coding",
-      "title": "Find the Duplicate Number",
-      "difficulty": "Medium",
-      "topic": "Arrays",
-      "statement": "An array of n+1 integers contains values from 1 to n; return the duplicated value without modifying the array and using constant extra space.",
-      "examples": [
-        {
-          "input": "nums = [1,3,4,2,2]",
-          "output": "2"
-        }
-      ],
-      "constraints": "Only one distinct value is duplicated, possibly multiple times.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Interpret indices and values as a linked list and use Floyd's cycle detection."
-      ]
-    },
-    {
-      "id": "ibm-code-22",
-      "type": "coding",
-      "title": "Design an LRU Cache",
-      "difficulty": "Medium",
-      "topic": "Design",
-      "statement": "Implement get(key) and put(key,value) in O(1) average time with least-recently-used eviction at capacity.",
-      "examples": [
-        {
-          "input": "capacity=2; put(1,1); put(2,2); get(1); put(3,3); get(2)",
-          "output": "get(1)=1; get(2)=-1"
-        }
-      ],
-      "constraints": "Capacity is positive.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Combine a hash map with a doubly linked list."
-      ]
-    },
-    {
-      "id": "ibm-code-23",
-      "type": "coding",
-      "title": "Shortest Path in a Weighted Graph",
-      "difficulty": "Medium",
-      "topic": "Graphs",
-      "statement": "Given a directed weighted graph with non-negative weights, compute shortest distances from a source to every vertex.",
-      "examples": [
-        {
-          "input": "edges = [[0,1,4],[0,2,1],[2,1,2]], source = 0",
-          "output": "[0,3,1]"
-        }
-      ],
-      "constraints": "Vertices are numbered 0 through n-1; weights are non-negative.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Use Dijkstra with a min-priority queue."
-      ]
-    },
-    {
-      "id": "ibm-code-24",
-      "type": "coding",
       "title": "Longest Palindromic Substring",
       "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 5,
+      "leetcode_url": "https://leetcode.com/problems/longest-palindromic-substring/",
+      "source_type": "ibm_company_tagged_community_dataset",
       "topic": "Strings",
-      "statement": "Return any longest palindromic substring of the input string.",
+      "statement": "Given a string s, return the longest palindromic substring in s.",
       "examples": [
         {
           "input": "s = \"babad\"",
           "output": "\"bab\""
         }
       ],
-      "constraints": "1 <= s.length <= 1000.",
+      "constraints": "1 <= s.length <= 1000; s consists of digits and English letters.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Expand around each odd and even center."
+        "Expand around every possible odd and even palindrome center."
+      ]
+    },
+    {
+      "id": "ibm-code-9",
+      "type": "coding",
+      "title": "Kth Largest Element in an Array",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 215,
+      "leetcode_url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Heap",
+      "statement": "Given an integer array nums and an integer k, return the kth largest element in the array. The kth largest element is the kth element in sorted order, not the kth distinct element.",
+      "examples": [
+        {
+          "input": "nums = [3,2,1,5,6,4], k = 2",
+          "output": "5"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use a min-heap of size k or quickselect to find the kth largest value."
+      ]
+    },
+    {
+      "id": "ibm-code-10",
+      "type": "coding",
+      "title": "Meeting Rooms II",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 253,
+      "leetcode_url": "https://leetcode.com/problems/meeting-rooms-ii/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Intervals / Heap",
+      "statement": "Given an array of meeting time intervals, determine the minimum number of conference rooms required.",
+      "examples": [
+        {
+          "input": "intervals = [[0,30],[5,10],[15,20]]",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^4; 0 <= start < end <= 10^6.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Sort meetings by start time and use a min-heap of current meeting end times."
+      ]
+    },
+    {
+      "id": "ibm-code-11",
+      "type": "coding",
+      "title": "Container With Most Water",
+      "difficulty": "Easy",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 11,
+      "leetcode_url": "https://leetcode.com/problems/container-with-most-water/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Two Pointers",
+      "statement": "Given n non-negative integers representing vertical lines, choose two lines that together with the x-axis form a container holding the most water. Return the maximum amount of water.",
+      "examples": [
+        {
+          "input": "height = [1,8,6,2,5,4,8,3,7]",
+          "output": "49"
+        }
+      ],
+      "constraints": "n == height.length; 2 <= n <= 10^5; 0 <= height[i] <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Start with two pointers at the ends and move the pointer at the shorter line inward."
+      ]
+    },
+    {
+      "id": "ibm-code-12",
+      "type": "coding",
+      "title": "Boats to Save People",
+      "difficulty": "Easy",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 881,
+      "leetcode_url": "https://leetcode.com/problems/boats-to-save-people/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Greedy / Two Pointers",
+      "statement": "You are given an array people where people[i] is the weight of the ith person, and each boat can carry at most two people with a weight limit. Return the minimum number of boats to carry every person.",
+      "examples": [
+        {
+          "input": "people = [3,2,2,1], limit = 3",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= people.length <= 5 * 10^4; 1 <= people[i] <= limit <= 3 * 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Sort by weight and pair the lightest person with the heaviest whenever possible."
+      ]
+    },
+    {
+      "id": "ibm-code-13",
+      "type": "coding",
+      "title": "LRU Cache",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 146,
+      "leetcode_url": "https://leetcode.com/problems/lru-cache/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Design / Hash Map",
+      "statement": "Design a data structure that follows the least recently used (LRU) cache policy. Implement get and put in O(1) average time.",
+      "examples": [
+        {
+          "input": "capacity = 2; put(1,1); put(2,2); get(1); put(3,3); get(2)",
+          "output": "get(1) = 1; get(2) = -1"
+        }
+      ],
+      "constraints": "1 <= capacity <= 3000; 0 <= key <= 10^4; 0 <= value <= 10^5; at most 2 * 10^5 calls.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Combine a hash map with a doubly linked list to update recency and evict the least recently used entry in O(1)."
+      ]
+    },
+    {
+      "id": "ibm-code-14",
+      "type": "coding",
+      "title": "Non-overlapping Intervals",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 435,
+      "leetcode_url": "https://leetcode.com/problems/non-overlapping-intervals/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Greedy / Intervals",
+      "statement": "Given an array of intervals, return the minimum number of intervals you need to remove to make the rest non-overlapping.",
+      "examples": [
+        {
+          "input": "intervals = [[1,2],[2,3],[3,4],[1,3]]",
+          "output": "1"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^5; intervals[i].length == 2; -5 * 10^4 <= start < end <= 5 * 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Sort by ending time and greedily keep the interval that finishes earliest."
+      ]
+    },
+    {
+      "id": "ibm-code-15",
+      "type": "coding",
+      "title": "Add Two Numbers",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 2,
+      "leetcode_url": "https://leetcode.com/problems/add-two-numbers/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Linked Lists",
+      "statement": "You are given two non-empty linked lists representing two non-negative integers. The digits are stored in reverse order. Add the two numbers and return the sum as a linked list.",
+      "examples": [
+        {
+          "input": "l1 = [2,4,3], l2 = [5,6,4]",
+          "output": "[7,0,8]"
+        }
+      ],
+      "constraints": "The number of nodes in each list is in the range [1, 100]; 0 <= Node.val <= 9; the lists represent numbers without leading zeroes except zero itself.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Traverse both lists together, maintaining a carry and creating one result node per digit."
+      ]
+    },
+    {
+      "id": "ibm-code-16",
+      "type": "coding",
+      "title": "Edit Distance",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 72,
+      "leetcode_url": "https://leetcode.com/problems/edit-distance/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Dynamic Programming",
+      "statement": "Given two strings word1 and word2, return the minimum number of operations required to convert word1 into word2. The allowed operations are insert, delete and replace.",
+      "examples": [
+        {
+          "input": "word1 = \"horse\", word2 = \"ros\"",
+          "output": "3"
+        }
+      ],
+      "constraints": "0 <= word1.length, word2.length <= 500; strings consist of lowercase English letters.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Define dp[i][j] as the minimum edits to convert the first i characters of word1 into the first j characters of word2."
+      ]
+    },
+    {
+      "id": "ibm-code-17",
+      "type": "coding",
+      "title": "Sum of Absolute Differences in a Sorted Array",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 1685,
+      "leetcode_url": "https://leetcode.com/problems/sum-of-absolute-differences-in-a-sorted-array/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Prefix Sum",
+      "statement": "Given a sorted integer array nums, return an array result where result[i] is the sum of absolute differences between nums[i] and every other element.",
+      "examples": [
+        {
+          "input": "nums = [2,3,5]",
+          "output": "[4,3,5]"
+        }
+      ],
+      "constraints": "2 <= nums.length <= 10^5; 1 <= nums[i] <= nums[i+1] <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use prefix sums to calculate the contribution from elements on the left and right of each index."
+      ]
+    },
+    {
+      "id": "ibm-code-18",
+      "type": "coding",
+      "title": "Generate Parentheses",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 22,
+      "leetcode_url": "https://leetcode.com/problems/generate-parentheses/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Backtracking",
+      "statement": "Given n pairs of parentheses, write a function to generate all combinations of well-formed parentheses.",
+      "examples": [
+        {
+          "input": "n = 3",
+          "output": "[\"((()))\",\"(()())\",\"(())()\",\"()(())\",\"()()()\"]"
+        }
+      ],
+      "constraints": "1 <= n <= 8.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Backtrack while tracking the number of opening and closing parentheses; never add a closing parenthesis when it would make the prefix invalid."
+      ]
+    },
+    {
+      "id": "ibm-code-19",
+      "type": "coding",
+      "title": "Minimize XOR",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 2429,
+      "leetcode_url": "https://leetcode.com/problems/minimize-xor/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Bit Manipulation",
+      "statement": "Given two positive integers num1 and num2, find an integer x such that x has the same number of set bits as num2 and the value of x XOR num1 is minimized.",
+      "examples": [
+        {
+          "input": "num1 = 3, num2 = 5",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= num1, num2 <= 10^9.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Preserve the most significant set bits of num1 when possible, then add or remove set bits to match the required count."
+      ]
+    },
+    {
+      "id": "ibm-code-20",
+      "type": "coding",
+      "title": "Number of Substrings With Only 1s",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 1513,
+      "leetcode_url": "https://leetcode.com/problems/number-of-substrings-with-only-1s/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Strings / Math",
+      "statement": "Given a binary string s, return the number of non-empty substrings that contain only 1s. Return the answer modulo 10^9 + 7.",
+      "examples": [
+        {
+          "input": "s = \"0110111\"",
+          "output": "9"
+        }
+      ],
+      "constraints": "1 <= s.length <= 10^5; s[i] is '0' or '1'.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Count each consecutive run of ones; a run of length L contributes L * (L + 1) / 2 substrings."
+      ]
+    },
+    {
+      "id": "ibm-code-21",
+      "type": "coding",
+      "title": "Palindromic Substrings",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 647,
+      "leetcode_url": "https://leetcode.com/problems/palindromic-substrings/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Strings",
+      "statement": "Given a string s, return the number of palindromic substrings in it. A substring is a contiguous sequence of characters.",
+      "examples": [
+        {
+          "input": "s = \"aaa\"",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= s.length <= 1000; s consists of lowercase English letters.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Expand around every odd and even center and count each palindrome encountered."
+      ]
+    },
+    {
+      "id": "ibm-code-22",
+      "type": "coding",
+      "title": "Minimum Number of Increments on Subarrays to Form a Target Array",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Hard",
+      "leetcode_number": 1526,
+      "leetcode_url": "https://leetcode.com/problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Greedy",
+      "statement": "You are given an integer array target. In one operation, you can choose any subarray and increment every element in it by one. Return the minimum number of operations needed to form target from an array of zeros.",
+      "examples": [
+        {
+          "input": "target = [1,2,3,2,1]",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= target.length <= 10^5; 1 <= target[i] <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Count the first height plus every positive increase from the previous element."
+      ]
+    },
+    {
+      "id": "ibm-code-23",
+      "type": "coding",
+      "title": "Longest Valid Parentheses",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Hard",
+      "leetcode_number": 32,
+      "leetcode_url": "https://leetcode.com/problems/longest-valid-parentheses/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Dynamic Programming / Stack",
+      "statement": "Given a string containing only '(' and ')', return the length of the longest valid (well-formed) parentheses substring.",
+      "examples": [
+        {
+          "input": "s = \")()())\"",
+          "output": "4"
+        }
+      ],
+      "constraints": "0 <= s.length <= 3 * 10^4; s[i] is '(' or ')'.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use a stack of indices or dynamic programming to track the longest valid suffix ending at each position."
+      ]
+    },
+    {
+      "id": "ibm-code-24",
+      "type": "coding",
+      "title": "Meeting Rooms III",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Hard",
+      "leetcode_number": 2402,
+      "leetcode_url": "https://leetcode.com/problems/meeting-rooms-iii/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Heap / Simulation",
+      "statement": "You are given n rooms numbered from 0 to n-1 and a 2D integer array meetings. Each meeting has a start and end time. Assign meetings to rooms according to the problem rules and return the room that held the most meetings, breaking ties by smallest room number.",
+      "examples": [
+        {
+          "input": "n = 2, meetings = [[0,10],[1,5],[2,7],[3,4]]",
+          "output": "0"
+        }
+      ],
+      "constraints": "1 <= n <= 100; 1 <= meetings.length <= 10^5; meetings[i].length == 2; 0 <= start < end <= 5 * 10^5; all start times are unique.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Sort meetings by start time and maintain available rooms and occupied rooms using min-heaps."
       ]
     },
     {
       "id": "ibm-code-25",
       "type": "coding",
-      "title": "Implement Trie",
-      "difficulty": "Medium",
-      "topic": "Tries",
-      "statement": "Implement insert, search and startsWith for a trie of lowercase English words.",
+      "title": "Trapping Rain Water",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Hard",
+      "leetcode_number": 42,
+      "leetcode_url": "https://leetcode.com/problems/trapping-rain-water/",
+      "source_type": "ibm_company_tagged_community_dataset",
+      "topic": "Two Pointers",
+      "statement": "Given n non-negative integers representing an elevation map where each bar has width one, compute how much water it can trap after raining.",
       "examples": [
         {
-          "input": "insert(\"apple\"); search(\"apple\"); startsWith(\"app\")",
-          "output": "true; true"
+          "input": "height = [0,1,0,2,1,0,1,3,2,1,2,1]",
+          "output": "6"
         }
       ],
-      "constraints": "Words contain lowercase English letters.",
+      "constraints": "1 <= height.length <= 2 * 10^4; 0 <= height[i] <= 10^5.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Each node maps characters to child nodes and tracks terminal words."
+        "Use two pointers while maintaining the maximum height seen from each side."
       ]
     },
     {

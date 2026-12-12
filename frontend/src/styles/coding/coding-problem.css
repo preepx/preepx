@@ -78,7 +78,36 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
   margin-bottom: 24px;
+}
+
+.ce-problem-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ce-company-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid #475569;
+  background: rgba(99, 102, 241, 0.14);
+  color: #c7d2fe;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ce-company-badge-logo {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .ce-diff-badge {

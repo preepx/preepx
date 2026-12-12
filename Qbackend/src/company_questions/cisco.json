@@ -755,9 +755,124 @@
     {
       "id": "cisco-code-1",
       "type": "coding",
+      "title": "House Robber",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "leetcode_number": 198,
+      "leetcode_url": "https://leetcode.com/problems/house-robber/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given a row of houses with non-negative amounts, return the maximum amount you can rob without robbing two adjacent houses.",
+      "examples": [
+        {
+          "input": "nums = [1,2,3,1]",
+          "output": "4"
+        },
+        {
+          "input": "nums = [2,7,9,3,1]",
+          "output": "12"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 100; 0 <= nums[i] <= 400",
+      "starterCode": {
+        "javascript": "function rob(nums) {\n  // write your solution\n}",
+        "python": "def rob(nums):\n    pass"
+      },
+      "hints": [
+        "At each index, choose between robbing the current house and skipping it.",
+        "Track the best results for the previous two positions."
+      ]
+    },
+    {
+      "id": "cisco-code-2",
+      "type": "coding",
+      "title": "Longest Palindromic Substring",
+      "difficulty": "Medium",
+      "topic": "String, Dynamic Programming",
+      "leetcode_number": 5,
+      "leetcode_url": "https://leetcode.com/problems/longest-palindromic-substring/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given a string s, return its longest palindromic substring.",
+      "examples": [
+        {
+          "input": "s = \"babad\"",
+          "output": "\"bab\""
+        },
+        {
+          "input": "s = \"cbbd\"",
+          "output": "\"bb\""
+        }
+      ],
+      "constraints": "1 <= s.length <= 1000",
+      "starterCode": {
+        "javascript": "function longestPalindrome(s) {\n  // write your solution\n}",
+        "python": "def longest_palindrome(s):\n    pass"
+      },
+      "hints": [
+        "Expand around each possible center.",
+        "Check both odd-length and even-length centers."
+      ]
+    },
+    {
+      "id": "cisco-code-3",
+      "type": "coding",
+      "title": "Rotate Image",
+      "difficulty": "Medium",
+      "topic": "Matrix",
+      "leetcode_number": 48,
+      "leetcode_url": "https://leetcode.com/problems/rotate-image/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given an n x n matrix, rotate it 90 degrees clockwise in-place.",
+      "examples": [
+        {
+          "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
+          "output": "[[7,4,1],[8,5,2],[9,6,3]]"
+        }
+      ],
+      "constraints": "n == matrix.length == matrix[i].length; 1 <= n <= 20",
+      "starterCode": {
+        "javascript": "function rotate(matrix) {\n  // write your solution\n}",
+        "python": "def rotate(matrix):\n    pass"
+      },
+      "hints": [
+        "Transpose the matrix.",
+        "Reverse each row to complete the clockwise rotation."
+      ]
+    },
+    {
+      "id": "cisco-code-4",
+      "type": "coding",
+      "title": "Spiral Matrix",
+      "difficulty": "Medium",
+      "topic": "Matrix",
+      "leetcode_number": 54,
+      "leetcode_url": "https://leetcode.com/problems/spiral-matrix/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given an m x n matrix, return all elements in spiral order.",
+      "examples": [
+        {
+          "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
+          "output": "[1,2,3,6,9,8,7,4,5]"
+        }
+      ],
+      "constraints": "1 <= m,n <= 10",
+      "starterCode": {
+        "javascript": "function spiralOrder(matrix) {\n  // write your solution\n}",
+        "python": "def spiral_order(matrix):\n    pass"
+      },
+      "hints": [
+        "Maintain top, bottom, left, and right boundaries.",
+        "Shrink the relevant boundary after traversing each side."
+      ]
+    },
+    {
+      "id": "cisco-code-5",
+      "type": "coding",
       "title": "Longest Substring Without Repeating Characters",
       "difficulty": "Medium",
       "topic": "Sliding Window",
+      "leetcode_number": 3,
+      "leetcode_url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "source_type": "leetcode_official_problem",
       "statement": "Given a string s, return the length of its longest substring without repeating characters.",
       "examples": [
         {
@@ -775,400 +890,244 @@
         "python": "def length_of_longest_substring(s):\n    pass"
       },
       "hints": [
-        "Use a sliding window and last-seen index map.",
-        "Move the left boundary past a repeated character."
-      ]
-    },
-    {
-      "id": "cisco-code-2",
-      "type": "coding",
-      "title": "Maximum Value by Parenthesizing an Expression",
-      "difficulty": "Hard",
-      "topic": "Dynamic Programming",
-      "statement": "Given a digit expression containing non-negative single-digit operands and +, -, * operators, insert parentheses to maximize the expression value while preserving operand and operator order. Define how negative intermediate values are handled and use interval DP.",
-      "examples": [
-        {
-          "input": "expression = \"1+2*3\"",
-          "output": "9 (one optimal grouping: (1+2)*3)"
-        }
-      ],
-      "constraints": "Expression has n operands; preserve their order.",
-      "starterCode": {
-        "javascript": "function maximizeExpression(expression) {\n  // write your solution\n}",
-        "python": "def maximize_expression(expression):\n    pass"
-      },
-      "hints": [
-        "Use interval DP over operand ranges.",
-        "For each split, combine possible minimum and maximum values because subtraction and multiplication can reverse extrema."
-      ]
-    },
-    {
-      "id": "cisco-code-3",
-      "type": "coding",
-      "title": "Find the Middle of a Linked List",
-      "difficulty": "Easy",
-      "topic": "Linked Lists",
-      "statement": "Given the head of a singly linked list, return its middle node. If there are two middle nodes, return the second one.",
-      "examples": [
-        {
-          "input": "head = [1,2,3,4,5]",
-          "output": "[3,4,5]"
-        }
-      ],
-      "constraints": "1 <= number of nodes <= 10^5",
-      "starterCode": {
-        "javascript": "function middleNode(head) {\n  // write your solution\n}",
-        "python": "def middle_node(head):\n    pass"
-      },
-      "hints": [
-        "Use slow and fast pointers.",
-        "Move fast by two nodes and slow by one."
-      ]
-    },
-    {
-      "id": "cisco-code-4",
-      "type": "coding",
-      "title": "Find Two Missing Numbers",
-      "difficulty": "Medium",
-      "topic": "Arrays",
-      "statement": "An array contains distinct numbers from 1 through n with exactly two values missing. Return the two missing values in any order.",
-      "examples": [
-        {
-          "input": "n = 6, nums = [1,2,4,6]",
-          "output": "[3,5]"
-        }
-      ],
-      "constraints": "1 <= n <= 10^6",
-      "starterCode": {
-        "javascript": "function findTwoMissing(nums, n) {\n  // write your solution\n}",
-        "python": "def find_two_missing(nums, n):\n    pass"
-      },
-      "hints": [
-        "Use XOR partitioning or arithmetic sums carefully.",
-        "Partition by a differing set bit for an O(n) XOR solution."
-      ]
-    },
-    {
-      "id": "cisco-code-5",
-      "type": "coding",
-      "title": "Reverse a Singly Linked List",
-      "difficulty": "Easy",
-      "topic": "Linked Lists",
-      "statement": "Reverse a singly linked list and return the new head.",
-      "examples": [
-        {
-          "input": "head = [1,2,3,4,5]",
-          "output": "[5,4,3,2,1]"
-        }
-      ],
-      "constraints": "0 <= number of nodes <= 10^5",
-      "starterCode": {
-        "javascript": "function reverseList(head) {\n  // write your solution\n}",
-        "python": "def reverse_list(head):\n    pass"
-      },
-      "hints": [
-        "Track previous, current, and next pointers.",
-        "Reverse each next link once."
+        "Use a sliding window and a map of last-seen indices.",
+        "Move the left boundary beyond a repeated character inside the current window."
       ]
     },
     {
       "id": "cisco-code-6",
       "type": "coding",
-      "title": "Check Whether an Array Represents a Max Heap",
+      "title": "3Sum",
       "difficulty": "Medium",
-      "topic": "Heaps",
-      "statement": "Given an array representing a complete binary tree in level order, determine whether it satisfies the max-heap property.",
+      "topic": "Two Pointers, Sorting",
+      "leetcode_number": 15,
+      "leetcode_url": "https://leetcode.com/problems/3sum/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given an integer array, return all unique triplets whose three values sum to zero.",
       "examples": [
         {
-          "input": "arr = [90,15,10,7,12,2]",
-          "output": "true"
-        },
-        {
-          "input": "arr = [10,20,5]",
-          "output": "false"
+          "input": "nums = [-1,0,1,2,-1,-4]",
+          "output": "[[-1,-1,2],[-1,0,1]]"
         }
       ],
-      "constraints": "1 <= arr.length <= 10^5",
+      "constraints": "3 <= nums.length <= 3000; -10^5 <= nums[i] <= 10^5",
       "starterCode": {
-        "javascript": "function isMaxHeap(arr) {\n  // write your solution\n}",
-        "python": "def is_max_heap(arr):\n    pass"
+        "javascript": "function threeSum(nums) {\n  // write your solution\n}",
+        "python": "def three_sum(nums):\n    pass"
       },
       "hints": [
-        "For each internal node, compare it with its children.",
-        "An array heap has children at 2*i+1 and 2*i+2."
+        "Sort the array, fix one value, and use two pointers for the other two.",
+        "Skip duplicate values to avoid duplicate triplets."
       ]
     },
     {
       "id": "cisco-code-7",
       "type": "coding",
-      "title": "Find the Nth Node from the End",
-      "difficulty": "Easy",
-      "topic": "Linked Lists",
-      "statement": "Return the value of the nth node from the end of a singly linked list. Return null if n is invalid.",
+      "title": "Add Two Numbers",
+      "difficulty": "Medium",
+      "topic": "Linked List",
+      "leetcode_number": 2,
+      "leetcode_url": "https://leetcode.com/problems/add-two-numbers/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Two non-empty linked lists represent non-negative integers in reverse digit order. Add the numbers and return the sum as a reversed linked list.",
       "examples": [
         {
-          "input": "head=[1,2,3,4,5], n=2",
-          "output": "4"
+          "input": "l1 = [2,4,3], l2 = [5,6,4]",
+          "output": "[7,0,8]"
         }
       ],
-      "constraints": "1 <= number of nodes <= 10^5",
+      "constraints": "1 <= nodes per list <= 100; 0 <= Node.val <= 9",
       "starterCode": {
-        "javascript": "function nthFromEnd(head, n) {\n  // write your solution\n}",
-        "python": "def nth_from_end(head, n):\n    pass"
+        "javascript": "function addTwoNumbers(l1, l2) {\n  // write your solution\n}",
+        "python": "def add_two_numbers(l1, l2):\n    pass"
       },
       "hints": [
-        "Advance a lead pointer n nodes.",
-        "Then move lead and follow together."
+        "Traverse both lists while either list or a carry remains.",
+        "Append sum % 10 and carry sum // 10."
       ]
     },
     {
       "id": "cisco-code-8",
       "type": "coding",
-      "title": "Detect a Cycle in a Linked List",
+      "title": "Maximum Subarray",
       "difficulty": "Easy",
-      "topic": "Linked Lists",
-      "statement": "Determine whether a singly linked list contains a cycle.",
+      "topic": "Kadane's Algorithm, Dynamic Programming",
+      "leetcode_number": 53,
+      "leetcode_url": "https://leetcode.com/problems/maximum-subarray/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given an integer array, find the non-empty contiguous subarray with the largest sum and return that sum.",
       "examples": [
         {
-          "input": "head = [3,2,0,-4], pos = 1",
-          "output": "true"
-        }
-      ],
-      "constraints": "0 <= number of nodes <= 10^5",
-      "starterCode": {
-        "javascript": "function hasCycle(head) {\n  // write your solution\n}",
-        "python": "def has_cycle(head):\n    pass"
-      },
-      "hints": [
-        "Use Floyd's slow and fast pointers.",
-        "If they meet, a cycle exists."
-      ]
-    },
-    {
-      "id": "cisco-code-9",
-      "type": "coding",
-      "title": "Check Whether a Linked List Is Circular",
-      "difficulty": "Easy",
-      "topic": "Linked Lists",
-      "statement": "Determine whether repeatedly following next pointers from the head eventually returns to the head. An empty list is not circular.",
-      "examples": [
-        {
-          "input": "1 -> 2 -> 3 -> back to 1",
-          "output": "true"
-        }
-      ],
-      "constraints": "0 <= number of nodes <= 10^5",
-      "starterCode": {
-        "javascript": "function isCircular(head) {\n  // write your solution\n}",
-        "python": "def is_circular(head):\n    pass"
-      },
-      "hints": [
-        "Track visited nodes or use cycle detection and verify the meeting cycle includes the head.",
-        "Clarify whether the requirement means any cycle or specifically a loop to head."
-      ]
-    },
-    {
-      "id": "cisco-code-10",
-      "type": "coding",
-      "title": "Check Whether Two Strings Are Equal Using Bitwise Operations",
-      "difficulty": "Medium",
-      "topic": "Bit Manipulation",
-      "statement": "Given two equal-length strings containing ASCII characters, determine whether they are equal by comparing corresponding character codes using bitwise operations rather than direct string equality.",
-      "examples": [
-        {
-          "input": "a = \"Cisco\", b = \"Cisco\"",
-          "output": "true"
-        },
-        {
-          "input": "a = \"Cisco\", b = \"cisco\"",
-          "output": "false"
-        }
-      ],
-      "constraints": "0 <= string length <= 10^5; strings have equal length",
-      "starterCode": {
-        "javascript": "function equalUsingBits(a, b) {\n  // write your solution\n}",
-        "python": "def equal_using_bits(a, b):\n    pass"
-      },
-      "hints": [
-        "Compare corresponding character codes using XOR.",
-        "A pair is equal when its XOR is zero."
-      ]
-    },
-    {
-      "id": "cisco-code-11",
-      "type": "coding",
-      "title": "Reverse a Doubly Linked List",
-      "difficulty": "Easy",
-      "topic": "Linked Lists",
-      "statement": "Reverse a doubly linked list and return the new head, updating both next and previous pointers.",
-      "examples": [
-        {
-          "input": "head = [1,2,3]",
-          "output": "[3,2,1]"
-        }
-      ],
-      "constraints": "0 <= number of nodes <= 10^5",
-      "starterCode": {
-        "javascript": "function reverseDoublyList(head) {\n  // write your solution\n}",
-        "python": "def reverse_doubly_list(head):\n    pass"
-      },
-      "hints": [
-        "Swap next and prev for each node.",
-        "Return the former tail."
-      ]
-    },
-    {
-      "id": "cisco-code-12",
-      "type": "coding",
-      "title": "Find the First Non-Repeating Character",
-      "difficulty": "Easy",
-      "topic": "Strings",
-      "statement": "Return the index of the first character that occurs exactly once in a string, or -1 if none exists.",
-      "examples": [
-        {
-          "input": "s = \"leetcode\"",
-          "output": "0"
-        },
-        {
-          "input": "s = \"aabb\"",
-          "output": "-1"
-        }
-      ],
-      "constraints": "1 <= s.length <= 10^5",
-      "starterCode": {
-        "javascript": "function firstUniqChar(s) {\n  // write your solution\n}",
-        "python": "def first_uniq_char(s):\n    pass"
-      },
-      "hints": [
-        "Count character frequencies.",
-        "Scan the string again to find the first count of one."
-      ]
-    },
-    {
-      "id": "cisco-code-13",
-      "type": "coding",
-      "title": "Rotate an Array by K Positions",
-      "difficulty": "Medium",
-      "topic": "Arrays",
-      "statement": "Rotate an array to the right by k positions in-place.",
-      "examples": [
-        {
-          "input": "nums=[1,2,3,4,5,6,7], k=3",
-          "output": "[5,6,7,1,2,3,4]"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 10^5",
-      "starterCode": {
-        "javascript": "function rotate(nums, k) {\n  // write your solution\n}",
-        "python": "def rotate(nums, k):\n    pass"
-      },
-      "hints": [
-        "Normalize k modulo array length.",
-        "Use three reversals for O(1) extra space."
-      ]
-    },
-    {
-      "id": "cisco-code-14",
-      "type": "coding",
-      "title": "Maximum Subarray Sum",
-      "difficulty": "Medium",
-      "topic": "Dynamic Programming",
-      "statement": "Given an integer array, return the largest sum of any non-empty contiguous subarray.",
-      "examples": [
-        {
-          "input": "nums=[-2,1,-3,4,-1,2,1,-5,4]",
+          "input": "nums = [-2,1,-3,4,-1,2,1,-5,4]",
           "output": "6"
+        },
+        {
+          "input": "nums = [1]",
+          "output": "1"
         }
       ],
-      "constraints": "1 <= nums.length <= 10^5",
+      "constraints": "1 <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4",
       "starterCode": {
         "javascript": "function maxSubArray(nums) {\n  // write your solution\n}",
         "python": "def max_sub_array(nums):\n    pass"
       },
       "hints": [
         "Use Kadane's algorithm.",
-        "At each position decide whether to extend or restart."
+        "At each element, decide whether to extend the current subarray or start a new one."
       ]
     },
     {
-      "id": "cisco-code-15",
+      "id": "cisco-code-9",
       "type": "coding",
-      "title": "Find the Missing Number",
-      "difficulty": "Easy",
-      "topic": "Arrays",
-      "statement": "An array contains distinct values from 0 through n with one value missing. Return the missing value.",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "topic": "Sorting, Intervals",
+      "leetcode_number": 56,
+      "leetcode_url": "https://leetcode.com/problems/merge-intervals/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given intervals, merge all overlapping intervals and return the resulting non-overlapping intervals.",
       "examples": [
         {
-          "input": "nums=[3,0,1]",
+          "input": "intervals = [[1,3],[2,6],[8,10],[15,18]]",
+          "output": "[[1,6],[8,10],[15,18]]"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^4",
+      "starterCode": {
+        "javascript": "function merge(intervals) {\n  // write your solution\n}",
+        "python": "def merge(intervals):\n    pass"
+      },
+      "hints": [
+        "Sort intervals by start value.",
+        "Merge when the next interval starts before or at the current interval's end."
+      ]
+    },
+    {
+      "id": "cisco-code-10",
+      "type": "coding",
+      "title": "LRU Cache",
+      "difficulty": "Medium",
+      "topic": "Hash Map, Doubly Linked List, Design",
+      "leetcode_number": 146,
+      "leetcode_url": "https://leetcode.com/problems/lru-cache/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Design an LRU cache supporting get and put in O(1) average time. When capacity is exceeded, evict the least recently used key.",
+      "examples": [
+        {
+          "input": "capacity=2; put(1,1); put(2,2); get(1); put(3,3); get(2)",
+          "output": "get(1)=1; get(2)=-1"
+        }
+      ],
+      "constraints": "1 <= capacity <= 3000; at most 2 * 10^5 calls",
+      "starterCode": {
+        "javascript": "class LRUCache {\n  constructor(capacity) {}\n  get(key) {}\n  put(key, value) {}\n}",
+        "python": "class LRUCache:\n    def __init__(self, capacity): pass\n    def get(self, key): pass\n    def put(self, key, value): pass"
+      },
+      "hints": [
+        "Combine a hash map with a doubly linked list.",
+        "Move accessed or updated nodes to the most-recently-used end."
+      ]
+    },
+    {
+      "id": "cisco-code-11",
+      "type": "coding",
+      "title": "Contiguous Array",
+      "difficulty": "Medium",
+      "topic": "Prefix Sum, Hash Map",
+      "leetcode_number": 525,
+      "leetcode_url": "https://leetcode.com/problems/contiguous-array/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given a binary array, return the maximum length of a contiguous subarray containing an equal number of 0s and 1s.",
+      "examples": [
+        {
+          "input": "nums = [0,1]",
+          "output": "2"
+        },
+        {
+          "input": "nums = [0,1,0]",
           "output": "2"
         }
       ],
-      "constraints": "1 <= nums.length <= 10^5",
+      "constraints": "1 <= nums.length <= 10^5; nums[i] is 0 or 1",
       "starterCode": {
-        "javascript": "function missingNumber(nums) {\n  // write your solution\n}",
-        "python": "def missing_number(nums):\n    pass"
+        "javascript": "function findMaxLength(nums) {\n  // write your solution\n}",
+        "python": "def find_max_length(nums):\n    pass"
       },
       "hints": [
-        "Use XOR or the expected arithmetic sum.",
-        "Avoid overflow in languages with fixed-width integers."
+        "Treat 0 as -1 and 1 as +1 when building a prefix sum.",
+        "The same prefix sum at two indices identifies a balanced subarray."
       ]
     },
     {
-      "id": "cisco-code-16",
+      "id": "cisco-code-12",
       "type": "coding",
-      "title": "Merge Two Sorted Linked Lists",
-      "difficulty": "Easy",
-      "topic": "Linked Lists",
-      "statement": "Merge two sorted linked lists into one sorted list by relinking existing nodes.",
-      "examples": [
-        {
-          "input": "list1=[1,2,4], list2=[1,3,4]",
-          "output": "[1,1,2,3,4,4]"
-        }
-      ],
-      "constraints": "0 <= total nodes <= 10^5",
-      "starterCode": {
-        "javascript": "function mergeTwoLists(list1, list2) {\n  // write your solution\n}",
-        "python": "def merge_two_lists(list1, list2):\n    pass"
-      },
-      "hints": [
-        "Use a dummy head.",
-        "Append the smaller current node each time."
-      ]
-    },
-    {
-      "id": "cisco-code-17",
-      "type": "coding",
-      "title": "Implement a Stack Using Queues",
+      "title": "Meeting Rooms II",
       "difficulty": "Medium",
-      "topic": "Stacks and Queues",
-      "statement": "Implement push, pop, top, and empty operations for a stack using queue data structures.",
+      "topic": "Heap, Sorting",
+      "leetcode_number": 253,
+      "leetcode_url": "https://leetcode.com/problems/meeting-rooms-ii/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given meeting time intervals, return the minimum number of conference rooms required.",
       "examples": [
         {
-          "input": "push(1); push(2); top(); pop(); empty()",
-          "output": "2; 2; false"
+          "input": "intervals = [[0,30],[5,10],[15,20]]",
+          "output": "2"
+        },
+        {
+          "input": "intervals = [[7,10],[2,4]]",
+          "output": "1"
         }
       ],
-      "constraints": "At most 10^4 operations",
+      "constraints": "1 <= intervals.length <= 10^4; start_i < end_i",
       "starterCode": {
-        "javascript": "class MyStack {\n  constructor() {}\n  push(x) {}\n  pop() {}\n  top() {}\n  empty() {}\n}",
-        "python": "class MyStack:\n    def __init__(self): pass\n    def push(self, x): pass\n    def pop(self): pass\n    def top(self): pass\n    def empty(self): pass"
+        "javascript": "function minMeetingRooms(intervals) {\n  // write your solution\n}",
+        "python": "def min_meeting_rooms(intervals):\n    pass"
       },
       "hints": [
-        "Use one or two queues.",
-        "Reorder elements on push or pop to preserve LIFO behavior."
+        "Sort meetings by start time.",
+        "Use a min-heap of ending times to determine whether a room can be reused."
+      ],
+      "access": "Premium"
+    },
+    {
+      "id": "cisco-code-13",
+      "type": "coding",
+      "title": "Kth Largest Element in an Array",
+      "difficulty": "Medium",
+      "topic": "Heap, Quickselect",
+      "leetcode_number": 215,
+      "leetcode_url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given an integer array and k, return the kth largest element in sorted order. It is not necessarily the kth distinct value.",
+      "examples": [
+        {
+          "input": "nums = [3,2,1,5,6,4], k = 2",
+          "output": "5"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length <= 10^5",
+      "starterCode": {
+        "javascript": "function findKthLargest(nums, k) {\n  // write your solution\n}",
+        "python": "def find_kth_largest(nums, k):\n    pass"
+      },
+      "hints": [
+        "Maintain a min-heap of the k largest values or use Quickselect.",
+        "The heap root is the kth largest after all values are processed."
       ]
     },
     {
-      "id": "cisco-code-18",
+      "id": "cisco-code-14",
       "type": "coding",
       "title": "Number of Islands",
       "difficulty": "Medium",
-      "topic": "Graphs",
-      "statement": "Given a grid of '1' land and '0' water, count connected islands using horizontal and vertical adjacency.",
+      "topic": "Graph, BFS/DFS",
+      "leetcode_number": 200,
+      "leetcode_url": "https://leetcode.com/problems/number-of-islands/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given a grid of land ('1') and water ('0'), count islands connected horizontally or vertically.",
       "examples": [
         {
-          "input": "grid=[[\"1\",\"1\",\"0\"],[\"1\",\"0\",\"0\"],[\"0\",\"0\",\"1\"]]",
+          "input": "grid = [[\"1\",\"1\",\"0\"],[\"1\",\"0\",\"0\"],[\"0\",\"0\",\"1\"]]",
           "output": "2"
         }
       ],
@@ -1178,169 +1137,314 @@
         "python": "def num_islands(grid):\n    pass"
       },
       "hints": [
-        "Run DFS or BFS from each unvisited land cell.",
-        "Mark visited cells to avoid recounting."
+        "Start DFS or BFS from each unvisited land cell.",
+        "Mark reached land cells so each island is counted once."
       ]
     },
     {
-      "id": "cisco-code-19",
+      "id": "cisco-code-15",
       "type": "coding",
-      "title": "Longest Common Prefix",
-      "difficulty": "Easy",
-      "topic": "Strings",
-      "statement": "Return the longest common prefix shared by all strings in an array, or an empty string if none exists.",
-      "examples": [
-        {
-          "input": "strs=[\"flower\",\"flow\",\"flight\"]",
-          "output": "\"fl\""
-        }
-      ],
-      "constraints": "1 <= strs.length <= 200",
-      "starterCode": {
-        "javascript": "function longestCommonPrefix(strs) {\n  // write your solution\n}",
-        "python": "def longest_common_prefix(strs):\n    pass"
-      },
-      "hints": [
-        "Compare characters across strings.",
-        "Stop at the first mismatch or shortest string end."
-      ]
-    },
-    {
-      "id": "cisco-code-20",
-      "type": "coding",
-      "title": "Evaluate Reverse Polish Notation",
+      "title": "Search in Rotated Sorted Array",
       "difficulty": "Medium",
-      "topic": "Stack",
-      "statement": "Evaluate an arithmetic expression in Reverse Polish Notation. Division truncates toward zero.",
-      "examples": [
-        {
-          "input": "tokens=[\"2\",\"1\",\"+\",\"3\",\"*\"]",
-          "output": "9"
-        }
-      ],
-      "constraints": "1 <= tokens.length <= 10^4",
-      "starterCode": {
-        "javascript": "function evalRPN(tokens) {\n  // write your solution\n}",
-        "python": "def eval_rpn(tokens):\n    pass"
-      },
-      "hints": [
-        "Push operands onto a stack.",
-        "On an operator, pop right then left operand."
-      ]
-    },
-    {
-      "id": "cisco-code-21",
-      "type": "coding",
-      "title": "Find the Maximum Depth of a Binary Tree",
-      "difficulty": "Easy",
-      "topic": "Trees",
-      "statement": "Return the maximum number of nodes along a root-to-leaf path.",
-      "examples": [
-        {
-          "input": "root=[3,9,20,null,null,15,7]",
-          "output": "3"
-        }
-      ],
-      "constraints": "0 <= number of nodes <= 10^4",
-      "starterCode": {
-        "javascript": "function maxDepth(root) {\n  // write your solution\n}",
-        "python": "def max_depth(root):\n    pass"
-      },
-      "hints": [
-        "Use recursion or level-order BFS.",
-        "Depth is one plus the larger child depth."
-      ]
-    },
-    {
-      "id": "cisco-code-22",
-      "type": "coding",
-      "title": "Climbing Stairs",
-      "difficulty": "Easy",
-      "topic": "Dynamic Programming",
-      "statement": "You can climb one or two steps at a time. Return the number of distinct ways to reach step n.",
-      "examples": [
-        {
-          "input": "n = 4",
-          "output": "5"
-        }
-      ],
-      "constraints": "1 <= n <= 45",
-      "starterCode": {
-        "javascript": "function climbStairs(n) {\n  // write your solution\n}",
-        "python": "def climb_stairs(n):\n    pass"
-      },
-      "hints": [
-        "The number of ways follows a Fibonacci recurrence.",
-        "Keep only the previous two values."
-      ]
-    },
-    {
-      "id": "cisco-code-23",
-      "type": "coding",
-      "title": "Sort an Array of 0s, 1s, and 2s",
-      "difficulty": "Medium",
-      "topic": "Arrays",
-      "statement": "Sort an array containing only 0, 1, and 2 in-place without using a general-purpose sorting function.",
-      "examples": [
-        {
-          "input": "nums=[2,0,2,1,1,0]",
-          "output": "[0,0,1,1,2,2]"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 10^5",
-      "starterCode": {
-        "javascript": "function sortColors(nums) {\n  // write your solution\n}",
-        "python": "def sort_colors(nums):\n    pass"
-      },
-      "hints": [
-        "Use the Dutch National Flag three-pointer method.",
-        "Maintain regions for 0, 1, and 2."
-      ]
-    },
-    {
-      "id": "cisco-code-24",
-      "type": "coding",
-      "title": "Implement Binary Search",
-      "difficulty": "Easy",
       "topic": "Binary Search",
-      "statement": "Given a sorted array of distinct integers and a target, return its index or -1 if it is absent.",
+      "leetcode_number": 33,
+      "leetcode_url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Search for target in a rotated sorted array of distinct integers. Return its index or -1, using O(log n) time.",
       "examples": [
         {
-          "input": "nums=[-1,0,3,5,9,12], target=9",
+          "input": "nums = [4,5,6,7,0,1,2], target = 0",
           "output": "4"
         }
       ],
-      "constraints": "1 <= nums.length <= 10^4",
+      "constraints": "1 <= nums.length <= 5000; all values are distinct",
       "starterCode": {
         "javascript": "function search(nums, target) {\n  // write your solution\n}",
         "python": "def search(nums, target):\n    pass"
       },
       "hints": [
-        "Maintain inclusive or half-open search boundaries consistently.",
-        "Use the midpoint to discard half the range."
+        "Determine which half is sorted at each step.",
+        "Check whether the target lies in that half and discard the other half."
+      ]
+    },
+    {
+      "id": "cisco-code-16",
+      "type": "coding",
+      "title": "Coin Change",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "leetcode_number": 322,
+      "leetcode_url": "https://leetcode.com/problems/coin-change/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given coin denominations and an amount, return the fewest coins needed to make that amount, or -1 if it is impossible.",
+      "examples": [
+        {
+          "input": "coins = [1,2,5], amount = 11",
+          "output": "3"
+        },
+        {
+          "input": "coins = [2], amount = 3",
+          "output": "-1"
+        }
+      ],
+      "constraints": "1 <= coins.length <= 12; 0 <= amount <= 10^4",
+      "starterCode": {
+        "javascript": "function coinChange(coins, amount) {\n  // write your solution\n}",
+        "python": "def coin_change(coins, amount):\n    pass"
+      },
+      "hints": [
+        "Use bottom-up DP where dp[x] is the fewest coins for amount x.",
+        "For each amount, try every denomination not exceeding it."
+      ]
+    },
+    {
+      "id": "cisco-code-17",
+      "type": "coding",
+      "title": "Group Anagrams",
+      "difficulty": "Medium",
+      "topic": "Hash Map, String",
+      "leetcode_number": 49,
+      "leetcode_url": "https://leetcode.com/problems/group-anagrams/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given an array of strings, group the anagrams together. Return the groups in any order.",
+      "examples": [
+        {
+          "input": "strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
+          "output": "[[\"eat\",\"tea\",\"ate\"],[\"tan\",\"nat\"],[\"bat\"]]"
+        }
+      ],
+      "constraints": "1 <= strs.length <= 10^4; strs[i] contains lowercase English letters",
+      "starterCode": {
+        "javascript": "function groupAnagrams(strs) {\n  // write your solution\n}",
+        "python": "def group_anagrams(strs):\n    pass"
+      },
+      "hints": [
+        "Create a canonical key using sorted characters or character frequencies.",
+        "Group strings by that key in a hash map."
+      ]
+    },
+    {
+      "id": "cisco-code-18",
+      "type": "coding",
+      "title": "Course Schedule",
+      "difficulty": "Medium",
+      "topic": "Graph, Topological Sort",
+      "leetcode_number": 207,
+      "leetcode_url": "https://leetcode.com/problems/course-schedule/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given courses and prerequisite pairs, determine whether it is possible to finish all courses.",
+      "examples": [
+        {
+          "input": "numCourses=2, prerequisites=[[1,0]]",
+          "output": "true"
+        },
+        {
+          "input": "numCourses=2, prerequisites=[[1,0],[0,1]]",
+          "output": "false"
+        }
+      ],
+      "constraints": "1 <= numCourses <= 2000; 0 <= prerequisites.length <= 5000",
+      "starterCode": {
+        "javascript": "function canFinish(numCourses, prerequisites) {\n  // write your solution\n}",
+        "python": "def can_finish(num_courses, prerequisites):\n    pass"
+      },
+      "hints": [
+        "Represent prerequisites as a directed graph.",
+        "Use cycle detection or topological sorting; a cycle prevents completion."
+      ]
+    },
+    {
+      "id": "cisco-code-19",
+      "type": "coding",
+      "title": "Collect Coins in a Tree",
+      "difficulty": "Hard",
+      "topic": "Tree, Graph",
+      "leetcode_number": 2603,
+      "leetcode_url": "https://leetcode.com/problems/collect-coins-in-a-tree/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given a tree and a coin indicator for each vertex, collect all coins and return to the starting vertex. A coin is collected when you visit a vertex at distance at most 2 from it. Return the minimum number of edges travelled.",
+      "examples": [
+        {
+          "input": "coins=[1,0,0,0,0,1], edges=[[0,1],[1,2],[2,3],[3,4],[4,5]]",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= n <= 3 * 10^5; edges.length == n - 1; coins[i] is 0 or 1",
+      "starterCode": {
+        "javascript": "function collectTheCoins(coins, edges) {\n  // write your solution\n}",
+        "python": "def collect_the_coins(coins, edges):\n    pass"
+      },
+      "hints": [
+        "Prune leaf nodes that do not contain coins.",
+        "After that, remove two layers to account for the collection radius, then count the remaining required edges."
+      ]
+    },
+    {
+      "id": "cisco-code-20",
+      "type": "coding",
+      "title": "Word Search II",
+      "difficulty": "Hard",
+      "topic": "Trie, Backtracking",
+      "leetcode_number": 212,
+      "leetcode_url": "https://leetcode.com/problems/word-search-ii/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given a character board and a word list, return all words that can be formed from sequentially adjacent cells without reusing a cell in one word.",
+      "examples": [
+        {
+          "input": "board=[[\"o\",\"a\",\"a\",\"n\"],[\"e\",\"t\",\"a\",\"e\"],[\"i\",\"h\",\"k\",\"r\"],[\"i\",\"f\",\"l\",\"v\"]], words=[\"oath\",\"pea\",\"eat\",\"rain\"]",
+          "output": "[\"eat\",\"oath\"]"
+        }
+      ],
+      "constraints": "1 <= rows, columns <= 12; 1 <= words.length <= 3 * 10^4; word length <= 10",
+      "starterCode": {
+        "javascript": "function findWords(board, words) {\n  // write your solution\n}",
+        "python": "def find_words(board, words):\n    pass"
+      },
+      "hints": [
+        "Build a Trie from the word list.",
+        "Backtrack from each cell and stop exploring when the current path is not a Trie prefix."
+      ]
+    },
+    {
+      "id": "cisco-code-21",
+      "type": "coding",
+      "title": "Sum of k-Mirror Numbers",
+      "difficulty": "Hard",
+      "topic": "Math, Enumeration",
+      "leetcode_number": 2081,
+      "leetcode_url": "https://leetcode.com/problems/sum-of-k-mirror-numbers/",
+      "source_type": "leetcode_official_problem",
+      "statement": "A k-mirror number is palindromic in base 10 and base k. Return the sum of the n smallest k-mirror numbers.",
+      "examples": [
+        {
+          "input": "k = 2, n = 5",
+          "output": "25"
+        },
+        {
+          "input": "k = 3, n = 7",
+          "output": "499"
+        }
+      ],
+      "constraints": "2 <= k <= 9; 1 <= n <= 30",
+      "starterCode": {
+        "javascript": "function kMirror(k, n) {\n  // write your solution\n}",
+        "python": "def k_mirror(k, n):\n    pass"
+      },
+      "hints": [
+        "Generate decimal palindromes in increasing order.",
+        "Convert each candidate to base k and check whether its digits are also palindromic."
+      ]
+    },
+    {
+      "id": "cisco-code-22",
+      "type": "coding",
+      "title": "Minimum Cost to Make Array Equal",
+      "difficulty": "Hard",
+      "topic": "Greedy, Prefix Sum",
+      "leetcode_number": 2448,
+      "leetcode_url": "https://leetcode.com/problems/minimum-cost-to-make-array-equal/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given nums and per-index operation costs, find the minimum total cost to make every array value equal by incrementing or decrementing values.",
+      "examples": [
+        {
+          "input": "nums=[1,3,5,2], cost=[2,3,1,14]",
+          "output": "8"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5; 1 <= nums[i], cost[i] <= 10^6",
+      "starterCode": {
+        "javascript": "function minCost(nums, cost) {\n  // write your solution\n}",
+        "python": "def min_cost(nums, cost):\n    pass"
+      },
+      "hints": [
+        "The optimum is a weighted median of nums using cost as weights.",
+        "Sort value-cost pairs and locate the point where cumulative weight reaches half the total."
+      ]
+    },
+    {
+      "id": "cisco-code-23",
+      "type": "coding",
+      "title": "Max Points on a Line",
+      "difficulty": "Hard",
+      "topic": "Geometry, Hash Map",
+      "leetcode_number": 149,
+      "leetcode_url": "https://leetcode.com/problems/max-points-on-a-line/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given points in a plane, return the maximum number of points that lie on the same straight line.",
+      "examples": [
+        {
+          "input": "points=[[1,1],[2,2],[3,3]]",
+          "output": "3"
+        },
+        {
+          "input": "points=[[1,1],[3,2],[5,3],[4,1],[2,3],[1,4]]",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= points.length <= 300; -10^4 <= x_i,y_i <= 10^4",
+      "starterCode": {
+        "javascript": "function maxPoints(points) {\n  // write your solution\n}",
+        "python": "def max_points(points):\n    pass"
+      },
+      "hints": [
+        "For each anchor point, count normalized slopes to other points.",
+        "Reduce slope fractions by their greatest common divisor and handle vertical lines."
+      ]
+    },
+    {
+      "id": "cisco-code-24",
+      "type": "coding",
+      "title": "Reverse Nodes in k-Group",
+      "difficulty": "Hard",
+      "topic": "Linked List",
+      "leetcode_number": 25,
+      "leetcode_url": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Reverse nodes in groups of k and return the modified list. If the final group has fewer than k nodes, leave it unchanged.",
+      "examples": [
+        {
+          "input": "head=[1,2,3,4,5], k=2",
+          "output": "[2,1,4,3,5]"
+        },
+        {
+          "input": "head=[1,2,3,4,5], k=3",
+          "output": "[3,2,1,4,5]"
+        }
+      ],
+      "constraints": "1 <= k <= number of nodes <= 5000",
+      "starterCode": {
+        "javascript": "function reverseKGroup(head, k) {\n  // write your solution\n}",
+        "python": "def reverse_k_group(head, k):\n    pass"
+      },
+      "hints": [
+        "Confirm that k nodes remain before reversing a group.",
+        "Reverse pointers and reconnect the group to the preceding and following nodes."
       ]
     },
     {
       "id": "cisco-code-25",
       "type": "coding",
-      "title": "Find the Number of Connected Components",
-      "difficulty": "Medium",
-      "topic": "Graphs",
-      "statement": "Given n vertices numbered 0 to n-1 and undirected edges, return the number of connected components.",
+      "title": "Shortest Path in a Grid with Obstacles Elimination",
+      "difficulty": "Hard",
+      "topic": "BFS, Matrix",
+      "leetcode_number": 1293,
+      "leetcode_url": "https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/",
+      "source_type": "leetcode_official_problem",
+      "statement": "Given a grid where 0 is empty and 1 is an obstacle, return the shortest path from top-left to bottom-right when at most k obstacles may be eliminated. Return -1 if unreachable.",
       "examples": [
         {
-          "input": "n=5, edges=[[0,1],[1,2],[3,4]]",
-          "output": "2"
+          "input": "grid=[[0,0,0],[1,1,0],[0,0,0],[0,1,1],[0,0,0]], k=1",
+          "output": "6"
         }
       ],
-      "constraints": "1 <= n <= 10^5",
+      "constraints": "1 <= rows, columns <= 40; 1 <= k <= rows * columns",
       "starterCode": {
-        "javascript": "function countComponents(n, edges) {\n  // write your solution\n}",
-        "python": "def count_components(n, edges):\n    pass"
+        "javascript": "function shortestPath(grid, k) {\n  // write your solution\n}",
+        "python": "def shortest_path(grid, k):\n    pass"
       },
       "hints": [
-        "Use DFS/BFS over unvisited vertices or Disjoint Set Union.",
-        "Each new traversal root identifies one component."
+        "Run BFS over states containing row, column, and eliminations remaining.",
+        "Do not revisit a cell-state if it was already reached with at least as many eliminations remaining."
       ]
     },
     {

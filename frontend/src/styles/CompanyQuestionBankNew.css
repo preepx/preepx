@@ -3,7 +3,7 @@
    ========================================================================= */
 
 .cp-new-design {
-  background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 220px, #f8fafc 100%);
+  background: #f8fafc;
   color: #1e293b;
   min-height: 100vh;
   padding: 20px 32px 48px;
@@ -77,15 +77,15 @@
 /* ── HERO + PROGRESS BANNER ── */
 .cpq-banner {
   background: #ffffff;
-  border: 1px solid #bae6fd;
-  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
   padding: 22px 24px;
   display: grid;
   grid-template-columns: 1fr 310px;
   gap: 24px;
   align-items: center;
   margin-bottom: 22px;
-  box-shadow: 0 4px 16px -8px rgba(2, 132, 199, 0.14);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
 .cpq-banner-main {
@@ -125,7 +125,7 @@
   gap: 5px;
   font-size: 11.5px;
   font-weight: 600;
-  color: #0284c7;
+  color: #4f46e5;
   margin-bottom: 4px;
 }
 
@@ -139,7 +139,7 @@
 }
 
 .cp-hero-company-name {
-  color: #0284c7;
+  color: #4f46e5;
 }
 
 .cpq-banner-desc {
@@ -185,15 +185,15 @@
 }
 
 .cpq-cat-pill.active {
-  background: #e0f2fe;
-  border-color: #0ea5e9;
-  color: #0369a1;
+  background: #eef2ff;
+  border-color: #4f46e5;
+  color: #4338ca;
 }
 
 .cpq-banner-progress {
-  background: #f0f9ff;
-  border: 1px solid #bae6fd;
-  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -232,7 +232,7 @@
 }
 
 .cp-radial-chart-new .cp-radial-fill {
-  stroke: #0ea5e9;
+  stroke: #6366f1;
   stroke-dasharray: 251;
   transition: stroke-dashoffset 0.6s ease;
 }
@@ -306,7 +306,7 @@
   justify-content: center;
   align-items: center;
   gap: 6px;
-  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  background: linear-gradient(90deg, #3d5eff 0%, #6017c7 100%);
   color: #ffffff;
   border: none;
   padding: 9px 12px;
@@ -318,7 +318,7 @@
 }
 
 .cp-btn-continue-main:hover:not(:disabled) {
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  background: linear-gradient(90deg, #3250eb 0%, #500fb4 100%);
 }
 
 .cp-btn-continue-main:disabled {
@@ -393,8 +393,8 @@
 }
 
 .cp-btn-reset:hover {
-  color: #2563eb;
-  border-color: #93c5fd;
+  color: #4f46e5;
+  border-color: #c7d2fe;
 }
 
 .cpq-close-filters {
@@ -442,8 +442,8 @@
 }
 
 .cp-type-radio.active {
-  background: #e0f2fe;
-  color: #0369a1;
+  background: #eef2ff;
+  color: #4f46e5;
   font-weight: 600;
 }
 
@@ -491,8 +491,8 @@
 }
 
 .cp-type-radio.active .cp-count {
-  background: #bae6fd;
-  color: #0369a1;
+  background: #e0e7ff;
+  color: #4338ca;
 }
 
 .cpq-pill-group {
@@ -523,14 +523,14 @@
 }
 
 .cpq-filter-pill.active {
-  background: #e0f2fe;
-  border-color: #0ea5e9;
-  color: #0369a1;
+  background: #eef2ff;
+  border-color: #4f46e5;
+  color: #4338ca;
   font-weight: 600;
 }
 
 .cpq-filter-pill.active small {
-  color: #0284c7;
+  color: #4f46e5;
 }
 
 .cpq-topic-chips {
@@ -559,20 +559,20 @@
 }
 
 .cpq-topic-chip.active {
-  background: #0284c7;
-  border-color: #0284c7;
+  background: linear-gradient(90deg, #3d5eff 0%, #6017c7 100%);
+  border-color: #4f46e5;
   color: #ffffff;
 }
 
 .cpq-topic-chip.active small {
-  color: #e0f2fe;
+  color: #e0e7ff;
 }
 
 .cpq-show-more-topics {
   margin-top: 8px;
   background: transparent;
   border: none;
-  color: #0284c7;
+  color: #4f46e5;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -646,9 +646,9 @@
 }
 
 .cpq-mobile-filter-btn.active {
-  border-color: #0ea5e9;
-  color: #0284c7;
-  background: #f0f9ff;
+  border-color: #4f46e5;
+  color: #4f46e5;
+  background: #eef2ff;
 }
 
 .cpq-toolbar {
@@ -684,12 +684,12 @@
 }
 
 .cp-q-tabs button:hover {
-  color: #0369a1;
+  color: #4338ca;
 }
 
 .cp-q-tabs button.active {
-  color: #0284c7;
-  border-bottom-color: #0ea5e9;
+  color: #4f46e5;
+  border-bottom-color: #4f46e5;
 }
 
 .cpq-toolbar-right {
@@ -885,8 +885,8 @@
 }
 
 .cp-btn-bookmark:hover {
-  color: #2563eb;
-  border-color: #bfdbfe;
+  color: #4f46e5;
+  border-color: #c7d2fe;
 }
 
 .cp-btn-bookmark.saved {
@@ -900,7 +900,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  background: linear-gradient(90deg, #3d5eff 0%, #6017c7 100%);
   color: #ffffff;
   border: none;
   padding: 9px 14px;
@@ -913,19 +913,20 @@
 }
 
 .cp-btn-solve:hover {
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  background: linear-gradient(90deg, #3250eb 0%, #500fb4 100%);
 }
 
 .cp-btn-solve.btn-mcq,
 .cp-btn-solve.btn-theory {
-  background: #f0f9ff;
-  border: 1px solid #bae6fd;
-  color: #0369a1;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #4f46e5;
 }
 
 .cp-btn-solve.btn-mcq:hover,
 .cp-btn-solve.btn-theory:hover {
-  background: #e0f2fe;
+  background: #eef2ff;
+  border-color: #c7d2fe;
 }
 
 /* ── ERROR / EMPTY / PAGINATION ── */
@@ -1003,8 +1004,8 @@
 }
 
 .cpq-page-num.active {
-  background: #0284c7;
-  border-color: #0284c7;
+  background: linear-gradient(90deg, #3d5eff 0%, #6017c7 100%);
+  border-color: #4f46e5;
   color: #ffffff;
 }
 

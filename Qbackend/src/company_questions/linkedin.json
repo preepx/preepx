@@ -755,576 +755,676 @@
     {
       "id": "linkedin-code-1",
       "type": "coding",
-      "title": "LRU Cache",
+      "title": "#364 - Nested List Weight Sum II",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Design a data structure that supports get(key) and put(key, value) in O(1) average time. When capacity is exceeded, evict the least recently used key.",
-      "examples": [
-        {
-          "input": "{\"capacity\":2,\"operations\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2]]}",
-          "output": "[null,null,1,null,-1]"
-        }
-      ],
-      "constraints": "1 <= capacity <= 10^5; keys and values are integers.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
-      ]
-    },
-    {
-      "id": "linkedin-code-2",
-      "type": "coding",
-      "title": "Nested List Weight Sum II",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Given a nested list of integers, return the sum of each integer multiplied by its inverse depth, where the maximum depth has weight 1.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 364,
+      "leetcode_url": "https://leetcode.com/problems/nested-list-weight-sum-ii/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Nested Lists",
+      "statement": "Given a nested list of integers, return the sum of each integer multiplied by its inverse depth. The maximum depth has weight 1.",
       "examples": [
         {
           "input": "{\"nestedList\":[[1,1],2,[1,1]]}",
           "output": "8"
         }
       ],
-      "constraints": "Nested list elements are integers or nested lists; depth is at most 50.",
+      "constraints": "Nested-list elements are integers or nested lists; maximum nesting depth is 50.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
       ]
     },
     {
-      "id": "linkedin-code-3",
+      "id": "linkedin-code-2",
       "type": "coding",
-      "title": "Find the Celebrity",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "There are n people and a knows(a,b) API. Find the celebrity who is known by everyone else and knows nobody, or return -1.",
-      "examples": [
-        {
-          "input": "{\"n\":3,\"knows\":[[false,true,false],[false,false,false],[false,true,false]]}",
-          "output": "1"
-        }
-      ],
-      "constraints": "2 <= n <= 10^4; minimize API calls.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
-      ]
-    },
-    {
-      "id": "linkedin-code-4",
-      "type": "coding",
-      "title": "Max Consecutive Ones III",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Given a binary array and k, return the longest subarray containing at most k zeroes.",
+      "title": "#1004 - Max Consecutive Ones III",
+      "difficulty": "Easy",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 1004,
+      "leetcode_url": "https://leetcode.com/problems/max-consecutive-ones-iii/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Sliding Window",
+      "statement": "Given a binary array nums and an integer k, return the maximum number of consecutive 1s in the array if you can flip at most k zeroes.",
       "examples": [
         {
           "input": "{\"nums\":[1,1,1,0,0,0,1,1,1,1,0],\"k\":2}",
           "output": "6"
         }
       ],
-      "constraints": "1 <= nums.length <= 10^5; nums[i] is 0 or 1.",
+      "constraints": "1 <= nums.length <= 10^5; nums[i] is 0 or 1; 0 <= k <= nums.length.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
       ]
     },
     {
-      "id": "linkedin-code-5",
+      "id": "linkedin-code-3",
       "type": "coding",
-      "title": "Shortest Word Distance II",
+      "title": "#244 - Shortest Word Distance II",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Preprocess a list of words and answer repeated queries for the shortest distance between two distinct words.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 244,
+      "leetcode_url": "https://leetcode.com/problems/shortest-word-distance-ii/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Design / Hash Map",
+      "statement": "Design a data structure that preprocesses a word list and answers repeated queries for the shortest distance between two distinct words.",
       "examples": [
         {
           "input": "{\"words\":[\"practice\",\"makes\",\"perfect\",\"coding\",\"makes\"],\"queries\":[[\"coding\",\"practice\"],[\"makes\",\"coding\"]]}",
           "output": "[3,1]"
         }
       ],
-      "constraints": "1 <= words.length <= 10^5; queries <= 10^4.",
+      "constraints": "1 <= words.length <= 3 * 10^4; queried words exist and are distinct.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
+      ]
+    },
+    {
+      "id": "linkedin-code-4",
+      "type": "coding",
+      "title": "#277 - Find the Celebrity",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 277,
+      "leetcode_url": "https://leetcode.com/problems/find-the-celebrity/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Two Pointers / Graph",
+      "statement": "There are n people and an API knows(a,b). Find the celebrity who is known by everyone else and knows nobody, or return -1.",
+      "examples": [
+        {
+          "input": "{\"n\":3,\"knows\":[[false,true,false],[false,false,false],[false,true,false]]}",
+          "output": "1"
+        }
+      ],
+      "constraints": "2 <= n <= 10^4; minimize calls to the knows API.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
+      ]
+    },
+    {
+      "id": "linkedin-code-5",
+      "type": "coding",
+      "title": "#53 - Maximum Subarray",
+      "difficulty": "Easy",
+      "leetcode_difficulty": "Easy",
+      "leetcode_number": 53,
+      "leetcode_url": "https://leetcode.com/problems/maximum-subarray/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Dynamic Programming / Kadane",
+      "statement": "Given an integer array nums, find the contiguous subarray with the largest sum and return that sum.",
+      "examples": [
+        {
+          "input": "{\"nums\":[-2,1,-3,4,-1,2,1,-5,4]}",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
       ]
     },
     {
       "id": "linkedin-code-6",
       "type": "coding",
-      "title": "Max Stack",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Implement a stack supporting push, pop, top, peekMax, and popMax efficiently.",
+      "title": "#339 - Nested List Weight Sum",
+      "difficulty": "Easy",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 339,
+      "leetcode_url": "https://leetcode.com/problems/nested-list-weight-sum/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Depth-First Search",
+      "statement": "Given a nested list of integers, return the sum of all integers weighted by their depth.",
       "examples": [
         {
-          "input": "{\"operations\":[[\"push\",5],[\"push\",1],[\"push\",5],[\"top\"],[\"popMax\"]]}",
-          "output": "[null,null,null,5,5]"
+          "input": "{\"nestedList\":[[1,1],2,[1,1]]}",
+          "output": "10"
         }
       ],
-      "constraints": "At most 10^5 operations; define tie handling as removing the most recently pushed maximum.",
+      "constraints": "Nested-list elements are integers or nested lists; maximum nesting depth is 50.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
       ]
     },
     {
       "id": "linkedin-code-7",
       "type": "coding",
-      "title": "Binary Tree Upside Down",
+      "title": "#366 - Find Leaves of Binary Tree",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Given a binary tree where every right node is a leaf with a left sibling, flip it upside down and return the new root.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 366,
+      "leetcode_url": "https://leetcode.com/problems/find-leaves-of-binary-tree/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Trees / DFS",
+      "statement": "Given the root of a binary tree, collect its leaves, remove them, and repeat until the tree is empty. Return the collected values by round.",
       "examples": [
         {
           "input": "{\"root\":[1,2,3,4,5]}",
-          "output": "[4,5,2,null,3,1]"
+          "output": "[[4,5,3],[2],[1]]"
         }
       ],
-      "constraints": "The tree satisfies the stated structure; 1 <= nodes <= 10^4.",
+      "constraints": "1 <= number of nodes <= 100; node values are unique.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
       ]
     },
     {
       "id": "linkedin-code-8",
       "type": "coding",
-      "title": "All O(1) Data Structure",
+      "title": "#380 - Insert Delete GetRandom O(1)",
       "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Design a data structure supporting increment, decrement, and retrieving a key with maximum or minimum count in O(1) average time.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 380,
+      "leetcode_url": "https://leetcode.com/problems/insert-delete-getrandom-o1/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Hash Map / Array",
+      "statement": "Design a structure supporting insert, remove, and getRandom in average O(1) time. getRandom must return an element with equal probability.",
       "examples": [
         {
-          "input": "{\"operations\":[[\"inc\",\"a\"],[\"inc\",\"a\"],[\"inc\",\"b\"],[\"getMaxKey\"],[\"getMinKey\"]]}",
-          "output": "[null,null,null,\"a\",\"b\"]"
+          "input": "{\"operations\":[\"insert\",\"insert\",\"remove\",\"getRandom\"],\"values\":[1,2,1,null]}",
+          "output": "[true,true,true,2]"
         }
       ],
-      "constraints": "At most 5 * 10^4 operations; decrement is called only for existing keys.",
+      "constraints": "-2^31 <= val <= 2^31 - 1; getRandom is called only when at least one element exists.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
       ]
     },
     {
       "id": "linkedin-code-9",
       "type": "coding",
-      "title": "K Closest Points to Origin",
+      "title": "#200 - Number of Islands",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return k points closest to the origin by Euclidean distance. Any order is accepted.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 200,
+      "leetcode_url": "https://leetcode.com/problems/number-of-islands/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Graphs / DFS / BFS",
+      "statement": "Given a 2D grid of '1's (land) and '0's (water), count the number of islands. Cells connect horizontally or vertically.",
       "examples": [
         {
-          "input": "{\"points\":[[1,3],[-2,2],[5,8]],\"k\":2}",
-          "output": "[[-2,2],[1,3]]"
+          "input": "{\"grid\":[[\"1\",\"1\",\"0\",\"0\"],[\"1\",\"0\",\"0\",\"1\"],[\"0\",\"0\",\"1\",\"1\"]]}",
+          "output": "2"
         }
       ],
-      "constraints": "1 <= k <= points.length <= 10^5.",
+      "constraints": "1 <= rows, columns <= 300; grid contains only '0' and '1'.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
       ]
     },
     {
       "id": "linkedin-code-10",
       "type": "coding",
-      "title": "Sliding Window Maximum",
+      "title": "#146 - LRU Cache",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Given an integer array and window size k, return the maximum for each contiguous window.",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 146,
+      "leetcode_url": "https://leetcode.com/problems/lru-cache/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Design / Hash Map / Linked List",
+      "statement": "Design an LRU cache supporting get and put in O(1) average time. Evict the least recently used key when capacity is exceeded.",
       "examples": [
         {
-          "input": "{\"nums\":[1,3,-1,-3,5,3,6,7],\"k\":3}",
-          "output": "[3,3,5,5,6,7]"
+          "input": "{\"capacity\":2,\"operations\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2]]}",
+          "output": "[null,null,1,null,-1]"
         }
       ],
-      "constraints": "1 <= k <= nums.length <= 10^5.",
+      "constraints": "1 <= capacity <= 3000; get and put operations are called at most 2 * 10^5 times.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
       ]
     },
     {
       "id": "linkedin-code-11",
       "type": "coding",
-      "title": "Weighted Random Pick",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Given positive weights, implement pickIndex so each index is selected with probability proportional to its weight.",
+      "title": "#256 - Paint House",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 256,
+      "leetcode_url": "https://leetcode.com/problems/paint-house/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Dynamic Programming",
+      "statement": "There are n houses and three paint colors. Paint each house so adjacent houses have different colors while minimizing total cost.",
       "examples": [
         {
-          "input": "{\"weights\":[1,3],\"picks\":5}",
-          "output": "Each pick returns 0 or 1; index 1 has probability 3/4."
+          "input": "{\"costs\":[[17,2,17],[16,16,5],[14,3,19]]}",
+          "output": "10"
         }
       ],
-      "constraints": "1 <= weights.length <= 10^5; weights[i] > 0.",
+      "constraints": "1 <= n <= 100; costs[i][j] is a non-negative integer.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
       ]
     },
     {
       "id": "linkedin-code-12",
       "type": "coding",
-      "title": "Serialize and Deserialize Binary Tree",
+      "title": "#636 - Exclusive Time of Functions",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 636,
+      "leetcode_url": "https://leetcode.com/problems/exclusive-time-of-functions/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Stack",
+      "statement": "Given logs of function calls on a single-threaded CPU, calculate the exclusive execution time for each function.",
+      "examples": [
+        {
+          "input": "{\"n\":2,\"logs\":[\"0:start:0\",\"1:start:2\",\"1:end:5\",\"0:end:6\"]}",
+          "output": "[3,4]"
+        }
+      ],
+      "constraints": "1 <= n <= 100; logs are valid and timestamps are non-negative.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
+      ]
+    },
+    {
+      "id": "linkedin-code-13",
+      "type": "coding",
+      "title": "#319 - Bulb Switcher",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 319,
+      "leetcode_url": "https://leetcode.com/problems/bulb-switcher/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Math",
+      "statement": "There are n bulbs initially off. On round i, toggle every i-th bulb. Return how many bulbs remain on after n rounds.",
+      "examples": [
+        {
+          "input": "{\"n\":3}",
+          "output": "1"
+        }
+      ],
+      "constraints": "0 <= n <= 10^9.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
+      ]
+    },
+    {
+      "id": "linkedin-code-14",
+      "type": "coding",
+      "title": "#528 - Random Pick with Weight",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 528,
+      "leetcode_url": "https://leetcode.com/problems/random-pick-with-weight/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Prefix Sum / Binary Search",
+      "statement": "Given positive weights, implement pickIndex so index i is selected with probability proportional to weights[i].",
+      "examples": [
+        {
+          "input": "{\"weights\":[1,3],\"picks\":5}",
+          "output": "Index 0 has probability 1/4 and index 1 has probability 3/4."
+        }
+      ],
+      "constraints": "1 <= weights.length <= 10^4; 1 <= weights[i] <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
+      ]
+    },
+    {
+      "id": "linkedin-code-15",
+      "type": "coding",
+      "title": "#215 - Kth Largest Element in an Array",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 215,
+      "leetcode_url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Heap / Quickselect",
+      "statement": "Given an integer array nums and integer k, return the kth largest element in the array.",
+      "examples": [
+        {
+          "input": "{\"nums\":[3,2,1,5,6,4],\"k\":2}",
+          "output": "5"
+        }
+      ],
+      "constraints": "1 <= k <= nums.length <= 10^5; values fit signed 32-bit integers.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
+      ]
+    },
+    {
+      "id": "linkedin-code-16",
+      "type": "coding",
+      "title": "#236 - Lowest Common Ancestor of a Binary Tree",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 236,
+      "leetcode_url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Trees / DFS",
+      "statement": "Given a binary tree and two nodes p and q, find their lowest common ancestor.",
+      "examples": [
+        {
+          "input": "{\"root\":[3,5,1,6,2,0,8,null,null,7,4],\"p\":5,\"q\":1}",
+          "output": "3"
+        }
+      ],
+      "constraints": "The number of nodes is between 2 and 10^5; p and q exist in the tree.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
+      ]
+    },
+    {
+      "id": "linkedin-code-17",
+      "type": "coding",
+      "title": "#187 - Repeated DNA Sequences",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 187,
+      "leetcode_url": "https://leetcode.com/problems/repeated-dna-sequences/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Hashing / Strings",
+      "statement": "Given a DNA string, return all 10-letter-long sequences that occur more than once.",
+      "examples": [
+        {
+          "input": "{\"s\":\"AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT\"}",
+          "output": "[\"AAAAACCCCC\",\"CCCCCAAAAA\"]"
+        }
+      ],
+      "constraints": "1 <= s.length <= 10^5; s contains only A, C, G, and T.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
+      ]
+    },
+    {
+      "id": "linkedin-code-18",
+      "type": "coding",
+      "title": "#34 - Find First and Last Position of Element in Sorted Array",
+      "difficulty": "Easy",
+      "leetcode_difficulty": "Medium",
+      "leetcode_number": 34,
+      "leetcode_url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Binary Search",
+      "statement": "Given a sorted array nums and target, return the starting and ending positions of target. Return [-1,-1] if absent.",
+      "examples": [
+        {
+          "input": "{\"nums\":[5,7,7,8,8,10],\"target\":8}",
+          "output": "[3,4]"
+        }
+      ],
+      "constraints": "0 <= nums.length <= 10^5; nums is sorted in non-decreasing order.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
+      ]
+    },
+    {
+      "id": "linkedin-code-19",
+      "type": "coding",
+      "title": "#716 - Max Stack",
       "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Design serialization and deserialization for a binary tree so the original structure and values are restored.",
+      "leetcode_difficulty": "Hard",
+      "leetcode_number": 716,
+      "leetcode_url": "https://leetcode.com/problems/max-stack/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Stack / Design",
+      "statement": "Design a stack supporting push, pop, top, peekMax, and popMax. When multiple maximum values exist, popMax removes the most recently pushed one.",
+      "examples": [
+        {
+          "input": "{\"operations\":[[\"push\",5],[\"push\",1],[\"push\",5],[\"top\"],[\"popMax\"],[\"top\"]]}",
+          "output": "[null,null,null,5,5,1]"
+        }
+      ],
+      "constraints": "At most 10^5 operations; values are integers.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
+      ]
+    },
+    {
+      "id": "linkedin-code-20",
+      "type": "coding",
+      "title": "#432 - All O`one Data Structure",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Hard",
+      "leetcode_number": 432,
+      "leetcode_url": "https://leetcode.com/problems/all-oone-data-structure/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Hash Map / Doubly Linked List",
+      "statement": "Design a data structure supporting inc, dec, getMaxKey, and getMinKey in average O(1) time.",
+      "examples": [
+        {
+          "input": "{\"operations\":[[\"inc\",\"hello\"],[\"inc\",\"hello\"],[\"inc\",\"leet\"],[\"getMaxKey\"],[\"getMinKey\"]]}",
+          "output": "[null,null,null,\"hello\",\"leet\"]"
+        }
+      ],
+      "constraints": "At most 5 * 10^4 operations; dec is called only for existing keys.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
+      ]
+    },
+    {
+      "id": "linkedin-code-21",
+      "type": "coding",
+      "title": "#127 - Word Ladder",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Hard",
+      "leetcode_number": 127,
+      "leetcode_url": "https://leetcode.com/problems/word-ladder/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "BFS / Graphs",
+      "statement": "Given beginWord, endWord, and a dictionary, find the length of the shortest transformation sequence changing one letter at a time. Every intermediate word must be in the dictionary.",
+      "examples": [
+        {
+          "input": "{\"beginWord\":\"hit\",\"endWord\":\"cog\",\"wordList\":[\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]}",
+          "output": "5"
+        }
+      ],
+      "constraints": "1 <= beginWord.length <= 10; wordList contains words of the same length.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
+      ]
+    },
+    {
+      "id": "linkedin-code-22",
+      "type": "coding",
+      "title": "#297 - Serialize and Deserialize Binary Tree",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Hard",
+      "leetcode_number": 297,
+      "leetcode_url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Trees / BFS / DFS",
+      "statement": "Design an algorithm to serialize a binary tree to a string and deserialize the string back to the original tree structure.",
       "examples": [
         {
           "input": "{\"tree\":[1,2,3,null,null,4,5]}",
           "output": "[1,2,3,null,null,4,5]"
         }
       ],
-      "constraints": "0 <= nodes <= 10^4; node values fit signed 32-bit integers.",
+      "constraints": "0 <= number of nodes <= 10^4; node values fit signed 32-bit integers.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
-      ]
-    },
-    {
-      "id": "linkedin-code-13",
-      "type": "coding",
-      "title": "Design a Rate Limiter",
-      "difficulty": "Medium",
-      "topic": "Backend / System Design",
-      "statement": "Implement a per-user sliding-window rate limiter that allows at most limit requests in each window of duration windowMs.",
-      "examples": [
-        {
-          "input": "{\"events\":[[\"u1\",0],[\"u1\",10],[\"u1\",100]],\"limit\":2,\"windowMs\":100}",
-          "output": "[true,true,false]"
-        }
-      ],
-      "constraints": "Timestamps are non-decreasing; support at least 10^5 events.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
-      ]
-    },
-    {
-      "id": "linkedin-code-14",
-      "type": "coding",
-      "title": "Merge Intervals",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Merge all overlapping intervals and return the resulting non-overlapping intervals.",
-      "examples": [
-        {
-          "input": "{\"intervals\":[[1,3],[2,6],[8,10],[15,18]]}",
-          "output": "[[1,6],[8,10],[15,18]]"
-        }
-      ],
-      "constraints": "1 <= intervals.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
-      ]
-    },
-    {
-      "id": "linkedin-code-15",
-      "type": "coding",
-      "title": "Number of Islands",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Count connected groups of land cells in a 2D grid. Cells connect vertically and horizontally.",
-      "examples": [
-        {
-          "input": "{\"grid\":[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]}",
-          "output": "3"
-        }
-      ],
-      "constraints": "1 <= rows, columns <= 300.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
-      ]
-    },
-    {
-      "id": "linkedin-code-16",
-      "type": "coding",
-      "title": "Course Schedule",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Given prerequisite pairs, determine whether all courses can be completed.",
-      "examples": [
-        {
-          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
-          "output": "true"
-        }
-      ],
-      "constraints": "1 <= numCourses <= 2 * 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
-      ]
-    },
-    {
-      "id": "linkedin-code-17",
-      "type": "coding",
-      "title": "Top K Frequent Elements",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the k most frequent integers in an array.",
-      "examples": [
-        {
-          "input": "{\"nums\":[1,1,1,2,2,3],\"k\":2}",
-          "output": "[1,2]"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
-      ]
-    },
-    {
-      "id": "linkedin-code-18",
-      "type": "coding",
-      "title": "Word Break",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether a string can be segmented into dictionary words.",
-      "examples": [
-        {
-          "input": "{\"s\":\"leetcode\",\"wordDict\":[\"leet\",\"code\"]}",
-          "output": "true"
-        }
-      ],
-      "constraints": "1 <= s.length <= 300; dictionary words are non-empty.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
-      ]
-    },
-    {
-      "id": "linkedin-code-19",
-      "type": "coding",
-      "title": "Implement Trie",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Implement insert, search, and startsWith operations for lowercase English words.",
-      "examples": [
-        {
-          "input": "{\"operations\":[[\"insert\",\"apple\"],[\"search\",\"apple\"],[\"startsWith\",\"app\"],[\"search\",\"app\"]]}",
-          "output": "[null,true,true,false]"
-        }
-      ],
-      "constraints": "Words contain lowercase English letters; at most 3 * 10^4 operations.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
-      ]
-    },
-    {
-      "id": "linkedin-code-20",
-      "type": "coding",
-      "title": "Find Median from Data Stream",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Design a data structure that supports adding numbers and retrieving the median at any time.",
-      "examples": [
-        {
-          "input": "{\"operations\":[[\"add\",1],[\"add\",2],[\"find\"],[\"add\",3],[\"find\"]]}",
-          "output": "[null,null,1.5,null,2]"
-        }
-      ],
-      "constraints": "At most 10^5 operations; values fit signed 32-bit integers.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
-      ]
-    },
-    {
-      "id": "linkedin-code-21",
-      "type": "coding",
-      "title": "Topological Sort",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Given a directed acyclic graph, return one valid topological ordering of its vertices.",
-      "examples": [
-        {
-          "input": "{\"n\":4,\"edges\":[[0,1],[0,2],[1,3],[2,3]]}",
-          "output": "[0,1,2,3]"
-        }
-      ],
-      "constraints": "0 <= n <= 10^5; output any valid order.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
-      ]
-    },
-    {
-      "id": "linkedin-code-22",
-      "type": "coding",
-      "title": "LRU with TTL",
-      "difficulty": "Hard",
-      "topic": "Backend / System Design",
-      "statement": "Extend an LRU cache so entries expire after a supplied TTL and expired values are never returned.",
-      "examples": [
-        {
-          "input": "{\"ops\":[[\"put\",\"a\",7,10],[\"get\",\"a\",5],[\"get\",\"a\",11]]}",
-          "output": "[null,7,-1]"
-        }
-      ],
-      "constraints": "Use the supplied logical time; capacity is positive.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
       ]
     },
     {
       "id": "linkedin-code-23",
       "type": "coding",
-      "title": "Autocomplete System",
+      "title": "#272 - Closest Binary Search Tree Value II",
       "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Given historical sentences and frequencies, return the top three matching sentences for each typed prefix, ordered by frequency then lexicographically.",
+      "leetcode_difficulty": "Hard",
+      "leetcode_number": 272,
+      "leetcode_url": "https://leetcode.com/problems/closest-binary-search-tree-value-ii/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "BST / Heap / Inorder Traversal",
+      "statement": "Given the root of a BST, target value, and integer k, return the k values in the BST closest to target.",
       "examples": [
         {
-          "input": "{\"sentences\":[\"i love you\",\"island\",\"ironman\",\"i love leetcode\"],\"times\":[5,3,2,2],\"input\":\"i\"}",
-          "output": "[\"i love you\",\"island\",\"i love leetcode\"]"
+          "input": "{\"root\":[4,2,5,1,3],\"target\":3.714286,\"k\":2}",
+          "output": "[4,3]"
         }
       ],
-      "constraints": "Sentence count <= 10^4; query length <= 100.",
+      "constraints": "1 <= k <= number of nodes <= 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
       ]
     },
     {
       "id": "linkedin-code-24",
       "type": "coding",
-      "title": "Design a News Feed",
-      "difficulty": "Medium",
-      "topic": "Backend / System Design",
-      "statement": "Implement a simplified feed that supports posting, following, unfollowing, and retrieving the 10 most recent posts from followed users including self.",
+      "title": "#381 - Insert Delete GetRandom O(1) - Duplicates allowed",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Hard",
+      "leetcode_number": 381,
+      "leetcode_url": "https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Hash Map / Array",
+      "statement": "Design a collection that allows duplicates and supports insert, remove one occurrence, and getRandom in average O(1) time.",
       "examples": [
         {
-          "input": "{\"ops\":[[\"post\",1,5],[\"follow\",2,1],[\"feed\",2]]}",
-          "output": "[null,null,[5]]"
+          "input": "{\"operations\":[\"insert\",\"insert\",\"insert\",\"getRandom\",\"remove\"],\"values\":[1,1,2,null,1]}",
+          "output": "[true,false,true,1,true]"
         }
       ],
-      "constraints": "At most 10^5 operations; post IDs are unique.",
+      "constraints": "-2^31 <= val <= 2^31 - 1; getRandom is called only when non-empty.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
       ]
     },
     {
       "id": "linkedin-code-25",
       "type": "coding",
-      "title": "Minimum Window Substring",
-      "difficulty": "Medium",
-      "topic": "Strings",
-      "statement": "Find the shortest substring of s containing all characters of t with multiplicity; return empty if none exists.",
+      "title": "#149 - Max Points on a Line",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Hard",
+      "leetcode_number": 149,
+      "leetcode_url": "https://leetcode.com/problems/max-points-on-a-line/",
+      "source_type": "linkedin_company_tagged_community_dataset",
+      "topic": "Math / Hash Map",
+      "statement": "Given points on a 2D plane, return the maximum number of points that lie on the same straight line.",
       "examples": [
         {
-          "input": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
-          "output": "\"BANC\""
+          "input": "{\"points\":[[1,1],[2,2],[3,3]]}",
+          "output": "3"
         }
       ],
-      "constraints": "1 <= s.length, t.length <= 10^5.",
+      "constraints": "1 <= points.length <= 300; coordinates are between -10^4 and 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing a data structure.",
-        "Aim for the best practical time complexity and explain the trade-offs."
+        "Identify the core pattern and the invariant your solution must maintain.",
+        "Consider edge cases and target the best practical time and space complexity."
       ]
     },
     {

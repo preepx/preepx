@@ -755,332 +755,145 @@
     {
       "id": "visa-code-1",
       "type": "coding",
-      "title": "Two Sum",
+      "title": "Minimum Score of a Path Between Two Cities",
       "difficulty": "Easy",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Given an integer array and a target, return the indices of two distinct elements that sum to the target.",
+      "topic": "Graph / DFS / BFS",
+      "statement": "Given a connected undirected weighted graph, return the minimum edge weight among roads in the connected component containing city 1.",
       "examples": [
         {
-          "input": "{\"nums\":[2,7,11,15],\"target\":9}",
-          "output": "[0,1]"
+          "input": "{\"n\":4,\"roads\":[[1,2,9],[2,3,6],[2,4,5],[1,4,7]]}",
+          "output": "5"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^5; exactly one solution.",
+      "constraints": "2 <= n <= 10^5; roads.length <= 2 * 10^5; 1 <= weight <= 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 2492,
+      "leetcode_url": "https://leetcode.com/problems/minimum-score-of-a-path-between-two-cities/",
+      "leetcode_difficulty": "Medium",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
     },
     {
       "id": "visa-code-2",
       "type": "coding",
-      "title": "Valid Parentheses",
+      "title": "Minimum Cost For Tickets",
       "difficulty": "Easy",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether a string of brackets is balanced and correctly nested.",
+      "topic": "Dynamic Programming",
+      "statement": "Given travel days and the costs of 1-day, 7-day, and 30-day passes, return the minimum cost to cover every travel day.",
       "examples": [
         {
-          "input": "{\"s\":\"{[()]}\"}",
-          "output": "true"
+          "input": "{\"days\":[1,4,6,7,8,20],\"costs\":[2,7,15]}",
+          "output": "11"
         }
       ],
-      "constraints": "0 <= s.length <= 10^5.",
+      "constraints": "1 <= days.length <= 365; days are strictly increasing; 1 <= costs[i] <= 1000.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 983,
+      "leetcode_url": "https://leetcode.com/problems/minimum-cost-for-tickets/",
+      "leetcode_difficulty": "Medium",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
     },
     {
       "id": "visa-code-3",
       "type": "coding",
-      "title": "Reverse Linked List",
+      "title": "Intersection of Two Linked Lists",
       "difficulty": "Easy",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Reverse a singly linked list and return its new head.",
+      "topic": "Linked List / Two Pointers",
+      "statement": "Given the heads of two singly linked lists, return their intersection node, or null if they do not intersect.",
       "examples": [
         {
-          "input": "{\"head\":[1,2,3,4]}",
-          "output": "[4,3,2,1]"
+          "input": "{\"listA\":[4,1,8,4,5],\"listB\":[5,6,1,8,4,5],\"skipA\":2,\"skipB\":3}",
+          "output": "8"
         }
       ],
-      "constraints": "0 <= nodes <= 10^5.",
+      "constraints": "The number of nodes in both lists is in [0, 3 * 10^4]; lists do not contain cycles.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 160,
+      "leetcode_url": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
+      "leetcode_difficulty": "Easy",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
     },
     {
       "id": "visa-code-4",
       "type": "coding",
       "title": "Longest Substring Without Repeating Characters",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the length of the longest substring without repeated characters.",
+      "difficulty": "Easy",
+      "topic": "Sliding Window",
+      "statement": "Given a string s, return the length of the longest substring without repeating characters.",
       "examples": [
         {
           "input": "{\"s\":\"abcabcbb\"}",
           "output": "3"
         }
       ],
-      "constraints": "0 <= s.length <= 10^5.",
+      "constraints": "0 <= s.length <= 5 * 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 3,
+      "leetcode_url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "leetcode_difficulty": "Medium",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
     },
     {
       "id": "visa-code-5",
       "type": "coding",
-      "title": "Merge Intervals",
+      "title": "Longest Increasing Subsequence",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Merge all overlapping intervals.",
+      "topic": "Dynamic Programming / Binary Search",
+      "statement": "Given an integer array nums, return the length of the longest strictly increasing subsequence.",
       "examples": [
         {
-          "input": "{\"intervals\":[[1,3],[2,6],[8,10]]}",
-          "output": "[[1,6],[8,10]]"
+          "input": "{\"nums\":[10,9,2,5,3,7,101,18]}",
+          "output": "4"
         }
       ],
-      "constraints": "1 <= intervals.length <= 10^5.",
+      "constraints": "1 <= nums.length <= 2500; -10^4 <= nums[i] <= 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 300,
+      "leetcode_url": "https://leetcode.com/problems/longest-increasing-subsequence/",
+      "leetcode_difficulty": "Medium",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
     },
     {
       "id": "visa-code-6",
       "type": "coding",
-      "title": "Maximum Subarray",
+      "title": "Kth Largest Element in an Array",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Find the maximum sum of a contiguous subarray.",
-      "examples": [
-        {
-          "input": "{\"nums\":[-2,1,-3,4,-1,2,1,-5,4]}",
-          "output": "6"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
-    },
-    {
-      "id": "visa-code-7",
-      "type": "coding",
-      "title": "Product of Array Except Self",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return products excluding the current element at every index, without division.",
-      "examples": [
-        {
-          "input": "{\"nums\":[1,2,3,4]}",
-          "output": "[24,12,8,6]"
-        }
-      ],
-      "constraints": "2 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
-    },
-    {
-      "id": "visa-code-8",
-      "type": "coding",
-      "title": "Number of Islands",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Count connected components of land in a binary grid using four-directional adjacency.",
-      "examples": [
-        {
-          "input": "{\"grid\":[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]}",
-          "output": "3"
-        }
-      ],
-      "constraints": "1 <= rows, columns <= 300.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
-    },
-    {
-      "id": "visa-code-9",
-      "type": "coding",
-      "title": "Course Schedule",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether all courses can be completed given prerequisite pairs.",
-      "examples": [
-        {
-          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
-          "output": "true"
-        }
-      ],
-      "constraints": "1 <= numCourses <= 2 * 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
-    },
-    {
-      "id": "visa-code-10",
-      "type": "coding",
-      "title": "Top K Frequent Elements",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the k most frequent values in an integer array.",
-      "examples": [
-        {
-          "input": "{\"nums\":[1,1,1,2,2,3],\"k\":2}",
-          "output": "[1,2]"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
-    },
-    {
-      "id": "visa-code-11",
-      "type": "coding",
-      "title": "LRU Cache",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Design get and put operations with O(1) average time complexity.",
-      "examples": [
-        {
-          "input": "{\"capacity\":2,\"ops\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2]]}",
-          "output": "[null,null,1,null,-1]"
-        }
-      ],
-      "constraints": "1 <= capacity <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
-    },
-    {
-      "id": "visa-code-12",
-      "type": "coding",
-      "title": "Coin Change",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the minimum number of coins needed to make an amount, or -1 if impossible.",
-      "examples": [
-        {
-          "input": "{\"coins\":[1,2,5],\"amount\":11}",
-          "output": "3"
-        }
-      ],
-      "constraints": "0 <= amount <= 10^4.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
-    },
-    {
-      "id": "visa-code-13",
-      "type": "coding",
-      "title": "Binary Tree Level Order Traversal",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return tree values grouped by depth.",
-      "examples": [
-        {
-          "input": "{\"root\":[3,9,20,null,null,15,7]}",
-          "output": "[[3],[9,20],[15,7]]"
-        }
-      ],
-      "constraints": "0 <= nodes <= 10^4.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
-    },
-    {
-      "id": "visa-code-14",
-      "type": "coding",
-      "title": "Search in Rotated Sorted Array",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Find a target in a rotated sorted array of distinct integers.",
-      "examples": [
-        {
-          "input": "{\"nums\":[4,5,6,7,0,1,2],\"target\":0}",
-          "output": "4"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
-    },
-    {
-      "id": "visa-code-15",
-      "type": "coding",
-      "title": "Kth Largest Element",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the kth largest element in an unsorted array.",
+      "topic": "Heap / Quickselect",
+      "statement": "Given an integer array nums and k, return the kth largest element.",
       "examples": [
         {
           "input": "{\"nums\":[3,2,1,5,6,4],\"k\":2}",
@@ -1093,239 +906,526 @@
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 215,
+      "leetcode_url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+      "leetcode_difficulty": "Medium",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
     },
     {
-      "id": "visa-code-16",
+      "id": "visa-code-7",
       "type": "coding",
-      "title": "Minimum Window Substring",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Find the smallest substring containing all characters of t with multiplicity.",
+      "title": "Hand of Straights",
+      "difficulty": "Medium",
+      "topic": "Greedy / Hash Map",
+      "statement": "Determine whether the cards can be rearranged into groups of consecutive cards of size groupSize.",
       "examples": [
         {
-          "input": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
-          "output": "\"BANC\""
+          "input": "{\"hand\":[1,2,3,6,2,3,4,7,8],\"groupSize\":3}",
+          "output": "true"
         }
       ],
-      "constraints": "1 <= s.length, t.length <= 10^5.",
+      "constraints": "1 <= hand.length <= 10^4; 1 <= hand[i] <= 10^9; 1 <= groupSize <= hand.length.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 846,
+      "leetcode_url": "https://leetcode.com/problems/hand-of-straights/",
+      "leetcode_difficulty": "Medium",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
     },
     {
-      "id": "visa-code-17",
+      "id": "visa-code-8",
+      "type": "coding",
+      "title": "Non-overlapping Intervals",
+      "difficulty": "Medium",
+      "topic": "Greedy / Sorting",
+      "statement": "Return the minimum number of intervals to remove to make the remaining intervals non-overlapping.",
+      "examples": [
+        {
+          "input": "{\"intervals\":[[1,2],[2,3],[3,4],[1,3]]}",
+          "output": "1"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 2 * 10^5; intervals[i].length == 2.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 435,
+      "leetcode_url": "https://leetcode.com/problems/non-overlapping-intervals/",
+      "leetcode_difficulty": "Medium",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
+    },
+    {
+      "id": "visa-code-9",
+      "type": "coding",
+      "title": "Minimum Moves to Equal Array Elements II",
+      "difficulty": "Medium",
+      "topic": "Sorting / Median",
+      "statement": "Return the minimum moves required to make all array elements equal when one move increments or decrements one element by 1.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,2,3]}",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 462,
+      "leetcode_url": "https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii/",
+      "leetcode_difficulty": "Medium",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
+    },
+    {
+      "id": "visa-code-10",
+      "type": "coding",
+      "title": "Number of Matching Subsequences",
+      "difficulty": "Medium",
+      "topic": "Strings / Binary Search",
+      "statement": "Given a string s and an array of words, return the number of words that are subsequences of s.",
+      "examples": [
+        {
+          "input": "{\"s\":\"abcde\",\"words\":[\"a\",\"bb\",\"acd\",\"ace\"]}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= s.length <= 5 * 10^4; 1 <= words.length <= 5000; 1 <= words[i].length <= 50.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 792,
+      "leetcode_url": "https://leetcode.com/problems/number-of-matching-subsequences/",
+      "leetcode_difficulty": "Medium",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
+    },
+    {
+      "id": "visa-code-11",
+      "type": "coding",
+      "title": "3Sum",
+      "difficulty": "Medium",
+      "topic": "Two Pointers / Sorting",
+      "statement": "Return all unique triplets in nums whose sum is zero.",
+      "examples": [
+        {
+          "input": "{\"nums\":[-1,0,1,2,-1,-4]}",
+          "output": "[[-1,-1,2],[-1,0,1]]"
+        }
+      ],
+      "constraints": "3 <= nums.length <= 3000; -10^5 <= nums[i] <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 15,
+      "leetcode_url": "https://leetcode.com/problems/3sum/",
+      "leetcode_difficulty": "Medium",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
+    },
+    {
+      "id": "visa-code-12",
+      "type": "coding",
+      "title": "Search in Rotated Sorted Array",
+      "difficulty": "Medium",
+      "topic": "Binary Search",
+      "statement": "Given a rotated sorted array of distinct integers and a target, return its index or -1 if absent.",
+      "examples": [
+        {
+          "input": "{\"nums\":[4,5,6,7,0,1,2],\"target\":0}",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 5000; all values are distinct.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 33,
+      "leetcode_url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+      "leetcode_difficulty": "Medium",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
+    },
+    {
+      "id": "visa-code-13",
       "type": "coding",
       "title": "Word Break",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether a string can be segmented into dictionary words.",
+      "topic": "Dynamic Programming",
+      "statement": "Determine whether s can be segmented into a space-separated sequence of one or more dictionary words.",
       "examples": [
         {
           "input": "{\"s\":\"leetcode\",\"wordDict\":[\"leet\",\"code\"]}",
           "output": "true"
         }
       ],
-      "constraints": "1 <= s.length <= 300.",
+      "constraints": "1 <= s.length <= 300; 1 <= wordDict.length <= 1000; dictionary words are non-empty.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 139,
+      "leetcode_url": "https://leetcode.com/problems/word-break/",
+      "leetcode_difficulty": "Medium",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
+    },
+    {
+      "id": "visa-code-14",
+      "type": "coding",
+      "title": "Number of Islands",
+      "difficulty": "Medium",
+      "topic": "Graph / DFS / BFS",
+      "statement": "Return the number of islands in a grid of land and water; land is connected horizontally or vertically.",
+      "examples": [
+        {
+          "input": "{\"grid\":[[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"0\",\"0\",\"1\",\"0\",\"0\"],[\"0\",\"0\",\"0\",\"1\",\"1\"]]}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= rows, columns <= 300; grid[i][j] is '0' or '1'.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 200,
+      "leetcode_url": "https://leetcode.com/problems/number-of-islands/",
+      "leetcode_difficulty": "Medium",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
+    },
+    {
+      "id": "visa-code-15",
+      "type": "coding",
+      "title": "House Robber II",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "statement": "Given a circular array of houses, return the maximum amount that can be robbed without robbing adjacent houses.",
+      "examples": [
+        {
+          "input": "{\"nums\":[2,3,2]}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 100; 0 <= nums[i] <= 1000.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 213,
+      "leetcode_url": "https://leetcode.com/problems/house-robber-ii/",
+      "leetcode_difficulty": "Medium",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
+    },
+    {
+      "id": "visa-code-16",
+      "type": "coding",
+      "title": "Minimum Time to Complete Trips",
+      "difficulty": "Medium",
+      "topic": "Binary Search",
+      "statement": "Return the minimum time needed for buses to complete at least totalTrips, given each bus's trip duration.",
+      "examples": [
+        {
+          "input": "{\"time\":[1,2,3],\"totalTrips\":5}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= time.length <= 10^5; 1 <= time[i], totalTrips <= 10^7.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 2187,
+      "leetcode_url": "https://leetcode.com/problems/minimum-time-to-complete-trips/",
+      "leetcode_difficulty": "Medium",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
+    },
+    {
+      "id": "visa-code-17",
+      "type": "coding",
+      "title": "Longest Increasing Path in a Matrix",
+      "difficulty": "Medium",
+      "topic": "DFS / Memoization / Topological Sort",
+      "statement": "Return the length of the longest strictly increasing path in a matrix, moving up, down, left, or right.",
+      "examples": [
+        {
+          "input": "{\"matrix\":[[9,9,4],[6,6,8],[2,1,1]]}",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= m, n <= 200; -2^31 <= matrix[i][j] <= 2^31 - 1.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 329,
+      "leetcode_url": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/",
+      "leetcode_difficulty": "Hard",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
     },
     {
       "id": "visa-code-18",
       "type": "coding",
-      "title": "Find Median from Data Stream",
+      "title": "Parallel Courses II",
       "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Design a structure supporting insertion and median retrieval.",
+      "topic": "Bitmask DP / Graph",
+      "statement": "Find the minimum semesters to complete n courses when each semester allows at most k courses whose prerequisites are complete.",
       "examples": [
         {
-          "input": "{\"ops\":[[\"add\",1],[\"add\",2],[\"median\"],[\"add\",3],[\"median\"]]}",
-          "output": "[null,null,1.5,null,2]"
+          "input": "{\"n\":4,\"relations\":[[2,1],[3,1],[1,4]],\"k\":2}",
+          "output": "3"
         }
       ],
-      "constraints": "At most 10^5 operations.",
+      "constraints": "1 <= n <= 15; 1 <= k <= n; relations contains no duplicate pairs.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 1494,
+      "leetcode_url": "https://leetcode.com/problems/parallel-courses-ii/",
+      "leetcode_difficulty": "Hard",
+      "source_note": "candidate_reported_or_close_leetcode_equivalent_unverified"
     },
     {
       "id": "visa-code-19",
       "type": "coding",
-      "title": "Dijkstra Shortest Path",
+      "title": "Distinct Subsequences",
       "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Find shortest distances from a source in a directed graph with non-negative edge weights.",
+      "topic": "Dynamic Programming / Strings",
+      "statement": "Return the number of distinct subsequences of s that equal t.",
       "examples": [
         {
-          "input": "{\"n\":4,\"edges\":[[0,1,2],[0,2,5],[1,2,1],[2,3,2]],\"source\":0}",
-          "output": "[0,2,3,5]"
+          "input": "{\"s\":\"rabbbit\",\"t\":\"rabbit\"}",
+          "output": "3"
         }
       ],
-      "constraints": "1 <= n <= 10^5.",
+      "constraints": "1 <= s.length, t.length <= 1000; s and t consist of English letters.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 115,
+      "leetcode_url": "https://leetcode.com/problems/distinct-subsequences/",
+      "leetcode_difficulty": "Hard",
+      "source_note": "supplementary_practice_not_verified_as_visa_interview_question"
     },
     {
       "id": "visa-code-20",
       "type": "coding",
-      "title": "Deduplicate Payment Events",
+      "title": "Minimum Window Substring",
       "difficulty": "Hard",
-      "topic": "Payments / Backend / Distributed Systems",
-      "statement": "Given transaction event IDs, return only the first occurrence of each ID while preserving order.",
+      "topic": "Sliding Window",
+      "statement": "Return the minimum window substring of s containing every character in t, including duplicates; return empty if none exists.",
       "examples": [
         {
-          "input": "{\"ids\":[\"t1\",\"t2\",\"t1\",\"t3\",\"t2\"]}",
-          "output": "[\"t1\",\"t2\",\"t3\"]"
+          "input": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
+          "output": "\"BANC\""
         }
       ],
-      "constraints": "0 <= ids.length <= 10^5.",
+      "constraints": "1 <= s.length, t.length <= 10^5; s and t consist of English letters.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 76,
+      "leetcode_url": "https://leetcode.com/problems/minimum-window-substring/",
+      "leetcode_difficulty": "Hard",
+      "source_note": "supplementary_practice_not_verified_as_visa_interview_question"
     },
     {
       "id": "visa-code-21",
       "type": "coding",
-      "title": "Idempotent Authorization Requests",
+      "title": "Trapping Rain Water",
       "difficulty": "Hard",
-      "topic": "Payments / Backend / Distributed Systems",
-      "statement": "Given requests with an idempotency key and payload, return the original result for identical retries and flag conflicting key reuse.",
+      "topic": "Two Pointers / Stack",
+      "statement": "Given an elevation map, compute how much water it can trap after raining.",
       "examples": [
         {
-          "input": "{\"requests\":[[\"k1\",\"amount-100\"],[\"k1\",\"amount-100\"],[\"k1\",\"amount-200\"]]}",
-          "output": "[\"created\",\"replayed\",\"conflict\"]"
+          "input": "{\"height\":[0,1,0,2,1,0,1,3,2,1,2,1]}",
+          "output": "6"
         }
       ],
-      "constraints": "At most 10^5 requests; keys and payloads are strings.",
+      "constraints": "1 <= height.length <= 2 * 10^4; 0 <= height[i] <= 10^5.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 42,
+      "leetcode_url": "https://leetcode.com/problems/trapping-rain-water/",
+      "leetcode_difficulty": "Hard",
+      "source_note": "supplementary_practice_not_verified_as_visa_interview_question"
     },
     {
       "id": "visa-code-22",
       "type": "coding",
-      "title": "Reconcile Settlement Records",
+      "title": "Largest Rectangle in Histogram",
       "difficulty": "Hard",
-      "topic": "Payments / Backend / Distributed Systems",
-      "statement": "Compare internal and external transaction references and amounts; report matches, mismatches, and missing records.",
+      "topic": "Monotonic Stack",
+      "statement": "Return the area of the largest rectangle that can be formed in a histogram.",
       "examples": [
         {
-          "input": "{\"internal\":[[\"a\",100],[\"b\",200]],\"external\":[[\"a\",100],[\"b\",190],[\"c\",50]]}",
-          "output": "{\"matched\":[\"a\"],\"mismatched\":[\"b\"],\"missingInternal\":[\"c\"]}"
+          "input": "{\"heights\":[2,1,5,6,2,3]}",
+          "output": "10"
         }
       ],
-      "constraints": "References are unique within each input list.",
+      "constraints": "1 <= heights.length <= 10^5; 0 <= heights[i] <= 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 84,
+      "leetcode_url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+      "leetcode_difficulty": "Hard",
+      "source_note": "supplementary_practice_not_verified_as_visa_interview_question"
     },
     {
       "id": "visa-code-23",
       "type": "coding",
-      "title": "Sliding Window Transaction Velocity",
+      "title": "Sliding Window Maximum",
       "difficulty": "Hard",
-      "topic": "Payments / Backend / Distributed Systems",
-      "statement": "For each transaction timestamp, determine whether the count in the previous window including the current transaction exceeds a configured limit.",
+      "topic": "Monotonic Queue / Heap",
+      "statement": "Return the maximum value in each sliding window of size k.",
       "examples": [
         {
-          "input": "{\"timestamps\":[0,10,20,120],\"windowMs\":100,\"limit\":2}",
-          "output": "[false,false,true,false]"
+          "input": "{\"nums\":[1,3,-1,-3,5,3,6,7],\"k\":3}",
+          "output": "[3,3,5,5,6,7]"
         }
       ],
-      "constraints": "Timestamps are non-decreasing; 1 <= timestamps.length <= 10^5.",
+      "constraints": "1 <= nums.length <= 10^5; 1 <= k <= nums.length.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 239,
+      "leetcode_url": "https://leetcode.com/problems/sliding-window-maximum/",
+      "leetcode_difficulty": "Hard",
+      "source_note": "supplementary_practice_not_verified_as_visa_interview_question"
     },
     {
       "id": "visa-code-24",
       "type": "coding",
-      "title": "Payment Ledger Balance",
+      "title": "Binary Tree Maximum Path Sum",
       "difficulty": "Hard",
-      "topic": "Payments / Backend / Distributed Systems",
-      "statement": "Given an opening balance and signed integer minor-unit entries, calculate final balance, credits, and debits.",
+      "topic": "Binary Tree / DFS",
+      "statement": "Return the maximum path sum in a binary tree; a path may start and end at any nodes.",
       "examples": [
         {
-          "input": "{\"openingBalance\":1000,\"entries\":[100,-50,25,-10]}",
-          "output": "{\"balance\":1065,\"credits\":125,\"debits\":60}"
+          "input": "{\"root\":[-10,9,20,null,null,15,7]}",
+          "output": "42"
         }
       ],
-      "constraints": "0 <= entries.length <= 10^5.",
+      "constraints": "1 <= number of nodes <= 3 * 10^4; -1000 <= Node.val <= 1000.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 124,
+      "leetcode_url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+      "leetcode_difficulty": "Hard",
+      "source_note": "supplementary_practice_not_verified_as_visa_interview_question"
     },
     {
       "id": "visa-code-25",
       "type": "coding",
-      "title": "Retry with Exponential Backoff",
+      "title": "Find Median from Data Stream",
       "difficulty": "Hard",
-      "topic": "Payments / Backend / Distributed Systems",
-      "statement": "Generate retry delays from a base delay, maximum delay, and retry count.",
+      "topic": "Heap / Two Heaps",
+      "statement": "Design a data structure supporting integer insertion and retrieval of the median of all inserted numbers.",
       "examples": [
         {
-          "input": "{\"baseMs\":100,\"maxMs\":500,\"retries\":4}",
-          "output": "[100,200,400,500]"
+          "input": "{\"operations\":[\"addNum\",\"addNum\",\"findMedian\",\"addNum\",\"findMedian\"],\"values\":[1,2,null,3,null]}",
+          "output": "[null,null,1.5,null,2.0]"
         }
       ],
-      "constraints": "0 <= retries <= 30; values are non-negative integers.",
+      "constraints": "At most 5 * 10^4 calls to addNum and findMedian.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and transaction semantics before implementation.",
-        "Explain time and space complexity and test failure/retry scenarios."
-      ]
+        "Identify the core pattern and consider edge cases before implementation.",
+        "Explain time and space complexity and test boundary conditions."
+      ],
+      "leetcode_number": 295,
+      "leetcode_url": "https://leetcode.com/problems/find-median-from-data-stream/",
+      "leetcode_difficulty": "Hard",
+      "source_note": "supplementary_practice_not_verified_as_visa_interview_question"
     },
     {
       "id": "visa-th-1",

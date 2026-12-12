@@ -755,577 +755,652 @@
     {
       "id": "mastercard-code-1",
       "type": "coding",
-      "title": "Two Sum",
-      "difficulty": "Easy",
+      "title": "Coin Change II",
+      "difficulty": "Medium",
       "topic": "Data Structures & Algorithms",
-      "statement": "Given an integer array nums and target, return the indices of two distinct elements whose values add to target.",
+      "statement": "Given an integer array coins representing coin denominations and an integer amount, return the number of combinations that make up that amount. Assume an unlimited supply of each coin.",
       "examples": [
         {
-          "input": "{\"nums\":[2,7,11,15],\"target\":9}",
-          "output": "[0,1]"
+          "input": "{\"amount\":5,\"coins\":[1,2,5]}",
+          "output": "4"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^5; exactly one solution; do not reuse an element.",
+      "constraints": "1 <= coins.length <= 300; 0 <= amount <= 5000; each coin denomination is positive.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
+        "Dynamic programming over amounts; iterate coins in the outer loop to count combinations rather than permutations."
+      ],
+      "leetcode_number": 518,
+      "leetcode_url": "https://leetcode.com/problems/coin-change-ii/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
     },
     {
       "id": "mastercard-code-2",
       "type": "coding",
-      "title": "Valid Parentheses",
-      "difficulty": "Easy",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether a string containing (), {}, and [] is balanced and correctly nested.",
-      "examples": [
-        {
-          "input": "{\"s\":\"{[()]}\"}",
-          "output": "true"
-        }
-      ],
-      "constraints": "0 <= s.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
-    },
-    {
-      "id": "mastercard-code-3",
-      "type": "coding",
-      "title": "Reverse Linked List",
-      "difficulty": "Easy",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Reverse a singly linked list and return the new head.",
-      "examples": [
-        {
-          "input": "{\"head\":[1,2,3,4]}",
-          "output": "[4,3,2,1]"
-        }
-      ],
-      "constraints": "0 <= nodes <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
-    },
-    {
-      "id": "mastercard-code-4",
-      "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the length of the longest substring with no repeated characters.",
-      "examples": [
-        {
-          "input": "{\"s\":\"abcabcbb\"}",
-          "output": "3"
-        }
-      ],
-      "constraints": "0 <= s.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
-    },
-    {
-      "id": "mastercard-code-5",
-      "type": "coding",
-      "title": "Merge Intervals",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Merge all overlapping intervals and return the merged intervals.",
-      "examples": [
-        {
-          "input": "{\"intervals\":[[1,3],[2,6],[8,10],[15,18]]}",
-          "output": "[[1,6],[8,10],[15,18]]"
-        }
-      ],
-      "constraints": "1 <= intervals.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
-    },
-    {
-      "id": "mastercard-code-6",
-      "type": "coding",
-      "title": "Maximum Subarray",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Find the contiguous subarray with the largest sum and return that sum.",
-      "examples": [
-        {
-          "input": "{\"nums\":[-2,1,-3,4,-1,2,1,-5,4]}",
-          "output": "6"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
-    },
-    {
-      "id": "mastercard-code-7",
-      "type": "coding",
-      "title": "Product of Array Except Self",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return an array where each position is the product of all other elements, without division.",
-      "examples": [
-        {
-          "input": "{\"nums\":[1,2,3,4]}",
-          "output": "[24,12,8,6]"
-        }
-      ],
-      "constraints": "2 <= nums.length <= 10^5; output fits signed 32-bit integer.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
-    },
-    {
-      "id": "mastercard-code-8",
-      "type": "coding",
-      "title": "Number of Islands",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Count connected components of land in a grid using four-directional adjacency.",
-      "examples": [
-        {
-          "input": "{\"grid\":[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]}",
-          "output": "3"
-        }
-      ],
-      "constraints": "1 <= rows, columns <= 300.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
-    },
-    {
-      "id": "mastercard-code-9",
-      "type": "coding",
-      "title": "Course Schedule",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Given course prerequisites, determine whether all courses can be completed.",
-      "examples": [
-        {
-          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
-          "output": "true"
-        }
-      ],
-      "constraints": "1 <= numCourses <= 2 * 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
-    },
-    {
-      "id": "mastercard-code-10",
-      "type": "coding",
-      "title": "Top K Frequent Elements",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the k most frequent values in an integer array.",
-      "examples": [
-        {
-          "input": "{\"nums\":[1,1,1,2,2,3],\"k\":2}",
-          "output": "[1,2]"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
-    },
-    {
-      "id": "mastercard-code-11",
-      "type": "coding",
-      "title": "LRU Cache",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Design get and put operations for an LRU cache with O(1) average time complexity.",
-      "examples": [
-        {
-          "input": "{\"capacity\":2,\"ops\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2]]}",
-          "output": "[null,null,1,null,-1]"
-        }
-      ],
-      "constraints": "1 <= capacity <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
-    },
-    {
-      "id": "mastercard-code-12",
-      "type": "coding",
       "title": "Coin Change",
       "difficulty": "Medium",
       "topic": "Data Structures & Algorithms",
-      "statement": "Return the minimum number of coins needed to make amount, or -1 if impossible.",
+      "statement": "Given coin denominations and an amount, return the minimum number of coins needed to make that amount, or -1 if it cannot be made.",
       "examples": [
         {
           "input": "{\"coins\":[1,2,5],\"amount\":11}",
           "output": "3"
         }
       ],
-      "constraints": "1 <= coins.length <= 12; 0 <= amount <= 10^4.",
+      "constraints": "1 <= coins.length <= 12; 0 <= amount <= 10^4; coin values are positive.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
+        "Use bottom-up dynamic programming where dp[a] stores the fewest coins needed for amount a."
+      ],
+      "leetcode_number": 322,
+      "leetcode_url": "https://leetcode.com/problems/coin-change/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "mastercard-code-3",
+      "type": "coding",
+      "title": "Word Search",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an m x n grid of characters and a word, return true if the word exists in the grid by moving horizontally or vertically. A cell may not be used more than once in one path.",
+      "examples": [
+        {
+          "input": "{\"board\":[[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]],\"word\":\"ABCCED\"}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= m,n <= 6; 1 <= word.length <= 15; board and word contain uppercase English letters.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Try each matching starting cell and use backtracking with temporary marking to avoid reusing a cell."
+      ],
+      "leetcode_number": 79,
+      "leetcode_url": "https://leetcode.com/problems/word-search/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "mastercard-code-4",
+      "type": "coding",
+      "title": "Gas Station",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "There are gas stations arranged in a circle. gas[i] is the fuel available at station i and cost[i] is the fuel needed to travel to the next station. Return the starting index that allows a full circuit, or -1 if impossible.",
+      "examples": [
+        {
+          "input": "{\"gas\":[1,2,3,4,5],\"cost\":[3,4,5,1,2]}",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= gas.length == cost.length <= 10^5; 0 <= gas[i], cost[i] <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "If total gas is less than total cost, no solution exists; otherwise reset the candidate start whenever the running balance becomes negative."
+      ],
+      "leetcode_number": 134,
+      "leetcode_url": "https://leetcode.com/problems/gas-station/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "mastercard-code-5",
+      "type": "coding",
+      "title": "Jump Game",
+      "difficulty": "Easy",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an array where each value is the maximum jump length from that position, determine whether you can reach the last index starting at index zero.",
+      "examples": [
+        {
+          "input": "{\"nums\":[2,3,1,1,4]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^4; 0 <= nums[i] <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Track the farthest index reachable while scanning from left to right."
+      ],
+      "leetcode_number": 55,
+      "leetcode_url": "https://leetcode.com/problems/jump-game/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "mastercard-code-6",
+      "type": "coding",
+      "title": "Maximum Subarray",
+      "difficulty": "Easy",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an integer array, find the contiguous subarray with the largest sum and return that sum.",
+      "examples": [
+        {
+          "input": "{\"nums\":[-2,1,-3,4,-1,2,1,-5,4]}",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "At each index decide whether to extend the current subarray or start a new one; maintain the best sum."
+      ],
+      "leetcode_number": 53,
+      "leetcode_url": "https://leetcode.com/problems/maximum-subarray/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "mastercard-code-7",
+      "type": "coding",
+      "title": "Rotate Image",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an n x n matrix, rotate it 90 degrees clockwise in place.",
+      "examples": [
+        {
+          "input": "{\"matrix\":[[1,2,3],[4,5,6],[7,8,9]]}",
+          "output": "[[7,4,1],[8,5,2],[9,6,3]]"
+        }
+      ],
+      "constraints": "1 <= n <= 20; matrix[i][j] is an integer.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Transpose the matrix, then reverse each row."
+      ],
+      "leetcode_number": 48,
+      "leetcode_url": "https://leetcode.com/problems/rotate-image/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "mastercard-code-8",
+      "type": "coding",
+      "title": "Subsets",
+      "difficulty": "Easy",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an array of distinct integers, return all possible subsets (the power set). The result must not contain duplicate subsets.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,2,3]}",
+          "output": "[[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3]]"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10; all values are distinct.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use backtracking or iterative expansion, deciding for each element whether it belongs in the current subset."
+      ],
+      "leetcode_number": 78,
+      "leetcode_url": "https://leetcode.com/problems/subsets/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "mastercard-code-9",
+      "type": "coding",
+      "title": "Container With Most Water",
+      "difficulty": "Easy",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an array of non-negative heights, choose two lines that together with the x-axis contain the most water. Return the maximum area.",
+      "examples": [
+        {
+          "input": "{\"height\":[1,8,6,2,5,4,8,3,7]}",
+          "output": "49"
+        }
+      ],
+      "constraints": "2 <= height.length <= 10^5; 0 <= height[i] <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use two pointers at the ends; move the pointer at the shorter line because the shorter height limits the area."
+      ],
+      "leetcode_number": 11,
+      "leetcode_url": "https://leetcode.com/problems/container-with-most-water/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "mastercard-code-10",
+      "type": "coding",
+      "title": "Longest Palindromic Substring",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given a string s, return its longest palindromic substring. If multiple answers exist, any one is accepted.",
+      "examples": [
+        {
+          "input": "{\"s\":\"babad\"}",
+          "output": "\"bab\""
+        }
+      ],
+      "constraints": "1 <= s.length <= 1000; s consists of printable ASCII characters.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Expand around each possible center, considering both odd- and even-length centers."
+      ],
+      "leetcode_number": 5,
+      "leetcode_url": "https://leetcode.com/problems/longest-palindromic-substring/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "mastercard-code-11",
+      "type": "coding",
+      "title": "Strange Printer",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "A strange printer prints a sequence of identical characters in one turn and may overwrite existing characters. Given a string s, return the minimum number of turns needed to print it.",
+      "examples": [
+        {
+          "input": "{\"s\":\"aaabbb\"}",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= s.length <= 100; s contains lowercase English letters.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use interval dynamic programming; combine the final printing turn for matching characters to reduce the number of turns."
+      ],
+      "leetcode_number": 664,
+      "leetcode_url": "https://leetcode.com/problems/strange-printer/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "company_tagged"
+    },
+    {
+      "id": "mastercard-code-12",
+      "type": "coding",
+      "title": "N-Queens",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Place n queens on an n x n chessboard so that no two queens attack each other. Return all distinct solutions.",
+      "examples": [
+        {
+          "input": "{\"n\":4}",
+          "output": "[[\".Q..\",\"...Q\",\"Q...\",\"..Q.\"],[\"..Q.\",\"Q...\",\"...Q\",\".Q..\"]]"
+        }
+      ],
+      "constraints": "1 <= n <= 9.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Backtrack row by row while tracking occupied columns and both diagonal directions."
+      ],
+      "leetcode_number": 51,
+      "leetcode_url": "https://leetcode.com/problems/n-queens/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "company_tagged"
     },
     {
       "id": "mastercard-code-13",
       "type": "coding",
-      "title": "Binary Tree Level Order Traversal",
-      "difficulty": "Medium",
+      "title": "Contain Virus",
+      "difficulty": "Hard",
       "topic": "Data Structures & Algorithms",
-      "statement": "Return the values of a binary tree grouped by depth from top to bottom.",
+      "statement": "A grid represents infected and uninfected regions. Each day, identify the infected region that threatens the most uninfected cells, quarantine it, and let other infected regions spread. Return the total number of walls built.",
       "examples": [
         {
-          "input": "{\"root\":[3,9,20,null,null,15,7]}",
-          "output": "[[3],[9,20],[15,7]]"
+          "input": "{\"isInfected\":[[0,1,0,0,0,0,0,1],[0,1,0,0,0,0,0,1],[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0]]}",
+          "output": "10"
         }
       ],
-      "constraints": "0 <= nodes <= 10^4.",
+      "constraints": "m == isInfected.length; n == isInfected[i].length; 1 <= m,n <= 50.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
+        "For each region, collect threatened cells and count required walls; quarantine the region with the largest threat before spreading the others."
+      ],
+      "leetcode_number": 749,
+      "leetcode_url": "https://leetcode.com/problems/contain-virus/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "company_tagged"
     },
     {
       "id": "mastercard-code-14",
       "type": "coding",
-      "title": "Search in Rotated Sorted Array",
-      "difficulty": "Medium",
+      "title": "Candy",
+      "difficulty": "Hard",
       "topic": "Data Structures & Algorithms",
-      "statement": "Search for target in a rotated sorted array of distinct integers and return its index or -1.",
+      "statement": "There are children standing in a line, each with a rating. Give each child at least one candy, and give a child more candies than an adjacent child with a lower rating. Return the minimum total candies required.",
       "examples": [
         {
-          "input": "{\"nums\":[4,5,6,7,0,1,2],\"target\":0}",
-          "output": "4"
+          "input": "{\"ratings\":[1,0,2]}",
+          "output": "5"
         }
       ],
-      "constraints": "1 <= nums.length <= 10^5; all values are distinct.",
+      "constraints": "1 <= ratings.length <= 2 * 10^4; 0 <= ratings[i] <= 2 * 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
+        "Use left-to-right and right-to-left passes to satisfy both neighbor constraints."
+      ],
+      "leetcode_number": 135,
+      "leetcode_url": "https://leetcode.com/problems/candy/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "company_tagged"
     },
     {
       "id": "mastercard-code-15",
       "type": "coding",
-      "title": "Kth Largest Element in an Array",
+      "title": "Longest Substring Without Repeating Characters",
       "difficulty": "Medium",
       "topic": "Data Structures & Algorithms",
-      "statement": "Return the kth largest element in an unsorted array.",
+      "statement": "Given a string s, return the length of the longest substring without repeating characters.",
       "examples": [
         {
-          "input": "{\"nums\":[3,2,1,5,6,4],\"k\":2}",
-          "output": "5"
+          "input": "{\"s\":\"abcabcbb\"}",
+          "output": "3"
         }
       ],
-      "constraints": "1 <= k <= nums.length <= 10^5.",
+      "constraints": "0 <= s.length <= 5 * 10^4; s contains English letters, digits, symbols, and spaces.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
+        "Use a sliding window and a map of the most recent index for each character."
+      ],
+      "leetcode_number": 3,
+      "leetcode_url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "supplementary_practice"
     },
     {
       "id": "mastercard-code-16",
       "type": "coding",
-      "title": "Minimum Window Substring",
-      "difficulty": "Hard",
+      "title": "3Sum",
+      "difficulty": "Medium",
       "topic": "Data Structures & Algorithms",
-      "statement": "Return the shortest substring of s containing every character of t with multiplicity.",
+      "statement": "Given an integer array nums, return all unique triplets [a,b,c] such that a + b + c == 0.",
       "examples": [
         {
-          "input": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
-          "output": "\"BANC\""
+          "input": "{\"nums\":[-1,0,1,2,-1,-4]}",
+          "output": "[[-1,-1,2],[-1,0,1]]"
         }
       ],
-      "constraints": "1 <= s.length, t.length <= 10^5.",
+      "constraints": "3 <= nums.length <= 3000; -10^5 <= nums[i] <= 10^5.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
+        "Sort the array, fix one value, and use two pointers while skipping duplicate values."
+      ],
+      "leetcode_number": 15,
+      "leetcode_url": "https://leetcode.com/problems/3sum/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "supplementary_practice"
     },
     {
       "id": "mastercard-code-17",
       "type": "coding",
+      "title": "Group Anagrams",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an array of strings, group the anagrams together. The answer may be returned in any order.",
+      "examples": [
+        {
+          "input": "{\"strs\":[\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]}",
+          "output": "[[\"eat\",\"tea\",\"ate\"],[\"tan\",\"nat\"],[\"bat\"]]"
+        }
+      ],
+      "constraints": "1 <= strs.length <= 10^4; 0 <= strs[i].length <= 100; lowercase English letters.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Use a canonical key such as a character-frequency tuple or sorted string for each word."
+      ],
+      "leetcode_number": 49,
+      "leetcode_url": "https://leetcode.com/problems/group-anagrams/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "supplementary_practice"
+    },
+    {
+      "id": "mastercard-code-18",
+      "type": "coding",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an array of intervals, merge all overlapping intervals and return the resulting non-overlapping intervals.",
+      "examples": [
+        {
+          "input": "{\"intervals\":[[1,3],[2,6],[8,10],[15,18]]}",
+          "output": "[[1,6],[8,10],[15,18]]"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^4; intervals[i].length == 2.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Sort by start time, then merge each interval into the last output interval when they overlap."
+      ],
+      "leetcode_number": 56,
+      "leetcode_url": "https://leetcode.com/problems/merge-intervals/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "supplementary_practice"
+    },
+    {
+      "id": "mastercard-code-19",
+      "type": "coding",
+      "title": "Longest Consecutive Sequence",
+      "difficulty": "Medium",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an unsorted integer array, return the length of the longest consecutive elements sequence. The algorithm must run in O(n) time.",
+      "examples": [
+        {
+          "input": "{\"nums\":[100,4,200,1,3,2]}",
+          "output": "4"
+        }
+      ],
+      "constraints": "0 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Put values in a hash set and only start counting from values that have no predecessor."
+      ],
+      "leetcode_number": 128,
+      "leetcode_url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "supplementary_practice"
+    },
+    {
+      "id": "mastercard-code-20",
+      "type": "coding",
       "title": "Word Break",
       "difficulty": "Medium",
       "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether s can be segmented into words from the supplied dictionary.",
+      "statement": "Given a string s and a dictionary of words, determine whether s can be segmented into a space-separated sequence of one or more dictionary words.",
       "examples": [
         {
           "input": "{\"s\":\"leetcode\",\"wordDict\":[\"leet\",\"code\"]}",
           "output": "true"
         }
       ],
-      "constraints": "1 <= s.length <= 300; dictionary words are non-empty.",
+      "constraints": "1 <= s.length <= 300; 1 <= wordDict.length <= 1000; word lengths are positive.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
-    },
-    {
-      "id": "mastercard-code-18",
-      "type": "coding",
-      "title": "Find Median from Data Stream",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Design a structure supporting addNum and median retrieval.",
-      "examples": [
-        {
-          "input": "{\"ops\":[[\"add\",1],[\"add\",2],[\"median\"],[\"add\",3],[\"median\"]]}",
-          "output": "[null,null,1.5,null,2]"
-        }
+        "Use dynamic programming over string prefixes; dp[i] is true if some dictionary word ends at i and the preceding prefix is segmentable."
       ],
-      "constraints": "At most 10^5 operations.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
-    },
-    {
-      "id": "mastercard-code-19",
-      "type": "coding",
-      "title": "Dijkstra Shortest Path",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Given a weighted directed graph with non-negative weights, return shortest distances from a source vertex.",
-      "examples": [
-        {
-          "input": "{\"n\":4,\"edges\":[[0,1,2],[0,2,5],[1,2,1],[2,3,2]],\"source\":0}",
-          "output": "[0,2,3,5]"
-        }
-      ],
-      "constraints": "1 <= n <= 10^5; weights are non-negative.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
-    },
-    {
-      "id": "mastercard-code-20",
-      "type": "coding",
-      "title": "Design a Rate Limiter",
-      "difficulty": "Hard",
-      "topic": "Payments & Backend",
-      "statement": "Implement a per-client sliding-window limiter allowing at most limit requests in a window.",
-      "examples": [
-        {
-          "input": "{\"events\":[[\"u1\",0],[\"u1\",10],[\"u1\",100]],\"limit\":2,\"windowMs\":100}",
-          "output": "[true,true,false]"
-        }
-      ],
-      "constraints": "Events arrive in non-decreasing timestamp order; up to 10^5 events.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
+      "leetcode_number": 139,
+      "leetcode_url": "https://leetcode.com/problems/word-break/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "supplementary_practice"
     },
     {
       "id": "mastercard-code-21",
       "type": "coding",
-      "title": "Idempotent Payment Request Handler",
+      "title": "House Robber",
       "difficulty": "Medium",
-      "topic": "Payments & Backend",
-      "statement": "Implement a handler that processes a request once per idempotency key and returns the stored result for repeated keys.",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an array of non-negative integers representing money at each house, return the maximum amount you can rob without robbing adjacent houses.",
       "examples": [
         {
-          "input": "{\"requests\":[[\"k1\",100],[\"k1\",100],[\"k2\",50]]}",
-          "output": "[100,100,50]"
+          "input": "{\"nums\":[2,7,9,3,1]}",
+          "output": "12"
         }
       ],
-      "constraints": "Keys are non-empty strings; repeated keys must not apply side effects twice.",
+      "constraints": "1 <= nums.length <= 100; 0 <= nums[i] <= 400.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
+        "At each house choose between taking its value plus the best from two houses back, or skipping it."
+      ],
+      "leetcode_number": 198,
+      "leetcode_url": "https://leetcode.com/problems/house-robber/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "supplementary_practice"
     },
     {
       "id": "mastercard-code-22",
       "type": "coding",
-      "title": "Transaction Volume by Merchant",
-      "difficulty": "Medium",
-      "topic": "Payments & Backend",
-      "statement": "Given transaction records, aggregate total amount and count for each merchant.",
+      "title": "Course Schedule",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "There are numCourses courses and prerequisite pairs. Return true if all courses can be completed, otherwise false.",
       "examples": [
         {
-          "input": "{\"tx\":[[\"m1\",100],[\"m2\",50],[\"m1\",25]]}",
-          "output": "{\"m1\":{\"count\":2,\"total\":125},\"m2\":{\"count\":1,\"total\":50}}"
+          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
+          "output": "true"
         }
       ],
-      "constraints": "0 <= transactions.length <= 10^5; amounts are integer minor units.",
+      "constraints": "1 <= numCourses <= 2000; 0 <= prerequisites.length <= 5000.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
+        "Model prerequisites as a directed graph and use topological sorting or DFS cycle detection."
+      ],
+      "leetcode_number": 207,
+      "leetcode_url": "https://leetcode.com/problems/course-schedule/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "supplementary_practice"
     },
     {
       "id": "mastercard-code-23",
       "type": "coding",
-      "title": "Detect Duplicate Transactions",
-      "difficulty": "Medium",
-      "topic": "Payments & Backend",
-      "statement": "Given transaction records with transaction ID, report IDs that occur more than once.",
+      "title": "Longest Increasing Subsequence",
+      "difficulty": "Hard",
+      "topic": "Data Structures & Algorithms",
+      "statement": "Given an integer array nums, return the length of its longest strictly increasing subsequence.",
       "examples": [
         {
-          "input": "{\"ids\":[\"t1\",\"t2\",\"t1\",\"t3\",\"t2\"]}",
-          "output": "[\"t1\",\"t2\"]"
+          "input": "{\"nums\":[10,9,2,5,3,7,101,18]}",
+          "output": "4"
         }
       ],
-      "constraints": "0 <= ids.length <= 10^5; return each duplicate ID once in first-duplicate order.",
+      "constraints": "1 <= nums.length <= 2500; -10^4 <= nums[i] <= 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
+        "Maintain the smallest possible tail for increasing subsequences of each length using binary search."
+      ],
+      "leetcode_number": 300,
+      "leetcode_url": "https://leetcode.com/problems/longest-increasing-subsequence/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "supplementary_practice"
     },
     {
       "id": "mastercard-code-24",
       "type": "coding",
-      "title": "Topological Sort",
+      "title": "Partition Equal Subset Sum",
       "difficulty": "Hard",
       "topic": "Data Structures & Algorithms",
-      "statement": "Return any valid topological ordering of a directed acyclic graph.",
+      "statement": "Given a non-empty array of positive integers, determine whether it can be partitioned into two subsets with equal sums.",
       "examples": [
         {
-          "input": "{\"n\":4,\"edges\":[[0,1],[0,2],[1,3],[2,3]]}",
-          "output": "[0,1,2,3]"
+          "input": "{\"nums\":[1,5,11,5]}",
+          "output": "true"
         }
       ],
-      "constraints": "0 <= n <= 10^5; any valid order is accepted.",
+      "constraints": "1 <= nums.length <= 200; 1 <= nums[i] <= 100.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
+        "If the total is even, solve a 0/1 subset-sum problem for half the total using a one-dimensional DP array updated backwards."
+      ],
+      "leetcode_number": 416,
+      "leetcode_url": "https://leetcode.com/problems/partition-equal-subset-sum/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "supplementary_practice"
     },
     {
       "id": "mastercard-code-25",
       "type": "coding",
-      "title": "Merge K Sorted Lists",
+      "title": "Rotting Oranges",
       "difficulty": "Hard",
       "topic": "Data Structures & Algorithms",
-      "statement": "Merge k sorted linked lists into one sorted linked list.",
+      "statement": "In a grid, 0 represents an empty cell, 1 a fresh orange, and 2 a rotten orange. Return the minimum minutes until no fresh orange remains, or -1 if impossible.",
       "examples": [
         {
-          "input": "{\"lists\":[[1,4,5],[1,3,4],[2,6]]}",
-          "output": "[1,1,2,3,4,4,5,6]"
+          "input": "{\"grid\":[[2,1,1],[1,1,0],[0,1,1]]}",
+          "output": "4"
         }
       ],
-      "constraints": "0 <= total nodes <= 10^5.",
+      "constraints": "1 <= rows, cols <= 10; grid cells are 0, 1, or 2.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Identify the key invariant and relevant edge cases before coding.",
-        "Choose a data structure that meets the expected time and space constraints."
-      ]
+        "Run multi-source BFS starting from every initially rotten orange, processing one minute per BFS layer."
+      ],
+      "leetcode_number": 994,
+      "leetcode_url": "https://leetcode.com/problems/rotting-oranges/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "supplementary_practice"
     },
     {
       "id": "mastercard-th-1",

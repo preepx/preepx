@@ -13,6 +13,7 @@ router.put("/certificate/update", protect, certController.updateCertificate);
 router.post("/certificate/update", protect, certController.updateCertificate);
 
 // ── Existing MCQ result routes ──
+router.post("/submit", protect, mcqController.submitMcqResult);
 router.get("/", protect, mcqController.getAllMcqResults);
 router.get("/:id", protect, mcqController.getMcqResultById);
 router.delete("/:id", protect, mcqController.deleteMcqResult);

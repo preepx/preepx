@@ -181,7 +181,7 @@ function getTopicIcon(topic) {
       border: "#fef3c7",
     };
   }
-  if (t.includes("go") || t.includes("golang")) {
+  if (/\bgo\b|\bgolang\b/.test(t)) {
     return {
       node: <FaGolang size={28} className="text-[#00add8]" />,
       bg: "#ecfeff",
@@ -291,6 +291,12 @@ export default function ObjectiveExamResult({
   results,
   warnings = 0,
   pointsEarned = 0,
+  logoUrl = "",
+  subtitle = "Objective Exam",
+  backTo = "/objective-exam",
+  backLabel = "Objective Exam",
+  onPracticeAgain = null,
+  practiceAgainLabel = "Practice Again",
 }) {
   const navigate = useNavigate();
   const [filter, setFilter] = useState("all"); // 'all' | 'correct' | 'incorrect'
@@ -359,6 +365,10 @@ export default function ObjectiveExamResult({
   };
 
   const handlePracticeAgain = () => {
+    if (typeof onPracticeAgain === "function") {
+      onPracticeAgain();
+      return;
+    }
     navigate("/objective-exam");
   };
 
@@ -451,12 +461,12 @@ export default function ObjectiveExamResult({
         
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="oer-breadcrumb print:hidden">
-          <Link to="/objective-exam">
+          <Link to={backTo}>
             <Home size={14} />
           </Link>
           <ChevronRight size={12} className="oer-breadcrumb-sep" />
-          <Link to="/objective-exam">
-            Objective Exam
+          <Link to={backTo}>
+            {backLabel}
           </Link>
           <ChevronRight size={12} className="oer-breadcrumb-sep" />
           <span className="oer-breadcrumb-current">Result</span>
@@ -508,7 +518,7 @@ export default function ObjectiveExamResult({
               className="oer-btn-primary"
             >
               <RotateCcw size={16} />
-              <span>Practice Again</span>
+              <span>{practiceAgainLabel}</span>
             </button>
           </div>
         </div>
@@ -530,13 +540,17 @@ export default function ObjectiveExamResult({
           <div className="oer-topic-section">
             <div
               className="oer-topic-icon-circle"
-              style={{ backgroundColor: iconInfo.bg }}
+              style={{ backgroundColor: logoUrl ? "#f8fafc" : iconInfo.bg, border: logoUrl ? "1px solid #e2e8f0" : undefined }}
             >
-              {iconInfo.node}
+              {logoUrl ? (
+                <img src={logoUrl} alt={formattedTopic} style={{ width: 32, height: 32, objectFit: "contain" }} />
+              ) : (
+                iconInfo.node
+              )}
             </div>
             <div>
               <h2 className="oer-topic-title">{formattedTopic}</h2>
-              <p className="oer-topic-sub">Objective Exam</p>
+              <p className="oer-topic-sub">{subtitle}</p>
             </div>
           </div>
 
@@ -794,7 +808,7 @@ export default function ObjectiveExamResult({
             style={{ padding: "12px 28px", fontSize: "14px" }}
           >
             <RotateCcw size={16} />
-            <span>Practice Another Exam</span>
+            <span>{practiceAgainLabel === "Try Again" ? "Try Again" : "Practice Another Exam"}</span>
           </button>
         </div>
 

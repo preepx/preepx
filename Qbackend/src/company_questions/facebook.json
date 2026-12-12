@@ -755,491 +755,526 @@
     {
       "id": "facebook-code-1",
       "type": "coding",
-      "title": "Two Sum",
-      "difficulty": "Easy",
-      "topic": "Arrays",
-      "statement": "Given an integer array nums and target, return the indices of two distinct elements whose values add to target. Exactly one solution exists.",
+      "title": "Minimum Remove to Make Valid Parentheses",
+      "difficulty": "Medium",
+      "topic": "String, Stack",
+      "leetcodeNumber": 1249,
+      "url": "https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/",
+      "statement": "Given a string containing lowercase English letters and parentheses, remove the minimum number of parentheses so the resulting string is valid.",
       "examples": [
         {
-          "input": "nums = [2,7,11,15], target = 9",
-          "output": "[0,1]"
-        },
-        {
-          "input": "nums = [3,2,4], target = 6",
-          "output": "[1,2]"
+          "input": "s = 'lee(t(c)o)de)'",
+          "output": "'lee(t(c)o)de'"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^4",
+      "constraints": "1 <= s.length <= 10^5; s contains lowercase English letters and '(' and ')'.",
       "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
+        "javascript": "function minRemoveToMakeValid(s) {\n  // write your solution\n}",
+        "python": "def minRemoveToMakeValid(s):\n    pass"
       },
       "hints": [
-        "Use a hash map from value to index; check target - nums before inserting nums[i]."
+        "Scan once and mark unmatched closing parentheses.",
+        "Use a stack or counter to identify unmatched opening parentheses."
       ]
     },
     {
       "id": "facebook-code-2",
       "type": "coding",
-      "title": "Valid Parentheses",
-      "difficulty": "Easy",
-      "topic": "Stack",
-      "statement": "Given a string containing only (), {}, and [], determine whether brackets are correctly matched and nested.",
-      "examples": [
-        {
-          "input": "s = \"()\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"(]\"",
-          "output": "false"
-        }
-      ],
-      "constraints": "1 <= s.length <= 10^4",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Push opening brackets; on a closing bracket, verify and pop the matching opener."
-      ]
-    },
-    {
-      "id": "facebook-code-3",
-      "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
-      "difficulty": "Medium",
-      "topic": "Sliding Window",
-      "statement": "Return the length of the longest substring containing no repeated characters.",
-      "examples": [
-        {
-          "input": "s = \"abcabcbb\"",
-          "output": "3"
-        },
-        {
-          "input": "s = \"bbbbb\"",
-          "output": "1"
-        }
-      ],
-      "constraints": "0 <= s.length <= 5 * 10^4",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Maintain a sliding window and the last-seen index of each character."
-      ]
-    },
-    {
-      "id": "facebook-code-4",
-      "type": "coding",
-      "title": "Binary Tree Level Order Traversal",
-      "difficulty": "Medium",
-      "topic": "Trees",
-      "statement": "Given the root of a binary tree, return the values level by level from left to right.",
-      "examples": [
-        {
-          "input": "root = [3,9,20,null,null,15,7]",
-          "output": "[[3],[9,20],[15,7]]"
-        }
-      ],
-      "constraints": "0 <= number of nodes <= 2000",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Use BFS with a queue; process the queue size at the start of each level."
-      ]
-    },
-    {
-      "id": "facebook-code-5",
-      "type": "coding",
-      "title": "Lowest Common Ancestor of a Binary Tree",
-      "difficulty": "Medium",
-      "topic": "Trees",
-      "statement": "Given a binary tree and two existing nodes p and q, return their lowest common ancestor.",
-      "examples": [
-        {
-          "input": "root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 1",
-          "output": "3"
-        }
-      ],
-      "constraints": "All node values are unique; p and q exist in the tree.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Use recursion: return the current node if it is null, p or q; combine left and right results."
-      ]
-    },
-    {
-      "id": "facebook-code-6",
-      "type": "coding",
-      "title": "Clone Graph",
-      "difficulty": "Medium",
-      "topic": "Graphs",
-      "statement": "Given a reference to a node in a connected undirected graph, return a deep copy of the graph.",
-      "examples": [
-        {
-          "input": "adjList = [[2,4],[1,3],[2,4],[1,3]]",
-          "output": "[[2,4],[1,3],[2,4],[1,3]]"
-        }
-      ],
-      "constraints": "1 <= number of nodes <= 100",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Use DFS or BFS with a map from original node to cloned node to handle cycles."
-      ]
-    },
-    {
-      "id": "facebook-code-7",
-      "type": "coding",
-      "title": "Course Schedule",
-      "difficulty": "Medium",
-      "topic": "Graphs",
-      "statement": "Given numCourses and prerequisite pairs, determine whether all courses can be completed.",
-      "examples": [
-        {
-          "input": "numCourses = 2, prerequisites = [[1,0]]",
-          "output": "true"
-        },
-        {
-          "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
-          "output": "false"
-        }
-      ],
-      "constraints": "1 <= numCourses <= 2000",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Detect a directed cycle using DFS states or Kahn's topological sort."
-      ]
-    },
-    {
-      "id": "facebook-code-8",
-      "type": "coding",
-      "title": "Number of Islands",
-      "difficulty": "Medium",
-      "topic": "Graphs",
-      "statement": "Given a grid of '1' land and '0' water, count the connected islands using four-directional adjacency.",
-      "examples": [
-        {
-          "input": "grid = [[\"1\",\"1\",\"0\"],[\"1\",\"0\",\"0\"],[\"0\",\"0\",\"1\"]]",
-          "output": "2"
-        }
-      ],
-      "constraints": "1 <= rows, columns <= 300",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Scan the grid and run BFS/DFS from each unvisited land cell."
-      ]
-    },
-    {
-      "id": "facebook-code-9",
-      "type": "coding",
       "title": "Merge Intervals",
       "difficulty": "Medium",
-      "topic": "Intervals",
-      "statement": "Given intervals, merge all overlapping intervals and return the resulting non-overlapping intervals.",
+      "topic": "Array, Sorting",
+      "leetcodeNumber": 56,
+      "url": "https://leetcode.com/problems/merge-intervals/",
+      "statement": "Given an array of intervals, merge all overlapping intervals and return the resulting non-overlapping intervals.",
       "examples": [
         {
           "input": "intervals = [[1,3],[2,6],[8,10],[15,18]]",
           "output": "[[1,6],[8,10],[15,18]]"
         }
       ],
-      "constraints": "1 <= intervals.length <= 10^4",
+      "constraints": "1 <= intervals.length <= 10^4; intervals[i].length == 2.",
       "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
+        "javascript": "function merge(intervals) {\n  // write your solution\n}",
+        "python": "def merge(intervals):\n    pass"
       },
       "hints": [
-        "Sort by start, then merge into the last output interval when ranges overlap."
+        "Sort intervals by their start value.",
+        "Compare each interval with the end of the last merged interval."
       ]
     },
     {
-      "id": "facebook-code-10",
+      "id": "facebook-code-3",
       "type": "coding",
-      "title": "Product of Array Except Self",
+      "title": "Simplify Path",
       "difficulty": "Medium",
-      "topic": "Arrays",
-      "statement": "Return an array where each position contains the product of all other elements, without using division.",
+      "topic": "String, Stack",
+      "leetcodeNumber": 71,
+      "url": "https://leetcode.com/problems/simplify-path/",
+      "statement": "Given an absolute Unix-style path, simplify it to its canonical path.",
       "examples": [
         {
-          "input": "nums = [1,2,3,4]",
-          "output": "[24,12,8,6]"
+          "input": "path = '/home//foo/'",
+          "output": "'/home/foo'"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^5",
+      "constraints": "1 <= path.length <= 3000; path consists of English letters, digits, '.', '/', '_' and '-'.",
       "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
+        "javascript": "function simplifyPath(path) {\n  // write your solution\n}",
+        "python": "def simplifyPath(path):\n    pass"
       },
       "hints": [
-        "Build prefix products and multiply by suffix products; target O(n) time and O(1) extra space excluding output."
+        "Split the path by '/'.",
+        "Use a stack; ignore '.' and handle '..' by popping when possible."
       ]
     },
     {
-      "id": "facebook-code-11",
+      "id": "facebook-code-4",
       "type": "coding",
-      "title": "Top K Frequent Elements",
+      "title": "Find Peak Element",
       "difficulty": "Medium",
-      "topic": "Heaps / Hashing",
-      "statement": "Given an integer array nums and integer k, return the k most frequent elements.",
+      "topic": "Array, Binary Search",
+      "leetcodeNumber": 162,
+      "url": "https://leetcode.com/problems/find-peak-element/",
+      "statement": "A peak element is strictly greater than its neighbors. Find and return the index of any peak element.",
       "examples": [
         {
-          "input": "nums = [1,1,1,2,2,3], k = 2",
-          "output": "[1,2]"
+          "input": "nums = [1,2,3,1]",
+          "output": "2"
         }
       ],
-      "constraints": "1 <= nums.length <= 10^5",
+      "constraints": "1 <= nums.length <= 1000; adjacent elements are not equal.",
       "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
+        "javascript": "function findPeakElement(nums) {\n  // write your solution\n}",
+        "python": "def findPeakElement(nums):\n    pass"
       },
       "hints": [
-        "Count frequencies, then use a heap or bucket sort."
+        "Use binary search on the slope.",
+        "If the middle element is smaller than its right neighbor, a peak exists to the right."
       ]
     },
     {
-      "id": "facebook-code-12",
+      "id": "facebook-code-5",
+      "type": "coding",
+      "title": "Binary Tree Right Side View",
+      "difficulty": "Medium",
+      "topic": "Tree, BFS, DFS",
+      "leetcodeNumber": 199,
+      "url": "https://leetcode.com/problems/binary-tree-right-side-view/",
+      "statement": "Return the values of the nodes visible when a binary tree is viewed from its right side, from top to bottom.",
+      "examples": [
+        {
+          "input": "root = [1,2,3,null,5,null,4]",
+          "output": "[1,3,4]"
+        }
+      ],
+      "constraints": "The number of nodes in the tree is in the range [0, 100].",
+      "starterCode": {
+        "javascript": "function rightSideView(root) {\n  // write your solution\n}",
+        "python": "def rightSideView(root):\n    pass"
+      },
+      "hints": [
+        "Use level-order traversal and take the last node at each level.",
+        "A depth-first traversal prioritizing right children also works."
+      ]
+    },
+    {
+      "id": "facebook-code-6",
       "type": "coding",
       "title": "Kth Largest Element in an Array",
       "difficulty": "Medium",
-      "topic": "Heaps / Quickselect",
-      "statement": "Return the kth largest element in an unsorted array.",
+      "topic": "Array, Heap, Quickselect",
+      "leetcodeNumber": 215,
+      "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+      "statement": "Given an integer array and an integer k, return the kth largest element in the array. The kth largest is based on sorted order, not distinct values.",
       "examples": [
         {
           "input": "nums = [3,2,1,5,6,4], k = 2",
           "output": "5"
         }
       ],
-      "constraints": "1 <= k <= nums.length",
+      "constraints": "1 <= k <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4.",
       "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
+        "javascript": "function findKthLargest(nums, k) {\n  // write your solution\n}",
+        "python": "def findKthLargest(nums, k):\n    pass"
       },
       "hints": [
-        "Use quickselect for average O(n), or a min-heap of size k."
+        "A min-heap of size k is one approach.",
+        "Quickselect can achieve average linear time."
       ]
     },
     {
-      "id": "facebook-code-13",
-      "type": "coding",
-      "title": "Sliding Window Maximum",
-      "difficulty": "Hard",
-      "topic": "Sliding Window / Deque",
-      "statement": "Given nums and window size k, return the maximum value in every contiguous window of size k.",
-      "examples": [
-        {
-          "input": "nums = [1,3,-1,-3,5,3,6,7], k = 3",
-          "output": "[3,3,5,5,6,7]"
-        }
-      ],
-      "constraints": "1 <= k <= nums.length",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Maintain indices in a decreasing deque; remove expired indices from the front."
-      ]
-    },
-    {
-      "id": "facebook-code-14",
-      "type": "coding",
-      "title": "Minimum Remove to Make Valid Parentheses",
-      "difficulty": "Medium",
-      "topic": "Stack / Strings",
-      "statement": "Remove the minimum number of parentheses so the resulting string is valid; preserve all other characters and their order.",
-      "examples": [
-        {
-          "input": "s = \"lee(t(c)o)de)\"",
-          "output": "\"lee(t(c)o)de\""
-        },
-        {
-          "input": "s = \"a)b(c)d\"",
-          "output": "\"ab(c)d\""
-        }
-      ],
-      "constraints": "1 <= s.length <= 10^5",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Track unmatched opening indices and mark unmatched closing parentheses for removal."
-      ]
-    },
-    {
-      "id": "facebook-code-15",
-      "type": "coding",
-      "title": "Valid Word Abbreviation",
-      "difficulty": "Easy",
-      "topic": "Strings / Two Pointers",
-      "statement": "Given a word and an abbreviation, determine whether the abbreviation correctly represents the word. Numeric parts cannot have leading zeroes.",
-      "examples": [
-        {
-          "input": "word = \"internationalization\", abbr = \"i12iz4n\"",
-          "output": "true"
-        },
-        {
-          "input": "word = \"apple\", abbr = \"a2e\"",
-          "output": "false"
-        }
-      ],
-      "constraints": "1 <= word.length, abbr.length <= 20",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Walk both strings; parse each number and advance the word pointer by that amount."
-      ]
-    },
-    {
-      "id": "facebook-code-16",
-      "type": "coding",
-      "title": "Group Anagrams",
-      "difficulty": "Medium",
-      "topic": "Hashing / Strings",
-      "statement": "Group strings that are anagrams of one another. Return groups in any order.",
-      "examples": [
-        {
-          "input": "strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
-          "output": "[[\"eat\",\"tea\",\"ate\"],[\"tan\",\"nat\"],[\"bat\"]]"
-        }
-      ],
-      "constraints": "1 <= strs.length <= 10^4",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Use a canonical key such as sorted characters or a 26-count frequency tuple."
-      ]
-    },
-    {
-      "id": "facebook-code-17",
-      "type": "coding",
-      "title": "Longest Palindromic Substring",
-      "difficulty": "Medium",
-      "topic": "Strings",
-      "statement": "Return the longest palindromic substring in s.",
-      "examples": [
-        {
-          "input": "s = \"babad\"",
-          "output": "\"bab\" or \"aba\""
-        }
-      ],
-      "constraints": "1 <= s.length <= 1000",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Expand around every odd and even center."
-      ]
-    },
-    {
-      "id": "facebook-code-18",
+      "id": "facebook-code-7",
       "type": "coding",
       "title": "Basic Calculator II",
       "difficulty": "Medium",
-      "topic": "Stack / Parsing",
-      "statement": "Evaluate a string expression containing non-negative integers and +, -, *, / with spaces; division truncates toward zero.",
+      "topic": "String, Stack, Math",
+      "leetcodeNumber": 227,
+      "url": "https://leetcode.com/problems/basic-calculator-ii/",
+      "statement": "Evaluate a string expression containing non-negative integers and the operators '+', '-', '*', and '/', respecting operator precedence. Integer division truncates toward zero.",
       "examples": [
         {
-          "input": "s = \"3+2*2\"",
+          "input": "s = '3+2*2'",
           "output": "7"
-        },
-        {
-          "input": "s = \" 3/2 \"",
-          "output": "1"
         }
       ],
-      "constraints": "1 <= s.length <= 3 * 10^5",
+      "constraints": "1 <= s.length <= 3 * 10^5; s contains non-negative integers, '+', '-', '*', '/', and spaces.",
       "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
+        "javascript": "function calculate(s) {\n  // write your solution\n}",
+        "python": "def calculate(s):\n    pass"
       },
       "hints": [
-        "Parse numbers and apply multiplication/division immediately; defer addition/subtraction with a stack or running total."
+        "Process multiplication and division before addition and subtraction.",
+        "Track the previous number and the pending additive operation."
       ]
     },
     {
-      "id": "facebook-code-19",
+      "id": "facebook-code-8",
+      "type": "coding",
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "difficulty": "Medium",
+      "topic": "Tree, DFS",
+      "leetcodeNumber": 236,
+      "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+      "statement": "Given a binary tree and two nodes in the tree, find their lowest common ancestor.",
+      "examples": [
+        {
+          "input": "root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 1",
+          "output": "3"
+        }
+      ],
+      "constraints": "The number of nodes is in the range [2, 10^5]; all node values are unique.",
+      "starterCode": {
+        "javascript": "function lowestCommonAncestor(root, p, q) {\n  // write your solution\n}",
+        "python": "def lowestCommonAncestor(root, p, q):\n    pass"
+      },
+      "hints": [
+        "Use recursion to determine whether each subtree contains either target.",
+        "A node is the answer when the targets are found in different branches or one is the node itself."
+      ]
+    },
+    {
+      "id": "facebook-code-9",
+      "type": "coding",
+      "title": "Binary Tree Vertical Order Traversal",
+      "difficulty": "Medium",
+      "topic": "Tree, BFS, Hash Table",
+      "leetcodeNumber": 314,
+      "url": "https://leetcode.com/problems/binary-tree-vertical-order-traversal/",
+      "statement": "Return the vertical order traversal of a binary tree. Nodes in the same column are listed from top to bottom; ties are ordered by traversal order.",
+      "examples": [
+        {
+          "input": "root = [3,9,20,null,null,15,7]",
+          "output": "[[9],[3,15],[20],[7]]"
+        }
+      ],
+      "constraints": "The number of nodes in the tree is in the range [0, 100].",
+      "starterCode": {
+        "javascript": "function verticalOrder(root) {\n  // write your solution\n}",
+        "python": "def verticalOrder(root):\n    pass"
+      },
+      "hints": [
+        "Assign a column index to each node.",
+        "Use BFS to preserve top-to-bottom order and group values by column."
+      ]
+    },
+    {
+      "id": "facebook-code-10",
+      "type": "coding",
+      "title": "Random Pick with Weight",
+      "difficulty": "Medium",
+      "topic": "Array, Binary Search, Prefix Sum",
+      "leetcodeNumber": 528,
+      "url": "https://leetcode.com/problems/random-pick-with-weight/",
+      "statement": "Design a class that picks an index randomly, where the probability of picking index i is proportional to its positive weight.",
+      "examples": [
+        {
+          "input": "w = [1,3]; pickIndex()",
+          "output": "Index 0 with probability 1/4; index 1 with probability 3/4."
+        }
+      ],
+      "constraints": "1 <= w.length <= 10^4; 1 <= w[i] <= 10^5.",
+      "starterCode": {
+        "javascript": "class Solution {\n  constructor(w) {\n    // write your solution\n  }\n  pickIndex() {\n  }\n}",
+        "python": "class Solution:\n    def __init__(self, w):\n        pass\n    def pickIndex(self):\n        pass"
+      },
+      "hints": [
+        "Build a prefix-sum array of weights.",
+        "Generate a random target and binary-search the first prefix sum reaching it."
+      ]
+    },
+    {
+      "id": "facebook-code-11",
       "type": "coding",
       "title": "Subarray Sum Equals K",
       "difficulty": "Medium",
-      "topic": "Prefix Sum",
-      "statement": "Count the number of continuous subarrays whose sum equals k.",
+      "topic": "Array, Hash Table, Prefix Sum",
+      "leetcodeNumber": 560,
+      "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+      "statement": "Given an integer array and an integer k, return the total number of continuous subarrays whose sum equals k.",
       "examples": [
         {
           "input": "nums = [1,1,1], k = 2",
           "output": "2"
         }
       ],
-      "constraints": "1 <= nums.length <= 2 * 10^4",
+      "constraints": "1 <= nums.length <= 2 * 10^4; -1000 <= nums[i] <= 1000.",
       "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
+        "javascript": "function subarraySum(nums, k) {\n  // write your solution\n}",
+        "python": "def subarraySum(nums, k):\n    pass"
       },
       "hints": [
-        "Use prefix sums and a frequency map of previously seen prefix sums."
+        "Maintain a running prefix sum.",
+        "Store how often each prefix sum has appeared; look for prefixSum - k."
+      ]
+    },
+    {
+      "id": "facebook-code-12",
+      "type": "coding",
+      "title": "Lowest Common Ancestor of a Binary Tree III",
+      "difficulty": "Medium",
+      "topic": "Tree, Hash Table, Two Pointers",
+      "leetcodeNumber": 1650,
+      "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree-iii/",
+      "statement": "Given two nodes in a binary tree where each node has a parent pointer, return their lowest common ancestor.",
+      "examples": [
+        {
+          "input": "p = node 3, q = node 5",
+          "output": "node 3"
+        }
+      ],
+      "constraints": "The number of nodes is in the range [2, 10^5]; all node values are unique.",
+      "starterCode": {
+        "javascript": "function lowestCommonAncestor(p, q) {\n  // write your solution\n}",
+        "python": "def lowestCommonAncestor(p, q):\n    pass"
+      },
+      "hints": [
+        "Use two pointers that walk upward through parent pointers.",
+        "When a pointer reaches null, redirect it to the other starting node."
+      ]
+    },
+    {
+      "id": "facebook-code-13",
+      "type": "coding",
+      "title": "Buildings With an Ocean View",
+      "difficulty": "Medium",
+      "topic": "Array, Stack, Monotonic Stack",
+      "leetcodeNumber": 1762,
+      "url": "https://leetcode.com/problems/buildings-with-an-ocean-view/",
+      "statement": "Given building heights in a row, return the indices of buildings that have an unobstructed view of the ocean to the right. A building has a view if all buildings to its right are shorter.",
+      "examples": [
+        {
+          "input": "heights = [4,2,3,1]",
+          "output": "[0,2,3]"
+        }
+      ],
+      "constraints": "1 <= heights.length <= 10^5; 1 <= heights[i] <= 10^9.",
+      "starterCode": {
+        "javascript": "function findBuildings(heights) {\n  // write your solution\n}",
+        "python": "def findBuildings(heights):\n    pass"
+      },
+      "hints": [
+        "Scan from right to left.",
+        "Keep an index when its height is greater than the maximum height seen so far."
+      ]
+    },
+    {
+      "id": "facebook-code-14",
+      "type": "coding",
+      "title": "Add Two Numbers",
+      "difficulty": "Medium",
+      "topic": "Linked List, Math, Recursion",
+      "leetcodeNumber": 2,
+      "url": "https://leetcode.com/problems/add-two-numbers/",
+      "statement": "You are given two non-empty linked lists representing non-negative integers in reverse order. Add the numbers and return the sum as a linked list.",
+      "examples": [
+        {
+          "input": "l1 = [2,4,3], l2 = [5,6,4]",
+          "output": "[7,0,8]"
+        }
+      ],
+      "constraints": "The number of nodes in each list is in the range [1, 100]; 0 <= Node.val <= 9.",
+      "starterCode": {
+        "javascript": "function addTwoNumbers(l1, l2) {\n  // write your solution\n}",
+        "python": "def addTwoNumbers(l1, l2):\n    pass"
+      },
+      "hints": [
+        "Traverse both lists together and maintain a carry.",
+        "Continue while either list has nodes or a carry remains."
+      ]
+    },
+    {
+      "id": "facebook-code-15",
+      "type": "coding",
+      "title": "3Sum",
+      "difficulty": "Medium",
+      "topic": "Array, Two Pointers, Sorting",
+      "leetcodeNumber": 15,
+      "url": "https://leetcode.com/problems/3sum/",
+      "statement": "Given an integer array, return all unique triplets [nums[i], nums[j], nums[k]] whose sum is zero.",
+      "examples": [
+        {
+          "input": "nums = [-1,0,1,2,-1,-4]",
+          "output": "[[-1,-1,2],[-1,0,1]]"
+        }
+      ],
+      "constraints": "3 <= nums.length <= 3000; -10^5 <= nums[i] <= 10^5.",
+      "starterCode": {
+        "javascript": "function threeSum(nums) {\n  // write your solution\n}",
+        "python": "def threeSum(nums):\n    pass"
+      },
+      "hints": [
+        "Sort the array, then fix one element and use two pointers.",
+        "Skip duplicate values to avoid duplicate triplets."
+      ]
+    },
+    {
+      "id": "facebook-code-16",
+      "type": "coding",
+      "title": "Next Permutation",
+      "difficulty": "Medium",
+      "topic": "Array, Two Pointers",
+      "leetcodeNumber": 31,
+      "url": "https://leetcode.com/problems/next-permutation/",
+      "statement": "Rearrange numbers into the lexicographically next greater permutation. If no greater permutation exists, rearrange into ascending order.",
+      "examples": [
+        {
+          "input": "nums = [1,2,3]",
+          "output": "[1,3,2]"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 100; 0 <= nums[i] <= 100.",
+      "starterCode": {
+        "javascript": "function nextPermutation(nums) {\n  // write your solution\n}",
+        "python": "def nextPermutation(nums):\n    pass"
+      },
+      "hints": [
+        "Find the rightmost position where nums[i] < nums[i + 1].",
+        "Swap it with the smallest greater value in the suffix, then reverse the suffix."
+      ]
+    },
+    {
+      "id": "facebook-code-17",
+      "type": "coding",
+      "title": "Find First and Last Position of Element in Sorted Array",
+      "difficulty": "Medium",
+      "topic": "Array, Binary Search",
+      "leetcodeNumber": 34,
+      "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
+      "statement": "Given a sorted array and a target, return the starting and ending positions of the target. Return [-1,-1] if it is absent.",
+      "examples": [
+        {
+          "input": "nums = [5,7,7,8,8,10], target = 8",
+          "output": "[3,4]"
+        }
+      ],
+      "constraints": "0 <= nums.length <= 10^5; array is sorted in non-decreasing order.",
+      "starterCode": {
+        "javascript": "function searchRange(nums, target) {\n  // write your solution\n}",
+        "python": "def searchRange(nums, target):\n    pass"
+      },
+      "hints": [
+        "Run binary search twice: once for the first occurrence and once for the last.",
+        "Avoid linear scanning to meet logarithmic time."
+      ]
+    },
+    {
+      "id": "facebook-code-18",
+      "type": "coding",
+      "title": "Decode Ways",
+      "difficulty": "Medium",
+      "topic": "String, Dynamic Programming",
+      "leetcodeNumber": 91,
+      "url": "https://leetcode.com/problems/decode-ways/",
+      "statement": "A message containing digits can be decoded using A=1 through Z=26. Return the number of ways to decode the message.",
+      "examples": [
+        {
+          "input": "s = '226'",
+          "output": "3"
+        }
+      ],
+      "constraints": "1 <= s.length <= 100; s contains only digits.",
+      "starterCode": {
+        "javascript": "function numDecodings(s) {\n  // write your solution\n}",
+        "python": "def numDecodings(s):\n    pass"
+      },
+      "hints": [
+        "Use dynamic programming over prefixes.",
+        "A one-digit decode is valid for 1-9; a two-digit decode is valid for 10-26."
+      ]
+    },
+    {
+      "id": "facebook-code-19",
+      "type": "coding",
+      "title": "Product of Array Except Self",
+      "difficulty": "Medium",
+      "topic": "Array, Prefix Sum",
+      "leetcodeNumber": 238,
+      "url": "https://leetcode.com/problems/product-of-array-except-self/",
+      "statement": "Return an array where each position contains the product of all elements of the input array except the element at that position. Do not use division.",
+      "examples": [
+        {
+          "input": "nums = [1,2,3,4]",
+          "output": "[24,12,8,6]"
+        }
+      ],
+      "constraints": "2 <= nums.length <= 10^5; -30 <= nums[i] <= 30.",
+      "starterCode": {
+        "javascript": "function productExceptSelf(nums) {\n  // write your solution\n}",
+        "python": "def productExceptSelf(nums):\n    pass"
+      },
+      "hints": [
+        "Compute prefix products and suffix products.",
+        "Combine them without using division."
       ]
     },
     {
       "id": "facebook-code-20",
       "type": "coding",
-      "title": "Find Median from Data Stream",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "Design a data structure that supports adding numbers and returning the median of all numbers seen so far.",
+      "title": "K Closest Points to Origin",
+      "difficulty": "Medium",
+      "topic": "Array, Heap, Sorting, Quickselect",
+      "leetcodeNumber": 973,
+      "url": "https://leetcode.com/problems/k-closest-points-to-origin/",
+      "statement": "Given points on a 2D plane and an integer k, return the k points closest to the origin. The answer may be returned in any order.",
       "examples": [
         {
-          "input": "addNum(1), addNum(2), findMedian(), addNum(3), findMedian()",
-          "output": "1.5, 2.0"
+          "input": "points = [[1,3],[-2,2]], k = 1",
+          "output": "[[-2,2]]"
         }
       ],
-      "constraints": "At most 5 * 10^4 operations",
+      "constraints": "1 <= k <= points.length <= 10^4; -10^4 <= x_i,y_i <= 10^4.",
       "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
+        "javascript": "function kClosest(points, k) {\n  // write your solution\n}",
+        "python": "def kClosest(points, k):\n    pass"
       },
       "hints": [
-        "Use a max-heap for the lower half and a min-heap for the upper half."
+        "Compare squared Euclidean distances; the square root is unnecessary.",
+        "Use a heap, sorting, or quickselect."
       ]
     },
     {
       "id": "facebook-code-21",
       "type": "coding",
-      "title": "Serialize and Deserialize Binary Tree",
+      "title": "Merge k Sorted Lists",
       "difficulty": "Hard",
-      "topic": "Trees / Design",
-      "statement": "Design algorithms to serialize a binary tree to a string and deserialize it back to the original structure.",
+      "topic": "Linked List, Heap, Divide and Conquer",
+      "leetcodeNumber": 23,
+      "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+      "statement": "Merge k sorted linked lists into one sorted linked list and return its head.",
       "examples": [
         {
-          "input": "root = [1,2,3,null,null,4,5]",
-          "output": "[1,2,3,null,null,4,5] after round trip"
+          "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
+          "output": "[1,1,2,3,4,4,5,6]"
         }
       ],
-      "constraints": "0 <= number of nodes <= 10^4",
+      "constraints": "k == lists.length; 0 <= k <= 10^4; total number of nodes <= 10^4.",
       "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
+        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}",
+        "python": "def mergeKLists(lists):\n    pass"
       },
       "hints": [
-        "Use preorder with null markers or level-order traversal; ensure the format is unambiguous."
+        "Use a min-heap containing the current head of each list.",
+        "Alternatively merge lists pairwise using divide and conquer."
       ]
     },
     {
@@ -1247,87 +1282,99 @@
       "type": "coding",
       "title": "Minimum Window Substring",
       "difficulty": "Hard",
-      "topic": "Sliding Window",
-      "statement": "Given strings s and t, return the smallest substring of s containing every character of t with multiplicity.",
+      "topic": "String, Hash Table, Sliding Window",
+      "leetcodeNumber": 76,
+      "url": "https://leetcode.com/problems/minimum-window-substring/",
+      "statement": "Given strings s and t, return the minimum-length substring of s that contains every character of t, including duplicate counts. Return an empty string if no such window exists.",
       "examples": [
         {
-          "input": "s = \"ADOBECODEBANC\", t = \"ABC\"",
-          "output": "\"BANC\""
+          "input": "s = 'ADOBECODEBANC', t = 'ABC'",
+          "output": "'BANC'"
         }
       ],
-      "constraints": "1 <= s.length, t.length <= 10^5",
+      "constraints": "1 <= s.length, t.length <= 10^5; s and t consist of English letters.",
       "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
+        "javascript": "function minWindow(s, t) {\n  // write your solution\n}",
+        "python": "def minWindow(s, t):\n    pass"
       },
       "hints": [
-        "Use a frequency map and expand/shrink a sliding window while all required counts are satisfied."
+        "Use a sliding window with character frequency counts.",
+        "Expand until all required characters are covered, then shrink while valid."
       ]
     },
     {
       "id": "facebook-code-23",
       "type": "coding",
-      "title": "3Sum",
-      "difficulty": "Medium",
-      "topic": "Arrays / Two Pointers",
-      "statement": "Return all unique triplets [a,b,c] such that a+b+c=0; do not return duplicate triplets.",
+      "title": "Remove Invalid Parentheses",
+      "difficulty": "Hard",
+      "topic": "String, Backtracking, BFS",
+      "leetcodeNumber": 301,
+      "url": "https://leetcode.com/problems/remove-invalid-parentheses/",
+      "statement": "Remove the minimum number of invalid parentheses to make the input string valid, and return all possible results.",
       "examples": [
         {
-          "input": "nums = [-1,0,1,2,-1,-4]",
-          "output": "[[-1,-1,2],[-1,0,1]]"
+          "input": "s = '()())()'",
+          "output": "['(())()','()()()']"
         }
       ],
-      "constraints": "3 <= nums.length <= 3000",
+      "constraints": "1 <= s.length <= 25; s consists of lowercase letters and parentheses.",
       "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
+        "javascript": "function removeInvalidParentheses(s) {\n  // write your solution\n}",
+        "python": "def removeInvalidParentheses(s):\n    pass"
       },
       "hints": [
-        "Sort, fix one element, and use two pointers while skipping duplicates."
+        "Breadth-first search can guarantee the minimum number of removals.",
+        "Stop after the first level that produces valid strings; deduplicate results."
       ]
     },
     {
       "id": "facebook-code-24",
       "type": "coding",
-      "title": "Word Break",
-      "difficulty": "Medium",
-      "topic": "Dynamic Programming",
-      "statement": "Given a string s and a dictionary of words, determine whether s can be segmented into a space-separated sequence of dictionary words.",
+      "title": "Serialize and Deserialize Binary Tree",
+      "difficulty": "Hard",
+      "topic": "Tree, DFS, BFS, Design",
+      "leetcodeNumber": 297,
+      "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+      "statement": "Design algorithms to serialize a binary tree into a string and deserialize that string back into the original tree structure.",
       "examples": [
         {
-          "input": "s = \"leetcode\", wordDict = [\"leet\",\"code\"]",
-          "output": "true"
+          "input": "root = [1,2,3,null,null,4,5]",
+          "output": "The decoded tree has the same structure and values as the input tree."
         }
       ],
-      "constraints": "1 <= s.length <= 300; dictionary words are non-empty.",
+      "constraints": "The number of nodes is in the range [0, 10^4]; -1000 <= Node.val <= 1000.",
       "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
+        "javascript": "function serialize(root) {\n  // write your solution\n}\nfunction deserialize(data) {\n  // write your solution\n}",
+        "python": "def serialize(root):\n    pass\ndef deserialize(data):\n    pass"
       },
       "hints": [
-        "Use DP where dp[i] indicates whether the prefix ending at i can be segmented."
+        "Choose a traversal order and include null markers.",
+        "Ensure the decoder consumes values in exactly the same order as the encoder."
       ]
     },
     {
       "id": "facebook-code-25",
       "type": "coding",
-      "title": "Design Rate Limiter",
-      "difficulty": "Medium",
-      "topic": "System Design / OOP",
-      "statement": "Implement a per-user rate limiter allowing at most N requests in a rolling time window. Define the API and handle concurrent requests safely.",
+      "title": "Regular Expression Matching",
+      "difficulty": "Hard",
+      "topic": "String, Dynamic Programming, Recursion",
+      "leetcodeNumber": 10,
+      "url": "https://leetcode.com/problems/regular-expression-matching/",
+      "statement": "Implement regular expression matching with support for '.' matching any single character and '*' matching zero or more of the preceding element. The match must cover the entire input string.",
       "examples": [
         {
-          "input": "limit = 3 requests per 60 seconds; user sends 4 requests within 10 seconds",
-          "output": "first 3 accepted; 4th rejected"
+          "input": "s = 'aab', p = 'c*a*b'",
+          "output": "true"
         }
       ],
-      "constraints": "Support many users and concurrent calls; discuss memory cleanup.",
+      "constraints": "1 <= s.length <= 20; 1 <= p.length <= 30; p contains lowercase letters, '.' and '*'.",
       "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
+        "javascript": "function isMatch(s, p) {\n  // write your solution\n}",
+        "python": "def isMatch(s, p):\n    pass"
       },
       "hints": [
-        "Use a token bucket or sliding-window counter/log; synchronize updates or use atomic storage operations."
+        "Use dynamic programming over prefixes of the input and pattern.",
+        "For '*', consider using zero occurrences or consuming one matching character."
       ]
     },
     {
@@ -1780,5 +1827,11 @@
       ],
       "modelAnswer": "p95 is the latency at or below which 95% of requests complete; p99 describes the slowest tail. Averages can hide severe slowdowns for a minority of users, so monitor percentiles by route and region."
     }
-  ]
+  ],
+  "codingDifficultySummary": {
+    "Easy": 0,
+    "Medium": 20,
+    "Hard": 5
+  },
+  "codingDataNote": "Coding difficulty labels follow LeetCode. Meta/Facebook interview questions are based on publicly reported company-tagged submissions and are not an official company question list."
 }

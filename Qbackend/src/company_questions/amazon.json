@@ -755,596 +755,626 @@
     {
       "id": "amazon-code-1",
       "type": "coding",
-      "title": "Two Sum",
-      "difficulty": "Easy",
-      "topic": "Arrays",
-      "statement": "Given an integer array nums and target, return the indices of two distinct elements whose sum equals target. Exactly one solution exists.",
-      "examples": [
-        {
-          "input": "nums = [2,7,11,15], target = 9",
-          "output": "[0,1]"
-        },
-        {
-          "input": "nums = [3,2,4], target = 6",
-          "output": "[1,2]"
-        }
-      ],
-      "constraints": "2 <= nums.length <= 10^4",
-      "starterCode": {
-        "javascript": "function twoSum(nums, target) {\n  // write your solution\n}",
-        "python": "def two_sum(nums, target):\n    pass"
-      },
-      "hints": [
-        "Use a hashmap from value to index.",
-        "For each x, check whether target - x was seen."
-      ]
-    },
-    {
-      "id": "amazon-code-2",
-      "type": "coding",
-      "title": "Valid Parentheses",
-      "difficulty": "Easy",
-      "topic": "Stack",
-      "statement": "Given a string containing only brackets, determine whether every opening bracket is closed in the correct order.",
-      "examples": [
-        {
-          "input": "s = \"()[]{}\"",
-          "output": "true"
-        },
-        {
-          "input": "s = \"(]\"",
-          "output": "false"
-        }
-      ],
-      "constraints": "1 <= s.length <= 10^4",
-      "starterCode": {
-        "javascript": "function isValid(s) {\n  // write your solution\n}",
-        "python": "def is_valid(s):\n    pass"
-      },
-      "hints": [
-        "Use a stack for opening brackets.",
-        "Each closing bracket must match the stack top."
-      ]
-    },
-    {
-      "id": "amazon-code-3",
-      "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
-      "difficulty": "Medium",
-      "topic": "Sliding Window",
-      "statement": "Return the length of the longest substring containing no repeated characters.",
-      "examples": [
-        {
-          "input": "s = \"abcabcbb\"",
-          "output": "3"
-        },
-        {
-          "input": "s = \"bbbbb\"",
-          "output": "1"
-        }
-      ],
-      "constraints": "0 <= s.length <= 5 * 10^4",
-      "starterCode": {
-        "javascript": "function lengthOfLongestSubstring(s) {\n  // write your solution\n}",
-        "python": "def length_of_longest_substring(s):\n    pass"
-      },
-      "hints": [
-        "Use a sliding window.",
-        "Track the last seen index of each character."
-      ]
-    },
-    {
-      "id": "amazon-code-4",
-      "type": "coding",
-      "title": "Merge K Sorted Lists",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "Merge k sorted linked lists into one sorted linked list and return its head.",
-      "examples": [
-        {
-          "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
-          "output": "[1,1,2,3,4,4,5,6]"
-        }
-      ],
-      "constraints": "0 <= k <= 10^4",
-      "starterCode": {
-        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}",
-        "python": "def merge_k_lists(lists):\n    pass"
-      },
-      "hints": [
-        "Maintain a min-heap of list heads.",
-        "Alternatively merge lists in pairs."
-      ]
-    },
-    {
-      "id": "amazon-code-5",
-      "type": "coding",
-      "title": "Best Time to Buy and Sell Stock",
-      "difficulty": "Easy",
-      "topic": "Arrays",
-      "statement": "Given daily stock prices, choose one day to buy and a later day to sell to maximize profit. Return zero if no profit is possible.",
-      "examples": [
-        {
-          "input": "prices = [7,1,5,3,6,4]",
-          "output": "5"
-        },
-        {
-          "input": "prices = [7,6,4,3,1]",
-          "output": "0"
-        }
-      ],
-      "constraints": "1 <= prices.length <= 10^5",
-      "starterCode": {
-        "javascript": "function maxProfit(prices) {\n  // write your solution\n}",
-        "python": "def max_profit(prices):\n    pass"
-      },
-      "hints": [
-        "Track the minimum price seen so far.",
-        "Update the best difference at each day."
-      ]
-    },
-    {
-      "id": "amazon-code-6",
-      "type": "coding",
-      "title": "Product of Array Except Self",
-      "difficulty": "Medium",
-      "topic": "Arrays",
-      "statement": "Return an array where each position contains the product of all input values except the value at that position. Do not use division.",
-      "examples": [
-        {
-          "input": "nums = [1,2,3,4]",
-          "output": "[24,12,8,6]"
-        }
-      ],
-      "constraints": "2 <= nums.length <= 10^5",
-      "starterCode": {
-        "javascript": "function productExceptSelf(nums) {\n  // write your solution\n}",
-        "python": "def product_except_self(nums):\n    pass"
-      },
-      "hints": [
-        "Build prefix products.",
-        "Multiply by suffix products in a second pass."
-      ]
-    },
-    {
-      "id": "amazon-code-7",
-      "type": "coding",
-      "title": "Maximum Subarray",
-      "difficulty": "Medium",
-      "topic": "Dynamic Programming",
-      "statement": "Find the contiguous subarray with the largest sum and return that sum.",
-      "examples": [
-        {
-          "input": "nums = [-2,1,-3,4,-1,2,1,-5,4]",
-          "output": "6"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 10^5",
-      "starterCode": {
-        "javascript": "function maxSubArray(nums) {\n  // write your solution\n}",
-        "python": "def max_sub_array(nums):\n    pass"
-      },
-      "hints": [
-        "At each index decide whether to extend or restart.",
-        "This is Kadane's algorithm."
-      ]
-    },
-    {
-      "id": "amazon-code-8",
-      "type": "coding",
-      "title": "Group Anagrams",
-      "difficulty": "Medium",
-      "topic": "Hashing",
-      "statement": "Group strings that are anagrams of one another. The order of groups does not matter.",
-      "examples": [
-        {
-          "input": "strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
-          "output": "[[\"eat\",\"tea\",\"ate\"],[\"tan\",\"nat\"],[\"bat\"]]"
-        }
-      ],
-      "constraints": "1 <= strs.length <= 10^4",
-      "starterCode": {
-        "javascript": "function groupAnagrams(strs) {\n  // write your solution\n}",
-        "python": "def group_anagrams(strs):\n    pass"
-      },
-      "hints": [
-        "Use a canonical key such as sorted characters or a frequency tuple.",
-        "Store strings by key in a map."
-      ]
-    },
-    {
-      "id": "amazon-code-9",
-      "type": "coding",
-      "title": "Top K Frequent Elements",
-      "difficulty": "Medium",
-      "topic": "Heaps",
-      "statement": "Return the k most frequent integers in an array. Any order is acceptable.",
-      "examples": [
-        {
-          "input": "nums = [1,1,1,2,2,3], k = 2",
-          "output": "[1,2]"
-        }
-      ],
-      "constraints": "1 <= k <= number of unique values",
-      "starterCode": {
-        "javascript": "function topKFrequent(nums, k) {\n  // write your solution\n}",
-        "python": "def top_k_frequent(nums, k):\n    pass"
-      },
-      "hints": [
-        "Count frequencies with a hashmap.",
-        "Use a heap or bucket sort."
-      ]
-    },
-    {
-      "id": "amazon-code-10",
-      "type": "coding",
-      "title": "Search in Rotated Sorted Array",
-      "difficulty": "Medium",
-      "topic": "Binary Search",
-      "statement": "Search for target in a rotated ascending array with distinct values. Return its index or -1.",
-      "examples": [
-        {
-          "input": "nums = [4,5,6,7,0,1,2], target = 0",
-          "output": "4"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 5000",
-      "starterCode": {
-        "javascript": "function search(nums, target) {\n  // write your solution\n}",
-        "python": "def search(nums, target):\n    pass"
-      },
-      "hints": [
-        "At least one half is sorted.",
-        "Determine which half can contain the target."
-      ]
-    },
-    {
-      "id": "amazon-code-11",
-      "type": "coding",
-      "title": "Number of Islands",
-      "difficulty": "Medium",
-      "topic": "Graphs",
-      "statement": "Given a grid of '1' land and '0' water, count connected islands using horizontal and vertical adjacency.",
-      "examples": [
-        {
-          "input": "grid = [[\"1\",\"1\",\"0\"],[\"1\",\"0\",\"0\"],[\"0\",\"0\",\"1\"]]",
-          "output": "2"
-        }
-      ],
-      "constraints": "1 <= rows, columns <= 300",
-      "starterCode": {
-        "javascript": "function numIslands(grid) {\n  // write your solution\n}",
-        "python": "def num_islands(grid):\n    pass"
-      },
-      "hints": [
-        "Scan every cell.",
-        "Run DFS/BFS when an unvisited land cell is found."
-      ]
-    },
-    {
-      "id": "amazon-code-12",
-      "type": "coding",
-      "title": "Clone Graph",
-      "difficulty": "Medium",
-      "topic": "Graphs",
-      "statement": "Return a deep copy of a connected undirected graph given a reference to one node.",
-      "examples": [
-        {
-          "input": "adjList = [[2,4],[1,3],[2,4],[1,3]]",
-          "output": "A cloned graph with the same adjacency"
-        }
-      ],
-      "constraints": "0 <= number of nodes <= 100",
-      "starterCode": {
-        "javascript": "function cloneGraph(node) {\n  // write your solution\n}",
-        "python": "def clone_graph(node):\n    pass"
-      },
-      "hints": [
-        "Use a map from original node to cloned node.",
-        "Traverse with BFS or DFS."
-      ]
-    },
-    {
-      "id": "amazon-code-13",
-      "type": "coding",
-      "title": "Course Schedule",
-      "difficulty": "Medium",
-      "topic": "Graphs",
-      "statement": "Given course prerequisites, determine whether all courses can be completed.",
-      "examples": [
-        {
-          "input": "numCourses = 2, prerequisites = [[1,0]]",
-          "output": "true"
-        },
-        {
-          "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
-          "output": "false"
-        }
-      ],
-      "constraints": "1 <= numCourses <= 2000",
-      "starterCode": {
-        "javascript": "function canFinish(numCourses, prerequisites) {\n  // write your solution\n}",
-        "python": "def can_finish(num_courses, prerequisites):\n    pass"
-      },
-      "hints": [
-        "Model prerequisites as a directed graph.",
-        "Use topological sorting or cycle detection."
-      ]
-    },
-    {
-      "id": "amazon-code-14",
-      "type": "coding",
-      "title": "LRU Cache",
-      "difficulty": "Medium",
-      "topic": "Design",
-      "statement": "Design an LRU cache with O(1) average get and put operations.",
-      "examples": [
-        {
-          "input": "capacity=2; put(1,1); put(2,2); get(1); put(3,3); get(2)",
-          "output": "get(1)=1; get(2)=-1"
-        }
-      ],
-      "constraints": "1 <= capacity <= 3000",
-      "starterCode": {
-        "javascript": "class LRUCache {\n  constructor(capacity) {}\n  get(key) {}\n  put(key, value) {}\n}",
-        "python": "class LRUCache:\n    def __init__(self, capacity):\n        pass\n    def get(self, key):\n        pass\n    def put(self, key, value):\n        pass"
-      },
-      "hints": [
-        "Combine a hashmap and doubly linked list.",
-        "Move accessed nodes to the most-recent end."
-      ]
-    },
-    {
-      "id": "amazon-code-15",
-      "type": "coding",
-      "title": "Merge Intervals",
-      "difficulty": "Medium",
-      "topic": "Intervals",
-      "statement": "Given intervals, merge all overlapping intervals and return the resulting non-overlapping intervals.",
-      "examples": [
-        {
-          "input": "intervals = [[1,3],[2,6],[8,10],[15,18]]",
-          "output": "[[1,6],[8,10],[15,18]]"
-        }
-      ],
-      "constraints": "1 <= intervals.length <= 10^4",
-      "starterCode": {
-        "javascript": "function merge(intervals) {\n  // write your solution\n}",
-        "python": "def merge(intervals):\n    pass"
-      },
-      "hints": [
-        "Sort by start time.",
-        "Merge when the next start is <= current end."
-      ]
-    },
-    {
-      "id": "amazon-code-16",
-      "type": "coding",
-      "title": "Kth Largest Element in an Array",
-      "difficulty": "Medium",
-      "topic": "Heaps",
-      "statement": "Return the kth largest element in an unsorted array. Duplicates count as separate positions.",
-      "examples": [
-        {
-          "input": "nums = [3,2,1,5,6,4], k = 2",
-          "output": "5"
-        }
-      ],
-      "constraints": "1 <= k <= nums.length",
-      "starterCode": {
-        "javascript": "function findKthLargest(nums, k) {\n  // write your solution\n}",
-        "python": "def find_kth_largest(nums, k):\n    pass"
-      },
-      "hints": [
-        "Use a min-heap of size k.",
-        "Quickselect is another expected approach."
-      ]
-    },
-    {
-      "id": "amazon-code-17",
-      "type": "coding",
-      "title": "Daily Temperatures",
-      "difficulty": "Medium",
-      "topic": "Monotonic Stack",
-      "statement": "For each day, return how many days must pass until a warmer temperature; return zero if none exists.",
-      "examples": [
-        {
-          "input": "temperatures = [73,74,75,71,69,72,76,73]",
-          "output": "[1,1,4,2,1,1,0,0]"
-        }
-      ],
-      "constraints": "1 <= temperatures.length <= 10^5",
-      "starterCode": {
-        "javascript": "function dailyTemperatures(temperatures) {\n  // write your solution\n}",
-        "python": "def daily_temperatures(temperatures):\n    pass"
-      },
-      "hints": [
-        "Maintain indices in a decreasing monotonic stack.",
-        "Resolve earlier days when a warmer day appears."
-      ]
-    },
-    {
-      "id": "amazon-code-18",
-      "type": "coding",
-      "title": "Coin Change",
-      "difficulty": "Medium",
-      "topic": "Dynamic Programming",
-      "statement": "Given coin denominations and an amount, return the fewest coins needed to make the amount, or -1 if impossible.",
-      "examples": [
-        {
-          "input": "coins = [1,2,5], amount = 11",
-          "output": "3"
-        }
-      ],
-      "constraints": "0 <= amount <= 10^4",
-      "starterCode": {
-        "javascript": "function coinChange(coins, amount) {\n  // write your solution\n}",
-        "python": "def coin_change(coins, amount):\n    pass"
-      },
-      "hints": [
-        "Define dp[a] as the minimum coins for amount a.",
-        "Build answers from smaller amounts."
-      ]
-    },
-    {
-      "id": "amazon-code-19",
-      "type": "coding",
-      "title": "Word Break",
-      "difficulty": "Medium",
-      "topic": "Dynamic Programming",
-      "statement": "Determine whether a string can be segmented into a space-separated sequence of dictionary words.",
-      "examples": [
-        {
-          "input": "s = \"leetcode\", wordDict = [\"leet\",\"code\"]",
-          "output": "true"
-        }
-      ],
-      "constraints": "1 <= s.length <= 300",
-      "starterCode": {
-        "javascript": "function wordBreak(s, wordDict) {\n  // write your solution\n}",
-        "python": "def word_break(s, word_dict):\n    pass"
-      },
-      "hints": [
-        "Use dp over string prefixes.",
-        "Try dictionary words ending at each position."
-      ]
-    },
-    {
-      "id": "amazon-code-20",
-      "type": "coding",
-      "title": "Lowest Common Ancestor of a Binary Tree",
-      "difficulty": "Medium",
-      "topic": "Trees",
-      "statement": "Given a binary tree and two nodes, return their lowest common ancestor.",
-      "examples": [
-        {
-          "input": "root=[3,5,1,6,2,0,8,null,null,7,4], p=5, q=1",
-          "output": "3"
-        }
-      ],
-      "constraints": "2 <= number of nodes <= 10^5",
-      "starterCode": {
-        "javascript": "function lowestCommonAncestor(root, p, q) {\n  // write your solution\n}",
-        "python": "def lowest_common_ancestor(root, p, q):\n    pass"
-      },
-      "hints": [
-        "A recursive call returns a target node when found.",
-        "If left and right both return non-null, current node is the answer."
-      ]
-    },
-    {
-      "id": "amazon-code-21",
-      "type": "coding",
-      "title": "Serialize and Deserialize Binary Tree",
-      "difficulty": "Hard",
-      "topic": "Trees",
-      "statement": "Design algorithms to serialize a binary tree to a string and deserialize it back to the original structure.",
-      "examples": [
-        {
-          "input": "root = [1,2,3,null,null,4,5]",
-          "output": "Deserialized tree equals original"
-        }
-      ],
-      "constraints": "0 <= number of nodes <= 10^4",
-      "starterCode": {
-        "javascript": "function serialize(root) {\n  // write your solution\n}\nfunction deserialize(data) {\n  // write your solution\n}",
-        "python": "def serialize(root):\n    pass\ndef deserialize(data):\n    pass"
-      },
-      "hints": [
-        "Use preorder traversal with null markers or level order.",
-        "Ensure the format is unambiguous."
-      ]
-    },
-    {
-      "id": "amazon-code-22",
-      "type": "coding",
       "title": "Trapping Rain Water",
       "difficulty": "Hard",
       "topic": "Two Pointers",
-      "statement": "Given non-negative bar heights, compute how much rain water can be trapped after raining.",
+      "leetcodeNumber": 42,
+      "url": "https://leetcode.com/problems/trapping-rain-water/",
+      "statement": "Given an array of non-negative integers representing elevation bars of width 1, compute how much water can be trapped after raining.",
       "examples": [
         {
           "input": "height = [0,1,0,2,1,0,1,3,2,1,2,1]",
           "output": "6"
         }
       ],
-      "constraints": "1 <= height.length <= 2 * 10^4",
+      "constraints": "1 <= height.length <= 2 * 10^4; 0 <= height[i] <= 10^5",
       "starterCode": {
         "javascript": "function trap(height) {\n  // write your solution\n}",
         "python": "def trap(height):\n    pass"
       },
       "hints": [
-        "Use two pointers and track left/right maximums.",
-        "Water at a position is bounded by the smaller side."
+        "Use two pointers and track the maximum height seen from each side.",
+        "The water level at a position is limited by the shorter boundary."
       ]
     },
     {
-      "id": "amazon-code-23",
+      "id": "amazon-code-2",
       "type": "coding",
       "title": "Median of Two Sorted Arrays",
       "difficulty": "Hard",
       "topic": "Binary Search",
-      "statement": "Find the median of two sorted arrays in O(log(min(m,n))) time.",
+      "leetcodeNumber": 4,
+      "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+      "statement": "Given two sorted arrays nums1 and nums2, return the median of the combined sorted array. Your algorithm must run in O(log(m+n)) time.",
       "examples": [
         {
-          "input": "nums1=[1,3], nums2=[2]",
+          "input": "nums1 = [1,3], nums2 = [2]",
           "output": "2.0"
         }
       ],
-      "constraints": "0 <= m,n <= 1000; at least one array is non-empty",
+      "constraints": "0 <= nums1.length, nums2.length <= 1000; at least one array is non-empty",
       "starterCode": {
         "javascript": "function findMedianSortedArrays(nums1, nums2) {\n  // write your solution\n}",
         "python": "def find_median_sorted_arrays(nums1, nums2):\n    pass"
       },
       "hints": [
-        "Binary search a partition in the shorter array.",
-        "Ensure left partition values do not exceed right partition values."
+        "Binary-search a partition in the shorter array.",
+        "Check that the largest value on each left partition is no greater than the smallest value on the opposite right partition."
       ]
     },
     {
-      "id": "amazon-code-24",
+      "id": "amazon-code-3",
       "type": "coding",
-      "title": "Implement Trie",
-      "difficulty": "Medium",
-      "topic": "Design",
-      "statement": "Implement a trie supporting insert, search, and startsWith for lowercase English words.",
+      "title": "Merge k Sorted Lists",
+      "difficulty": "Hard",
+      "topic": "Heap / Linked List",
+      "leetcodeNumber": 23,
+      "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+      "statement": "You are given an array of k linked lists, each sorted in ascending order. Merge all the linked lists into one sorted linked list and return its head.",
       "examples": [
         {
-          "input": "insert(\"apple\"); search(\"apple\"); startsWith(\"app\")",
-          "output": "true; true"
+          "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
+          "output": "[1,1,2,3,4,4,5,6]"
         }
       ],
-      "constraints": "1 <= word.length <= 2000",
+      "constraints": "k == lists.length; 0 <= k <= 10^4; each list is sorted",
       "starterCode": {
-        "javascript": "class Trie {\n  constructor() {}\n  insert(word) {}\n  search(word) {}\n  startsWith(prefix) {}\n}",
-        "python": "class Trie:\n    def __init__(self):\n        pass\n    def insert(self, word):\n        pass\n    def search(self, word):\n        pass\n    def startsWith(self, prefix):\n        pass"
+        "javascript": "function mergeKLists(lists) {\n  // write your solution\n}",
+        "python": "def merge_k_lists(lists):\n    pass"
       },
       "hints": [
-        "Each node maps characters to child nodes.",
-        "Mark nodes that terminate complete words."
+        "Keep the smallest current node from each list in a min-heap.",
+        "Alternatively, merge the lists in pairs using divide and conquer."
       ]
     },
     {
-      "id": "amazon-code-25",
+      "id": "amazon-code-4",
+      "type": "coding",
+      "title": "Reverse Nodes in k-Group",
+      "difficulty": "Hard",
+      "topic": "Linked List",
+      "leetcodeNumber": 25,
+      "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+      "statement": "Given the head of a linked list, reverse the nodes of the list k at a time and return the modified list. Nodes left over with fewer than k nodes must remain in their original order.",
+      "examples": [
+        {
+          "input": "head = [1,2,3,4,5], k = 2",
+          "output": "[2,1,4,3,5]"
+        }
+      ],
+      "constraints": "The number of nodes is n; 1 <= k <= n <= 5000",
+      "starterCode": {
+        "javascript": "function reverseKGroup(head, k) {\n  // write your solution\n}",
+        "python": "def reverse_k_group(head, k):\n    pass"
+      },
+      "hints": [
+        "Find whether a complete group of k nodes exists before reversing it.",
+        "Use pointers to reconnect the reversed group to the previous and next groups."
+      ]
+    },
+    {
+      "id": "amazon-code-5",
+      "type": "coding",
+      "title": "Longest Valid Parentheses",
+      "difficulty": "Hard",
+      "topic": "Dynamic Programming / Stack",
+      "leetcodeNumber": 32,
+      "url": "https://leetcode.com/problems/longest-valid-parentheses/",
+      "statement": "Given a string containing only '(' and ')', return the length of the longest valid (well-formed) parentheses substring.",
+      "examples": [
+        {
+          "input": "s = \")()())\"",
+          "output": "4"
+        }
+      ],
+      "constraints": "0 <= s.length <= 3 * 10^4",
+      "starterCode": {
+        "javascript": "function longestValidParentheses(s) {\n  // write your solution\n}",
+        "python": "def longest_valid_parentheses(s):\n    pass"
+      },
+      "hints": [
+        "A stack can store indices of unmatched parentheses.",
+        "You can also use dynamic programming based on the previous valid suffix."
+      ]
+    },
+    {
+      "id": "amazon-code-6",
+      "type": "coding",
+      "title": "Sudoku Solver",
+      "difficulty": "Hard",
+      "topic": "Backtracking",
+      "leetcodeNumber": 37,
+      "url": "https://leetcode.com/problems/sudoku-solver/",
+      "statement": "Write a program to solve a Sudoku puzzle by filling the empty cells. A valid solution must satisfy the row, column, and 3x3 box constraints.",
+      "examples": [
+        {
+          "input": "board = [[\"5\",\"3\",\".\",\".\",\"7\",\".\",\".\",\".\",\".\"], ...]",
+          "output": "The input board is modified to a solved valid board."
+        }
+      ],
+      "constraints": "board is 9 x 9; each cell is a digit '1'–'9' or '.'; the puzzle has one solution",
+      "starterCode": {
+        "javascript": "function solveSudoku(board) {\n  // write your solution\n}",
+        "python": "def solve_sudoku(board):\n    pass"
+      },
+      "hints": [
+        "Choose an empty cell and try only digits that do not violate its row, column, or box.",
+        "Backtrack immediately when a choice makes the remaining puzzle impossible."
+      ]
+    },
+    {
+      "id": "amazon-code-7",
+      "type": "coding",
+      "title": "First Missing Positive",
+      "difficulty": "Hard",
+      "topic": "Arrays / Cyclic Sort",
+      "leetcodeNumber": 41,
+      "url": "https://leetcode.com/problems/first-missing-positive/",
+      "statement": "Given an unsorted integer array nums, return the smallest missing positive integer. Your algorithm should run in O(n) time and use O(1) auxiliary space.",
+      "examples": [
+        {
+          "input": "nums = [3,4,-1,1]",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5; -2^31 <= nums[i] <= 2^31 - 1",
+      "starterCode": {
+        "javascript": "function firstMissingPositive(nums) {\n  // write your solution\n}",
+        "python": "def first_missing_positive(nums):\n    pass"
+      },
+      "hints": [
+        "The answer must be in the range 1 through n+1.",
+        "Place each value x in position x-1 whenever x is between 1 and n."
+      ]
+    },
+    {
+      "id": "amazon-code-8",
+      "type": "coding",
+      "title": "N-Queens",
+      "difficulty": "Hard",
+      "topic": "Backtracking",
+      "leetcodeNumber": 51,
+      "url": "https://leetcode.com/problems/n-queens/",
+      "statement": "Place n queens on an n x n chessboard so that no two queens attack each other. Return all distinct solutions.",
+      "examples": [
+        {
+          "input": "n = 4",
+          "output": "Two distinct board arrangements"
+        }
+      ],
+      "constraints": "1 <= n <= 9",
+      "starterCode": {
+        "javascript": "function solveNQueens(n) {\n  // write your solution\n}",
+        "python": "def solve_n_queens(n):\n    pass"
+      },
+      "hints": [
+        "Track occupied columns and both diagonal directions.",
+        "Place one queen per row and backtrack when no safe column remains."
+      ]
+    },
+    {
+      "id": "amazon-code-9",
+      "type": "coding",
+      "title": "Text Justification",
+      "difficulty": "Hard",
+      "topic": "Strings / Greedy",
+      "leetcodeNumber": 68,
+      "url": "https://leetcode.com/problems/text-justification/",
+      "statement": "Given an array of words and a maximum line width maxWidth, format the text so each line has exactly maxWidth characters and is fully justified, except the last line which is left-justified.",
+      "examples": [
+        {
+          "input": "words = [\"This\",\"is\",\"an\",\"example\",\"of\",\"text\",\"justification.\"], maxWidth = 16",
+          "output": "[\"This    is    an\",\"example  of text\",\"justification.  \"]"
+        }
+      ],
+      "constraints": "1 <= words.length; 1 <= words[i].length <= maxWidth <= 100",
+      "starterCode": {
+        "javascript": "function fullJustify(words, maxWidth) {\n  // write your solution\n}",
+        "python": "def full_justify(words, max_width):\n    pass"
+      },
+      "hints": [
+        "Greedily fit as many words as possible on each line.",
+        "Distribute extra spaces across gaps; put any remainder in the leftmost gaps."
+      ]
+    },
+    {
+      "id": "amazon-code-10",
+      "type": "coding",
+      "title": "Edit Distance",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "leetcodeNumber": 72,
+      "url": "https://leetcode.com/problems/edit-distance/",
+      "statement": "Given two strings word1 and word2, return the minimum number of operations required to convert word1 into word2. Allowed operations are insert, delete, and replace.",
+      "examples": [
+        {
+          "input": "word1 = \"horse\", word2 = \"ros\"",
+          "output": "3"
+        }
+      ],
+      "constraints": "0 <= word1.length, word2.length <= 500",
+      "starterCode": {
+        "javascript": "function minDistance(word1, word2) {\n  // write your solution\n}",
+        "python": "def min_distance(word1, word2):\n    pass"
+      },
+      "hints": [
+        "Let dp[i][j] be the minimum edits to convert the first i characters into the first j characters.",
+        "If the current characters differ, consider insert, delete, and replace."
+      ]
+    },
+    {
+      "id": "amazon-code-11",
+      "type": "coding",
+      "title": "Maximal Rectangle",
+      "difficulty": "Hard",
+      "topic": "Monotonic Stack / Dynamic Programming",
+      "leetcodeNumber": 85,
+      "url": "https://leetcode.com/problems/maximal-rectangle/",
+      "statement": "Given a rows x cols binary matrix filled with '0' and '1', find the largest rectangle containing only '1's and return its area.",
+      "examples": [
+        {
+          "input": "matrix = [[\"1\",\"0\",\"1\",\"0\",\"0\"],[\"1\",\"0\",\"1\",\"1\",\"1\"],[\"1\",\"1\",\"1\",\"1\",\"1\"],[\"1\",\"0\",\"0\",\"1\",\"0\"]]",
+          "output": "6"
+        }
+      ],
+      "constraints": "rows == matrix.length; cols == matrix[i].length; 1 <= rows, cols <= 200",
+      "starterCode": {
+        "javascript": "function maximalRectangle(matrix) {\n  // write your solution\n}",
+        "python": "def maximal_rectangle(matrix):\n    pass"
+      },
+      "hints": [
+        "Treat each row as the base of a histogram of consecutive ones.",
+        "For each histogram, use a monotonic stack to find the largest rectangle."
+      ]
+    },
+    {
+      "id": "amazon-code-12",
+      "type": "coding",
+      "title": "Interleaving String",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "leetcodeNumber": 97,
+      "url": "https://leetcode.com/problems/interleaving-string/",
+      "statement": "Given strings s1, s2, and s3, determine whether s3 is formed by an interleaving of s1 and s2 while preserving the order of characters from each string.",
+      "examples": [
+        {
+          "input": "s1 = \"aabcc\", s2 = \"dbbca\", s3 = \"aadbbcbcac\"",
+          "output": "true"
+        }
+      ],
+      "constraints": "0 <= s1.length, s2.length <= 100; s3.length == s1.length + s2.length",
+      "starterCode": {
+        "javascript": "function isInterleave(s1, s2, s3) {\n  // write your solution\n}",
+        "python": "def is_interleave(s1, s2, s3):\n    pass"
+      },
+      "hints": [
+        "If lengths do not add up, the answer is false.",
+        "Use DP over prefixes of s1 and s2 to determine whether each prefix of s3 can be formed."
+      ]
+    },
+    {
+      "id": "amazon-code-13",
+      "type": "coding",
+      "title": "Regular Expression Matching",
+      "difficulty": "Hard",
+      "topic": "Dynamic Programming",
+      "leetcodeNumber": 10,
+      "url": "https://leetcode.com/problems/regular-expression-matching/",
+      "statement": "Implement regular expression matching with support for '.' (any single character) and '*' (zero or more of the preceding element). The match must cover the entire input string.",
+      "examples": [
+        {
+          "input": "s = \"aab\", p = \"c*a*b\"",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= s.length <= 20; 1 <= p.length <= 30; s contains lowercase letters; p contains lowercase letters, '.', and '*'",
+      "starterCode": {
+        "javascript": "function isMatch(s, p) {\n  // write your solution\n}",
+        "python": "def is_match(s, p):\n    pass"
+      },
+      "hints": [
+        "Handle '*' by considering zero occurrences or consuming one matching character.",
+        "Use DP over prefixes of the input and pattern."
+      ]
+    },
+    {
+      "id": "amazon-code-14",
+      "type": "coding",
+      "title": "Word Break II",
+      "difficulty": "Hard",
+      "topic": "Backtracking / Trie / DP",
+      "leetcodeNumber": 140,
+      "url": "https://leetcode.com/problems/word-break-ii/",
+      "statement": "Given a string s and a dictionary of words, return all possible sentences formed by inserting spaces so every word is in the dictionary.",
+      "examples": [
+        {
+          "input": "s = \"catsanddog\", wordDict = [\"cat\",\"cats\",\"and\",\"sand\",\"dog\"]",
+          "output": "[\"cats and dog\",\"cat sand dog\"]"
+        }
+      ],
+      "constraints": "1 <= s.length <= 20; 1 <= wordDict.length; dictionary words are non-empty",
+      "starterCode": {
+        "javascript": "function wordBreak(s, wordDict) {\n  // write your solution\n}",
+        "python": "def word_break(s, word_dict):\n    pass"
+      },
+      "hints": [
+        "Memoize results for each starting index to avoid recomputing suffixes.",
+        "Try dictionary words that match the current prefix, then combine with valid suffix sentences."
+      ]
+    },
+    {
+      "id": "amazon-code-15",
+      "type": "coding",
+      "title": "Dungeon Game",
+      "difficulty": "Hard",
+      "topic": "Dynamic Programming",
+      "leetcodeNumber": 174,
+      "url": "https://leetcode.com/problems/dungeon-game/",
+      "statement": "A knight must move from the top-left to the bottom-right of a dungeon grid. Each cell changes the knight's health. Return the minimum initial health required so the knight's health never falls below 1.",
+      "examples": [
+        {
+          "input": "dungeon = [[-2,-3,3],[-5,-10,1],[10,30,-5]]",
+          "output": "7"
+        }
+      ],
+      "constraints": "1 <= rows, cols <= 200; -1000 <= dungeon[i][j] <= 1000",
+      "starterCode": {
+        "javascript": "function calculateMinimumHP(dungeon) {\n  // write your solution\n}",
+        "python": "def calculate_minimum_hp(dungeon):\n    pass"
+      },
+      "hints": [
+        "Work backward from the destination rather than forward.",
+        "dp[i][j] represents the minimum health needed upon entering cell (i,j)."
+      ]
+    },
+    {
+      "id": "amazon-code-16",
+      "type": "coding",
+      "title": "Best Time to Buy and Sell Stock IV",
+      "difficulty": "Hard",
+      "topic": "Dynamic Programming",
+      "leetcodeNumber": 188,
+      "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/",
+      "statement": "Given an integer array prices and an integer k, return the maximum profit you can achieve with at most k stock transactions.",
+      "examples": [
+        {
+          "input": "k = 2, prices = [3,2,6,5,0,3]",
+          "output": "7"
+        }
+      ],
+      "constraints": "1 <= k <= 100; 1 <= prices.length <= 1000",
+      "starterCode": {
+        "javascript": "function maxProfit(k, prices) {\n  // write your solution\n}",
+        "python": "def max_profit(k, prices):\n    pass"
+      },
+      "hints": [
+        "Track the best profit after a given number of completed transactions.",
+        "When k is large relative to the number of days, the problem reduces to unlimited transactions."
+      ]
+    },
+    {
+      "id": "amazon-code-17",
+      "type": "coding",
+      "title": "Basic Calculator",
+      "difficulty": "Hard",
+      "topic": "Stack / Parsing",
+      "leetcodeNumber": 224,
+      "url": "https://leetcode.com/problems/basic-calculator/",
+      "statement": "Given a string s representing a valid arithmetic expression, implement a basic calculator to evaluate it. The expression may contain '+', '-', parentheses, and spaces.",
+      "examples": [
+        {
+          "input": "s = \"1 + 1\"",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= s.length <= 3 * 10^5; expression is valid",
+      "starterCode": {
+        "javascript": "function calculate(s) {\n  // write your solution\n}",
+        "python": "def calculate(s):\n    pass"
+      },
+      "hints": [
+        "Accumulate the current number and apply the previous sign when a number ends.",
+        "Use a stack to save the result and sign when entering parentheses."
+      ]
+    },
+    {
+      "id": "amazon-code-18",
+      "type": "coding",
+      "title": "Alien Dictionary",
+      "difficulty": "Hard",
+      "topic": "Graph / Topological Sort",
+      "leetcodeNumber": 269,
+      "url": "https://leetcode.com/problems/alien-dictionary/",
+      "statement": "Given a sorted dictionary of an alien language, derive a valid order of its characters. Return an empty string if the ordering is invalid or contains a cycle.",
+      "examples": [
+        {
+          "input": "words = [\"wrt\",\"wrf\",\"er\",\"ett\",\"rftt\"]",
+          "output": "\"wertf\""
+        }
+      ],
+      "constraints": "1 <= words.length; 1 <= words[i].length <= 100; input is sorted according to the alien language",
+      "starterCode": {
+        "javascript": "function alienOrder(words) {\n  // write your solution\n}",
+        "python": "def alien_order(words):\n    pass"
+      },
+      "hints": [
+        "Compare adjacent words and use the first differing character to create a directed edge.",
+        "Run topological sorting and detect invalid prefix ordering or cycles."
+      ]
+    },
+    {
+      "id": "amazon-code-19",
       "type": "coding",
       "title": "Find Median from Data Stream",
       "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "Design a data structure that supports adding integers and returning the median of all values seen so far.",
+      "topic": "Two Heaps / Design",
+      "leetcodeNumber": 295,
+      "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+      "statement": "Design a data structure that supports adding integers from a data stream and finding the median of all elements added so far.",
       "examples": [
         {
           "input": "addNum(1); addNum(2); findMedian(); addNum(3); findMedian()",
           "output": "1.5; 2.0"
         }
       ],
-      "constraints": "At most 5 * 10^4 operations",
+      "constraints": "At most 5 * 10^4 calls to addNum and findMedian",
       "starterCode": {
         "javascript": "class MedianFinder {\n  constructor() {}\n  addNum(num) {}\n  findMedian() {}\n}",
         "python": "class MedianFinder:\n    def __init__(self):\n        pass\n    def addNum(self, num):\n        pass\n    def findMedian(self):\n        pass"
       },
       "hints": [
-        "Use a max-heap for the lower half and min-heap for the upper half.",
-        "Keep heap sizes balanced."
+        "Use a max-heap for the lower half and a min-heap for the upper half.",
+        "Keep the heap sizes balanced and all lower-half values no greater than upper-half values."
+      ]
+    },
+    {
+      "id": "amazon-code-20",
+      "type": "coding",
+      "title": "Remove Invalid Parentheses",
+      "difficulty": "Hard",
+      "topic": "BFS / Backtracking",
+      "leetcodeNumber": 301,
+      "url": "https://leetcode.com/problems/remove-invalid-parentheses/",
+      "statement": "Given a string containing parentheses and letters, remove the minimum number of invalid parentheses to make the input string valid. Return all possible results.",
+      "examples": [
+        {
+          "input": "s = \"()())()\"",
+          "output": "[\"(())()\",\"()()()\"]"
+        }
+      ],
+      "constraints": "1 <= s.length <= 25; s consists of lowercase letters and parentheses",
+      "starterCode": {
+        "javascript": "function removeInvalidParentheses(s) {\n  // write your solution\n}",
+        "python": "def remove_invalid_parentheses(s):\n    pass"
+      },
+      "hints": [
+        "Breadth-first search explores strings by number of removals.",
+        "Once a valid level is found, do not explore deeper levels."
+      ]
+    },
+    {
+      "id": "amazon-code-21",
+      "type": "coding",
+      "title": "Burst Balloons",
+      "difficulty": "Hard",
+      "topic": "Dynamic Programming / Interval DP",
+      "leetcodeNumber": 312,
+      "url": "https://leetcode.com/problems/burst-balloons/",
+      "statement": "You are given an array of balloons, each with a number. Bursting balloon i earns nums[left] * nums[i] * nums[right] coins. Return the maximum coins obtainable.",
+      "examples": [
+        {
+          "input": "nums = [3,1,5,8]",
+          "output": "167"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 300; 0 <= nums[i] <= 100",
+      "starterCode": {
+        "javascript": "function maxCoins(nums) {\n  // write your solution\n}",
+        "python": "def max_coins(nums):\n    pass"
+      },
+      "hints": [
+        "Think about which balloon is burst last within an interval.",
+        "Use interval DP with virtual boundary balloons of value 1."
+      ]
+    },
+    {
+      "id": "amazon-code-22",
+      "type": "coding",
+      "title": "Design In-Memory File System",
+      "difficulty": "Hard",
+      "topic": "Design / Trie",
+      "leetcodeNumber": 588,
+      "url": "https://leetcode.com/problems/design-in-memory-file-system/",
+      "statement": "Design an in-memory file system supporting path listing, directory creation, file content append, and file content retrieval.",
+      "examples": [
+        {
+          "input": "mkdir(\"/a/b\"); addContentToFile(\"/a/b/file.txt\",\"hello\"); readContentFromFile(\"/a/b/file.txt\")",
+          "output": "readContentFromFile returns \"hello\""
+        }
+      ],
+      "constraints": "Paths are absolute; operations include ls, mkdir, addContentToFile, and readContentFromFile",
+      "starterCode": {
+        "javascript": "class FileSystem {\n  constructor() {}\n  ls(path) {}\n  mkdir(path) {}\n  addContentToFile(filePath, content) {}\n  readContentFromFile(filePath) {}\n}",
+        "python": "class FileSystem:\n    def __init__(self):\n        pass\n    def ls(self, path):\n        pass\n    def mkdir(self, path):\n        pass\n    def addContentToFile(self, filePath, content):\n        pass\n    def readContentFromFile(self, filePath):\n        pass"
+      },
+      "hints": [
+        "Represent directories and files as nodes in a trie-like tree.",
+        "Store child names in sorted order for listing and maintain content at file nodes."
+      ]
+    },
+    {
+      "id": "amazon-code-23",
+      "type": "coding",
+      "title": "Cut Off Trees for Golf Event",
+      "difficulty": "Hard",
+      "topic": "BFS / Graphs",
+      "leetcodeNumber": 675,
+      "url": "https://leetcode.com/problems/cut-off-trees-for-golf-event/",
+      "statement": "Given a forest grid where positive values represent tree heights, cut all trees in increasing order of height. Return the minimum total steps needed, or -1 if a tree cannot be reached.",
+      "examples": [
+        {
+          "input": "forest = [[1,2,3],[0,0,4],[7,6,5]]",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= rows, cols <= 50; forest[i][j] is 0 or a positive integer",
+      "starterCode": {
+        "javascript": "function cutOffTree(forest) {\n  // write your solution\n}",
+        "python": "def cut_off_tree(forest):\n    pass"
+      },
+      "hints": [
+        "Sort all trees by height.",
+        "Between consecutive trees, use BFS to find the shortest path through non-zero cells."
+      ]
+    },
+    {
+      "id": "amazon-code-24",
+      "type": "coding",
+      "title": "Cracking the Safe",
+      "difficulty": "Hard",
+      "topic": "Graph / Eulerian Path",
+      "leetcodeNumber": 753,
+      "url": "https://leetcode.com/problems/cracking-the-safe/",
+      "statement": "Given n and k, construct a shortest string that contains every possible length-n combination of digits from 0 to k-1 as a substring.",
+      "examples": [
+        {
+          "input": "n = 2, k = 2",
+          "output": "\"00110\""
+        }
+      ],
+      "constraints": "1 <= n <= 4; 1 <= k <= 10",
+      "starterCode": {
+        "javascript": "function crackSafe(n, k) {\n  // write your solution\n}",
+        "python": "def crack_safe(n, k):\n    pass"
+      },
+      "hints": [
+        "Model each length-(n-1) prefix as a graph vertex and each possible next digit as an edge.",
+        "Find an Eulerian circuit so every edge/combination is used exactly once."
+      ]
+    },
+    {
+      "id": "amazon-code-25",
+      "type": "coding",
+      "title": "Word Search II",
+      "difficulty": "Hard",
+      "topic": "Trie / DFS / Backtracking",
+      "leetcodeNumber": 212,
+      "url": "https://leetcode.com/problems/word-search-ii/",
+      "statement": "Given an m x n board of characters and a list of words, return all words that can be formed by sequentially adjacent cells. A cell may be used only once per word.",
+      "examples": [
+        {
+          "input": "board = [[\"o\",\"a\",\"a\",\"n\"],[\"e\",\"t\",\"a\",\"e\"],[\"i\",\"h\",\"k\",\"r\"],[\"i\",\"f\",\"l\",\"v\"]], words = [\"oath\",\"pea\",\"eat\",\"rain\"]",
+          "output": "[\"eat\",\"oath\"]"
+        }
+      ],
+      "constraints": "m == board.length; n == board[i].length; 1 <= m,n <= 12; 1 <= words.length <= 3 * 10^4",
+      "starterCode": {
+        "javascript": "function findWords(board, words) {\n  // write your solution\n}",
+        "python": "def find_words(board, words):\n    pass"
+      },
+      "hints": [
+        "Build a trie from the word list so each board traversal can search many words at once.",
+        "Use DFS with backtracking and prune trie branches after they cannot produce any remaining word."
       ]
     },
     {
@@ -1647,5 +1677,10 @@
       "keyPoints": "Assess impact; mitigate; dashboards/logs/traces; rollback; communicate; root cause; action items.",
       "modelAnswer": "First assess user impact and stabilize the system, often by rollback or disabling a risky feature. Use metrics, logs, and traces to isolate the change or dependency. Communicate status, preserve evidence, identify root cause, and create measurable prevention actions."
     }
-  ]
+  ],
+  "codingDifficultySummary": {
+    "Easy": 0,
+    "Medium": 2,
+    "Hard": 23
+  }
 }

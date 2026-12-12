@@ -755,127 +755,150 @@
     {
       "id": "flipkart-code-1",
       "type": "coding",
-      "title": "Two Sum",
+      "title": "Gas Station",
       "difficulty": "Easy",
-      "topic": "Arrays",
-      "statement": "Return indices of two distinct numbers whose sum equals target.",
+      "leetcode_difficulty": "Medium",
+      "topic": "Greedy",
+      "leetcode_number": 134,
+      "url": "https://leetcode.com/problems/gas-station/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Practice grouping for this app; official LeetCode difficulty is recorded separately.",
+      "statement": "There are n gas stations along a circular route. The amount of gas at station i is gas[i], and travelling to the next station costs cost[i]. Return the starting station index that lets you complete the circuit, or -1 if impossible.",
       "examples": [
         {
-          "input": "nums=[2,7,11,15], target=9",
-          "output": "[0,1]"
+          "input": "gas=[1,2,3,4,5], cost=[3,4,5,1,2]",
+          "output": "3"
         },
         {
-          "input": "nums=[3,2,4], target=6",
-          "output": "[1,2]"
+          "input": "gas=[2,3,4], cost=[3,4,3]",
+          "output": "-1"
         }
       ],
-      "constraints": "Exactly one solution; do not reuse an element.",
+      "constraints": "gas and cost have equal length; values are non-negative; at most one valid starting station exists.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Use a hash map of value to index."
+        "If total gas is less than total cost, no solution exists. Otherwise track the current tank and reset the candidate start when it becomes negative."
       ]
     },
     {
       "id": "flipkart-code-2",
       "type": "coding",
-      "title": "Valid Anagram",
-      "difficulty": "Easy",
-      "topic": "Strings / Hashing",
-      "statement": "Determine whether two strings contain exactly the same characters with the same frequencies.",
+      "title": "Minimum Window Substring",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Hard",
+      "topic": "Sliding Window",
+      "leetcode_number": 76,
+      "url": "https://leetcode.com/problems/minimum-window-substring/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "Given strings s and t, return the minimum-length substring of s that contains every character in t, including duplicate counts. Return an empty string if no such window exists.",
       "examples": [
         {
-          "input": "s=\"anagram\", t=\"nagaram\"",
-          "output": "true"
+          "input": "s=\"ADOBECODEBANC\", t=\"ABC\"",
+          "output": "\"BANC\""
         },
         {
-          "input": "s=\"rat\", t=\"car\"",
-          "output": "false"
+          "input": "s=\"a\", t=\"a\"",
+          "output": "\"a\""
         }
       ],
-      "constraints": "Strings contain lowercase English letters.",
+      "constraints": "1 <= s.length, t.length <= 10^5; strings contain English letters.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Count character frequencies or sort both strings."
+        "Track required character frequencies, expand the right edge, and shrink the left edge while the window remains valid."
       ]
     },
     {
       "id": "flipkart-code-3",
       "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
+      "title": "Daily Temperatures",
       "difficulty": "Medium",
-      "topic": "Sliding Window",
-      "statement": "Return the length of the longest substring with no repeated characters.",
+      "leetcode_difficulty": "Medium",
+      "topic": "Monotonic Stack",
+      "leetcode_number": 739,
+      "url": "https://leetcode.com/problems/daily-temperatures/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "For each day, return how many days must pass until a warmer temperature. If no warmer day exists, return 0.",
       "examples": [
         {
-          "input": "s=\"abcabcbb\"",
-          "output": "3"
-        },
-        {
-          "input": "s=\"bbbbb\"",
-          "output": "1"
+          "input": "temperatures=[73,74,75,71,69,72,76,73]",
+          "output": "[1,1,4,2,1,1,0,0]"
         }
       ],
-      "constraints": "0 <= s.length <= 5 * 10^4",
+      "constraints": "1 <= temperatures.length <= 10^5.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Use a sliding window and last-seen character indices."
+        "Maintain indices of unresolved days in a decreasing monotonic stack."
       ]
     },
     {
       "id": "flipkart-code-4",
       "type": "coding",
-      "title": "Course Schedule",
-      "difficulty": "Medium",
-      "topic": "Graphs",
-      "statement": "Given courses and prerequisites, determine whether all courses can be completed.",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Easy",
+      "leetcode_difficulty": "Medium",
+      "topic": "Sliding Window",
+      "leetcode_number": 3,
+      "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Practice grouping for this app; official LeetCode difficulty is recorded separately.",
+      "statement": "Return the length of the longest substring of a string that contains no repeated characters.",
       "examples": [
         {
-          "input": "n=2, prerequisites=[[1,0]]",
-          "output": "true"
-        },
-        {
-          "input": "n=2, prerequisites=[[1,0],[0,1]]",
-          "output": "false"
+          "input": "s=\"abcabcbb\"",
+          "output": "3"
         }
       ],
-      "constraints": "Prerequisites form directed edges.",
+      "constraints": [
+        "s=\"bbbbb\"",
+        "1"
+      ],
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Use DFS cycle detection or Kahn's topological sort."
+        "0 <= s.length <= 5 * 10^4."
       ]
     },
     {
       "id": "flipkart-code-5",
       "type": "coding",
-      "title": "Course Schedule II",
+      "title": "Coin Change",
       "difficulty": "Medium",
-      "topic": "Graphs",
-      "statement": "Return a valid order in which all courses can be completed, or an empty array if impossible.",
+      "leetcode_difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "leetcode_number": 322,
+      "url": "https://leetcode.com/problems/coin-change/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "Given coin denominations and an amount, return the fewest coins needed to make that amount, or -1 if it cannot be made.",
       "examples": [
         {
-          "input": "n=2, prerequisites=[[1,0]]",
-          "output": "[0,1]"
+          "input": "coins=[1,2,5], amount=11",
+          "output": "3"
         }
       ],
-      "constraints": "A valid order is guaranteed to be unique for the sample only.",
+      "constraints": [
+        "coins=[2], amount=3",
+        "-1"
+      ],
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Use topological sorting with indegrees."
+        "1 <= coins.length <= 12; coin values and amount are non-negative."
       ]
     },
     {
@@ -883,443 +906,548 @@
       "type": "coding",
       "title": "Rotting Oranges",
       "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
       "topic": "Graphs / BFS",
-      "statement": "Return minutes until no fresh orange remains, or -1 if impossible.",
+      "leetcode_number": 994,
+      "url": "https://leetcode.com/problems/rotting-oranges/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "In a grid, rotten oranges rot adjacent fresh oranges each minute. Return the minutes until no fresh orange remains, or -1 if some fresh orange can never rot.",
       "examples": [
         {
           "input": "grid=[[2,1,1],[1,1,0],[0,1,1]]",
           "output": "4"
         }
       ],
-      "constraints": "Grid contains 0, 1 and 2 values.",
+      "constraints": "Grid cells are 0 (empty), 1 (fresh), or 2 (rotten).",
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Use multi-source BFS from all initially rotten oranges."
+        "Run multi-source BFS starting from every initially rotten orange."
       ]
     },
     {
       "id": "flipkart-code-7",
       "type": "coding",
-      "title": "Longest Increasing Subsequence",
+      "title": "Pacific Atlantic Water Flow",
       "difficulty": "Medium",
-      "topic": "Dynamic Programming",
-      "statement": "Return the length of the longest strictly increasing subsequence.",
+      "leetcode_difficulty": "Medium",
+      "topic": "Graphs / DFS",
+      "leetcode_number": 417,
+      "url": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "Given an m x n height grid, return cells from which water can flow to both the Pacific and Atlantic oceans. Water can flow to adjacent cells of equal or lower height.",
       "examples": [
         {
-          "input": "nums=[10,9,2,5,3,7,101,18]",
-          "output": "4"
+          "input": "heights=[[1,2,2,3,5],[3,2,3,4,4],[2,4,5,3,1],[6,7,1,4,5],[5,1,1,2,4]]",
+          "output": "[[0,4],[1,3],[1,4],[2,2],[3,0],[3,1],[4,0]]"
         }
       ],
-      "constraints": "1 <= nums.length <= 2500",
+      "constraints": "1 <= m,n <= 200.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Use O(n log n) tails with binary search or O(n²) DP."
+        "Search backwards from each ocean's borders, moving to equal or higher cells; intersect the visited sets."
       ]
     },
     {
       "id": "flipkart-code-8",
       "type": "coding",
-      "title": "Koko Eating Bananas",
+      "title": "Next Greater Element II",
       "difficulty": "Medium",
-      "topic": "Binary Search",
-      "statement": "Find the minimum integer eating speed that finishes all piles within h hours.",
+      "leetcode_difficulty": "Medium",
+      "topic": "Monotonic Stack",
+      "leetcode_number": 503,
+      "url": "https://leetcode.com/problems/next-greater-element-ii/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "For each element in a circular array, find the next greater element. If none exists, return -1 for that position.",
       "examples": [
         {
-          "input": "piles=[3,6,7,11], h=8",
-          "output": "4"
+          "input": "nums=[1,2,1]",
+          "output": "[2,-1,2]"
         }
       ],
-      "constraints": "Each hour Koko eats from one pile; speed is positive.",
+      "constraints": "1 <= nums.length <= 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Binary search the answer and test feasibility with ceiling division."
+        "Traverse the array twice and use a decreasing stack of indices."
       ]
     },
     {
       "id": "flipkart-code-9",
       "type": "coding",
-      "title": "Median of Two Sorted Arrays",
-      "difficulty": "Hard",
-      "topic": "Binary Search",
-      "statement": "Find the median of two sorted arrays in O(log(min(m,n))) time.",
+      "title": "Course Schedule",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "topic": "Graphs / Topological Sort",
+      "leetcode_number": 207,
+      "url": "https://leetcode.com/problems/course-schedule/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "Given the number of courses and prerequisite pairs, determine whether all courses can be completed.",
       "examples": [
         {
-          "input": "a=[1,3], b=[2]",
-          "output": "2.0"
-        },
-        {
-          "input": "a=[1,2], b=[3,4]",
-          "output": "2.5"
+          "input": "numCourses=2, prerequisites=[[1,0]]",
+          "output": "true"
         }
       ],
-      "constraints": "At least one array is non-empty.",
+      "constraints": [
+        "numCourses=2, prerequisites=[[1,0],[0,1]]",
+        "false"
+      ],
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Binary search a partition in the smaller array."
+        "1 <= numCourses <= 2000; prerequisites define directed edges."
       ]
     },
     {
       "id": "flipkart-code-10",
       "type": "coding",
-      "title": "Median from Data Stream",
-      "difficulty": "Hard",
-      "topic": "Heaps",
-      "statement": "Design addNum and findMedian operations for a growing stream of integers.",
+      "title": "Kth Largest Element in an Array",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "topic": "Heap / Quickselect",
+      "leetcode_number": 215,
+      "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "Return the kth largest element in an unsorted array. The kth largest is based on sorted order, not distinct values.",
       "examples": [
         {
-          "input": "add 1, add 2, median, add 3, median",
-          "output": "1.5, 2.0"
+          "input": "nums=[3,2,1,5,6,4], k=2",
+          "output": "5"
         }
       ],
-      "constraints": "Up to 5 * 10^4 operations.",
+      "constraints": "1 <= k <= nums.length.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Maintain a max-heap for lower values and min-heap for upper values."
+        "Use a min-heap of size k or Quickselect."
       ]
     },
     {
       "id": "flipkart-code-11",
       "type": "coding",
-      "title": "Burn a Binary Tree from Target Node",
+      "title": "Search in Rotated Sorted Array",
       "difficulty": "Medium",
-      "topic": "Trees / BFS",
-      "statement": "Given a binary tree and a target node, find the time needed to burn the entire tree when fire spreads to adjacent parent and child nodes each unit time.",
+      "leetcode_difficulty": "Medium",
+      "topic": "Binary Search",
+      "leetcode_number": 33,
+      "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "An ascending array is rotated at an unknown pivot. Search for target and return its index, or -1 if absent, in O(log n) time.",
       "examples": [
         {
-          "input": "tree=[1,2,3,4,5], target=2",
-          "output": "2"
+          "input": "nums=[4,5,6,7,0,1,2], target=0",
+          "output": "4"
         }
       ],
-      "constraints": "All node values are unique.",
+      "constraints": "All values are distinct; O(log n) runtime required.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Build parent links, then BFS from the target."
+        "At each step identify which half is sorted, then decide whether target lies in that half."
       ]
     },
     {
       "id": "flipkart-code-12",
       "type": "coding",
-      "title": "Boundary Traversal of Binary Tree",
-      "difficulty": "Medium",
-      "topic": "Trees",
-      "statement": "Return the anti-clockwise boundary: root, left boundary, leaves, then reversed right boundary without duplicates.",
-      "examples": [
-        {
-          "input": "root=[1,2,3,4,5,6,7]",
-          "output": "[1,2,4,5,6,7,3]"
-        }
-      ],
-      "constraints": "Do not include leaf nodes twice.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Handle left boundary, leaves and right boundary separately."
-      ]
-    },
-    {
-      "id": "flipkart-code-13",
-      "type": "coding",
-      "title": "Subtree Sum Queries",
-      "difficulty": "Medium",
-      "topic": "Trees / DFS",
-      "statement": "Given a rooted tree and multiple node queries, return the sum of values in each queried node's subtree.",
-      "examples": [
-        {
-          "input": "values=[1,2,3], edges=[[1,2],[1,3]], query=1",
-          "output": "6"
-        }
-      ],
-      "constraints": "Tree is connected and rooted at node 1.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Compute subtree sums with one postorder DFS."
-      ]
-    },
-    {
-      "id": "flipkart-code-14",
-      "type": "coding",
-      "title": "Maximum Subarray with at Most K Changes",
-      "difficulty": "Hard",
-      "topic": "Dynamic Programming",
-      "statement": "Given an array and a limit k, find the maximum subarray sum when up to k selected elements may be changed according to a stated replacement rule.",
-      "examples": [
-        {
-          "input": "nums=[-5,4,-2,3], k=1; replacement value is 0",
-          "output": "7"
-        }
-      ],
-      "constraints": "Clarify whether changes are replacements, sign flips or deletions before coding; this variant defines replacement as setting selected values to zero.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Define DP states by position and number of changes; confirm the operation semantics first."
-      ]
-    },
-    {
-      "id": "flipkart-code-15",
-      "type": "coding",
-      "title": "Split Array into Subarrays of Size 1 or Sum at Least K",
-      "difficulty": "Hard",
-      "topic": "Dynamic Programming",
-      "statement": "Count or determine valid partitions where every segment has length one or sum at least K; return the minimum number of segments.",
-      "examples": [
-        {
-          "input": "nums=[2,3,1], k=4",
-          "output": "2"
-        }
-      ],
-      "constraints": "Assume positive array values for the intended greedy/DP property.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Use prefix sums and DP over valid segment boundaries."
-      ]
-    },
-    {
-      "id": "flipkart-code-16",
-      "type": "coding",
-      "title": "Merge Intervals",
-      "difficulty": "Medium",
-      "topic": "Intervals",
-      "statement": "Merge all overlapping intervals.",
-      "examples": [
-        {
-          "input": "intervals=[[1,3],[2,6],[8,10],[15,18]]",
-          "output": "[[1,6],[8,10],[15,18]]"
-        }
-      ],
-      "constraints": "1 <= intervals.length <= 10^4",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Sort by start and merge overlapping ranges."
-      ]
-    },
-    {
-      "id": "flipkart-code-17",
-      "type": "coding",
-      "title": "Top K Frequent Elements",
-      "difficulty": "Medium",
-      "topic": "Hashing / Heap",
-      "statement": "Return the k most frequent values in an integer array.",
-      "examples": [
-        {
-          "input": "nums=[1,1,1,2,2,3], k=2",
-          "output": "[1,2]"
-        }
-      ],
-      "constraints": "Answer order may be arbitrary.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Use a frequency map and heap or bucket sort."
-      ]
-    },
-    {
-      "id": "flipkart-code-18",
-      "type": "coding",
-      "title": "Sliding Window Maximum",
-      "difficulty": "Hard",
-      "topic": "Deque",
-      "statement": "Return the maximum value for every window of size k.",
-      "examples": [
-        {
-          "input": "nums=[1,3,-1,-3,5,3,6,7], k=3",
-          "output": "[3,3,5,5,6,7]"
-        }
-      ],
-      "constraints": "1 <= k <= nums.length",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // write your solution\n}\n",
-        "python": "def solve(input):\n    # write your solution\n    pass\n"
-      },
-      "hints": [
-        "Maintain indices in a decreasing deque."
-      ]
-    },
-    {
-      "id": "flipkart-code-19",
-      "type": "coding",
       "title": "Subarray Sum Equals K",
       "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
       "topic": "Prefix Sum",
-      "statement": "Count continuous subarrays whose sum equals k.",
+      "leetcode_number": 560,
+      "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "Return the number of continuous subarrays whose sum equals k.",
       "examples": [
         {
           "input": "nums=[1,1,1], k=2",
           "output": "2"
         }
       ],
-      "constraints": "Array may contain negative values.",
+      "constraints": [
+        "nums=[1,2,3], k=3",
+        "2"
+      ],
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Use prefix sums and a frequency map."
+        "Array may contain negative numbers; 1 <= nums.length <= 2 * 10^4."
       ]
     },
     {
-      "id": "flipkart-code-20",
+      "id": "flipkart-code-13",
+      "type": "coding",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "topic": "Sorting / Intervals",
+      "leetcode_number": 56,
+      "url": "https://leetcode.com/problems/merge-intervals/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "Given intervals, merge all overlapping intervals and return the resulting non-overlapping intervals.",
+      "examples": [
+        {
+          "input": "intervals=[[1,3],[2,6],[8,10],[15,18]]",
+          "output": "[[1,6],[8,10],[15,18]]"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Sort by start time, then merge each interval into the last output interval when they overlap."
+      ]
+    },
+    {
+      "id": "flipkart-code-14",
+      "type": "coding",
+      "title": "Rotate Image",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "topic": "Matrix",
+      "leetcode_number": 48,
+      "url": "https://leetcode.com/problems/rotate-image/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "Given an n x n matrix, rotate it 90 degrees clockwise in place.",
+      "examples": [
+        {
+          "input": "matrix=[[1,2,3],[4,5,6],[7,8,9]]",
+          "output": "[[7,4,1],[8,5,2],[9,6,3]]"
+        }
+      ],
+      "constraints": "1 <= n <= 20; modify the matrix in place.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Transpose the matrix, then reverse each row."
+      ]
+    },
+    {
+      "id": "flipkart-code-15",
+      "type": "coding",
+      "title": "Number of Islands",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "topic": "Graphs / DFS / BFS",
+      "leetcode_number": 200,
+      "url": "https://leetcode.com/problems/number-of-islands/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "Given a grid of land ('1') and water ('0'), count the number of islands. Islands are connected horizontally or vertically.",
+      "examples": [
+        {
+          "input": "grid=[[\"1\",\"1\",\"0\"],[\"1\",\"0\",\"0\"],[\"0\",\"0\",\"1\"]]",
+          "output": "2"
+        }
+      ],
+      "constraints": "Grid dimensions are non-zero and at most 300 x 300.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Visit each unvisited land cell and run DFS or BFS to mark its entire island."
+      ]
+    },
+    {
+      "id": "flipkart-code-16",
       "type": "coding",
       "title": "Product of Array Except Self",
-      "difficulty": "Medium",
-      "topic": "Arrays",
-      "statement": "Return products of all elements except the current index without division.",
+      "difficulty": "Easy",
+      "leetcode_difficulty": "Medium",
+      "topic": "Arrays / Prefix-Suffix",
+      "leetcode_number": 238,
+      "url": "https://leetcode.com/problems/product-of-array-except-self/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Practice grouping for this app; official LeetCode difficulty is recorded separately.",
+      "statement": "Return an array where each position contains the product of all input elements except the element at that position. Do not use division.",
       "examples": [
         {
           "input": "nums=[1,2,3,4]",
           "output": "[24,12,8,6]"
         }
       ],
-      "constraints": "O(n) time expected.",
+      "constraints": "2 <= nums.length <= 10^5; output fits in a 32-bit integer.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Use prefix and suffix products."
+        "Compute prefix products and multiply by suffix products; aim for O(1) extra space excluding output."
+      ]
+    },
+    {
+      "id": "flipkart-code-17",
+      "type": "coding",
+      "title": "House Robber",
+      "difficulty": "Easy",
+      "leetcode_difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "leetcode_number": 198,
+      "url": "https://leetcode.com/problems/house-robber/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Practice grouping for this app; official LeetCode difficulty is recorded separately.",
+      "statement": "Given non-negative money values in houses arranged in a line, return the maximum amount that can be robbed without robbing adjacent houses.",
+      "examples": [
+        {
+          "input": "nums=[1,2,3,1]",
+          "output": "4"
+        }
+      ],
+      "constraints": [
+        "nums=[2,7,9,3,1]",
+        "12"
+      ],
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "1 <= nums.length <= 100; values are non-negative."
+      ]
+    },
+    {
+      "id": "flipkart-code-18",
+      "type": "coding",
+      "title": "Cheapest Flights Within K Stops",
+      "difficulty": "Medium",
+      "leetcode_difficulty": "Medium",
+      "topic": "Graphs / Shortest Path",
+      "leetcode_number": 787,
+      "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "Given flights with prices, a source, destination and maximum k stops, return the cheapest price within the stop limit, or -1 if no valid route exists.",
+      "examples": [
+        {
+          "input": "n=4, flights=[[0,1,100],[1,2,100],[2,0,100],[1,3,600],[2,3,200]], src=0, dst=3, k=1",
+          "output": "700"
+        }
+      ],
+      "constraints": "1 <= n <= 100; prices are positive.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Use bounded Bellman-Ford relaxation or a stateful shortest-path search that tracks stops."
+      ]
+    },
+    {
+      "id": "flipkart-code-19",
+      "type": "coding",
+      "title": "Reconstruct Itinerary",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Hard",
+      "topic": "Graph / Eulerian Path",
+      "leetcode_number": 332,
+      "url": "https://leetcode.com/problems/reconstruct-itinerary/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "Given airline tickets represented by departure and arrival airports, reconstruct the itinerary starting at JFK. Use every ticket exactly once and choose the lexicographically smallest valid itinerary.",
+      "examples": [
+        {
+          "input": "tickets=[[\"MUC\",\"LHR\"],[\"JFK\",\"MUC\"],[\"SFO\",\"SJC\"],[\"LHR\",\"SFO\"]]",
+          "output": "[\"JFK\",\"MUC\",\"LHR\",\"SFO\",\"SJC\"]"
+        }
+      ],
+      "constraints": "1 <= tickets.length <= 300; all tickets form at least one valid itinerary.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Build adjacency lists with destinations sorted lexicographically and run Hierholzer's algorithm."
+      ]
+    },
+    {
+      "id": "flipkart-code-20",
+      "type": "coding",
+      "title": "Create Maximum Number",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Hard",
+      "topic": "Greedy / Monotonic Stack",
+      "leetcode_number": 321,
+      "url": "https://leetcode.com/problems/create-maximum-number/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "Given two digit arrays and k, create the maximum possible sequence of length k while preserving the relative order of selected digits from each array.",
+      "examples": [
+        {
+          "input": "nums1=[3,4,6,5], nums2=[9,1,2,5,8,3], k=5",
+          "output": "[9,8,6,5,3]"
+        }
+      ],
+      "constraints": "1 <= nums1.length, nums2.length <= 500; k <= total length.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // write your solution\n}\n",
+        "python": "def solve(input):\n    # write your solution\n    pass\n"
+      },
+      "hints": [
+        "Try each valid split of k digits between arrays; use a monotonic stack to choose each maximum subsequence, then merge lexicographically."
       ]
     },
     {
       "id": "flipkart-code-21",
       "type": "coding",
-      "title": "3Sum",
-      "difficulty": "Medium",
+      "title": "Trapping Rain Water",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Hard",
       "topic": "Two Pointers",
-      "statement": "Return unique triplets whose sum is zero.",
+      "leetcode_number": 42,
+      "url": "https://leetcode.com/problems/trapping-rain-water/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "Given non-negative bar heights, compute how much rainwater can be trapped after raining.",
       "examples": [
         {
-          "input": "nums=[-1,0,1,2,-1,-4]",
-          "output": "[[-1,-1,2],[-1,0,1]]"
+          "input": "height=[0,1,0,2,1,0,1,3,2,1,2,1]",
+          "output": "6"
         }
       ],
-      "constraints": "Do not return duplicate triplets.",
+      "constraints": "1 <= height.length <= 2 * 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Sort, fix one value, and use two pointers."
+        "Use two pointers with left and right maximum heights, or a monotonic stack."
       ]
     },
     {
       "id": "flipkart-code-22",
       "type": "coding",
-      "title": "Minimum Window Substring",
+      "title": "Merge k Sorted Lists",
       "difficulty": "Hard",
-      "topic": "Sliding Window",
-      "statement": "Find the smallest substring of s containing every character of t including multiplicities.",
+      "leetcode_difficulty": "Hard",
+      "topic": "Heap / Linked Lists",
+      "leetcode_number": 23,
+      "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "Merge k sorted linked lists into one sorted linked list and return its head.",
       "examples": [
         {
-          "input": "s=\"ADOBECODEBANC\", t=\"ABC\"",
-          "output": "\"BANC\""
+          "input": "lists=[[1,4,5],[1,3,4],[2,6]]",
+          "output": "[1,1,2,3,4,4,5,6]"
         }
       ],
-      "constraints": "1 <= s.length,t.length <= 10^5",
+      "constraints": "k == lists.length; total nodes are bounded by 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Use frequency counts and a shrinking/expanding window."
+        "Use a min-heap containing the current head of each non-empty list, or divide and conquer."
       ]
     },
     {
       "id": "flipkart-code-23",
       "type": "coding",
-      "title": "Task Scheduler",
-      "difficulty": "Medium",
-      "topic": "Machine Coding / Concurrency",
-      "statement": "Implement a scheduler with a fixed number of workers; execute tasks immediately when a worker is free and queue the rest.",
+      "title": "Largest Rectangle in Histogram",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Hard",
+      "topic": "Monotonic Stack",
+      "leetcode_number": 84,
+      "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "Given bar heights in a histogram where each bar has width one, return the area of the largest rectangle.",
       "examples": [
         {
-          "input": "workers=2; submit A,B,C; A completes",
-          "output": "A and B start; C waits then starts"
+          "input": "heights=[2,1,5,6,2,3]",
+          "output": "10"
         }
       ],
-      "constraints": "Define task lifecycle, queue policy, thread safety and shutdown behavior.",
+      "constraints": "1 <= heights.length <= 10^5; heights are non-negative.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Model worker pool, bounded/unbounded queue policy, task states and synchronization."
+        "Use a monotonic increasing stack to find the nearest smaller bar on each side."
       ]
     },
     {
       "id": "flipkart-code-24",
       "type": "coding",
-      "title": "Gym Slot Booking (Flipfit-style)",
-      "difficulty": "Medium",
-      "topic": "Machine Coding / OOP",
-      "statement": "Design APIs to list slots, book a slot, approve/cancel bookings and prevent overbooking.",
+      "title": "Find Median from Data Stream",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Hard",
+      "topic": "Heaps / Data Structure Design",
+      "leetcode_number": 295,
+      "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "Design a data structure that supports adding integers and finding the median of all numbers added so far.",
       "examples": [
         {
-          "input": "capacity=1; two users request same slot",
-          "output": "Only one booking succeeds"
+          "input": "operations=[addNum(1),addNum(2),findMedian(),addNum(3),findMedian()]",
+          "output": "[null,null,1.5,null,2.0]"
         }
       ],
-      "constraints": "Handle concurrent booking requests and booking states.",
+      "constraints": "At most 5 * 10^4 operations; values fit in signed 32-bit integers.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Use entities for Gym, Slot, User and Booking; make capacity check and reservation atomic."
+        "Maintain a max-heap for the lower half and a min-heap for the upper half."
       ]
     },
     {
       "id": "flipkart-code-25",
       "type": "coding",
-      "title": "Rate Limiter API",
-      "difficulty": "Medium",
-      "topic": "System Design / Coding",
-      "statement": "Implement a per-user rate limiter allowing at most N requests in a rolling time window.",
+      "title": "Critical Connections in a Network",
+      "difficulty": "Hard",
+      "leetcode_difficulty": "Hard",
+      "topic": "Graphs / Tarjan",
+      "leetcode_number": 1192,
+      "url": "https://leetcode.com/problems/critical-connections-in-a-network/",
+      "source_type": "leetcode_official_problem",
+      "difficulty_note": "Matches the official LeetCode difficulty.",
+      "statement": "Given an undirected connected network, return all critical connections (bridges), whose removal would make the network disconnected.",
       "examples": [
         {
-          "input": "limit=3 per 60 seconds; user sends 4 requests in 10 seconds",
-          "output": "First 3 accepted; fourth rejected"
+          "input": "n=4, connections=[[0,1],[1,2],[2,0],[1,3]]",
+          "output": "[[1,3]]"
         }
       ],
-      "constraints": "Discuss concurrent calls and distributed deployment.",
+      "constraints": "2 <= n <= 10^5; connections form an undirected connected graph.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // write your solution\n}\n",
         "python": "def solve(input):\n    # write your solution\n    pass\n"
       },
       "hints": [
-        "Use token bucket or sliding window; ensure atomic updates."
+        "Run DFS with discovery times and low-link values; an edge is a bridge when low[child] > discovery[parent]."
       ]
     },
     {

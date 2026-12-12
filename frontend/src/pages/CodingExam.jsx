@@ -21,6 +21,7 @@ import {
   CodingReportModal,
   CodingHelpModal,
 } from "@/components/coding";
+import { getCompanyBySlug } from "@/data/companyPrep/companies";
 import "@/styles/CodingExam.css";
 
 const CodingExam = () => {
@@ -304,6 +305,10 @@ const CodingExam = () => {
   const statement = question?.description || "";
   const inputFormat = question?.inputFormat || "";
   const outputFormat = question?.outputFormat || "";
+  const companySlug = source === "company" ? searchParams.get("company") : "";
+  const companyInfo = companySlug ? getCompanyBySlug(companySlug) : null;
+  const companyLabel = companyInfo?.name || question?.company_name || "";
+  const companyLogo = companyInfo?.logo || "";
 
   return (
     <>
@@ -396,6 +401,8 @@ const CodingExam = () => {
                 statement={statement}
                 inputFormat={inputFormat}
                 outputFormat={outputFormat}
+                companyName={companyLabel}
+                companyLogo={companyLogo}
               />
 
               {/* Right Panel */}

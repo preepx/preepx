@@ -140,6 +140,12 @@
   border-left-color: #cbd5e1;
 }
 
+[data-theme="light"] .ce-company-badge {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #4f46e5;
+}
+
 [data-theme="light"] .ce-compile-msg,
 [data-theme="light"] .ce-io-content,
 [data-theme="light"] .ce-custom-input,

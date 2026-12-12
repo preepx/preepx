@@ -755,577 +755,627 @@
     {
       "id": "salesforce-code-1",
       "type": "coding",
-      "title": "Two Sum",
-      "difficulty": "Easy",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Given an integer array and target, return the indices of two distinct values whose sum equals the target.",
+      "title": "Minimum Operations to Reduce an Integer to 0",
+      "difficulty": "Medium",
+      "topic": "Greedy / Bit Manipulation",
+      "statement": "Given a positive integer n, return the minimum number of operations needed to reduce it to 0. In one operation, add or subtract a power of 2.",
       "examples": [
         {
-          "input": "{\"nums\":[2,7,11,15],\"target\":9}",
-          "output": "[0,1]"
+          "input": "{\"n\":39}",
+          "output": "3"
         }
       ],
-      "constraints": "2 <= nums.length <= 10^5; exactly one solution.",
+      "constraints": "1 <= n <= 10^5",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 2571,
+      "leetcode_url": "https://leetcode.com/problems/minimum-operations-to-reduce-an-integer-to-0/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
       "id": "salesforce-code-2",
       "type": "coding",
-      "title": "Valid Parentheses",
+      "title": "String Compression",
       "difficulty": "Easy",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether a string of brackets is balanced and correctly nested.",
+      "topic": "Two Pointers / Strings",
+      "statement": "Compress an array of characters in place by replacing consecutive groups of repeated characters with the character followed by the group's count when the count is greater than one. Return the new length.",
       "examples": [
         {
-          "input": "{\"s\":\"{[()]}\"}",
-          "output": "true"
+          "input": "{\"chars\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\",\"c\"]}",
+          "output": "6"
         }
       ],
-      "constraints": "0 <= s.length <= 10^5.",
+      "constraints": "1 <= chars.length <= 2 * 10^4",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 443,
+      "leetcode_url": "https://leetcode.com/problems/string-compression/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
       "id": "salesforce-code-3",
       "type": "coding",
-      "title": "Reverse Linked List",
-      "difficulty": "Easy",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Reverse a singly linked list and return its new head.",
+      "title": "Time Needed to Rearrange a Binary String",
+      "difficulty": "Medium",
+      "topic": "Simulation / Strings",
+      "statement": "Given a binary string, each second every occurrence of \"01\" changes simultaneously to \"10\". Return the number of seconds until no such occurrence remains.",
       "examples": [
         {
-          "input": "{\"head\":[1,2,3,4]}",
-          "output": "[4,3,2,1]"
+          "input": "{\"s\":\"0110101\"}",
+          "output": "4"
         }
       ],
-      "constraints": "0 <= nodes <= 10^5.",
+      "constraints": "1 <= s.length <= 10^5",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 2380,
+      "leetcode_url": "https://leetcode.com/problems/time-needed-to-rearrange-a-binary-string/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
       "id": "salesforce-code-4",
       "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
+      "title": "Closest Equal Element Queries",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the length of the longest substring without repeated characters.",
+      "topic": "Hash Map / Binary Search",
+      "statement": "For each query index, find the minimum circular distance to another index containing the same value; return -1 if no other occurrence exists.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,3,1,4,1,3,2],\"queries\":[0,3,5]}",
+          "output": "[2,-1,2]"
+        }
+      ],
+      "constraints": "1 <= nums.length, queries.length <= 10^5",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 3488,
+      "leetcode_url": "https://leetcode.com/problems/closest-equal-element-queries/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_tagged_community_list"
+    },
+    {
+      "id": "salesforce-code-5",
+      "type": "coding",
+      "title": "Remove Adjacent Almost-Equal Characters",
+      "difficulty": "Medium",
+      "topic": "Greedy / Strings",
+      "statement": "Return the minimum number of replacements needed so that no two adjacent characters in a string are equal or differ by one alphabet position.",
+      "examples": [
+        {
+          "input": "{\"word\":\"aaabc\"}",
+          "output": "2"
+        }
+      ],
+      "constraints": "1 <= word.length <= 10^5",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 2957,
+      "leetcode_url": "https://leetcode.com/problems/remove-adjacent-almost-equal-characters/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_tagged_community_list"
+    },
+    {
+      "id": "salesforce-code-6",
+      "type": "coding",
+      "title": "Subarray Product Less Than K",
+      "difficulty": "Easy",
+      "topic": "Sliding Window",
+      "statement": "Given a positive integer array nums and integer k, return the number of contiguous subarrays whose product is strictly less than k.",
+      "examples": [
+        {
+          "input": "{\"nums\":[10,5,2,6],\"k\":100}",
+          "output": "8"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 3 * 10^4; 0 <= nums[i] <= 1000",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 713,
+      "leetcode_url": "https://leetcode.com/problems/subarray-product-less-than-k/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_tagged_community_list"
+    },
+    {
+      "id": "salesforce-code-7",
+      "type": "coding",
+      "title": "Count the Number of Fair Pairs",
+      "difficulty": "Medium",
+      "topic": "Sorting / Two Pointers",
+      "statement": "Count pairs (i, j), where i < j, such that the sum nums[i] + nums[j] lies in the inclusive range [lower, upper].",
+      "examples": [
+        {
+          "input": "{\"nums\":[0,1,7,4,4,5],\"lower\":3,\"upper\":6}",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 2563,
+      "leetcode_url": "https://leetcode.com/problems/count-the-number-of-fair-pairs/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_tagged_community_list"
+    },
+    {
+      "id": "salesforce-code-8",
+      "type": "coding",
+      "title": "Delete and Earn",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "statement": "Choose numbers to earn their values times their frequencies. Choosing x deletes every occurrence of x-1 and x+1. Return the maximum points possible.",
+      "examples": [
+        {
+          "input": "{\"nums\":[3,4,2]}",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 2 * 10^4",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 740,
+      "leetcode_url": "https://leetcode.com/problems/delete-and-earn/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_tagged_community_list"
+    },
+    {
+      "id": "salesforce-code-9",
+      "type": "coding",
+      "title": "Beautiful Towers II",
+      "difficulty": "Hard",
+      "topic": "Monotonic Stack",
+      "statement": "Choose an index as the peak of a mountain-shaped array, with each height no greater than its maximum allowed height and non-increasing away from the peak. Return the maximum possible sum.",
+      "examples": [],
+      "constraints": "1 <= maxHeights.length <= 10^5",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 2866,
+      "leetcode_url": "https://leetcode.com/problems/beautiful-towers-ii/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "user_selected_company_tagged_community_list"
+    },
+    {
+      "id": "salesforce-code-10",
+      "type": "coding",
+      "title": "LRU Cache",
+      "difficulty": "Medium",
+      "topic": "Hash Map / Doubly Linked List",
+      "statement": "Design a least-recently-used cache supporting get and put in O(1) average time. Evict the least recently used key when capacity is exceeded.",
+      "examples": [
+        {
+          "input": "{\"capacity\":2,\"operations\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2]]}",
+          "output": "[null,null,1,null,-1]"
+        }
+      ],
+      "constraints": "1 <= capacity <= 3000",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 146,
+      "leetcode_url": "https://leetcode.com/problems/lru-cache/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_tagged_community_list"
+    },
+    {
+      "id": "salesforce-code-11",
+      "type": "coding",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Easy",
+      "topic": "Sliding Window",
+      "statement": "Given a string s, return the length of the longest substring that contains no repeated characters.",
       "examples": [
         {
           "input": "{\"s\":\"abcabcbb\"}",
           "output": "3"
         }
       ],
-      "constraints": "0 <= s.length <= 10^5.",
+      "constraints": "0 <= s.length <= 5 * 10^4",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 3,
+      "leetcode_url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
-      "id": "salesforce-code-5",
+      "id": "salesforce-code-12",
       "type": "coding",
-      "title": "Merge Intervals",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Merge all overlapping intervals.",
+      "title": "Group Anagrams",
+      "difficulty": "Easy",
+      "topic": "Hash Map / Strings",
+      "statement": "Group strings that are anagrams of one another. Return the groups in any order.",
       "examples": [
         {
-          "input": "{\"intervals\":[[1,3],[2,6],[8,10]]}",
-          "output": "[[1,6],[8,10]]"
+          "input": "{\"strs\":[\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]}",
+          "output": "[[\"eat\",\"tea\",\"ate\"],[\"tan\",\"nat\"],[\"bat\"]]"
         }
       ],
-      "constraints": "1 <= intervals.length <= 10^5.",
+      "constraints": "1 <= strs.length <= 10^4",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
-    },
-    {
-      "id": "salesforce-code-6",
-      "type": "coding",
-      "title": "Maximum Subarray",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Find the maximum sum of a contiguous subarray.",
-      "examples": [
-        {
-          "input": "{\"nums\":[-2,1,-3,4,-1,2,1,-5,4]}",
-          "output": "6"
-        }
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
       ],
-      "constraints": "1 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+      "leetcode_number": 49,
+      "leetcode_url": "https://leetcode.com/problems/group-anagrams/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
-      "id": "salesforce-code-7",
-      "type": "coding",
-      "title": "Product of Array Except Self",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the product of all elements except the element at each index, without division.",
-      "examples": [
-        {
-          "input": "{\"nums\":[1,2,3,4]}",
-          "output": "[24,12,8,6]"
-        }
-      ],
-      "constraints": "2 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
-    },
-    {
-      "id": "salesforce-code-8",
+      "id": "salesforce-code-13",
       "type": "coding",
       "title": "Number of Islands",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Count connected groups of land in a binary grid using four-directional adjacency.",
+      "difficulty": "Medium",
+      "topic": "DFS / BFS / Graphs",
+      "statement": "Given a grid of '1' land and '0' water, count the number of islands. Land is connected horizontally or vertically.",
       "examples": [
         {
           "input": "{\"grid\":[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]}",
           "output": "3"
         }
       ],
-      "constraints": "1 <= rows, columns <= 300.",
+      "constraints": "1 <= rows, columns <= 300",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
-    },
-    {
-      "id": "salesforce-code-9",
-      "type": "coding",
-      "title": "Course Schedule",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether all courses can be completed given prerequisite pairs.",
-      "examples": [
-        {
-          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
-          "output": "true"
-        }
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
       ],
-      "constraints": "1 <= numCourses <= 2 * 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
-    },
-    {
-      "id": "salesforce-code-10",
-      "type": "coding",
-      "title": "Top K Frequent Elements",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the k most frequent values in an integer array.",
-      "examples": [
-        {
-          "input": "{\"nums\":[1,1,1,2,2,3],\"k\":2}",
-          "output": "[1,2]"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
-    },
-    {
-      "id": "salesforce-code-11",
-      "type": "coding",
-      "title": "LRU Cache",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Design get and put operations with O(1) average time complexity.",
-      "examples": [
-        {
-          "input": "{\"capacity\":2,\"ops\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2]]}",
-          "output": "[null,null,1,null,-1]"
-        }
-      ],
-      "constraints": "1 <= capacity <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
-    },
-    {
-      "id": "salesforce-code-12",
-      "type": "coding",
-      "title": "Coin Change",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the minimum number of coins needed to make the amount, or -1 if impossible.",
-      "examples": [
-        {
-          "input": "{\"coins\":[1,2,5],\"amount\":11}",
-          "output": "3"
-        }
-      ],
-      "constraints": "0 <= amount <= 10^4.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
-    },
-    {
-      "id": "salesforce-code-13",
-      "type": "coding",
-      "title": "Binary Tree Level Order Traversal",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return tree values grouped by depth from left to right.",
-      "examples": [
-        {
-          "input": "{\"root\":[3,9,20,null,null,15,7]}",
-          "output": "[[3],[9,20],[15,7]]"
-        }
-      ],
-      "constraints": "0 <= nodes <= 10^4.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+      "leetcode_number": 200,
+      "leetcode_url": "https://leetcode.com/problems/number-of-islands/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
       "id": "salesforce-code-14",
       "type": "coding",
-      "title": "Search in Rotated Sorted Array",
+      "title": "Palindromic Substrings",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Find a target in a rotated sorted array of distinct integers.",
+      "topic": "Two Pointers / Dynamic Programming",
+      "statement": "Return the number of non-empty substrings of s that are palindromes. Different starting or ending positions count separately.",
       "examples": [
         {
-          "input": "{\"nums\":[4,5,6,7,0,1,2],\"target\":0}",
-          "output": "4"
+          "input": "{\"s\":\"aaa\"}",
+          "output": "6"
         }
       ],
-      "constraints": "1 <= nums.length <= 10^5.",
+      "constraints": "1 <= s.length <= 1000",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 647,
+      "leetcode_url": "https://leetcode.com/problems/palindromic-substrings/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
       "id": "salesforce-code-15",
       "type": "coding",
-      "title": "Kth Largest Element",
+      "title": "Merge Intervals",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the kth largest element in an unsorted array.",
+      "topic": "Sorting / Intervals",
+      "statement": "Given an array of intervals, merge all overlapping intervals and return the resulting non-overlapping intervals.",
       "examples": [
         {
-          "input": "{\"nums\":[3,2,1,5,6,4],\"k\":2}",
-          "output": "5"
+          "input": "{\"intervals\":[[1,3],[2,6],[8,10],[15,18]]}",
+          "output": "[[1,6],[8,10],[15,18]]"
         }
       ],
-      "constraints": "1 <= k <= nums.length <= 10^5.",
+      "constraints": "1 <= intervals.length <= 10^4",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 56,
+      "leetcode_url": "https://leetcode.com/problems/merge-intervals/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
       "id": "salesforce-code-16",
       "type": "coding",
-      "title": "Minimum Window Substring",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Find the smallest substring of s containing every character of t with multiplicity.",
-      "examples": [
-        {
-          "input": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
-          "output": "\"BANC\""
-        }
-      ],
-      "constraints": "1 <= s.length, t.length <= 10^5.",
+      "title": "Flatten 2D Vector",
+      "difficulty": "Medium",
+      "topic": "Design / Iterator",
+      "statement": "Design an iterator over a 2D vector that returns its elements in row-major order. Implement next() and hasNext().",
+      "examples": [],
+      "constraints": "At most 200 calls to next and hasNext; vector may contain empty rows",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 251,
+      "leetcode_url": "https://leetcode.com/problems/flatten-2d-vector/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
       "id": "salesforce-code-17",
       "type": "coding",
-      "title": "Word Break",
+      "title": "Remove Duplicates from Sorted List II",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether s can be segmented into words from a dictionary.",
+      "topic": "Linked List",
+      "statement": "Given the head of a sorted linked list, delete all nodes that have duplicate numbers, leaving only distinct numbers from the original list.",
       "examples": [
         {
-          "input": "{\"s\":\"leetcode\",\"wordDict\":[\"leet\",\"code\"]}",
-          "output": "true"
+          "input": "{\"head\":[1,2,3,3,4,4,5]}",
+          "output": "[1,2,5]"
         }
       ],
-      "constraints": "1 <= s.length <= 300.",
+      "constraints": "0 <= number of nodes <= 300",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 82,
+      "leetcode_url": "https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
       "id": "salesforce-code-18",
       "type": "coding",
-      "title": "Find Median from Data Stream",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Design a structure supporting insertion and median retrieval.",
-      "examples": [
-        {
-          "input": "{\"ops\":[[\"add\",1],[\"add\",2],[\"median\"],[\"add\",3],[\"median\"]]}",
-          "output": "[null,null,1.5,null,2]"
-        }
-      ],
-      "constraints": "At most 10^5 operations.",
+      "title": "Beautiful Towers I",
+      "difficulty": "Medium",
+      "topic": "Greedy / Arrays",
+      "statement": "Choose a peak index and reduce heights as needed so the resulting mountain-shaped array is non-increasing away from the peak. Return the maximum possible sum.",
+      "examples": [],
+      "constraints": "1 <= maxHeights.length <= 10^3",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 2865,
+      "leetcode_url": "https://leetcode.com/problems/beautiful-towers-i/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
       "id": "salesforce-code-19",
       "type": "coding",
-      "title": "Dijkstra Shortest Path",
+      "title": "LFU Cache",
       "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Find shortest distances from a source in a directed graph with non-negative edge weights.",
-      "examples": [
-        {
-          "input": "{\"n\":4,\"edges\":[[0,1,2],[0,2,5],[1,2,1],[2,3,2]],\"source\":0}",
-          "output": "[0,2,3,5]"
-        }
-      ],
-      "constraints": "1 <= n <= 10^5.",
+      "topic": "Hash Map / Linked Lists",
+      "statement": "Design a least-frequently-used cache supporting get and put in O(1) average time. Evict the least frequently used key, breaking ties by least recent use.",
+      "examples": [],
+      "constraints": "1 <= capacity <= 10^4",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 460,
+      "leetcode_url": "https://leetcode.com/problems/lfu-cache/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
       "id": "salesforce-code-20",
       "type": "coding",
-      "title": "Bulkify an Apex Trigger",
+      "title": "Smallest Substring With Identical Characters I",
       "difficulty": "Hard",
-      "topic": "Salesforce / Apex / Data",
-      "statement": "Given a batch of updated Account records, identify those whose Rating changed and prepare related processing without issuing SOQL or DML inside a per-record loop.",
-      "examples": [
-        {
-          "input": "{\"old\":[{\"id\":\"a1\",\"rating\":\"Warm\"}],\"new\":[{\"id\":\"a1\",\"rating\":\"Hot\"}]}",
-          "output": "[\"a1\"]"
-        }
-      ],
-      "constraints": "Handle batches up to 200 records; avoid queries and DML in loops.",
+      "topic": "Binary Search / Greedy",
+      "statement": "Given a binary string and an integer numOps, minimize the maximum length of a contiguous substring consisting of identical characters after at most numOps bit flips.",
+      "examples": [],
+      "constraints": "1 <= s.length <= 1000",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 3398,
+      "leetcode_url": "https://leetcode.com/problems/smallest-substring-with-identical-characters-i/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
       "id": "salesforce-code-21",
       "type": "coding",
-      "title": "SOQL Query for Top Opportunities",
+      "title": "Smallest Substring With Identical Characters II",
       "difficulty": "Hard",
-      "topic": "Salesforce / Apex / Data",
-      "statement": "Given opportunity records, return the top k opportunities by Amount for a specified stage.",
-      "examples": [
-        {
-          "input": "{\"records\":[{\"name\":\"A\",\"stage\":\"Closed Won\",\"amount\":100},{\"name\":\"B\",\"stage\":\"Prospecting\",\"amount\":300},{\"name\":\"C\",\"stage\":\"Closed Won\",\"amount\":250}],\"stage\":\"Closed Won\",\"k\":1}",
-          "output": "[{\"name\":\"C\",\"amount\":250}]"
-        }
-      ],
-      "constraints": "1 <= records.length <= 10^5; amount is numeric.",
+      "topic": "Binary Search / Greedy",
+      "statement": "Given a binary string and an integer numOps, minimize the maximum length of a contiguous substring consisting of identical characters after at most numOps bit flips. Handle the larger constraints efficiently.",
+      "examples": [],
+      "constraints": "1 <= s.length <= 10^5",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 3399,
+      "leetcode_url": "https://leetcode.com/problems/smallest-substring-with-identical-characters-ii/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
       "id": "salesforce-code-22",
       "type": "coding",
-      "title": "Validate a Salesforce Record",
+      "title": "Maximum Frequency Stack",
       "difficulty": "Hard",
-      "topic": "Salesforce / Apex / Data",
-      "statement": "Implement validation that rejects a record when required fields are blank or a numeric field is outside an allowed range.",
-      "examples": [
-        {
-          "input": "{\"record\":{\"name\":\"Acme\",\"creditLimit\":-5},\"min\":0,\"max\":10000}",
-          "output": "{\"valid\":false,\"errors\":[\"creditLimit must be between min and max\"]}"
-        }
-      ],
-      "constraints": "Define deterministic validation order; do not mutate the input.",
+      "topic": "Hash Map / Stack",
+      "statement": "Design a stack-like data structure that pops the most frequent element. If multiple values have the same frequency, pop the one most recently pushed.",
+      "examples": [],
+      "constraints": "At most 2 * 10^4 operations",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 895,
+      "leetcode_url": "https://leetcode.com/problems/maximum-frequency-stack/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
       "id": "salesforce-code-23",
       "type": "coding",
-      "title": "Aggregate Cases by Status",
+      "title": "Special Binary String",
       "difficulty": "Hard",
-      "topic": "Salesforce / Apex / Data",
-      "statement": "Given a list of support cases, count how many cases exist for each status.",
-      "examples": [
-        {
-          "input": "{\"cases\":[{\"status\":\"New\"},{\"status\":\"Closed\"},{\"status\":\"New\"}]}",
-          "output": "{\"New\":2,\"Closed\":1}"
-        }
-      ],
-      "constraints": "0 <= cases.length <= 10^5.",
+      "topic": "Recursion / Greedy / Strings",
+      "statement": "A special binary string has equal numbers of 1s and 0s and every prefix has at least as many 1s as 0s. Rearrange its special substrings to obtain the lexicographically largest string.",
+      "examples": [],
+      "constraints": "1 <= s.length <= 50",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 761,
+      "leetcode_url": "https://leetcode.com/problems/special-binary-string/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
       "id": "salesforce-code-24",
       "type": "coding",
-      "title": "Deduplicate Lead Imports",
+      "title": "Binary Tree Maximum Path Sum",
       "difficulty": "Hard",
-      "topic": "Salesforce / Apex / Data",
-      "statement": "Given lead rows with email addresses, keep the first occurrence of each normalized email address.",
-      "examples": [
-        {
-          "input": "{\"leads\":[{\"email\":\"A@X.com\"},{\"email\":\"a@x.com\"},{\"email\":\"b@x.com\"}]}",
-          "output": "[{\"email\":\"A@X.com\"},{\"email\":\"b@x.com\"}]"
-        }
-      ],
-      "constraints": "Normalize by trimming whitespace and case-folding email for comparison.",
+      "topic": "Tree / DFS / Dynamic Programming",
+      "statement": "A path in a binary tree is a sequence of nodes connected by edges, and may start and end at any nodes. Return the maximum path sum.",
+      "examples": [],
+      "constraints": "1 <= number of nodes <= 3 * 10^4",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 124,
+      "leetcode_url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
       "id": "salesforce-code-25",
       "type": "coding",
-      "title": "Process a Bulk Record Update Safely",
+      "title": "Distinct Subsequences",
       "difficulty": "Hard",
-      "topic": "Salesforce / Apex / Data",
-      "statement": "Given records and a set of valid IDs, return only records eligible for update and report invalid IDs without stopping the whole batch.",
-      "examples": [
-        {
-          "input": "{\"records\":[{\"id\":\"r1\",\"value\":2},{\"id\":\"r2\",\"value\":3}],\"validIds\":[\"r1\"]}",
-          "output": "{\"updates\":[{\"id\":\"r1\",\"value\":2}],\"rejected\":[\"r2\"]}"
-        }
-      ],
-      "constraints": "1 <= records.length <= 200; preserve input order.",
+      "topic": "Dynamic Programming / Strings",
+      "statement": "Given strings s and t, count how many distinct subsequences of s equal t.",
+      "examples": [],
+      "constraints": "1 <= s.length, t.length <= 1000",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify edge cases and bulk behavior before coding.",
-        "Explain time and space complexity and include tests for boundary conditions."
-      ]
+        "Identify the key pattern or data structure before implementing the solution.",
+        "Explain time and space complexity and test edge cases."
+      ],
+      "leetcode_number": 115,
+      "leetcode_url": "https://leetcode.com/problems/distinct-subsequences/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "user_selected_company_tagged_community_list"
     },
     {
       "id": "salesforce-th-1",

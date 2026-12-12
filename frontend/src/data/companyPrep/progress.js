@@ -27,6 +27,17 @@ export function markQuestionSolved(slug, questionId) {
   return map[slug];
 }
 
+export function markQuestionsSolvedBatch(slug, questionIds = []) {
+  const map = readStorage(STORAGE_KEY);
+  const current = new Set((map[slug] || []).map(String));
+  questionIds.forEach((id) => {
+    if (id != null) current.add(String(id));
+  });
+  map[slug] = [...current];
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+  return map[slug];
+}
+
 export function getBookmarkedIds(slug) {
   const map = readStorage(BOOKMARK_KEY);
   return Array.isArray(map[slug]) ? map[slug].map(String) : [];

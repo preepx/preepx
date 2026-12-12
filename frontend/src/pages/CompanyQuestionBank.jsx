@@ -2,15 +2,13 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft, Search, Code2, ListChecks, BookOpen, CheckCircle2,
-  Bookmark, ArrowRight, LayoutGrid, RefreshCcw, Filter, Play,
-  ChevronLeft, ChevronRight, X, AlertCircle, Sparkles
+  ArrowRight, LayoutGrid, RefreshCcw, Filter, Play,
+  ChevronLeft, ChevronRight, X, AlertCircle
 } from "lucide-react";
 import { getCompanyBySlug } from "@/data/companyPrep/companies";
 import {
   computeBankStats,
-  getBookmarkedIds,
   getSolvedIds,
-  toggleBookmarkQuestion,
 } from "@/data/companyPrep/progress";
 import qapi from "@/utils/qapi";
 import Loader from "@/components/Loader";
@@ -63,7 +61,6 @@ export default function CompanyQuestionBank() {
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState("");
   const [solvedIds] = useState(() => getSolvedIds(slug));
-  const [bookmarkedIds, setBookmarkedIds] = useState(() => getBookmarkedIds(slug));
 
   const [type, setType] = useState("all");
   const [difficulty, setDifficulty] = useState("all");
@@ -95,7 +92,6 @@ export default function CompanyQuestionBank() {
   }, [slug]);
 
   useEffect(() => {
-    setBookmarkedIds(getBookmarkedIds(slug));
     setType("all");
     setDifficulty("all");
     setStatus("all");
@@ -107,7 +103,6 @@ export default function CompanyQuestionBank() {
   }, [slug, loadQuestions]);
 
   const solvedSet = useMemo(() => new Set(solvedIds.map(String)), [solvedIds]);
-  const bookmarkedSet = useMemo(() => new Set(bookmarkedIds.map(String)), [bookmarkedIds]);
 
   const stats = useMemo(
     () => computeBankStats(questionsData, solvedIds),
@@ -142,11 +137,9 @@ export default function CompanyQuestionBank() {
 
       const qId = String(item.id || item._id);
       const isSolved = solvedSet.has(qId);
-      const isSaved = bookmarkedSet.has(qId);
 
       if (status === "solved" && !isSolved) return false;
       if (status === "unsolved" && isSolved) return false;
-      if (status === "saved" && !isSaved) return false;
 
       if (query) {
         const haystack = `${item.title || ""} ${item.topic || ""} ${item.statement || ""} ${item.prompt || ""}`.toLowerCase();
@@ -182,7 +175,6 @@ export default function CompanyQuestionBank() {
     search,
     sortBy,
     solvedSet,
-    bookmarkedSet,
   ]);
 
   useEffect(() => {
@@ -233,12 +225,6 @@ export default function CompanyQuestionBank() {
     const nextUnsolved = pool.find((q) => !solvedSet.has(String(q.id || q._id)));
     const target = nextUnsolved || pool[0];
     if (target) openQuestion(target);
-  };
-
-  const handleToggleBookmark = (e, qId) => {
-    e.stopPropagation();
-    const updated = toggleBookmarkQuestion(slug, qId);
-    setBookmarkedIds(updated);
   };
 
   const handlePageChange = (page) => {
@@ -297,7 +283,7 @@ export default function CompanyQuestionBank() {
             </div>
             <div>
               <span className="cpq-banner-kicker">
-                <Sparkles size={12} /> Dynamic QBank · {stats.total} Questions
+                Dynamic QBank · {stats.total} Questions
               </span>
               <h1 className="cp-hero-title">
                 <span className="cp-hero-company-name">{company.name}</span> Interview Prep
@@ -485,7 +471,6 @@ export default function CompanyQuestionBank() {
                   { key: "all", label: "All", count: stats.total },
                   { key: "unsolved", label: "Unsolved", count: Math.max(0, stats.total - stats.solved) },
                   { key: "solved", label: "Solved", count: stats.solved },
-                  { key: "saved", label: "Saved", count: bookmarkedIds.length },
                 ].map((s) => (
                   <button
                     key={s.key}
@@ -628,7 +613,6 @@ export default function CompanyQuestionBank() {
                   const Icon = meta.icon;
                   const qId = String(item.id || item._id);
                   const isSolved = solvedSet.has(qId);
-                  const isSaved = bookmarkedSet.has(qId);
                   const diffClass = String(item.difficulty || "Medium").toLowerCase();
                   const preview = getQuestionPreview(item);
                   const rowNum = (currentPage - 1) * ITEMS_PER_PAGE + idx + 1;
@@ -665,15 +649,6 @@ export default function CompanyQuestionBank() {
                       <div className="cpq-card-actions">
                         <button
                           type="button"
-                          className={`cp-btn-bookmark ${isSaved ? "saved" : ""}`}
-                          onClick={(e) => handleToggleBookmark(e, qId)}
-                          title={isSaved ? "Remove bookmark" : "Save question"}
-                          aria-label={isSaved ? "Remove bookmark" : "Save question"}
-                        >
-                          <Bookmark size={17} fill={isSaved ? "currentColor" : "none"} />
-                        </button>
-                        <button
-                          type="button"
                           className={`cp-btn-solve ${
                             item.type === "mcq"
                               ? "btn-mcq"
@@ -686,7 +661,7 @@ export default function CompanyQuestionBank() {
                             openQuestion(item);
                           }}
                         >
-                          <span>{isSolved ? "Review" : meta.cta}</span>
+                          <span>{item.type === "mcq" ? meta.cta : isSolved ? "Review" : meta.cta}</span>
                           <ArrowRight size={14} />
                         </button>
                       </div>

@@ -755,577 +755,677 @@
     {
       "id": "oracle-code-1",
       "type": "coding",
-      "title": "Two Sum",
-      "difficulty": "Easy",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Given an integer array and a target, return the indices of two distinct values that add to the target.",
-      "examples": [
-        {
-          "input": "{\"nums\":[2,7,11,15],\"target\":9}",
-          "output": "[0,1]"
-        }
-      ],
-      "constraints": "2 <= nums.length <= 10^5; exactly one solution.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "oracle-code-2",
-      "type": "coding",
-      "title": "Valid Parentheses",
-      "difficulty": "Easy",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether a string containing (), {}, and [] is balanced and correctly nested.",
-      "examples": [
-        {
-          "input": "{\"s\":\"{[()]}\"}",
-          "output": "true"
-        }
-      ],
-      "constraints": "0 <= s.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "oracle-code-3",
-      "type": "coding",
-      "title": "Reverse Linked List",
-      "difficulty": "Easy",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Reverse a singly linked list and return its new head.",
-      "examples": [
-        {
-          "input": "{\"head\":[1,2,3,4]}",
-          "output": "[4,3,2,1]"
-        }
-      ],
-      "constraints": "0 <= nodes <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "oracle-code-4",
-      "type": "coding",
-      "title": "Longest Substring Without Repeating Characters",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the length of the longest substring with no repeated characters.",
-      "examples": [
-        {
-          "input": "{\"s\":\"abcabcbb\"}",
-          "output": "3"
-        }
-      ],
-      "constraints": "0 <= s.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "oracle-code-5",
-      "type": "coding",
-      "title": "Merge Intervals",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Merge all overlapping intervals.",
-      "examples": [
-        {
-          "input": "{\"intervals\":[[1,3],[2,6],[8,10],[15,18]]}",
-          "output": "[[1,6],[8,10],[15,18]]"
-        }
-      ],
-      "constraints": "1 <= intervals.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "oracle-code-6",
-      "type": "coding",
-      "title": "Maximum Subarray",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the largest sum among all contiguous subarrays.",
-      "examples": [
-        {
-          "input": "{\"nums\":[-2,1,-3,4,-1,2,1,-5,4]}",
-          "output": "6"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "oracle-code-7",
-      "type": "coding",
-      "title": "Product of Array Except Self",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return an array where each position is the product of all other elements, without division.",
-      "examples": [
-        {
-          "input": "{\"nums\":[1,2,3,4]}",
-          "output": "[24,12,8,6]"
-        }
-      ],
-      "constraints": "2 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "oracle-code-8",
-      "type": "coding",
-      "title": "Number of Islands",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Count connected groups of land in a grid using four-directional adjacency.",
-      "examples": [
-        {
-          "input": "{\"grid\":[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]}",
-          "output": "3"
-        }
-      ],
-      "constraints": "1 <= rows, columns <= 300.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "oracle-code-9",
-      "type": "coding",
-      "title": "Course Schedule",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether all courses can be completed given prerequisite pairs.",
-      "examples": [
-        {
-          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
-          "output": "true"
-        }
-      ],
-      "constraints": "1 <= numCourses <= 2 * 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "oracle-code-10",
-      "type": "coding",
-      "title": "Top K Frequent Elements",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the k most frequent integers in an array.",
-      "examples": [
-        {
-          "input": "{\"nums\":[1,1,1,2,2,3],\"k\":2}",
-          "output": "[1,2]"
-        }
-      ],
-      "constraints": "1 <= nums.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "oracle-code-11",
-      "type": "coding",
       "title": "LRU Cache",
-      "difficulty": "Hard",
+      "difficulty": "Medium",
       "topic": "Data Structures & Algorithms",
-      "statement": "Design get and put operations for an LRU cache with O(1) average time complexity.",
+      "statement": "Design a least recently used cache supporting get and put in O(1) average time.",
       "examples": [
         {
           "input": "{\"capacity\":2,\"ops\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2]]}",
           "output": "[null,null,1,null,-1]"
         }
       ],
-      "constraints": "1 <= capacity <= 10^5.",
+      "constraints": "1 <= capacity <= 3000; keys and values are integers.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 146,
+      "leetcode_url": "https://leetcode.com/problems/lru-cache/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
     },
     {
-      "id": "oracle-code-12",
+      "id": "oracle-code-2",
       "type": "coding",
-      "title": "Coin Change",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the minimum number of coins needed to make amount, or -1 if impossible.",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Easy",
+      "topic": "Sliding Window",
+      "statement": "Given a string s, return the length of the longest substring without repeating characters.",
       "examples": [
         {
-          "input": "{\"coins\":[1,2,5],\"amount\":11}",
+          "input": "{\"s\":\"abcabcbb\"}",
           "output": "3"
         }
       ],
-      "constraints": "1 <= coins.length <= 12; 0 <= amount <= 10^4.",
+      "constraints": "0 <= s.length <= 5 * 10^4; s consists of English letters, digits, symbols and spaces.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 3,
+      "leetcode_url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
     },
     {
-      "id": "oracle-code-13",
+      "id": "oracle-code-3",
       "type": "coding",
-      "title": "Binary Tree Level Order Traversal",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the values of a binary tree grouped by depth.",
+      "title": "Number of Islands",
+      "difficulty": "Hard",
+      "topic": "Graph / DFS / BFS",
+      "statement": "Given an m x n grid of '1's and '0's, count the number of islands. Islands are connected horizontally or vertically.",
       "examples": [
         {
-          "input": "{\"root\":[3,9,20,null,null,15,7]}",
-          "output": "[[3],[9,20],[15,7]]"
+          "input": "{\"grid\":[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"1\",\"0\",\"1\"]]}",
+          "output": "3"
         }
       ],
-      "constraints": "0 <= nodes <= 10^4.",
+      "constraints": "1 <= m,n <= 300; grid[i][j] is '0' or '1'.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 200,
+      "leetcode_url": "https://leetcode.com/problems/number-of-islands/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
     },
     {
-      "id": "oracle-code-14",
+      "id": "oracle-code-4",
+      "type": "coding",
+      "title": "Group Anagrams",
+      "difficulty": "Easy",
+      "topic": "Hash Map / Strings",
+      "statement": "Group strings that are anagrams of one another. Return the groups in any order.",
+      "examples": [
+        {
+          "input": "{\"strs\":[\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]}",
+          "output": "[[\"eat\",\"tea\",\"ate\"],[\"tan\",\"nat\"],[\"bat\"]]"
+        }
+      ],
+      "constraints": "1 <= strs.length <= 10^4; 0 <= strs[i].length <= 100.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 49,
+      "leetcode_url": "https://leetcode.com/problems/group-anagrams/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
+    },
+    {
+      "id": "oracle-code-5",
+      "type": "coding",
+      "title": "Top K Frequent Elements",
+      "difficulty": "Medium",
+      "topic": "Heap / Hash Map",
+      "statement": "Return the k most frequent elements in an integer array. The answer may be returned in any order.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,1,1,2,2,3],\"k\":2}",
+          "output": "[1,2]"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5; k is in the range [1, number of unique elements].",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 347,
+      "leetcode_url": "https://leetcode.com/problems/top-k-frequent-elements/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
+    },
+    {
+      "id": "oracle-code-6",
+      "type": "coding",
+      "title": "Merge Intervals",
+      "difficulty": "Easy",
+      "topic": "Sorting / Intervals",
+      "statement": "Given an array of intervals, merge all overlapping intervals and return the non-overlapping intervals.",
+      "examples": [
+        {
+          "input": "{\"intervals\":[[1,3],[2,6],[8,10],[15,18]]}",
+          "output": "[[1,6],[8,10],[15,18]]"
+        }
+      ],
+      "constraints": "1 <= intervals.length <= 10^4; intervals[i] = [starti, endi].",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 56,
+      "leetcode_url": "https://leetcode.com/problems/merge-intervals/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
+    },
+    {
+      "id": "oracle-code-7",
+      "type": "coding",
+      "title": "Spiral Matrix",
+      "difficulty": "Medium",
+      "topic": "Matrix",
+      "statement": "Given an m x n matrix, return all elements in spiral order.",
+      "examples": [
+        {
+          "input": "{\"matrix\":[[1,2,3],[4,5,6],[7,8,9]]}",
+          "output": "[1,2,3,6,9,8,7,4,5]"
+        }
+      ],
+      "constraints": "1 <= m,n <= 10; -100 <= matrix[i][j] <= 100.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 54,
+      "leetcode_url": "https://leetcode.com/problems/spiral-matrix/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
+    },
+    {
+      "id": "oracle-code-8",
       "type": "coding",
       "title": "Search in Rotated Sorted Array",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Search for target in a rotated sorted array of distinct values and return its index or -1.",
+      "topic": "Binary Search",
+      "statement": "Search for target in a rotated sorted array of distinct integers. Return its index, or -1 if absent.",
       "examples": [
         {
           "input": "{\"nums\":[4,5,6,7,0,1,2],\"target\":0}",
           "output": "4"
         }
       ],
-      "constraints": "1 <= nums.length <= 10^5.",
+      "constraints": "1 <= nums.length <= 5000; all values are distinct.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 33,
+      "leetcode_url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
+    },
+    {
+      "id": "oracle-code-9",
+      "type": "coding",
+      "title": "Longest Palindromic Substring",
+      "difficulty": "Medium",
+      "topic": "Strings / Dynamic Programming",
+      "statement": "Return the longest palindromic substring in the given string s. If multiple answers exist, return any one.",
+      "examples": [
+        {
+          "input": "{\"s\":\"babad\"}",
+          "output": "\"bab\""
+        }
+      ],
+      "constraints": "1 <= s.length <= 1000; s consists of printable ASCII characters.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 5,
+      "leetcode_url": "https://leetcode.com/problems/longest-palindromic-substring/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
+    },
+    {
+      "id": "oracle-code-10",
+      "type": "coding",
+      "title": "Decode String",
+      "difficulty": "Medium",
+      "topic": "Stack / Strings",
+      "statement": "Decode an encoded string where k[encoded_string] means the encoded string inside brackets is repeated k times.",
+      "examples": [
+        {
+          "input": "{\"s\":\"3[a2[c]]\"}",
+          "output": "\"accaccacc\""
+        }
+      ],
+      "constraints": "1 <= s.length <= 30; s contains lowercase English letters, digits and brackets; input is valid.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 394,
+      "leetcode_url": "https://leetcode.com/problems/decode-string/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
+    },
+    {
+      "id": "oracle-code-11",
+      "type": "coding",
+      "title": "Asteroid Collision",
+      "difficulty": "Medium",
+      "topic": "Stack",
+      "statement": "Asteroids move in a row; positive values move right and negative values move left. Return the state after all collisions.",
+      "examples": [
+        {
+          "input": "{\"asteroids\":[5,10,-5]}",
+          "output": "[5,10]"
+        }
+      ],
+      "constraints": "2 <= asteroids.length <= 10^4; asteroids[i] is non-zero.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 735,
+      "leetcode_url": "https://leetcode.com/problems/asteroid-collision/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
+    },
+    {
+      "id": "oracle-code-12",
+      "type": "coding",
+      "title": "Maximum Subarray",
+      "difficulty": "Easy",
+      "topic": "Array / Dynamic Programming",
+      "statement": "Given an integer array, find the contiguous subarray with the largest sum and return that sum.",
+      "examples": [
+        {
+          "input": "{\"nums\":[-2,1,-3,4,-1,2,1,-5,4]}",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 53,
+      "leetcode_url": "https://leetcode.com/problems/maximum-subarray/",
+      "leetcode_difficulty": "Easy",
+      "source_type": "user_selected_company_list"
+    },
+    {
+      "id": "oracle-code-13",
+      "type": "coding",
+      "title": "Koko Eating Bananas",
+      "difficulty": "Medium",
+      "topic": "Binary Search",
+      "statement": "Koko has piles of bananas and h hours. Find the minimum integer eating speed k that lets her finish all piles within h hours.",
+      "examples": [
+        {
+          "input": "{\"piles\":[3,6,7,11],\"h\":8}",
+          "output": "4"
+        }
+      ],
+      "constraints": "1 <= piles.length <= 10^4; piles.length <= h <= 10^9.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 875,
+      "leetcode_url": "https://leetcode.com/problems/koko-eating-bananas/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
+    },
+    {
+      "id": "oracle-code-14",
+      "type": "coding",
+      "title": "Course Schedule",
+      "difficulty": "Hard",
+      "topic": "Graph / Topological Sort",
+      "statement": "Given numCourses and prerequisite pairs, determine whether it is possible to finish all courses.",
+      "examples": [
+        {
+          "input": "{\"numCourses\":2,\"prerequisites\":[[1,0]]}",
+          "output": "true"
+        }
+      ],
+      "constraints": "1 <= numCourses <= 2000; 0 <= prerequisites.length <= 5000.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 207,
+      "leetcode_url": "https://leetcode.com/problems/course-schedule/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
     },
     {
       "id": "oracle-code-15",
       "type": "coding",
-      "title": "Kth Largest Element in an Array",
+      "title": "Longest Consecutive Sequence",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the kth largest element in an unsorted array.",
+      "topic": "Hash Set",
+      "statement": "Given an unsorted integer array, return the length of the longest consecutive elements sequence. The algorithm must run in O(n) time.",
       "examples": [
         {
-          "input": "{\"nums\":[3,2,1,5,6,4],\"k\":2}",
-          "output": "5"
+          "input": "{\"nums\":[100,4,200,1,3,2]}",
+          "output": "4"
         }
       ],
-      "constraints": "1 <= k <= nums.length <= 10^5.",
+      "constraints": "0 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 128,
+      "leetcode_url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
     },
     {
       "id": "oracle-code-16",
       "type": "coding",
-      "title": "Minimum Window Substring",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return the shortest substring of s containing all characters of t with multiplicity.",
+      "title": "Binary Tree Right Side View",
+      "difficulty": "Medium",
+      "topic": "Tree / BFS",
+      "statement": "Given the root of a binary tree, return the values visible when looking at the tree from the right side, from top to bottom.",
       "examples": [
         {
-          "input": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
-          "output": "\"BANC\""
+          "input": "{\"root\":[1,2,3,null,5,null,4]}",
+          "output": "[1,3,4]"
         }
       ],
-      "constraints": "1 <= s.length, t.length <= 10^5.",
+      "constraints": "The number of nodes is in the range [0,100]; -100 <= Node.val <= 100.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 199,
+      "leetcode_url": "https://leetcode.com/problems/binary-tree-right-side-view/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
     },
     {
       "id": "oracle-code-17",
       "type": "coding",
-      "title": "Word Break",
+      "title": "Lowest Common Ancestor of a Binary Tree",
       "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Determine whether s can be segmented into words from a supplied dictionary.",
+      "topic": "Tree / DFS",
+      "statement": "Given a binary tree and two nodes p and q, return their lowest common ancestor.",
       "examples": [
         {
-          "input": "{\"s\":\"leetcode\",\"wordDict\":[\"leet\",\"code\"]}",
-          "output": "true"
+          "input": "{\"root\":[3,5,1,6,2,0,8,null,null,7,4],\"p\":5,\"q\":1}",
+          "output": "3"
         }
       ],
-      "constraints": "1 <= s.length <= 300.",
+      "constraints": "The number of nodes is in the range [2,10^5]; all Node.val values are unique.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 236,
+      "leetcode_url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
     },
     {
       "id": "oracle-code-18",
       "type": "coding",
-      "title": "Find Median from Data Stream",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Design a structure supporting addNum and median retrieval.",
+      "title": "Time Based Key-Value Store",
+      "difficulty": "Medium",
+      "topic": "Binary Search / Design",
+      "statement": "Design a time-based key-value store supporting set(key,value,timestamp) and get(key,timestamp), returning the value with the greatest timestamp not exceeding the query timestamp.",
       "examples": [
         {
-          "input": "{\"ops\":[[\"add\",1],[\"add\",2],[\"median\"],[\"add\",3],[\"median\"]]}",
-          "output": "[null,null,1.5,null,2]"
+          "input": "{\"ops\":[[\"set\",\"foo\",\"bar\",1],[\"get\",\"foo\",1],[\"get\",\"foo\",3],[\"set\",\"foo\",\"bar2\",4],[\"get\",\"foo\",4],[\"get\",\"foo\",5]]}",
+          "output": "[null,\"bar\",\"bar\",\"bar2\",\"bar2\"]"
         }
       ],
-      "constraints": "At most 10^5 operations.",
+      "constraints": "1 <= key.length,value.length <= 100; timestamps are strictly increasing for each key.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 981,
+      "leetcode_url": "https://leetcode.com/problems/time-based-key-value-store/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
     },
     {
       "id": "oracle-code-19",
       "type": "coding",
-      "title": "Dijkstra Shortest Path",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Given a weighted directed graph with non-negative weights, return shortest distances from a source.",
+      "title": "Container With Most Water",
+      "difficulty": "Medium",
+      "topic": "Two Pointers",
+      "statement": "Given heights of vertical lines, choose two lines that together with the x-axis contain the most water. Return the maximum area.",
       "examples": [
         {
-          "input": "{\"n\":4,\"edges\":[[0,1,2],[0,2,5],[1,2,1],[2,3,2]],\"source\":0}",
-          "output": "[0,2,3,5]"
+          "input": "{\"height\":[1,8,6,2,5,4,8,3,7]}",
+          "output": "49"
         }
       ],
-      "constraints": "1 <= n <= 10^5; weights are non-negative.",
+      "constraints": "n >= 2; 0 <= height[i] <= 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 11,
+      "leetcode_url": "https://leetcode.com/problems/container-with-most-water/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
     },
     {
       "id": "oracle-code-20",
       "type": "coding",
-      "title": "Design a Rate Limiter",
+      "title": "Cheapest Flights Within K Stops",
       "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Implement a per-client sliding-window limiter allowing at most limit requests in a time window.",
+      "topic": "Graph / Dynamic Programming",
+      "statement": "Given flights between n cities with prices, return the cheapest price from src to dst using at most k stops, or -1 if impossible.",
       "examples": [
         {
-          "input": "{\"events\":[[\"u1\",0],[\"u1\",10],[\"u1\",100]],\"limit\":2,\"windowMs\":100}",
-          "output": "[true,true,false]"
+          "input": "{\"n\":4,\"flights\":[[0,1,100],[1,2,100],[2,0,100],[1,3,600],[2,3,200]],\"src\":0,\"dst\":3,\"k\":1}",
+          "output": "700"
         }
       ],
-      "constraints": "Events arrive in non-decreasing timestamp order.",
+      "constraints": "1 <= n <= 100; 0 <= flights.length <= n*(n-1)/2; 0 <= k <= n-1.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 787,
+      "leetcode_url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+      "leetcode_difficulty": "Medium",
+      "source_type": "user_selected_company_list"
     },
     {
       "id": "oracle-code-21",
       "type": "coding",
-      "title": "Find the Second Highest Salary",
-      "difficulty": "Medium",
-      "topic": "SQL / Database / Backend",
-      "statement": "Given employee records, return the second-highest distinct salary or null if it does not exist.",
-      "examples": [
-        {
-          "input": "{\"employees\":[{\"salary\":100},{\"salary\":200},{\"salary\":200},{\"salary\":150}]}",
-          "output": "150"
-        }
-      ],
-      "constraints": "0 <= employees.length <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "oracle-code-22",
-      "type": "coding",
-      "title": "Aggregate Orders by Customer",
-      "difficulty": "Medium",
-      "topic": "SQL / Database / Backend",
-      "statement": "Given order records, return each customer’s order count and total amount.",
-      "examples": [
-        {
-          "input": "{\"orders\":[[\"c1\",100],[\"c2\",50],[\"c1\",25]]}",
-          "output": "{\"c1\":{\"count\":2,\"total\":125},\"c2\":{\"count\":1,\"total\":50}}"
-        }
-      ],
-      "constraints": "0 <= orders.length <= 10^5; amounts are integer minor units.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "oracle-code-23",
-      "type": "coding",
-      "title": "Implement an In-Memory TTL Cache",
+      "title": "Merge k Sorted Lists",
       "difficulty": "Hard",
-      "topic": "SQL / Database / Backend",
-      "statement": "Support set(key,value,ttl) and get(key,now), returning null after expiry.",
-      "examples": [
-        {
-          "input": "{\"ops\":[[\"set\",\"x\",7,10],[\"get\",\"x\",5],[\"get\",\"x\",11]]}",
-          "output": "[null,7,null]"
-        }
-      ],
-      "constraints": "At most 10^5 operations; timestamps are non-decreasing.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "oracle-code-24",
-      "type": "coding",
-      "title": "Topological Sort",
-      "difficulty": "Medium",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Return any valid topological ordering of a directed acyclic graph.",
-      "examples": [
-        {
-          "input": "{\"n\":4,\"edges\":[[0,1],[0,2],[1,3],[2,3]]}",
-          "output": "[0,1,2,3]"
-        }
-      ],
-      "constraints": "0 <= n <= 10^5.",
-      "starterCode": {
-        "javascript": "function solve(input) {\n  // TODO: implement\n}",
-        "python": "def solve(input):\n    # TODO: implement\n    pass"
-      },
-      "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
-    },
-    {
-      "id": "oracle-code-25",
-      "type": "coding",
-      "title": "Merge K Sorted Lists",
-      "difficulty": "Hard",
-      "topic": "Data Structures & Algorithms",
-      "statement": "Merge k sorted linked lists into one sorted linked list.",
+      "topic": "Heap / Linked List",
+      "statement": "Merge k sorted linked lists into one sorted linked list and return its head.",
       "examples": [
         {
           "input": "{\"lists\":[[1,4,5],[1,3,4],[2,6]]}",
           "output": "[1,1,2,3,4,4,5,6]"
         }
       ],
-      "constraints": "0 <= total nodes <= 10^5.",
+      "constraints": "k == lists.length; 0 <= k <= 10^4; total number of nodes <= 10^4.",
       "starterCode": {
         "javascript": "function solve(input) {\n  // TODO: implement\n}",
         "python": "def solve(input):\n    # TODO: implement\n    pass"
       },
       "hints": [
-        "Clarify input constraints and edge cases before choosing an approach.",
-        "Explain the time and space complexity of your solution."
-      ]
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 23,
+      "leetcode_url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "user_selected_company_list"
+    },
+    {
+      "id": "oracle-code-22",
+      "type": "coding",
+      "title": "Sliding Window Maximum",
+      "difficulty": "Hard",
+      "topic": "Monotonic Queue",
+      "statement": "Given an integer array and a window size k, return the maximum value in each sliding window.",
+      "examples": [
+        {
+          "input": "{\"nums\":[1,3,-1,-3,5,3,6,7],\"k\":3}",
+          "output": "[3,3,5,5,6,7]"
+        }
+      ],
+      "constraints": "1 <= nums.length <= 10^5; 1 <= k <= nums.length.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 239,
+      "leetcode_url": "https://leetcode.com/problems/sliding-window-maximum/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "user_selected_company_list"
+    },
+    {
+      "id": "oracle-code-23",
+      "type": "coding",
+      "title": "LFU Cache",
+      "difficulty": "Hard",
+      "topic": "Data Structures / Design",
+      "statement": "Design a least frequently used cache with get and put operations in O(1) average time. Break frequency ties by least recent use.",
+      "examples": [
+        {
+          "input": "{\"capacity\":2,\"ops\":[[\"put\",1,1],[\"put\",2,2],[\"get\",1],[\"put\",3,3],[\"get\",2],[\"get\",3]]}",
+          "output": "[null,null,1,null,-1,3]"
+        }
+      ],
+      "constraints": "1 <= capacity <= 10^4; get and put are called at most 2 * 10^5 times.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 460,
+      "leetcode_url": "https://leetcode.com/problems/lfu-cache/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "user_selected_company_list"
+    },
+    {
+      "id": "oracle-code-24",
+      "type": "coding",
+      "title": "Trapping Rain Water",
+      "difficulty": "Hard",
+      "topic": "Two Pointers / Stack",
+      "statement": "Given bar heights representing an elevation map, compute how much water can be trapped after raining.",
+      "examples": [
+        {
+          "input": "{\"height\":[0,1,0,2,1,0,1,3,2,1,2,1]}",
+          "output": "6"
+        }
+      ],
+      "constraints": "1 <= height.length <= 2 * 10^4; 0 <= height[i] <= 10^5.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 42,
+      "leetcode_url": "https://leetcode.com/problems/trapping-rain-water/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "user_selected_company_list"
+    },
+    {
+      "id": "oracle-code-25",
+      "type": "coding",
+      "title": "Find Median from Data Stream",
+      "difficulty": "Hard",
+      "topic": "Heap / Design",
+      "statement": "Design a data structure that supports adding integers and finding the median of all inserted numbers.",
+      "examples": [
+        {
+          "input": "{\"ops\":[[\"addNum\",1],[\"addNum\",2],[\"findMedian\"],[\"addNum\",3],[\"findMedian\"]]}",
+          "output": "[null,null,1.5,null,2]"
+        }
+      ],
+      "constraints": "-10^5 <= num <= 10^5; at most 5 * 10^4 calls to addNum and findMedian.",
+      "starterCode": {
+        "javascript": "function solve(input) {\n  // TODO: implement\n}",
+        "python": "def solve(input):\n    # TODO: implement\n    pass"
+      },
+      "hints": [
+        "Identify the relevant pattern and consider edge cases before implementing.",
+        "Explain the time and space complexity of your approach."
+      ],
+      "leetcode_number": 295,
+      "leetcode_url": "https://leetcode.com/problems/find-median-from-data-stream/",
+      "leetcode_difficulty": "Hard",
+      "source_type": "user_selected_company_list"
     },
     {
       "id": "oracle-th-1",

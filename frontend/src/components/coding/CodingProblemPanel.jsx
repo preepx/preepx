@@ -1,5 +1,5 @@
 import React from "react";
-import { Trophy, List } from "lucide-react";
+import { Trophy, Building2 } from "lucide-react";
 
 export default function CodingProblemPanel({
   activeTab,
@@ -9,6 +9,8 @@ export default function CodingProblemPanel({
   statement = "",
   inputFormat = "",
   outputFormat = "",
+  companyName = "",
+  companyLogo = "",
 }) {
   return (
     <div className="ce-left">
@@ -41,9 +43,21 @@ export default function CodingProblemPanel({
       {activeTab === "problem" && (
         <div className="ce-problem-content">
           <div className="ce-problem-meta">
-            <span className={`ce-diff-badge ce-diff-${question?.difficulty?.toLowerCase() || "easy"}`}>
-              <span className="ce-bars">📊</span> {question?.difficulty || "Easy"}
-            </span>
+            <div className="ce-problem-meta-left">
+              <span className={`ce-diff-badge ce-diff-${question?.difficulty?.toLowerCase() || "easy"}`}>
+                <span className="ce-bars">📊</span> {question?.difficulty || "Easy"}
+              </span>
+              {companyName && (
+                <span className="ce-company-badge">
+                  {companyLogo ? (
+                    <img src={companyLogo} alt={companyName} className="ce-company-badge-logo" />
+                  ) : (
+                    <Building2 size={13} />
+                  )}
+                  <span>{companyName}</span>
+                </span>
+              )}
+            </div>
             <span className="ce-score-pill">Score - {score}/100</span>
           </div>
 
